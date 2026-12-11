@@ -20,7 +20,7 @@
 	--primary-hover: #357a4f;
 	--primary-pressed: #29623e;
 	--primary-edge: #1a3d27;
-	--accent: #ffc247;
+	--chosen: #d3e8d3;
 	--xs: 4px;
 	--s: 8px;
 	--m: 12px;
@@ -32,53 +32,88 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--wood) url("img/wood.jpg"); }
+html { background: var(--wood) url("img/wood.jpg"); scroll-behavior: smooth; }
 
 body {
 	margin: 0;
 	color: var(--text);
-	font: 16px/1.45 "Fredoka", system-ui, sans-serif;
+	font: 17px/1.5 "Fredoka", system-ui, sans-serif;
 	-webkit-tap-highlight-color: transparent;
 }
 
 .page {
-	max-width: 1000px;
+	max-width: 1080px;
 	margin: 0 auto;
-	padding: calc(var(--xl) + env(safe-area-inset-top)) calc(var(--l) + env(safe-area-inset-right))
+	padding: calc(var(--l) + env(safe-area-inset-top)) calc(var(--l) + env(safe-area-inset-right))
 		calc(var(--xxl) + env(safe-area-inset-bottom)) calc(var(--l) + env(safe-area-inset-left));
 }
-
 @media (min-width: 700px) {
 	.page { padding-left: var(--xl); padding-right: var(--xl); }
 }
 
-.header { display: flex; align-items: center; justify-content: center; gap: var(--m); }
-.header h1 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.2; }
-.lead { margin: var(--m) auto var(--xl); max-width: 640px; text-align: center; color: var(--text-muted); }
+h1, h2, h3 { font-weight: 600; line-height: 1.2; margin: 0; }
+p { margin: 0; }
+b { font-weight: 600; }
+
+/* --- In alto: nome e **Gioca** --- */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--m); }
+.brand { display: flex; align-items: center; gap: var(--m); color: var(--text); text-decoration: none; font-size: 20px;
+	font-weight: 600; }
+
+/* --- Presentazione --- */
+.hero { display: grid; gap: var(--xl); align-items: center; padding: var(--xxl) 0 40px; }
+.hero h1 { font-size: clamp(32px, 6vw, 50px); }
+.hero-text { display: flex; flex-direction: column; gap: var(--l); }
+.lead { color: var(--text-muted); font-size: 18px; max-width: 560px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--m); margin-top: var(--s); }
+.hero-art { width: 100%; max-width: 440px; justify-self: center; }
+@media (min-width: 820px) {
+	.hero { grid-template-columns: 1.15fr 0.85fr; padding-top: 48px; }
+}
+
+/* --- Sezioni --- */
+.section { margin-top: 40px; }
+.section-title { font-size: 28px; margin-bottom: var(--s); }
+.section-lead { color: var(--text-muted); margin-bottom: var(--l); max-width: 640px; }
+.section-title + .features, .section-title + .card { margin-top: var(--l); }
 
 /* Riquadri di carta (PaperCard): grana, bordo sotto più scuro, ombra sul tavolo. */
 .card {
-	margin-bottom: var(--l);
 	padding: var(--xl);
 	border-radius: var(--radius);
 	background: var(--paper) url("img/paper.png");
 	border-bottom: 2px solid var(--paper-line);
 	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 	color: var(--ink);
-	display: flex;
-	flex-direction: column;
-	gap: var(--m);
 }
-.card h2 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25; }
-.card p { margin: 0; }
-.card.muted p { color: var(--ink-muted); }
-b { font-weight: 600; }
+.card h3 { font-size: 21px; }
+.card p { color: var(--ink-muted); }
 
-.grid { display: grid; gap: var(--l); margin-bottom: var(--l); }
-.grid .card { margin-bottom: 0; }
-@media (min-width: 700px) {
-	.grid { grid-template-columns: 1fr 1fr; }
+/* Icona in un dado avorio, come i pulsanti dell'app. */
+.chip {
+	width: 48px; height: 48px; flex: none;
+	display: inline-flex; align-items: center; justify-content: center;
+	border-radius: var(--radius);
+	background: var(--die);
+	border-bottom: 3px solid var(--die-edge);
+	color: var(--ink);
 }
+.chip svg { width: 26px; height: 26px; }
+
+.features { display: grid; gap: var(--l); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.feature { display: flex; flex-direction: column; gap: var(--m); }
+
+/* Tre modi di iniziare, tutti della stessa misura: il pulsante sempre in fondo. */
+.options { display: grid; gap: var(--l); }
+@media (min-width: 900px) {
+	.options { grid-template-columns: repeat(3, 1fr); }
+}
+.option { display: flex; flex-direction: column; gap: var(--m); }
+.option-actions { margin-top: auto; padding-top: var(--s); display: grid; gap: var(--m); }
+.option-actions .key { width: 100%; }
+.downloads { grid-template-columns: 1fr 1fr; }
+.downloads .key { flex-direction: column; gap: 2px; min-height: 76px; }
+.downloads .key.mine { background: var(--chosen); border-bottom-color: var(--primary); }
 
 /* Pulsanti: dadi avorio (Button) e panno verde (PrimaryButton), con il bordo che si abbassa premendo. */
 .key {
@@ -86,8 +121,8 @@ b { font-weight: 600; }
 	align-items: center;
 	justify-content: center;
 	gap: var(--s);
-	min-height: 44px;
-	padding: 9px 16px 6px;
+	min-height: 48px;
+	padding: 9px 18px 6px;
 	border: 0;
 	border-bottom: 3px solid var(--die-edge);
 	border-radius: var(--radius);
@@ -100,14 +135,12 @@ b { font-weight: 600; }
 }
 .key:hover { background: var(--die-hover); }
 .key:active { background: var(--die-pressed); border-bottom-width: 1px; padding-top: 11px; }
-.key:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.key:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .key svg { width: 22px; height: 22px; flex: none; }
 .key small { color: var(--ink-muted); font-size: 13px; font-weight: 400; }
-.key.wide { width: 100%; margin-top: auto; }
-
 .key.primary {
 	min-height: 52px;
-	padding: 10px 20px 7px;
+	padding: 10px 22px 7px;
 	background: var(--primary);
 	border-bottom-color: var(--primary-edge);
 	color: #fff;
@@ -116,48 +149,65 @@ b { font-weight: 600; }
 }
 .key.primary:hover { background: var(--primary-hover); }
 .key.primary:active { background: var(--primary-pressed); }
+.key.small { min-height: 44px; padding: 7px 16px 4px; font-size: 17px; }
 
-.downloads { display: grid; grid-template-columns: 1fr 1fr; gap: var(--m); }
-.downloads .key { flex-direction: column; gap: 2px; min-height: 76px; }
-.downloads .key.mine { outline: 2px solid var(--primary); outline-offset: -2px; }
-
-/* Domanda che si apre (come **Altre opzioni**: freccia che gira). */
-details { color: var(--ink-muted); }
-details p { margin-top: var(--s); }
+/* Domande che si aprono (come **Altre opzioni**: la freccia gira). */
 summary {
-	display: flex; align-items: center; gap: var(--xs);
+	display: flex; align-items: center; gap: var(--s);
 	list-style: none; cursor: pointer; color: var(--ink); font-weight: 500;
 }
 summary::-webkit-details-marker { display: none; }
-summary svg { width: 20px; height: 20px; transition: transform 0.15s; }
+summary svg { width: 20px; height: 20px; flex: none; transition: transform 0.15s; }
 details[open] summary svg { transform: rotate(90deg); }
+details p { margin-top: var(--s); padding-left: 28px; }
+.note { margin-top: var(--l); padding-top: var(--l); padding-bottom: var(--l); }
+.faq { padding-top: var(--s); padding-bottom: var(--s); }
+.faq details { padding: var(--m) 0; border-bottom: 1px solid rgba(103, 82, 60, 0.25); }
+.faq details:last-child { border-bottom: 0; }
 
 /* Spiegazioni per aggiungere l'app alla schermata Home (site.js ne mostra una). */
-.help {
-	display: none;
-	padding: var(--m);
-	border-radius: var(--radius);
-	background: var(--paper-deep);
-}
+.help { display: none; padding: var(--m); border-radius: var(--radius); background: var(--paper-deep); }
 .help svg { width: 18px; height: 18px; vertical-align: -3px; }
 .help.shown { display: block; }
-.help.ok { background: #d3e8d3; }
+.help.ok { background: var(--chosen); }
 .installed-note { display: none; }
-#install-card.installed .installed-note { display: block; font-weight: 500; }
+#install-card.installed .installed-note { display: block; font-weight: 500; color: var(--ink); }
 #install-card.installed #install { display: none; }
 
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--m); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--l); }
 .steps li { display: flex; gap: var(--m); align-items: flex-start; }
+.steps p { padding-top: 5px; color: var(--ink); }
 .die {
 	flex: none;
-	width: 32px; height: 32px;
+	width: 36px; height: 36px;
 	display: inline-flex; align-items: center; justify-content: center;
-	border-radius: 8px;
+	border-radius: 9px;
 	background: var(--die);
 	border-bottom: 3px solid var(--die-edge);
 	font-weight: 600;
 }
-.steps p { padding-top: 4px; }
+.aside { margin-top: var(--l); padding-top: var(--l); border-top: 1px solid rgba(103, 82, 60, 0.25); }
 
-.footer { margin-top: var(--xl); text-align: center; color: var(--text-muted); font-size: 13px; }
+/* Domande e, accanto, il riquadro quadrato di chi l'ha fatto. */
+.bottom { display: grid; gap: var(--l); align-items: end; }
+@media (min-width: 820px) {
+	.bottom { grid-template-columns: 1fr 320px; }
+	.creator { aspect-ratio: 1 / 1; }
+}
+.creator {
+	display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s);
+	margin-top: 40px;
+	text-align: center;
+	text-decoration: none;
+	transition: transform 0.15s;
+}
+.creator:hover { transform: translateY(-2px); }
+.creator img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--die-edge);
+	background: var(--paper-deep); }
+.creator-kicker { color: var(--ink-muted); font-size: 14px; }
+.creator-name { font-size: 22px; font-weight: 600; color: var(--ink); }
+.creator-text { color: var(--ink-muted); font-size: 15px; max-width: 260px; }
+.creator .key { margin-top: var(--s); }
+
+.footer { margin-top: 40px; text-align: center; color: var(--text-muted); font-size: 14px; }
 .footer a { color: var(--text); }

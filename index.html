@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2a1c13">
-<meta name="description" content="I giochi da una pagina da giocare sul telefono o sul computer, da soli o online con gli altri.">
-<title>One Page Tabletop</title>
+<meta name="description" content="I giochi da un foglio solo, con dadi e matita, sul telefono o sul computer. Gratis, da soli o con gli altri.">
+<title>One Page Tabletop – i giochi carta e matita sul telefono</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
@@ -13,69 +13,181 @@
 </head>
 <body>
 <main class="page">
-	<header class="header">
-		<img src="img/icon-192.png" alt="" width="48" height="48">
-		<h1>One Page Tabletop</h1>
-	</header>
-	<p class="lead">I giochi da una pagina, sul telefono o sul computer: da soli, a turno sullo stesso schermo o online
-		con gli altri.</p>
+	<nav class="topbar">
+		<a class="brand" href="./"><img src="img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
+		<a class="key primary small" href="gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Gioca</span></a>
+	</nav>
 
-	<section class="card">
-		<h2>Gioca subito</h2>
-		<p>Si apre qui, nel browser: niente da installare. Per entrare in una partita online basta il codice di chi ospita,
-			e il gioco arriva da lui.</p>
-		<a class="key primary wide" href="gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Gioca nel browser</span></a>
-	</section>
-
-	<div class="grid">
-		<section class="card" id="install-card">
-			<h2>Come un'app</h2>
-			<p>Aggiungila alla schermata Home: si apre a tutto schermo con la sua icona, senza scaricare l'app completa.</p>
-			<p class="installed-note">È già installata: la trovi tra le tue app.</p>
-			<div class="help" data-help="ios">Su iPhone e iPad, in <b>Safari</b>: tocca <b>Condividi</b>
-				<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 7.5l4-4 4 4"/><path d="M4.5 13.5V18a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4.5"/></svg> e poi <b>Aggiungi alla schermata Home</b>.</div>
-			<div class="help" data-help="other">Dal menu del browser scegli <b>Installa app</b> oppure <b>Aggiungi alla
-				schermata Home</b>. Se non c'è, apri questa pagina con Chrome, Edge o Safari.</div>
-			<div class="help ok" data-help="done">Fatto: la trovi tra le tue app.</div>
-			<button class="key wide" id="install" type="button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Aggiungi alla schermata Home</span></button>
-		</section>
-
-		<section class="card">
-			<h2>Scarica l'app completa</h2>
-			<p>Per chi la vuole sempre a portata di mano, anche senza browser. Le due app e la versione nel browser giocano
-				insieme online.</p>
-			<div class="downloads">
-				<a class="key" id="dl-windows" href="https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop.exe"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg><span>Windows</span><small>111 MB</small></a>
-				<a class="key" id="dl-android" href="https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop.apk"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span>Android</span><small>32 MB</small></a>
+	<header class="hero">
+		<div class="hero-text">
+			<h1>I giochi carta e matita, sul telefono</h1>
+			<p class="lead">Hai presente quei giochi da un foglio solo, dove tiri i dadi e segni le caselle con la matita?
+				Con One Page Tabletop li giochi sul telefono o sul computer: tocchi il foglio per segnare, i dadi rotolano
+				sullo schermo e i punti li conta l'app.</p>
+			<p class="lead">Da solo, passandovi il telefono o ognuno a casa sua. Gratis, senza pubblicità e senza
+				registrarti.</p>
+			<div class="hero-actions">
+				<a class="key primary" href="gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Gioca subito</span></a>
+				<a class="key" href="#inizia"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg><span>Come iniziare</span></a>
 			</div>
-			<details>
-				<summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Il computer o il telefono avvisa?</span></summary>
-				<p><b>Windows</b>: l'app non è firmata da un editore conosciuto e Windows può fermarla. Tocca
-					<b>Ulteriori informazioni</b> e poi <b>Esegui comunque</b>.</p>
-				<p><b>Android</b>: il file arriva da fuori dal Play Store. Quando lo apri, il telefono chiede di permettere
-					l'installazione da questa app (il browser o i file): concedilo. Se Play Protect propone di controllare
-					l'app, puoi farlo o scegliere <b>Installa comunque</b>.</p>
-			</details>
+		</div>
+		<svg class="hero-art" viewBox="0 0 420 360" role="img" aria-label="Un foglio di gioco con caselle segnate, due dadi e una matita">
+			<g transform="rotate(-5 200 175)">
+				<rect x="40" y="30" width="270" height="300" rx="10" fill="#000" opacity="0.28" transform="translate(6 10)"/>
+				<rect x="40" y="30" width="270" height="300" rx="10" fill="#f2e7cf"/>
+				<path d="M64 64h120" stroke="#2e2318" stroke-width="7" stroke-linecap="round"/>
+				<path d="M64 84h70" stroke="#c7b089" stroke-width="5" stroke-linecap="round"/>
+				<g fill="none" stroke="#2e2318" stroke-width="3">
+					<rect x="64" y="108" width="40" height="40" rx="6"/><rect x="112" y="108" width="40" height="40" rx="6"/>
+					<rect x="160" y="108" width="40" height="40" rx="6"/><rect x="208" y="108" width="40" height="40" rx="6"/>
+					<rect x="256" y="108" width="34" height="40" rx="6"/>
+					<rect x="64" y="156" width="40" height="40" rx="6"/><rect x="112" y="156" width="40" height="40" rx="6"/>
+					<rect x="160" y="156" width="40" height="40" rx="6"/><rect x="208" y="156" width="40" height="40" rx="6"/>
+					<rect x="256" y="156" width="34" height="40" rx="6"/>
+					<rect x="64" y="204" width="40" height="40" rx="6"/><rect x="112" y="204" width="40" height="40" rx="6"/>
+					<rect x="160" y="204" width="40" height="40" rx="6"/><rect x="208" y="204" width="40" height="40" rx="6"/>
+					<circle cx="86" cy="284" r="16"/><circle cx="128" cy="284" r="16"/><circle cx="170" cy="284" r="16"/>
+					<circle cx="212" cy="284" r="16"/>
+				</g>
+				<rect x="208" y="204" width="40" height="40" rx="6" fill="#ffc247" opacity="0.55"/>
+				<g stroke="#d6452f" stroke-width="5" stroke-linecap="round">
+					<path d="M72 116l24 24M96 116l-24 24"/><path d="M120 116l24 24M144 116l-24 24"/>
+					<path d="M168 164l24 24M192 164l-24 24"/>
+				</g>
+				<g stroke="#2f6f9f" stroke-width="5" stroke-linecap="round">
+					<path d="M72 164l24 24M96 164l-24 24"/><path d="M120 212l24 24M144 212l-24 24"/>
+				</g>
+				<g fill="#2e2318" font-family="Fredoka, sans-serif" font-weight="600" font-size="17" text-anchor="middle">
+					<text x="86" y="290">3</text><text x="128" y="290">5</text><text x="170" y="290">8</text>
+				</g>
+			</g>
+			<g transform="rotate(12 335 250)">
+				<rect x="292" y="210" width="86" height="86" rx="16" fill="#000" opacity="0.28" transform="translate(4 8)"/>
+				<rect x="292" y="210" width="86" height="86" rx="16" fill="#fbf6ea"/>
+				<rect x="292" y="282" width="86" height="14" rx="7" fill="#b9a074" opacity="0.5"/>
+				<g fill="#2e2318"><circle cx="314" cy="232" r="8"/><circle cx="335" cy="253" r="8"/><circle cx="356" cy="274" r="8"/></g>
+			</g>
+			<g transform="rotate(-14 330 120)">
+				<rect x="290" y="80" width="78" height="78" rx="15" fill="#000" opacity="0.28" transform="translate(4 8)"/>
+				<rect x="290" y="80" width="78" height="78" rx="15" fill="#d6452f"/>
+				<g fill="#fff"><circle cx="310" cy="100" r="7"/><circle cx="348" cy="100" r="7"/><circle cx="310" cy="138" r="7"/>
+					<circle cx="348" cy="138" r="7"/></g>
+			</g>
+			<g transform="rotate(-8 250 336)">
+				<rect x="150" y="326" width="190" height="20" rx="4" fill="#f0c43c"/>
+				<rect x="150" y="326" width="190" height="7" rx="3" fill="#fff" opacity="0.35"/>
+				<rect x="316" y="326" width="24" height="20" rx="3" fill="#cfd4d8"/>
+				<rect x="340" y="326" width="20" height="20" rx="6" fill="#e58f8f"/>
+				<path d="M150 326L120 336L150 346Z" fill="#e9c99a"/>
+				<path d="M130 332.6L120 336L130 339.4Z" fill="#2e2318"/>
+			</g>
+		</svg>
+	</header>
+
+	<section class="section">
+		<h2 class="section-title">Come funziona</h2>
+		<div class="features">
+			<div class="card feature"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z"/><path d="M14 7l3 3"/></svg></span><h3>Tocchi e segni</h3>
+				<p>Le caselle che puoi segnare si illuminano. Tocchi quella che vuoi e il segno è fatto; se cambi idea,
+					torni indietro.</p></div>
+			<div class="card feature"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.3" cy="8.3" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="15.7" cy="15.7" r="1.6" fill="currentColor" stroke="none"/></svg></span><h3>Dadi che rotolano</h3>
+				<p>Tocchi i dadi e li lanci, come sul tavolo. L'app sa già cosa puoi fare con il risultato.</p></div>
+			<div class="card feature"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5v14M9.5 5v14M13.5 5v14M17.5 5v14M3.5 15.5l17-7"/></svg></span><h3>I punti li conta l'app</h3>
+				<p>Niente somme a fine partita: la classifica è pronta e i tuoi migliori punteggi restano salvati.</p></div>
+			<div class="card feature"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18"/></svg></span><h3>Insieme, anche lontani</h3>
+				<p>Ognuno gioca dal suo telefono, anche da case diverse: basta un codice di poche lettere.</p></div>
+		</div>
+	</section>
+
+	<section class="section" id="inizia">
+		<h2 class="section-title">Come iniziare</h2>
+		<p class="section-lead">È sempre la stessa app: scegli tu dove aprirla. Le tre versioni giocano anche insieme.</p>
+		<div class="options">
+			<div class="card option">
+				<span class="chip"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg></span>
+				<h3>Nel browser</h3>
+				<p>Si apre in questa pagina, senza installare niente. Perfetto per provarla o per entrare al volo nella
+					partita di qualcun altro.</p>
+				<div class="option-actions"><a class="key primary" href="gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Gioca nel browser</span></a></div>
+			</div>
+			<div class="card option" id="install-card">
+				<span class="chip"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg></span>
+				<h3>Con l'icona sul telefono</h3>
+				<p>La stessa versione del browser, ma con la sua icona tra le app e a tutto schermo. Non passa dal Play
+					Store e occupa pochissimo spazio.</p>
+				<p class="installed-note">Ce l'hai già: la trovi tra le tue app.</p>
+				<div class="help" data-help="ios">In <b>Safari</b> tocca <b>Condividi</b> <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 7.5l4-4 4 4"/><path d="M4.5 13.5V18a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4.5"/></svg>, poi
+					<b>Aggiungi alla schermata Home</b>.</div>
+				<div class="help" data-help="other">Apri il menu del browser e scegli <b>Installa app</b> o <b>Aggiungi
+					alla schermata Home</b>. Se non lo trovi, apri questa pagina con Chrome o Safari.</div>
+				<div class="help ok" data-help="done">Fatto: la trovi tra le tue app.</div>
+				<div class="option-actions"><button class="key" id="install" type="button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Aggiungi alla Home</span></button></div>
+			</div>
+			<div class="card option">
+				<span class="chip"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M4.5 15.5v2.5A2 2 0 0 0 6.5 20h11a2 2 0 0 0 2-2v-2.5"/></svg></span>
+				<h3>L'app da installare</h3>
+				<p>Per Windows e per Android. Comoda se crei spesso partite online o vuoi giocare senza aprire il browser.
+					Su iPhone e iPad si usa la versione nel browser.</p>
+				<div class="option-actions downloads">
+					<a class="key" id="dl-windows" href="https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop.exe"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg><span>Windows</span><small>111 MB</small></a>
+					<a class="key" id="dl-android" href="https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop.apk"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span>Android</span><small>32 MB</small></a>
+				</div>
+			</div>
+		</div>
+		<details class="card note">
+			<summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Installando l'app compare un avviso?</span></summary>
+			<p>È normale: l'app non arriva da un negozio come il Play Store, e il telefono o il computer chiedono conferma.</p>
+			<p><b>Windows</b>: tocca <b>Ulteriori informazioni</b> e poi <b>Esegui comunque</b>.</p>
+			<p><b>Android</b>: quando te lo chiede, permetti l'installazione dal browser o dall'app dei file. Se compare
+				Play Protect, puoi scegliere <b>Installa comunque</b>.</p>
+		</details>
+	</section>
+
+	<section class="section">
+		<h2 class="section-title">Giocare con gli altri</h2>
+		<div class="card">
+			<ol class="steps">
+				<li><span class="die">1</span><p>Uno di voi apre un gioco, tocca <b>Gioca</b> e sceglie <b>Crea una partita
+					online</b>. L'app gli dà un codice di poche lettere.</p></li>
+				<li><span class="die">2</span><p>Lo manda agli altri, per esempio in chat.</p></li>
+				<li><span class="die">3</span><p>Gli altri toccano <b>Entra con un codice</b> e lo scrivono. Il gioco arriva da
+					solo, anche a chi non ce l'ha.</p></li>
+			</ol>
+			<p class="aside">Siete nella stessa stanza con un telefono solo? Scegliete <b>Qui, a turno</b> e
+				passatevelo.</p>
+		</div>
+	</section>
+
+	<div class="bottom">
+		<section class="section">
+			<h2 class="section-title">Domande</h2>
+			<div class="card faq">
+				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Quanto costa?</span></summary>
+					<p>Niente. È gratis, senza pubblicità, senza abbonamenti e senza registrarti.</p></details>
+				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Dove trovo i giochi?</span></summary>
+					<p>L'app arriva vuota: i giochi sono file che ricevi da chi li ha preparati (finiscono con
+						<b>.optgame</b>) e li aggiungi con <b>Importa</b>. Se entri nella partita di qualcun altro, il gioco
+						ti arriva da solo.</p></details>
+				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Serve internet?</span></summary>
+					<p>Solo per giocare online. Da solo o a turno sullo stesso schermo si gioca anche senza rete, dopo la
+						prima apertura.</p></details>
+				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Le mie partite restano salvate?</span></summary>
+					<p>Sì: partite in corso e migliori punteggi restano sul tuo telefono o computer. Nel browser restano
+						in quel browser, quindi non usare la navigazione in incognito.</p></details>
+				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Posso creare una partita online dal browser?</span></summary>
+					<p>Sì, ma tieni la pagina aperta e lo schermo acceso finché giocate: se passi a un'altra app, il
+						browser la mette in pausa e gli altri restano ad aspettare. Se crei spesso partite, è più comoda
+						l'app da installare.</p></details>
+			</div>
 		</section>
+		<a class="card creator" href="https://rimanto98.github.io/" target="_blank" rel="noopener">
+			<img src="https://rimanto98.github.io/images/pic00.png" alt="" width="96" height="96" loading="lazy">
+			<span class="creator-kicker">Chi l'ha fatto</span>
+			<span class="creator-name">Marco Grande</span>
+			<span class="creator-text">Informatico e game designer: qui trovi il mio curriculum e gli altri progetti.</span>
+			<span class="key"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Il mio curriculum</span></span>
+		</a>
 	</div>
-
-	<section class="card">
-		<h2>Come si gioca con gli altri</h2>
-		<ol class="steps">
-			<li><span class="die">1</span><p>Chi ospita sceglie il gioco e tocca <b>Crea una partita online</b>: riceve un
-				codice breve da mandare agli altri.</p></li>
-			<li><span class="die">2</span><p>Gli altri toccano <b>Entra con un codice</b> e lo scrivono. Il gioco arriva da
-				chi ospita: non serve averlo.</p></li>
-			<li><span class="die">3</span><p>I giochi si ricevono come file <b>.optgame</b> e si aggiungono ai propri con
-				<b>Importa</b>.</p></li>
-		</ol>
-	</section>
-
-	<section class="card muted">
-		<h2>Nel browser</h2>
-		<p>Giochi, partite salvate e punteggi restano in questo browser: navigando in incognito, o cancellando i dati del
-			sito, si perdono. Per ospitare una partita online è meglio l'app, oppure tenere la pagina in primo piano.</p>
-	</section>
 
 	<footer class="footer">Versione 0.1.0 · 11/12/2026 · <a href="licenze.txt">Licenze</a></footer>
 </main>
