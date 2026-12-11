@@ -102,12 +102,12 @@ b { font-weight: 600; }
 .card p { color: var(--ink-muted); }
 
 /* Icona in un dado avorio, come i pulsanti dell'app. */
+/* Icone delle schede: un cerchio piatto e velato, mai il rilievo dei pulsanti (non si toccano). */
 .chip {
 	width: 48px; height: 48px; flex: none;
 	display: inline-flex; align-items: center; justify-content: center;
-	border-radius: var(--radius);
-	background: var(--die);
-	border-bottom: 3px solid var(--die-edge);
+	border-radius: 50%;
+	background: rgba(103, 82, 60, 0.13);
 	color: var(--ink);
 }
 .chip svg { width: 26px; height: 26px; }
@@ -200,13 +200,13 @@ details p { margin-top: var(--s); padding-left: 28px; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--l); }
 .steps li { display: flex; gap: var(--m); align-items: flex-start; }
 .steps p { padding-top: 5px; color: var(--ink); }
+/* Numeri dei passi: cerchiati a matita sulla carta, non in rilievo come i pulsanti. */
 .die {
 	flex: none;
-	width: 36px; height: 36px;
+	width: 34px; height: 34px;
 	display: inline-flex; align-items: center; justify-content: center;
-	border-radius: 9px;
-	background: var(--die);
-	border-bottom: 3px solid var(--die-edge);
+	border-radius: 50%;
+	border: 2px solid var(--ink);
 	font-weight: 600;
 }
 .aside { margin-top: var(--l); padding-top: var(--l); border-top: 1px solid rgba(103, 82, 60, 0.25); }
