@@ -60,30 +60,54 @@ a.key {
 
 </head>
 <body>
-<canvas id="canvas">Il browser non può mostrare il gioco.</canvas>
-<noscript>Per giocare serve JavaScript.</noscript>
+<canvas id="canvas">The browser cannot show the game. / Il browser non può mostrare il gioco.</canvas>
+<noscript>JavaScript is needed to play. / Per giocare serve JavaScript.</noscript>
 <div id="status">
 	<div class="card">
 		<img src="../img/icon-192.png" alt="">
 		<h1>One Page Tabletop</h1>
 		<div id="loading">
 			<div class="track waiting" id="track"><div class="fill" id="fill"></div></div>
-			<p id="amount">Preparo il tavolo…</p>
-			<p>La prima volta ci vuole un po': le volte dopo parte subito.</p>
+			<p id="amount" data-t="setting"></p>
+			<p data-t="first"></p>
 		</div>
 		<div id="notice">
 			<p id="notice-text"></p>
-			<a class="key" href="../">Torna alla pagina iniziale</a>
+			<a class="key" href="../" data-t="home"></a>
 		</div>
 	</div>
 </div>
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":3128960,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":3372456,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
+	// Testi nella lingua del browser, come l'app (Lang): italiano o, per tutte le altre, inglese.
+	const TEXTS = {
+		it: {
+			setting: 'Preparo il tavolo…',
+			first: "La prima volta ci vuole un po': le volte dopo parte subito.",
+			home: 'Torna alla pagina iniziale',
+			browser: 'Questo browser non riesce a far girare il gioco. Prova con Chrome, Firefox, Edge o Safari aggiornati.',
+			loading: 'Caricamento: %1 MB di %2',
+			failed: 'Il gioco non è partito: %1. Ricarica la pagina per riprovare.',
+		},
+		en: {
+			setting: 'Setting up the table…',
+			first: 'The first time takes a while: after that it starts right away.',
+			home: 'Back to the home page',
+			browser: "This browser can't run the game. Try an up-to-date Chrome, Firefox, Edge or Safari.",
+			loading: 'Loading: %1 MB of %2',
+			failed: "The game didn't start: %1. Reload the page to try again.",
+		},
+	};
+	const language = (navigator.language || '').toLowerCase().startsWith('it') ? 'it' : 'en';
+	const text = TEXTS[language];
+	document.documentElement.lang = language;
+	document.querySelectorAll('[data-t]').forEach(function (node) { node.textContent = text[node.dataset.t]; });
+	document.querySelector('a.key').href = language === 'it' ? '../' : '../en/';
 	const status = document.getElementById('status');
 	const track = document.getElementById('track');
 	const fill = document.getElementById('fill');
@@ -103,7 +127,7 @@ const engine = new Engine(GODOT_CONFIG);
 
 	const missing = Engine.getMissingFeatures({threads: GODOT_THREADS_ENABLED});
 	if (missing.length !== 0) {
-		fail('Questo browser non riesce a far girare il gioco. Prova con Chrome, Firefox, Edge o Safari aggiornati.');
+		fail(text.browser);
 		return;
 	}
 	engine.startGame({
@@ -111,13 +135,13 @@ const engine = new Engine(GODOT_CONFIG);
 			if (current > 0 && total > 0) {
 				track.classList.remove('waiting');
 				fill.style.width = Math.min(100, (current / total) * 100) + '%';
-				amount.textContent = 'Caricamento: ' + Math.round(current / 1048576) + ' MB di ' + Math.round(total / 1048576);
+				amount.textContent = text.loading.replace('%1', Math.round(current / 1048576)).replace('%2', Math.round(total / 1048576));
 			}
 		},
 	}).then(function () {
 		status.remove();
 	}, function (err) {
-		fail('Il gioco non è partito: ' + (err && err.message ? err.message : String(err)) + '. Ricarica la pagina per riprovare.');
+		fail(text.failed.replace('%1', err && err.message ? err.message : String(err)));
 	});
 }());
 </script>

@@ -69,6 +69,22 @@ b { font-weight: 600; }
 	.topbar { backdrop-filter: blur(6px); }
 }
 [id] { scroll-margin-top: 84px; }
+.topbar-actions { display: flex; align-items: center; gap: var(--m); }
+/* Il cambio di lingua: testo chiaro sul legno, con l'icona; sui telefoni stretti solo la sigla. */
+.language { display: flex; align-items: center; gap: var(--xs); min-height: 44px; padding: 0 var(--xs);
+	color: var(--text); text-decoration: none; font-weight: 500; }
+.language:hover { text-decoration: underline; }
+.language svg { width: 22px; height: 22px; flex: none; }
+.language .short { display: none; }
+@media (max-width: 440px) {
+	.language .long, .language svg { display: none; }
+	.language .short { display: inline; }
+	.topbar-actions { gap: var(--s); }
+	.brand { gap: var(--s); }
+}
+/* Il nome su una riga; sui telefoni più stretti va a capo, altrimenti la pagina scorrerebbe di lato. */
+.brand { white-space: nowrap; }
+@media (max-width: 390px) { .brand { white-space: normal; } }
 .brand { display: flex; align-items: center; gap: var(--m); color: var(--text); text-decoration: none; font-size: 20px;
 	font-weight: 600; }
 

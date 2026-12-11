@@ -1,6 +1,8 @@
-// Pagina del sito di One Page Tabletop: **Aggiungi alla schermata Home** (l'app nel browser installata come un'app)
-// e lo scaricamento adatto al dispositivo messo in evidenza.
+// Pagina del sito di One Page Tabletop (una per lingua): **Aggiungi alla schermata Home** (l'app nel browser
+// installata come un'app), lo scaricamento adatto al dispositivo messo in evidenza, il cambio di lingua ricordato.
 (function () {
+	// La cartella principale del sito vista da questa pagina ("" o "../" per quella inglese).
+	const root = document.documentElement.dataset.root || '';
 	const card = document.getElementById('install-card');
 	const button = document.getElementById('install');
 	const agent = navigator.userAgent;
@@ -41,7 +43,16 @@
 		document.getElementById(mine).classList.add('mine');
 	}
 
+	// Chi sceglie una lingua la ritrova: la pagina italiana non lo manda più su quella del browser.
+	document.querySelectorAll('.language').forEach((link) => link.addEventListener('click', () => {
+		try {
+			localStorage.setItem('opt-lang', link.dataset.lang);
+		} catch (error) {
+			// Senza memoria del browser si sceglie a ogni visita.
+		}
+	}));
+
 	if ('serviceWorker' in navigator) {
-		navigator.serviceWorker.register('sw.js').catch(() => {});
+		navigator.serviceWorker.register(root + 'sw.js', {scope: root || './'}).catch(() => {});
 	}
 }());

@@ -1,4 +1,5 @@
 One Page Tabletop è fatto con questi componenti. Icone, suoni e grafica sono originali di One Page Tabletop.
+One Page Tabletop is made with these components. Icons, sounds and graphics are original to One Page Tabletop.
 
 == Godot Engine ==
 Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).
