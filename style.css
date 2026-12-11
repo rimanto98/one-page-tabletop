@@ -44,7 +44,7 @@ body {
 .page {
 	max-width: 1080px;
 	margin: 0 auto;
-	padding: calc(var(--l) + env(safe-area-inset-top)) calc(var(--l) + env(safe-area-inset-right))
+	padding: 0 calc(var(--l) + env(safe-area-inset-right))
 		calc(var(--xxl) + env(safe-area-inset-bottom)) calc(var(--l) + env(safe-area-inset-left));
 }
 @media (min-width: 700px) {
@@ -56,7 +56,19 @@ p { margin: 0; }
 b { font-weight: 600; }
 
 /* --- In alto: nome e **Gioca** --- */
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--m); }
+.topbar {
+	position: sticky; top: 0; z-index: 10;
+	display: flex; align-items: center; justify-content: space-between; gap: var(--m);
+	padding: calc(var(--m) + env(safe-area-inset-top)) 0 var(--m);
+	/* Fissa in alto mentre si scorre: lo sfondo scuro arriva ai bordi della finestra. */
+	background: rgba(36, 24, 16, 0.94);
+	box-shadow: 0 0 0 100vmax rgba(36, 24, 16, 0.94);
+	clip-path: inset(0 -100vmax);
+}
+@supports (backdrop-filter: blur(1px)) {
+	.topbar { backdrop-filter: blur(6px); }
+}
+[id] { scroll-margin-top: 84px; }
 .brand { display: flex; align-items: center; gap: var(--m); color: var(--text); text-decoration: none; font-size: 20px;
 	font-weight: 600; }
 
