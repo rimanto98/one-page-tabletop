@@ -1,0 +1,36 @@
+{
+	"background_color": "#2a1c13",
+	"display": "fullscreen",
+	"display_override": [
+		"fullscreen",
+		"standalone"
+	],
+	"icons": [
+		{
+			"purpose": "any",
+			"sizes": "192x192",
+			"src": "img/icon-192.png",
+			"type": "image/png"
+		},
+		{
+			"purpose": "any",
+			"sizes": "512x512",
+			"src": "img/icon-512.png",
+			"type": "image/png"
+		},
+		{
+			"purpose": "maskable",
+			"sizes": "512x512",
+			"src": "img/icon-maskable-512.png",
+			"type": "image/png"
+		}
+	],
+	"id": "./",
+	"lang": "it",
+	"name": "One Page Tabletop",
+	"orientation": "any",
+	"scope": "./",
+	"short_name": "One Page Tabletop",
+	"start_url": "./gioca/",
+	"theme_color": "#2a1c13"
+}

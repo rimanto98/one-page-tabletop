@@ -1,0 +1,163 @@
+/* Pagina del sito di One Page Tabletop: lo stesso aspetto **da tavolo** dell'app (AppTheme, ThemeBuilder, Surfaces):
+   tavolo di noce, riquadri di carta, pulsanti come dadi avorio con il bordo che si abbassa, verde del panno per
+   l'azione principale, carattere Fredoka. Misure dalle scale dell'app (SPACE_*, FONT_*). */
+@font-face { font-family: "Fredoka"; src: url("fonts/Fredoka.ttf") format("truetype"); font-weight: 300 700; }
+
+:root {
+	--wood: #2a1c13;
+	--text: #f7eedc;
+	--text-muted: #d0bc9c;
+	--paper: #f2e7cf;
+	--paper-deep: #e6d6b4;
+	--paper-line: #c7b089;
+	--ink: #2e2318;
+	--ink-muted: #67523c;
+	--die: #fbf6ea;
+	--die-hover: #fffdf7;
+	--die-pressed: #ebe0c6;
+	--die-edge: #b9a074;
+	--primary: #2f6f47;
+	--primary-hover: #357a4f;
+	--primary-pressed: #29623e;
+	--primary-edge: #1a3d27;
+	--accent: #ffc247;
+	--xs: 4px;
+	--s: 8px;
+	--m: 12px;
+	--l: 16px;
+	--xl: 24px;
+	--xxl: 32px;
+	--radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--wood) url("img/wood.jpg"); }
+
+body {
+	margin: 0;
+	color: var(--text);
+	font: 16px/1.45 "Fredoka", system-ui, sans-serif;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.page {
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: calc(var(--xl) + env(safe-area-inset-top)) calc(var(--l) + env(safe-area-inset-right))
+		calc(var(--xxl) + env(safe-area-inset-bottom)) calc(var(--l) + env(safe-area-inset-left));
+}
+
+@media (min-width: 700px) {
+	.page { padding-left: var(--xl); padding-right: var(--xl); }
+}
+
+.header { display: flex; align-items: center; justify-content: center; gap: var(--m); }
+.header h1 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.2; }
+.lead { margin: var(--m) auto var(--xl); max-width: 640px; text-align: center; color: var(--text-muted); }
+
+/* Riquadri di carta (PaperCard): grana, bordo sotto più scuro, ombra sul tavolo. */
+.card {
+	margin-bottom: var(--l);
+	padding: var(--xl);
+	border-radius: var(--radius);
+	background: var(--paper) url("img/paper.png");
+	border-bottom: 2px solid var(--paper-line);
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+	color: var(--ink);
+	display: flex;
+	flex-direction: column;
+	gap: var(--m);
+}
+.card h2 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25; }
+.card p { margin: 0; }
+.card.muted p { color: var(--ink-muted); }
+b { font-weight: 600; }
+
+.grid { display: grid; gap: var(--l); margin-bottom: var(--l); }
+.grid .card { margin-bottom: 0; }
+@media (min-width: 700px) {
+	.grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Pulsanti: dadi avorio (Button) e panno verde (PrimaryButton), con il bordo che si abbassa premendo. */
+.key {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--s);
+	min-height: 44px;
+	padding: 9px 16px 6px;
+	border: 0;
+	border-bottom: 3px solid var(--die-edge);
+	border-radius: var(--radius);
+	background: var(--die);
+	color: var(--ink);
+	font: 500 17px/1.2 "Fredoka", system-ui, sans-serif;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.12s;
+}
+.key:hover { background: var(--die-hover); }
+.key:active { background: var(--die-pressed); border-bottom-width: 1px; padding-top: 11px; }
+.key:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.key svg { width: 22px; height: 22px; flex: none; }
+.key small { color: var(--ink-muted); font-size: 13px; font-weight: 400; }
+.key.wide { width: 100%; margin-top: auto; }
+
+.key.primary {
+	min-height: 52px;
+	padding: 10px 20px 7px;
+	background: var(--primary);
+	border-bottom-color: var(--primary-edge);
+	color: #fff;
+	font-size: 18px;
+	font-weight: 600;
+}
+.key.primary:hover { background: var(--primary-hover); }
+.key.primary:active { background: var(--primary-pressed); }
+
+.downloads { display: grid; grid-template-columns: 1fr 1fr; gap: var(--m); }
+.downloads .key { flex-direction: column; gap: 2px; min-height: 76px; }
+.downloads .key.mine { outline: 2px solid var(--primary); outline-offset: -2px; }
+
+/* Domanda che si apre (come **Altre opzioni**: freccia che gira). */
+details { color: var(--ink-muted); }
+details p { margin-top: var(--s); }
+summary {
+	display: flex; align-items: center; gap: var(--xs);
+	list-style: none; cursor: pointer; color: var(--ink); font-weight: 500;
+}
+summary::-webkit-details-marker { display: none; }
+summary svg { width: 20px; height: 20px; transition: transform 0.15s; }
+details[open] summary svg { transform: rotate(90deg); }
+
+/* Spiegazioni per aggiungere l'app alla schermata Home (site.js ne mostra una). */
+.help {
+	display: none;
+	padding: var(--m);
+	border-radius: var(--radius);
+	background: var(--paper-deep);
+}
+.help svg { width: 18px; height: 18px; vertical-align: -3px; }
+.help.shown { display: block; }
+.help.ok { background: #d3e8d3; }
+.installed-note { display: none; }
+#install-card.installed .installed-note { display: block; font-weight: 500; }
+#install-card.installed #install { display: none; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--m); }
+.steps li { display: flex; gap: var(--m); align-items: flex-start; }
+.die {
+	flex: none;
+	width: 32px; height: 32px;
+	display: inline-flex; align-items: center; justify-content: center;
+	border-radius: 8px;
+	background: var(--die);
+	border-bottom: 3px solid var(--die-edge);
+	font-weight: 600;
+}
+.steps p { padding-top: 4px; }
+
+.footer { margin-top: var(--xl); text-align: center; color: var(--text-muted); font-size: 13px; }
+.footer a { color: var(--text); }
