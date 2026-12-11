@@ -31,6 +31,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html { background: var(--wood) url("img/wood.jpg"); scroll-behavior: smooth; }
 
@@ -75,7 +76,7 @@ b { font-weight: 600; }
 .section { margin-top: 40px; }
 .section-title { font-size: 28px; margin-bottom: var(--s); }
 .section-lead { color: var(--text-muted); margin-bottom: var(--l); max-width: 640px; }
-.section-title + .features, .section-title + .card { margin-top: var(--l); }
+.section-title + .card { margin-top: var(--l); }
 
 /* Riquadri di carta (PaperCard): grana, bordo sotto più scuro, ombra sul tavolo. */
 .card {
@@ -100,8 +101,6 @@ b { font-weight: 600; }
 }
 .chip svg { width: 26px; height: 26px; }
 
-.features { display: grid; gap: var(--l); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.feature { display: flex; flex-direction: column; gap: var(--m); }
 
 /* Tre modi di iniziare, tutti della stessa misura: il pulsante sempre in fondo. */
 .options { display: grid; gap: var(--l); }
@@ -188,26 +187,156 @@ details p { margin-top: var(--s); padding-left: 28px; }
 }
 .aside { margin-top: var(--l); padding-top: var(--l); border-top: 1px solid rgba(103, 82, 60, 0.25); }
 
-/* Domande e, accanto, il riquadro quadrato di chi l'ha fatto. */
-.bottom { display: grid; gap: var(--l); align-items: end; }
-@media (min-width: 820px) {
-	.bottom { grid-template-columns: 1fr 320px; }
-	.creator { aspect-ratio: 1 / 1; }
-}
-.creator {
-	display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s);
-	margin-top: 40px;
-	text-align: center;
-	text-decoration: none;
-	transition: transform 0.15s;
-}
-.creator:hover { transform: translateY(-2px); }
-.creator img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--die-edge);
-	background: var(--paper-deep); }
-.creator-kicker { color: var(--ink-muted); font-size: 14px; }
-.creator-name { font-size: 22px; font-weight: 600; color: var(--ink); }
-.creator-text { color: var(--ink-muted); font-size: 15px; max-width: 260px; }
-.creator .key { margin-top: var(--s); }
-
 .footer { margin-top: 40px; text-align: center; color: var(--text-muted); font-size: 14px; }
 .footer a { color: var(--text); }
+
+/* --- Prove: una riga grande per ognuna, testo da una parte e prova dall'altra --- */
+.demo-row { display: grid; gap: var(--xl); align-items: center; margin-top: var(--xxl); }
+.demo-row:first-of-type { margin-top: var(--l); }
+@media (min-width: 860px) {
+	.demo-row { grid-template-columns: 0.9fr 1.1fr; gap: 48px; margin-top: 56px; }
+	.demo-row.flip .demo-text { order: 2; }
+}
+.demo-text { display: flex; flex-direction: column; gap: var(--m); }
+.demo-text h3 { font-size: clamp(26px, 4vw, 32px); }
+.demo-text p { color: var(--text-muted); font-size: 18px; }
+.demo-text b { color: var(--text); }
+.demo { display: flex; flex-direction: column; gap: var(--l); padding: var(--xl); }
+.demo-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--m); font-weight: 600;
+	font-size: 19px; }
+.demo-hint { color: var(--ink-muted); font-weight: 400; font-size: 14px; }
+.demo-actions { display: flex; justify-content: flex-end; gap: var(--m); }
+
+/* Caselle da segnare: quelle giocabili respirano in giallo, come nell'app. */
+.mini-sheet { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s); }
+.cell {
+	position: relative;
+	aspect-ratio: 1 / 1;
+	border: 3px solid var(--ink);
+	border-radius: 9px;
+	background: #f7f1e3;
+	cursor: pointer;
+	padding: 0;
+	font: 600 15px "Fredoka", sans-serif;
+	color: rgba(46, 35, 24, 0.35);
+}
+.cell.row-0 { border-color: #a8352c; }
+.cell.row-1 { border-color: #2f6f9f; }
+.cell.row-2 { border-color: #2f6f47; }
+.cell-number { position: absolute; left: 6px; top: 3px; }
+.cell.marked .cell-number { opacity: 0; }
+.cell.playable { animation: breathe 1.6s ease-in-out infinite; }
+@keyframes breathe {
+	0%, 100% { background: rgba(255, 194, 71, 0.22); box-shadow: 0 0 0 0 rgba(255, 194, 71, 0.9); }
+	50% { background: rgba(255, 194, 71, 0.62); box-shadow: 0 0 0 4px rgba(255, 194, 71, 0.55); }
+}
+.cell.nope { animation: nope 0.3s; }
+@keyframes nope { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.cell-mark { position: absolute; inset: 8%; color: #d6452f; }
+.cell-mark svg { width: 100%; height: 100%; }
+.cell-mark path { stroke-width: 3; stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw 0.35s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Dadi 3D: un cubo per dado, che gira e rimbalza fino al valore uscito. */
+.dice-tray {
+	display: flex; justify-content: center; gap: 48px;
+	padding: 36px 0 28px;
+	border-radius: var(--radius);
+	background: radial-gradient(ellipse at center, #3a7a52 0%, #2f6f47 55%, #245a39 100%);
+	box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.35);
+	cursor: pointer;
+	outline: none;
+}
+.dice-tray:focus-visible { box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.35), 0 0 0 3px var(--accent, #ffc247); }
+.die3d-wrap { width: 76px; height: 76px; perspective: 600px; }
+.die3d-wrap.toss { animation: toss 1.25s cubic-bezier(0.3, 0.7, 0.4, 1); }
+@keyframes toss {
+	0% { transform: translate(-60px, 10px); }
+	35% { transform: translate(-10px, -46px); }
+	60% { transform: translate(0, 0); }
+	75% { transform: translate(4px, -12px); }
+	100% { transform: translate(0, 0); }
+}
+.dice-tray.inviting .die3d-wrap { animation: invite 1.8s ease-in-out infinite; }
+@keyframes invite { 50% { transform: translateY(-6px) scale(1.04); } }
+.die3d {
+	position: relative; width: 76px; height: 76px;
+	transform-style: preserve-3d;
+	transition: transform 1.25s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.face {
+	position: absolute; inset: 0;
+	display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+	padding: 11px;
+	border-radius: 14px;
+	background: var(--die);
+	box-shadow: inset 0 0 0 2px #eadfc6, inset 0 -5px 8px rgba(185, 160, 116, 0.45);
+	backface-visibility: hidden;
+}
+.face span { place-self: center; }
+.pip { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.face-front { transform: translateZ(38px); }
+.face-back { transform: rotateY(180deg) translateZ(38px); }
+.face-right { transform: rotateY(90deg) translateZ(38px); }
+.face-left { transform: rotateY(-90deg) translateZ(38px); }
+.face-top { transform: rotateX(90deg) translateZ(38px); }
+.face-bottom { transform: rotateX(-90deg) translateZ(38px); }
+.roll-result { text-align: center; color: var(--ink) !important; min-height: 1.5em; }
+
+/* Punti voce per voce, con il totale nella casella gialla come sui fogli. */
+.score { display: grid; gap: var(--s); }
+.score-row {
+	display: grid; grid-template-columns: 1fr auto 64px; align-items: center; gap: var(--m);
+	padding: var(--s) 0; border-bottom: 1px solid rgba(103, 82, 60, 0.25);
+}
+.score-row small { color: var(--ink-muted); font-size: 14px; text-align: right; }
+.score-row b {
+	display: flex; align-items: center; justify-content: center;
+	height: 44px; border: 3px solid var(--ink); border-radius: 9px; background: #f7f1e3; font-size: 20px;
+}
+.score-row.total { border-bottom: 0; font-weight: 600; font-size: 19px; }
+.score-row.total b { grid-column: 3; background: #f0c43c; }
+.bump { animation: bump 0.45s ease-out; }
+@keyframes bump { 30% { transform: scale(1.25); background: var(--accent, #ffc247); } }
+
+/* Online: due telefoni finti, chi crea la partita e chi entra con il codice. */
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: var(--l); }
+.phone {
+	padding: 10px;
+	border-radius: 28px;
+	background: #15100c;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 0 0 2px #3b2d22;
+}
+.phone-top { text-align: center; color: var(--text-muted); font-size: 13px; padding: 2px 0 8px; }
+.phone-screen {
+	display: flex; flex-direction: column; gap: var(--m);
+	min-height: 330px;
+	padding: var(--l);
+	border-radius: 20px;
+	background: var(--paper) url("img/paper.png");
+	color: var(--ink);
+	transition: background-color 0.3s;
+}
+.phone-screen.playing { box-shadow: inset 0 0 0 3px #2f6f47; }
+.phone-title { font-weight: 600; font-size: 18px; }
+.phone .key { width: 100%; font-size: 15px; }
+.phone .key.primary { font-size: 16px; }
+.room { display: flex; flex-direction: column; gap: var(--s); }
+.room-label { color: var(--ink-muted); font-size: 13px; }
+.room-code { font-size: 30px; font-weight: 600; letter-spacing: 2px; }
+.players { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; min-height: 96px; }
+.players li { display: flex; align-items: center; gap: var(--s); animation: join 0.4s ease-out; }
+@keyframes join { from { opacity: 0; transform: translateX(-12px); } }
+.meeple svg { width: 24px; height: 24px; }
+.code-field {
+	display: flex; align-items: center; height: 48px; padding: 0 var(--m);
+	border: 2px solid var(--paper-line); border-radius: var(--radius); background: #fbf6ea;
+	font-size: 22px; font-weight: 600; letter-spacing: 2px;
+}
+.code-field .placeholder { color: var(--ink-muted); font-size: 16px; font-weight: 400; letter-spacing: 0; }
+.key.pressed { background: var(--die-pressed); border-bottom-width: 1px; padding-top: 11px; }
+.guest-status { color: var(--ink-muted); font-size: 15px; }
+@media (max-width: 520px) {
+	.phones { grid-template-columns: 1fr; }
+	.phone-screen { min-height: 0; }
+}
