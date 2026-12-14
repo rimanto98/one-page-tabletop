@@ -974,7 +974,8 @@ Con `write` nella casella si scrive un numero invece di una croce:
 
 Se i numeri possibili sono più d'uno, chi gioca sceglie. Insieme a `write` valgono queste condizioni sui numeri:
 
-- `increasing`: i numeri scritti crescono lungo il gruppo (si può saltare);
+- `increasing`: i numeri scritti crescono lungo il gruppo: ognuno è più alto di quelli prima (mai uguale; si può
+  saltare);
 - `unique_with`: il numero è diverso da quelli scritti nelle caselle `zones`;
 - `unique_column`: il numero è diverso da quelli scritti nella stessa colonna del foglio;
 - `at_least`: il numero non è più basso di `value` (es. il valore stampato nella casella).
@@ -1388,7 +1389,8 @@ valgono a fine partita; altrimenti non compare. Per esempio gli obiettivi tirati
 `"if": [{"type": "marked", "zones": ["goal_2"], "min": 1}]`.
 
 Con `box` (una casella) i punti della voce si scrivono a matita in quella casella a fine partita (più voci con la
-stessa casella si sommano); `score_box`, accanto a `scoring`, è la casella del totale.
+stessa casella si sommano); `score_box`, accanto a `scoring`, è la casella del totale. Queste caselle non si segnano
+a mano: in `playable` il loro gruppo è `never`.
 
 ## Caselle segnate
 

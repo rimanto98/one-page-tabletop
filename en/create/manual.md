@@ -972,7 +972,8 @@ With `write` a number is written in the box instead of a cross:
 
 If more numbers are possible, the player chooses. Together with `write` these conditions on numbers apply:
 
-- `increasing`: the numbers written increase along the group (gaps allowed);
+- `increasing`: the numbers written increase along the group: each is higher than the ones before (never equal;
+  gaps allowed);
 - `unique_with`: the number differs from those written in the boxes `zones`;
 - `unique_column`: the number differs from those written in the same column of the sheet;
 - `at_least`: the number is not lower than `value` (e.g. the value printed in the box).
@@ -1382,7 +1383,8 @@ at the end of the game; otherwise it doesn't show. For example goals rolled at t
 `"if": [{"type": "marked", "zones": ["goal_2"], "min": 1}]`.
 
 With `box` (a box) the entry's points are written in pencil in that box at the end of the game (several entries with
-the same box add up); `score_box`, next to `scoring`, is the box for the total.
+the same box add up); `score_box`, next to `scoring`, is the box for the total. These boxes are not marked by hand:
+in `playable` their group is `never`.
 
 ## Marked boxes
 
