@@ -7,6 +7,7 @@ alla pagina **Scrivere le regole con un'IA**.
 
 ## Cosa ti serve
 
+
 - **Il foglio del gioco**: un'immagine (PNG, JPG o WebP) o un PDF, stampato e fotografato, scansionato o disegnato al
   computer. Si parte sempre da un foglio che esiste.
 - **Le regole**, che conosci tu: si scrivono in un file di testo, il `game.json`, seguendo questo manuale.
@@ -18,6 +19,7 @@ singolo gioco.
 
 ## Come si lavora
 
+
 Si lavora con il **programma per creare** (One Page Tabletop Creator), una scheda per passo. Si apre dal sito, nella
 pagina **Crea un gioco**: **Apri nel browser**, senza installare niente, o **Scarica per Windows**.
 
@@ -27,7 +29,8 @@ pagina **Crea un gioco**: **Apri nel browser**, senza installare niente, o **Sca
    tracciato) e dai loro un nome con **Gruppo…**. **Ripeti** copia le caselle scelte in fila: tocca dove va la prima
    copia, poi l'ultima.
 3. **Regole**: scrivi la sezione `rules` del `game.json`, da solo o con un'IA. **Copia per l'IA** prepara il testo da
-   incollare (questo manuale, le caselle e i gruppi del tuo foglio, le regole di adesso); la risposta dell'IA si
+   incollare (le caselle e i gruppi del tuo foglio, le regole di adesso e il manuale, tranne le parti per certi giochi,
+   che l'IA chiede quando servono); la risposta dell'IA si
    incolla con **Incolla le regole…**. Sul computer puoi anche aprire il `game.json` con un editor di testo: tornando
    al programma si rilegge.
 4. **Controlla**: dice gli errori e riassume le regole in frasi, così vedi se il gioco ha capito quello che volevi.
@@ -51,8 +54,10 @@ pagina **Crea un gioco**: **Apri nel browser**, senza installare niente, o **Sca
 
 ## Cosa leggere
 
+
 Non serve leggere tutto. **Se scrivi le regole con un'IA** bastano questa pagina e **Scrivere le regole con un'IA**:
-le altre pagine l'IA le riceve con **Copia per l'IA**, e a te servono solo per capire cosa ha scritto.
+il resto l'IA lo riceve con **Copia per l'IA** (le parti per certi giochi le chiede quando servono), e a te serve
+solo per capire cosa ha scritto.
 
 Se le scrivi da solo, per un gioco con dadi (o carte) e caselle da segnare bastano questa pagina e le cinque dopo:
 **Il file del gioco e il foglio**, **Il round**, **Quando si segna una casella**, **Effetti, azioni e poteri** e
@@ -285,7 +290,8 @@ In `rules`, `players` dice quanti possono giocare (di base da 1 a 10):
 
 > Le regole di un gioco stanno nella sezione `rules` del `game.json`, il file del gioco che il programma per creare
 > prepara per te (pagina **Il file del gioco e il foglio**). Questa pagina spiega la voce `round` (e il corso della partita, `flow`). Se le regole le scrive
-> un'IA, questa pagina le arriva con **Copia per l'IA** (programma per creare, scheda **Regole**): a te serve per
+> un'IA, questa pagina le arriva con **Copia per l'IA** (programma per creare, scheda **Regole**; il corso della partita solo
+> se lo chiede o se le regole lo usano già): a te serve per
 > capire cosa ha scritto.
 
 La voce `round` delle regole dice come si svolge ogni round: quanti dadi, quante mosse, chi segna, quando finisce la
@@ -446,6 +452,7 @@ di un tipo; oppure passaggi da un lato all'altro (`ns`, `ew`, `ne`, `es`, `sw`, 
 - `turn`: `true` = i pezzi si capovolgono, oltre a girarsi.
 
 ## Il corso della partita (`flow`)
+
 
 Con `flow` il gioco non usa il round normale: ogni turno fa, una dopo l'altra, le azioni scritte qui. `playable`,
 `effects`, `counters` e `scoring` valgono come sempre. Le azioni si fanno da sole, tranne i tiri dei dadi (sotto, **I
@@ -1152,7 +1159,8 @@ condizione che manca. I nomi dei gruppi nelle frasi sono i `label` dei gruppi: v
 
 > Le regole di un gioco stanno nella sezione `rules` del `game.json`, il file del gioco che il programma per creare
 > prepara per te (pagina **Il file del gioco e il foglio**). Questa pagina spiega le voci `effects`, `counters`, `actions` e `powers`. Se le regole le scrive
-> un'IA, questa pagina le arriva con **Copia per l'IA** (programma per creare, scheda **Regole**): a te serve per
+> un'IA, questa pagina le arriva con **Copia per l'IA** (programma per creare, scheda **Regole**; i contatori solo se li
+> chiede o se le regole li usano già): a te serve per
 > capire cosa ha scritto.
 
 ## Effetti a catena
@@ -1222,6 +1230,7 @@ Gli effetti si concatenano: una casella segnata da un effetto può completare un
 effetto. Una catena che non finirebbe mai (un contatore che si aumenta da solo) si ferma da sé.
 
 ## Contatori
+
 
 Un contatore è un numero che l'app tiene per ogni giocatore: monete, vite, mosse rimaste. Ha un nome nel file
 (la chiave), un valore di partenza e, se servono, un minimo e un massimo. Sul foglio si vede come chi gioca lo
@@ -1590,9 +1599,11 @@ più, nell'ordine. Se sono pari anche lì, il posto è lo stesso.
 
 # Pedine
 
+
 > Le regole di un gioco stanno nella sezione `rules` del `game.json`, il file del gioco che il programma per creare
 > prepara per te (pagina **Il file del gioco e il foglio**). Questa pagina spiega le voci `pieces` e `tokens`. Se le regole le scrive
-> un'IA, questa pagina le arriva con **Copia per l'IA** (programma per creare, scheda **Regole**): a te serve per
+> un'IA, questa pagina le arriva quando la chiede, con **Copia una parte del manuale…** (programma per creare, scheda
+> **Regole**; se le regole hanno già le pedine, con **Copia per l'IA**): a te serve per
 > capire cosa ha scritto.
 
 Per i giochi da tabellone su un foglio comune: tutti giocano sullo stesso foglio e le pedine stanno sulle caselle, una
@@ -1722,6 +1733,7 @@ passi (di base 1) da una pedina di quel tipo, con `zones` o `groups` solo quelle
 
 # Impara a giocare
 
+
 **Impara a giocare** è una partita guidata, passo per passo, che si apre dalla scheda del gioco. Ogni passo è un
 fumetto con una frase; il passo finisce quando chi gioca fa quello che dice (lancia, segna la casella indicata,
 conferma, sceglie) o, se è solo da leggere, quando tocca **Avanti**. Fino alla fine vale solo la mossa del passo, e i
@@ -1730,8 +1742,8 @@ da leggere: con **Fine** si torna al menu del gioco. La partita guidata non si s
 
 Chi gioca lo trova nell'app, sotto **Gioca** nella scheda del gioco. Si scrive nella voce `tutorial` del `game.json`,
 il file del gioco (pagina **Il file del gioco e il foglio**), dopo le regole: i passi usano le caselle del foglio. Lo può
-scrivere anche un'IA: questa pagina le arriva con **Copia per l'IA** (programma per creare, scheda **Regole**), basta
-chiederle il `tutorial`.
+scrivere anche un'IA: chiedile il `tutorial` e dalle questa pagina con **Copia una parte del manuale…** (programma
+per creare, scheda **Regole**).
 
 ```json
 {
@@ -1788,13 +1800,17 @@ deve fare. (**Copia il manuale**, sul sito, copia solo il manuale, senza le case
 Prima di chiamare l'IA serve il gioco nel programma per creare (sul sito, pagina **Crea un gioco**: **Apri nel
 browser** o **Scarica per Windows**): **Nuovo gioco** con l'immagine o il PDF del foglio, poi nella scheda **Caselle**
 segna le caselle e con **Gruppo…** dai un nome a ogni gruppo (una riga, una colonna, un tracciato). L'IA scrive le
-regole usando proprio quei nomi, quindi sceglili chiari. Il testo di **Copia per l'IA** è lungo (c'è tutto il
-manuale): se una chat lo taglia o dice che è troppo lungo, serve un'IA che accetti testi più lunghi.
+regole usando proprio quei nomi, quindi sceglili chiari. Il testo di **Copia per l'IA** ha solo le parti del
+manuale che servono a quasi tutti i giochi: se l'IA chiede una parte che manca (es. il corso della partita o le
+pedine), la copi con **Copia una parte del manuale…**, nella stessa scheda. È comunque lungo: se una chat lo taglia o
+dice che è troppo lungo, serve un'IA che accetti testi più lunghi.
 
 ## Cosa dire all'IA
 
-1. Nella scheda **Regole** tocca **Copia per l'IA** e incolla il testo nella chat dell'IA (questo manuale, le caselle e
-   i gruppi del tuo foglio).
+
+1. Nella scheda **Regole** tocca **Copia per l'IA** e incolla il testo nella chat dell'IA (le caselle e
+   i gruppi del tuo foglio e il manuale). Se l'IA chiede una parte del manuale che non ha, copiala con **Copia una
+   parte del manuale…** e incollala nella chat.
 2. Racconta il gioco: incolla il regolamento (anche copiato dal PDF) o scrivilo con parole tue: quanti giocano, cosa si
    fa in un round, come si segna ogni parte del foglio (con il nome del suo gruppo), cosa succede da solo, come si
    fanno i punti, quando finisce la partita.
@@ -1843,6 +1859,7 @@ descrivono. Segui queste regole:
 - Tipi tradotti o inventati: i tipi sono sempre quelli del manuale, in inglese (`in_order`, mai una traduzione).
 
 ## Controllare il lavoro
+
 
 **Controlla** dice tre cose: gli **errori** (voci sbagliate che l'app scarta), gli **avvisi** (cose possibili ma
 sospette, es. un gruppo che non si segna mai) e il **riassunto** delle regole in frasi. Leggi il riassunto come se

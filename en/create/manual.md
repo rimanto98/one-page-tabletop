@@ -7,6 +7,7 @@ the page **Writing the rules with an AI**.
 
 ## What you need
 
+
 - **The game sheet**: an image (PNG, JPG or WebP) or a PDF, printed and photographed, scanned or drawn on a computer.
   You always start from a sheet that exists.
 - **The rules**, which you know: they are written in a text file, the `game.json`, following this manual.
@@ -18,6 +19,7 @@ not to a single game.
 
 ## How it works
 
+
 You work with the **creator program** (One Page Tabletop Creator), one tab per step. You open it from the website, on
 the page **Create a game**: **Open in the browser**, with nothing to install, or **Download for Windows**.
 
@@ -26,7 +28,8 @@ the page **Create a game**: **Open in the browser**, with nothing to install, or
    drag to draw a **Rectangle**). Then select the boxes of a group (a row, a column, a track) and name them with
    **Group…**. **Repeat** copies the selected boxes in a row: tap where the first copy goes, then the last one.
 3. **Rules**: write the `rules` section of the `game.json`, on your own or with an AI. **Copy for the AI** prepares the
-   text to paste (this manual, the boxes and groups of your sheet, the current rules); paste the AI's answer with
+   text to paste (the boxes and groups of your sheet, the current rules and the manual, except the parts for certain
+   games, which the AI asks for when needed); paste the AI's answer with
    **Paste the rules…**. On a computer you can also open the `game.json` in a text editor: the program reads it again
    when you come back.
 4. **Check**: lists the errors and sums up the rules in sentences, so you can see whether the game understood what you
@@ -50,8 +53,9 @@ the page **Create a game**: **Open in the browser**, with nothing to install, or
 
 ## What to read
 
+
 You don't need to read everything. **If you write the rules with an AI**, this page and **Writing the rules with an
-AI** are enough: the AI gets the other pages with **Copy for the AI**, and you only need them to understand what it
+AI** are enough: the AI gets the rest with **Copy for the AI** (it asks for the parts for certain games when needed), and you only need them to understand what it
 wrote.
 
 If you write them on your own, for a game with dice (or cards) and boxes to mark this page and the next five are
@@ -284,7 +288,8 @@ In `rules`, `players` says how many can play (by default from 1 to 10):
 
 > A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
 > (page **The game file and the sheet**). This page explains the `round` entry (and the course of the game, `flow`). If an AI writes the rules, it gets this page
-> with **Copy for the AI** (creator program, **Rules** tab): you need it to understand what it wrote.
+> with **Copy for the AI** (creator program, **Rules** tab; the course of the game only if it asks for it or the
+> rules already use it): you need it to understand what it wrote.
 
 The `round` entry of the rules says how each round goes: how many dice, how many moves, who marks, when the game ends.
 Every entry is optional: missing ones take their default value.
@@ -444,6 +449,7 @@ centre.
 - `turn`: `true` = pieces can be flipped, besides being rotated.
 
 ## The course of the game (`flow`)
+
 
 With `flow` the game doesn't use the normal round: each turn does, one after the other, the actions written here.
 `playable`, `effects`, `counters` and `scoring` work as always. Actions run by themselves, except dice rolls (below,
@@ -1151,7 +1157,8 @@ group names in those sentences are the groups' `label`: they are worth writing.
 
 > A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
 > (page **The game file and the sheet**). This page explains the `effects`, `counters`, `actions` and `powers` entries. If an AI writes the rules, it gets this page
-> with **Copy for the AI** (creator program, **Rules** tab): you need it to understand what it wrote.
+> with **Copy for the AI** (creator program, **Rules** tab; the counters only if it asks for them or the rules
+> already use them): you need it to understand what it wrote.
 
 ## Chain effects
 
@@ -1220,6 +1227,7 @@ Effects chain together: a box marked by an effect can complete a group, which tr
 that would never end (a counter that raises itself) stops on its own.
 
 ## Counters
+
 
 A counter is a number the app keeps for each player: coins, lives, moves left. It has a name in the file (the key),
 a starting value and, if needed, a minimum and a maximum. On the sheet it shows the way a player would mark it in
@@ -1585,9 +1593,11 @@ more in them wins, in order. If they are equal there too, they share the place.
 
 # Pieces
 
+
 > A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
 > (page **The game file and the sheet**). This page explains the `pieces` and `tokens` entries. If an AI writes the rules, it gets this page
-> with **Copy for the AI** (creator program, **Rules** tab): you need it to understand what it wrote.
+> when it asks for it, with **Copy a part of the manual…** (creator program, **Rules** tab; once the rules have
+> pieces, with **Copy for the AI**): you need it to understand what it wrote.
 
 For board games on a shared sheet: everyone plays on the same sheet and the pieces stand on the boxes, one per box.
 Pieces move along the links between boxes (the sheet's `links`, page **The game file and the sheet**). Usually players take turns, without dice:
@@ -1717,6 +1727,7 @@ steps (1 by default) from a piece of that kind, with `zones` or `groups` only th
 
 # Learn to play
 
+
 **Learn to play** is a guided game, step by step, opened from the game's card. Each step is a speech bubble with a
 sentence; the step ends when the player does what it says (roll, mark the box shown, confirm, choose) or, if it is just
 to read, when they tap **Next**. Until the end only the step's move is allowed, and the dice are those written in the
@@ -1725,8 +1736,8 @@ back to the game's menu. The guided game is not saved and does not enter the bes
 
 Players find it in the app, under **Play** on the game's card. It is written in the `tutorial` entry of the
 `game.json`, the game file (page **The game file and the sheet**), after the rules: the steps use the sheet's boxes. An
-AI can write it too: it gets this page with **Copy for the AI** (creator program, **Rules** tab), just ask it for the
-`tutorial`.
+AI can write it too: ask it for the `tutorial` and give it this page with **Copy a part of the manual…** (creator
+program, **Rules** tab).
 
 ```json
 {
@@ -1783,13 +1794,17 @@ the manual**, on the website, copies only the manual, without your sheet's boxes
 Before calling the AI you need the game in the creator program (on the website, page **Create a game**: **Open in the
 browser** or **Download for Windows**): **New game** with the image or PDF of the sheet, then in the **Boxes** tab mark
 the boxes and with **Group…** give each group a name (a row, a column, a track). The AI writes the rules using exactly
-those names, so choose clear ones. The **Copy for the AI** text is long (the whole manual is in it): if a chat cuts
-it or says it is too long, you need an AI that accepts longer texts.
+those names, so choose clear ones. The **Copy for the AI** text has only the parts of
+the manual that almost every game needs: if the AI asks for a missing part (e.g. the course of the game or the
+pieces), copy it with **Copy a part of the manual…**, in the same tab. It is still long: if a chat cuts it or says
+it is too long, you need an AI that accepts longer texts.
 
 ## What to tell the AI
 
-1. In the **Rules** tab tap **Copy for the AI** and paste the text into the AI's chat (this manual, plus your sheet's
-   boxes and groups).
+
+1. In the **Rules** tab tap **Copy for the AI** and paste the text into the AI's chat (your sheet's
+   boxes and groups and the manual). If the AI asks for a part of the manual it doesn't have, copy it with **Copy a
+   part of the manual…** and paste it into the chat.
 2. Describe the game: paste the rulebook (even copied from the PDF) or write it in your own words: how many play, what
    happens in a round, how each part of the sheet is marked (with its group's name), what happens by itself, how points
    are scored, when the game ends.
@@ -1836,6 +1851,7 @@ describe. Follow these rules:
 - Translated or invented types: types are always those of the manual, in English (`in_order`, never a translation).
 
 ## Checking the work
+
 
 **Check** says three things: the **errors** (wrong entries the app discards), the **warnings** (things that are
 possible but suspicious, e.g. a group that is never marked) and the **summary** of the rules in sentences. Read the
