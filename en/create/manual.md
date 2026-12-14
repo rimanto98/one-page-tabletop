@@ -1,0 +1,1772 @@
+# Create your game
+
+This manual explains how to turn a one-page **roll & write** game (dice or cards, a pencil, a sheet) into a game for
+**One Page Tabletop**. It is written for creators and also for an AI helping them: every entry has an example you
+can copy.
+
+## What you need
+
+- **The game sheet**: an image (PNG, JPG or WebP) or a PDF, printed and photographed, scanned or drawn on a computer.
+  You always start from a sheet that exists.
+- **The rules**, which you know: they are written in a text file, the `game.json`, following this manual.
+- Optional: the rulebook to leaf through, a player aid, music, an icon and **Learn to play**.
+
+The rules are **data**, never a program: the game uses the mechanics the app already knows (dice, cards, boxes,
+numbers to write, shapes, paths, pieces…). If your game needs something missing, it is added to the app for everyone,
+not to a single game.
+
+## How it works
+
+You work with the **creator program** (One Page Tabletop Creator, for Windows or in the browser), one tab per step:
+
+1. **New game**: choose the image or PDF of the sheet and give the game a name.
+2. **Boxes**: with the **Wand** tap inside every box that gets marked (it finds the edge by itself; where it cannot,
+   drag to draw a **Rectangle**). Then select the boxes of a group (a row, a column, a track) and name them with
+   **Group…**. **Repeat** copies the selected boxes in a row: tap where the first copy goes, then the last one.
+3. **Rules**: write the `rules` section of the `game.json`, on your own or with an AI. **Copy for the AI** prepares the
+   text to paste (this manual, the boxes and groups of your sheet, the current rules); paste the AI's answer with
+   **Paste the rules…**. On a computer you can also open the `game.json` in a text editor: the program reads it again
+   when you come back.
+4. **Check**: lists the errors and sums up the rules in sentences, so you can see whether the game understood what you
+   meant.
+5. **Try**: play a real game, alone or taking turns; **Let the computer play** checks that the game ends.
+6. **Share**: name, version, rulebook, player aid, music and icon, then **Create the .optgame file**. Whoever receives
+   it opens it with **Import** and plays. The app does not import a game with errors: it shows the errors, the same
+   as **Check**, so whoever received it can send them to you.
+
+## Words used in this manual
+
+- **box** (`zone` in the file): a spot on the sheet that you tap to mark it. It has a unique `id` (e.g.
+  `grid_c1_r1`).
+- **group** (`group`): the boxes sharing the same name (e.g. a column `grid_c1`). The rules almost always talk about
+  groups.
+- **mark**: what appears on a marked box (cross, circle, fill, line, or a written number or symbol).
+- **round**: the dice are rolled (or cards turned), everyone makes their moves and confirms with **Confirm**.
+- **move**: marking a box by hand. A round gives a number of moves.
+- **effect**: something that happens by itself when an event occurs (e.g. a full column marks a star).
+- **power**: a mark to spend later for a special move.
+
+## What to read
+
+You don't need to read everything. For a game with dice (or cards) and boxes to mark, this page and the next five are
+enough: the file and the sheet, the round, the conditions, the effects and the points. Pieces are only for board
+games, the course of the game (`flow`, on the round page) for games very different from a roll & write.
+**Learn to play** is optional but recommended.
+If you write the rules with an AI, read the last page too.
+
+## Reading JSON
+
+The `game.json` is written in JSON, a simple way of writing data. Four things are enough:
+
+- `{ }` holds a list of **entries**: each is a name in quotes, a colon and the value, e.g. `"dice": 2`. Entries are
+  separated by commas.
+- `[ ]` holds a **list** of values, separated by commas, e.g. `["grid_c1", "grid_c2"]`.
+- Texts go in double quotes (`"penalty"`); numbers and `true`/`false` (yes/no) without.
+- There is no comma after the last entry or the last value.
+
+```json
+{
+  "round": {"dice": 2, "moves": 1, "end_when_complete": ["penalty"]},
+  "players": {"min": 1, "max": 4}
+}
+```
+
+Here there are two entries, `round` and `players`, whose value is other entries; inside `round`,
+`end_when_complete` has a list as its value. If the file has a writing mistake, **Check** says where.
+
+## The first example
+
+The app's test sheet has a grid of six columns (groups `grid_c1` to `grid_c6`, three boxes each), a round track
+(`round`) and a row of penalties (`penalty`). These rules are enough to play it: each round two dice are rolled, with
+one die you mark the first free box of the column with that number, whoever marks nothing takes a penalty, and the
+game ends after 16 rounds or with five penalties.
+
+This is the `rules` section of the `game.json`: the next page shows the whole file.
+
+```json
+{
+  "round": {"dice": 2, "sides": 6, "moves": 1, "max_rounds": 16, "end_when_complete": ["penalty"]},
+  "playable": {
+    "groups": {
+      "round": [{"type": "never"}],
+      "penalty": [{"type": "never"}],
+      "grid_c1": [{"type": "in_order"}, {"type": "dice", "value": 1}],
+      "grid_c2": [{"type": "in_order"}, {"type": "dice", "value": 2}],
+      "grid_c3": [{"type": "in_order"}, {"type": "dice", "value": 3}],
+      "grid_c4": [{"type": "in_order"}, {"type": "dice", "value": 4}],
+      "grid_c5": [{"type": "in_order"}, {"type": "dice", "value": 5}],
+      "grid_c6": [{"type": "in_order"}, {"type": "dice", "value": 6}]
+    }
+  },
+  "effects": [
+    {"when": "round_ended", "do": [{"action": "mark_next", "group": "round"}]},
+    {"when": "passed", "do": [{"action": "mark_next", "group": "penalty"}]}
+  ],
+  "scoring": [
+    {"label": "B", "type": "per_complete_group", "groups": ["grid_c1", "grid_c2", "grid_c3", "grid_c4", "grid_c5", "grid_c6"], "points": 3},
+    {"label": "E", "type": "per_marked", "group": "penalty", "points": -3}
+  ]
+}
+```
+
+It reads like this:
+
+- `round`: two six-sided dice, one move per round, at most 16 rounds; the game also ends when someone completes the
+  `penalty` group.
+- `playable`: when a box can be marked. The track and the penalties are never marked by hand (`never`): the effects
+  mark them. In the columns you mark the first free box (`in_order`) and you need a die showing the column's number
+  (`dice`).
+- `effects`: at the end of the round the next box of the track is marked; whoever confirms without moves (`passed`)
+  marks the next penalty.
+- `scoring`: 3 points for each full column, −3 for each penalty. `label` is the name of the entry in the score.
+
+The next pages explain every part: the file and the sheet, the round, the conditions, the effects, the points, the
+pieces and **Learn to play**.
+
+
+# The game file and the sheet
+
+A game is a folder holding the sheet image and the `game.json`. When shared it becomes an `.optgame` file (the same
+folder in an archive): it contains only images, texts, music and data, never programs.
+
+## The folder
+
+```text
+game.json
+sheet.png
+sheet_2.png
+icon.png
+rulebook/page_001.png
+aid/page_001.png
+music/01_theme.ogg
+```
+
+- `game.json`: the whole game, written in JSON.
+- `sheet.png`: the sheet image (at most 4096 pixels per side). With more sheets, the others are `sheet_2.png`,
+  `sheet_3.png`… (at most 10 sheets).
+- `icon.png` (optional): the game's icon in the library, square.
+- `rulebook/` (optional): the rulebook pages to leaf through during the game.
+- `aid/` (optional): the player aid pages, always at hand next to the sheet.
+- `music/` (optional): the game's music tracks (`ogg`, `mp3` or `wav`).
+
+## The game.json
+
+```json
+{
+  "format_version": 1,
+  "id": "test_sheet",
+  "name": "Test sheet",
+  "version": "0.1.0",
+  "sheet": {"image": "sheet.png", "groups": {}, "zones": []},
+  "rules": {},
+  "rulebook": {"pages": ["rulebook/page_001.png"]},
+  "aid": {"pages": ["aid/page_001.png"]},
+  "music": {"tracks": ["music/01_theme.ogg"]},
+  "tutorial": {"steps": []}
+}
+```
+
+- `format_version`: the format version, today always `1`.
+- `id`: the game's identity. It is chosen once and **never changes**, not even when the game is renamed: the best
+  scores and the saved game belong to it, and an `.optgame` with the same `id` replaces the game already there. Only
+  lowercase letters, digits and underscores, with a random part so that it is unique (e.g. `my_game_4821`).
+- `name`: the game's name in the library.
+- `version`: the game's version (e.g. `"1.0.0"`), to raise when you change it. Online, the host sends the game to
+  whoever does not have it or has it with different rules.
+- `sheet`: the sheet and its boxes (below). With more sheets, the others go in `more_sheets`.
+- `rules`: the rules (next pages).
+- `rulebook`, `aid`, `music`: the pages and the tracks, with their path inside the folder.
+- `tutorial`: **Learn to play** (its own page).
+
+The entries `name`, `version`, `rulebook`, `aid`, `music` and `tutorial` do not change how the game is played: after
+changing them, whoever has the game can still play online with whoever has the new version.
+
+## Boxes
+
+Positions are **proportions of the image**, from 0 to 1: `[0, 0]` is the top left corner, `[1, 1]` the bottom right
+one. This way the boxes stay in place whatever the size of the image.
+
+```json
+{
+  "image": "sheet.png",
+  "groups": {
+    "grid_c1": {"mark": "cross", "label": "Column 1"},
+    "star": {"mark": "circle"}
+  },
+  "zones": [
+    {"id": "grid_c1_r1", "group": "grid_c1", "tags": [], "shape": "rect", "rect": [0.0455, 0.1176, 0.0455, 0.0588]},
+    {"id": "star_c1", "group": "star", "tags": ["star"], "shape": "ellipse", "rect": [0.05, 0.31, 0.04, 0.04]},
+    {"id": "fence_1", "group": "fence", "tags": [], "shape": "polygon", "points": [[0.1, 0.5], [0.12, 0.48], [0.14, 0.5], [0.12, 0.52]], "mark": "line"}
+  ]
+}
+```
+
+Each box:
+
+- `id`: unique in the sheet. The rules use it for single boxes.
+- `group`: its group. Boxes with the same `group` form the group.
+- `shape`: the shape of the area you tap: `rect` (rectangle), `ellipse` (circle or oval inside the rectangle) or
+  `polygon`.
+- `rect`: `[x, y, width, height]`, for `rect` and `ellipse`. For `polygon` use `points` instead: at least three
+  points `[x, y]`.
+- `mark` (optional): this box's mark, if different from its group's.
+- `mark_rect` (optional): `[x, y, width, height]` where the mark is drawn, if different from the area you tap (e.g.
+  you tap a large drawing, but the cross goes in the small square next to it); with `fill` the round inside it is
+  filled instead of the whole box.
+- `tags` (optional): free labels to count boxes of different groups (the `count_reached` event with `tag`).
+
+The marks (`mark`): `cross` (the default), `circle`, `fill` (filled box), `check` (a tick), `line` (a stroke, for
+fences between two dots).
+
+In `groups` each group can have:
+
+- `mark`: the mark of its boxes;
+- `label`: the name players see, used in sentences (**To do**, **What happened**) instead of the `id`;
+- `printed`: `true` if its boxes are already filled on the printed sheet (a drawn shape, boxes already blacked out):
+  they count as marked from the start, but nothing is drawn on them (their mark, `printed`, can't be seen).
+
+**The order of a group's boxes** matters (the first free one, the next one, left to right): in a straight row the
+boxes follow their order on the sheet, in the direction given by the first boxes of the file (usually left to right or
+top to bottom); in a path that turns, the order of the file counts.
+
+**Neighbouring boxes**: for the rules about adjacent boxes (shapes, paths, areas) the app works them out from the
+drawing: two boxes are neighbours if they touch side by side or one above the other, not diagonally.
+
+## Links
+
+For pieces and for games with a map, boxes are linked in pairs, in `links` inside `sheet`:
+
+```json
+{"links": [["field_1", "field_2"], ["field_2", "field_3"]]}
+```
+
+The **arrows** printed on the sheet, which pieces follow by themselves (`move_tokens`, pieces page), go in `arrows`
+inside `sheet`: for each box, a value (usually a die face) and the box it points to.
+
+```json
+{"arrows": {"field_1": {"1": "field_2", "4": "field_5"}}}
+```
+
+## More sheets
+
+A game can have more sheets (e.g. side A and side B): players choose one at the start for the whole table. The first
+is `sheet`, the others go in `more_sheets`, each with a `name` and its own image. The rules are the same for all the
+sheets and talk about groups: every sheet must have the groups the rules name. Best scores are kept per sheet.
+
+```json
+{
+  "sheet": {"name": "A", "image": "sheet.png", "groups": {}, "zones": []},
+  "more_sheets": [{"name": "B", "image": "sheet_2.png", "groups": {}, "zones": []}]
+}
+```
+
+## How many players
+
+In `rules`, `players` says how many can play (by default from 1 to 10):
+
+```json
+{"players": {"min": 2, "max": 4}}
+```
+
+
+# The round: dice, cards and the end of the game
+
+The `round` entry of the rules says how each round goes: how many dice, how many moves, who marks, when the game ends.
+Every entry is optional: missing ones take their default value.
+
+```json
+{
+  "round": {
+    "dice": 2,
+    "sides": 6,
+    "moves": 1,
+    "max_rounds": 16,
+    "end_when_complete": ["penalty"]
+  }
+}
+```
+
+## Dice and moves
+
+- `dice`: how many dice are rolled (default 2). `0` = no dice and no cards: the round starts right away (e.g. games
+  with pieces).
+- `sides`: the dice's faces: 4, 6, 8, 10, 12 or 20 (default 6).
+- `moves`: each player's moves in a round (default 1).
+- `roller_moves`: extra moves for whoever rolls.
+- `dice_once`: `true` = each die is good for one move only (once a die is used, the other moves use the others).
+- `must_move`: `true` = you can confirm only after making all your moves, if there is a possible box.
+- `face_labels`: what is printed on each face, one label per face (symbols too), e.g.
+  `["1", "2", "3", "4", "5", "Star"]`.
+- `face_legend`: `true` = the `face_labels` are only a legend (on the sheet): the dice show the numbers.
+
+## Who marks
+
+- `turns`: `"all"` (default: everyone marks with the same dice) or `"roller"` (only whoever rolls marks: players take
+  turns; then `max_rounds` are each player's rounds).
+- `rerolls`: how many times per round whoever rolls can reroll the dice they don't keep.
+- `leftover`: `true` = whoever rolls marks first, then the others use only the dice the roller did not use.
+- `lower_to_others`: `true` = after using a die, whoever rolls sets aside the lower ones: they no longer use or reroll
+  them (with `leftover` they stay for the others).
+- `draft`: `true` = the dice are a shared pool: starting from whoever rolls, in turn, each player takes theirs and the
+  dice taken are no longer good for the others.
+- `choose_dice`: `true` = whoever rolls chooses which dice to roll (the others stay still, without a value).
+- `roller_colored`: `true` = the roller's basic moves don't use the `roller_only` dice (below), the extra ones
+  (`roller_moves`) must use at least one.
+- `on_double`: what changes with a double: `less` = that many fewer moves; with actions (effects page) `free` =
+  actions that ignore the dice on a double, `skip` = actions that are not done on a double.
+
+```json
+{"on_double": {"less": 0, "free": ["collect"], "skip": []}}
+```
+
+## Dice that differ
+
+With `dice_set` each die has its own look and rules; the number of dice is the number of entries.
+
+```json
+{
+  "dice_set": [
+    {"label": "White", "color": "#f2ede3", "faces": [], "wild": [], "roller_only": false},
+    {"label": "Red", "color": "#c0392b", "faces": ["1", "2", "3", "4", "5", "X"], "wild": [6], "roller_only": true}
+  ]
+}
+```
+
+- `label`: the die's name in sentences; `color`: its colour (`""` = the one chosen by the player).
+- `faces`: the faces' labels, one per face (`[]` = the round's ones).
+- `wild`: the wild faces, which are worth any value.
+- `roller_only`: `true` = only whoever rolls uses it.
+- `pieces`: the path pieces of its faces (below, **Paths**).
+
+## Setup
+
+- `setup`: how many setup rounds there are at the start (before the real game: no round effects and no round points;
+  `max_rounds` does not count them).
+- `setup_skips`: during the whole setup you may pass that many times.
+- `setup_dice`: during the setup only the first dice are rolled (`0` = all).
+
+## End of the game
+
+The game ends at the end of the round in which one of these things happens:
+
+- `max_rounds`: the last round has been played (`0` = no limit);
+- `end_when_complete`: a player has completed one of these groups;
+- `end_when_count`: a player has `count` of these groups complete or closed;
+- the deck has run out with `when_empty` `"end"`;
+- with `end_on_roll`, from round `from`, as soon as the dice are rolled, if their sum is at least that round's value
+  (`values`: the first for round `from`, then one per round; after the last one it no longer applies).
+
+```json
+{
+  "end_when_count": {"groups": ["row_1", "row_2", "row_3", "row_4"], "count": 2},
+  "end_on_roll": {"from": 5, "values": [11, 10, 9]}
+}
+```
+
+In the example the game ends when a player has two of the four rows complete, or if the dice make at least 11 in
+round 5, at least 10 in round 6 or at least 9 in round 7.
+
+## Cards instead of dice
+
+With `deck`, cards are turned instead of rolling dice: each turned card counts as a die (with its number and its
+symbol). There are no different dice, rerolls or dice to choose.
+
+```json
+{
+  "deck": {
+    "cards": [
+      {"value": 1, "symbol": "Forest", "count": 3},
+      {"value": 0, "symbol": "Farm/Lake", "count": 2, "shapes": [[[0, 0], [1, 0], [0, 1]]]}
+    ],
+    "draw": 2,
+    "when_empty": "reshuffle",
+    "turn": true,
+    "mirror": true,
+    "colors": {"Forest": "#4c9a4f", "Farm": "#e2b93b", "Lake": "#3f7fc4"}
+  }
+}
+```
+
+- `cards`: the cards: `value` (the number, `0` = none), `symbol` (the label, `""` = none; with **/** the alternatives
+  the player chooses from), `count` (how many copies); optional `shapes` (shapes to draw) and `piece` (a path piece).
+- `draw`: how many cards are turned per round.
+- `when_empty`: `"reshuffle"` (the whole deck is shuffled again) or `"end"` (the game ends when there are not enough
+  cards).
+- `turn` and `mirror`: the cards' shapes can be rotated and flipped (`mirror` `false` = rotated only).
+- `colors`: the colour of each symbol drawn on the sheet (`""` = in pencil, without colour).
+
+## Shapes
+
+A shape is a list of cells `[column, row]` (a polyomino). Shapes are drawn on the grid of the groups with the `shape`
+condition. They come from the cards (`shapes`) or from the dice faces:
+
+```json
+{"shapes": {"faces": [[[[0, 0]]], [[[0, 0], [1, 0]]], [], [], [], []], "turn": true, "mirror": false}}
+```
+
+`faces` has one entry per face: the list of that face's shapes (`[]` = none).
+
+## Paths
+
+A path piece has lines from the centre of the box towards the sides `n`, `e`, `s`, `w` (north, east, south, west),
+each of a type; or passages from one side to another (`ns`, `ew`, `ne`, `es`, `sw`, `nw`), which do not pass through the
+centre.
+
+```json
+{
+  "paths": {
+    "lines": ["Trail", "Canal"],
+    "faces": [{"n": "Trail", "s": "Trail"}, {"e": "Canal", "w": "Canal"}, {"n": "Trail", "e": "Trail"}, {"ns": "Canal", "ew": "Trail"}, {"n": "Trail", "e": "Trail", "s": "Trail"}, {"n": "Canal", "s": "Trail"}],
+    "turn": true
+  }
+}
+```
+
+- `lines`: the line types, in order (they set how the lines look).
+- `faces`: the piece of each face of the dice (`[]` if there are none). A `dice_set` die (`pieces`) or a card
+  (`piece`) can also have their own pieces.
+- `turn`: `true` = pieces can be flipped, besides being rotated.
+
+## The course of the game (`flow`)
+
+With `flow` the game doesn't use the normal round: each turn does, one after the other, the actions written here.
+`playable`, `effects`, `counters` and `scoring` work as always. Actions run by themselves, except dice rolls (below,
+**Dice**), choices (**Choices**) and taps (**Boxes to tap**), which wait for the player; the turn ends with **Confirm**
+when the actions are over. Before confirming, **↶ Undo** takes back the last tap or choice; anything that leaves
+something to chance (a roll, a table, a drawn card) can't be undone, and neither can what came before it.
+
+```json
+{
+  "flow": {
+    "players": "turns",
+    "rounds": 8,
+    "setup": [{"action": "set", "counter": "coins", "amount": 2}],
+    "turn": [
+      {"action": "repeat", "times": 2, "do": [{"action": "mark_next", "group": "sequence"}]},
+      {"action": "add", "counter": "coins", "amount": {"marked": "sequence", "divide": 2}},
+      {"action": "if", "if": [{"type": "counter", "counter": "coins", "min": 5}], "then": [{"action": "run", "part": "shop"}], "else": [{"action": "mark_next", "group": "round"}]}
+    ],
+    "parts": {"shop": [{"action": "add", "counter": "coins", "amount": -5}, {"action": "mark_next", "group": "star", "log": "Compra una stella"}]},
+    "end": [{"if": [{"type": "group_complete", "group": "star"}], "result": "won", "text": "Tutte le stelle", "now": true}]
+  }
+}
+```
+
+- `players`: `"turns"` (default: taking turns; alone, just one) or `"together"` (everyone together, each on their own
+  sheet).
+- `rounds`: after that many rounds the game ends (optional: without it, it ends only with an ending). Taking turns, a
+  round is one turn of each player: the `round` value counts rounds this way.
+- `setup`: each player's actions at the start of the game, once.
+- `turn`: the actions of a turn, in order.
+- `parts` (optional): named lists of actions, to use in several places with `run`.
+- `end`: the endings. Each has `if` (the conditions), `result` (`"won"` whoever gets there wins, `"lost"` whoever gets
+  there loses, `"over"` the game ends and the ranking counts) and `text` (the reason, at the end of the game). They are
+  checked at the end of the turn; with `now`: `true` after every action (the turn stops at once). With `who`: `"all"`
+  the ending counts for everybody (`"won"` everybody wins together, `"lost"` everybody loses); with `score`: `false`
+  whoever loses scores 0 points (with `"won"`, all the others). Whoever wins is first in the ranking.
+
+The actions: the effect ones (`mark`, `mark_next`, `close`, `add`, `set`) and these:
+
+- `if`: if the conditions `if` hold, does the actions `then`, otherwise those of `else` (optional).
+- `repeat`: does the actions `do` `times` times (a number or a value), or while the conditions `while` hold, or,
+  without either, until a `stop` ends it.
+- `stop`: leaves the `repeat` it is in; outside a `repeat` it ends the turn.
+- `run`: does the actions of the part `part`.
+- `end`: the game ends, with `result` and `text` as in the endings.
+
+Every action can have `log`: the history line (**What happened**) when it happens. In the conditions of `if`, `while`
+and `end` only those that don't look at a box work: `dice_double`, `group_complete`, `group_open`, `min_marked`,
+`rounds` and the value ones.
+
+```json
+[
+  {"action": "repeat", "while": [{"type": "counter", "counter": "coins", "max": 3}], "do": [{"action": "add", "counter": "coins", "amount": 1}]},
+  {"action": "repeat", "do": [{"action": "mark_next", "group": "sequence"}, {"action": "if", "if": [{"type": "marked", "group": "sequence", "min": 4}], "then": [{"action": "stop"}]}]},
+  {"action": "end", "result": "lost", "text": "Troppo tardi"}
+]
+```
+
+In the example, one line per action: a coin is added while there are at most 3; the sequence is marked until it has 4
+marked boxes; the game ends and whoever gets there loses.
+
+### Dice
+
+The game's dice go in `dice`, in groups with a name: each group has `count` six-sided dice, `label` (the name players
+see, by default the group's name) and `color` (optional, the dice color; or `colors`, one color per die, e.g.
+`["#f4efe3", "#f4efe3", "#2b2b2b"]` for two light dice and a dark one). Dice with different jobs (one gives the
+column, the other the row) go in different groups.
+
+```json
+{
+  "flow": {
+    "dice": {"white": {"count": 3, "label": "Bianchi"}, "red": {"count": 1, "label": "Rosso", "color": "#c0392b"}},
+    "turn": [
+      {"action": "roll", "dice": "white"},
+      {"action": "reroll", "dice": "white", "times": 2, "lock": [1], "do": [{"action": "add", "counter": "coins", "amount": -1}]},
+      {"action": "add", "counter": "coins", "amount": {"dice": "white", "read": "count", "at_least": 5}},
+      {"action": "roll", "dice": "red", "auto": true},
+      {"action": "if", "if": [{"type": "compare", "value": {"die": "red"}, "min": 5}], "then": [{"action": "mark_next", "group": "star"}]}
+    ]
+  }
+}
+```
+
+- `roll`: the player taps **Roll the dice** and the dice of group `dice` are rolled (with several groups the button
+  says which). With `count` (a number or a value) that many dice are rolled instead of the group's; with `auto`: `true`
+  they roll by themselves. Playing together, the dice are rolled once for everyone, when everyone has got there:
+  anyone taps **Roll the dice**. With `button` the button has that text (e.g. **Roll for the seed**).
+- `reroll`: the player taps the dice to keep and with **Reroll (N)** rerolls the others, up to `times` times (default
+  1); **That's enough** stops earlier. Dice showing a face of `lock` stay put and are never rerolled. The actions in
+  `do` run on every reroll (for example to pay for it). With `max` the reroll is only allowed when the dice to reroll
+  are at most that many (e.g. `1`: a single die). Only with `players` `"turns"`. With `lock_places` (places from 1)
+  only the dice in those places stay put; with `lock_first`: `true` only the `lock` faces rolled before the first
+  reroll. `unlock` lets the player tap, once per action, a locked die showing one of the faces in `faces`, to reroll it
+  with the others (with `if`, optional, only when those conditions hold).
+- `set_die`: the die of the `dice` group in place `place` (from 1, a number or a value) takes the value `value`; with
+  `fix`: `true` it stays put, it is neither rolled nor rerolled until `free_die` (with `place`, or without it for all
+  the dice of the group) lets it go again. A die at 0 is set aside and does not count. E.g.
+  `{"action": "set_die", "dice": "white", "place": 1, "value": 6, "fix": true}`: the first white die is worth 6 until
+  `{"action": "free_die", "dice": "white", "place": 1}`.
+
+Every turn the dice are rolled again. Each roll writes the dice in the history. The dice values (`die` and `dice`, on
+the conditions page) tell what they show, for the turn's actions and conditions.
+
+In the example, one line per action: the three white dice are rolled; they can be rerolled twice, paying a coin each
+time, and the 1s stay; a coin for each white die showing 5 or more; the red die rolls by itself; with 5 or 6 a star is
+marked.
+
+### Choices
+
+`choose` shows some buttons and waits for the player to tap one.
+
+```json
+{
+  "action": "choose",
+  "text": "Monete {counter:coins}: cosa compri?",
+  "again": true,
+  "options": [
+    {"label": "Una stella (3)", "id": "star", "if": [{"type": "counter", "counter": "coins", "min": 3}], "do": [{"action": "add", "counter": "coins", "amount": -3}, {"action": "mark_next", "group": "star"}]},
+    {"label": "Un passo (1)", "if": [{"type": "counter", "counter": "coins", "min": 1}], "do": [{"action": "add", "counter": "coins", "amount": -1}, {"action": "mark_next", "group": "sequence"}]},
+    {"label": "Esci", "id": "out", "done": true}
+  ]
+}
+```
+
+- `options`: the buttons. `label` is the text, `if` (optional) the conditions: if they don't hold the button is off.
+  `do` are the button's actions (`stop` too, to leave a repeat). `id` (optional) is the choice's name for **Learn to
+  play** (a `choose` step with `choice`); by default it's the button's number, from `1`.
+- `again`: `true` = after a choice the buttons come back, until a button with `done`: `true` is chosen (a market: buy
+  several times, then **Leave**). Without it, one choice and the game goes on.
+- If no button is on, the choice is skipped. The history keeps the chosen button.
+
+In texts (`text`, `log`, `label`) `{counter:coins}` becomes the value of the counter `coins` and `{dice:white}` the
+dice of group `white` rolled in the turn. A market, a trade or a recipe are choices: `if` says whether you can pay,
+`do` pays and gives.
+
+### Boxes to tap
+
+`touch` waits for the player to tap a box: the boxes that can be tapped breathe in yellow.
+
+```json
+[
+  {"action": "touch", "groups": ["star"], "conditions": [{"type": "in_order"}], "text": "Tocca una stella", "do": [{"action": "add", "counter": "coins", "amount": 2}]},
+  {"action": "touch", "zones": ["bonus_star_1", "bonus_star_2"], "mark": false, "skip": "Nessuno", "do": [{"action": "add", "counter": "coins", "amount": -1}]}
+]
+```
+
+- `groups` and/or `zones`: the boxes to choose from.
+- `conditions` (optional): the conditions the box must meet, as in `playable` (for example `in_order`); they work with
+  the dice rolled in the turn. With `"own": true` the conditions of each box in `playable` (conditions page) apply too:
+  so different boxes can have different conditions, for example a different cost for each box of a shop (and with
+  the `zone_touched` event different actions).
+- The tapped box is marked, with its effects; with `mark`: `false` it isn't (and marked boxes can be tapped too).
+- `do`: the actions after the tap (piece actions see the tapped box as `"touched"`). `skip` (optional): the text of a
+  button to tap nothing, with the actions `skip_do`.
+- If no box can be tapped, the game goes on. With `"auto": true`, if only one box can be tapped, it is tapped by itself
+  (e.g. a reward with only one free spot). With `"until_skip": true` the game waits for the `skip` button anyway, even
+  when there is nothing to tap (e.g. in a repeated row of actions that lasts until the player says enough, while an
+  `anytime` button can make other boxes tappable).
+
+In the example, one line per action: the player taps the next star in order, which is marked and gives 2 coins; then
+they can tap one of the two `bonus_star` boxes without marking it, paying a coin, or **Nessuno**.
+
+### Whole shapes
+
+`place` waits for the player to put a whole shape on a grid of boxes: they tap the grid and the shape appears veiled in
+the place most centred on the tap; tapping it again moves it to the next place; the button draws it. The shape is
+moved, never rotated or flipped, and goes only on free boxes. The grid's rows and columns come from the sheet's
+drawing.
+
+```json
+{
+  "shapes": {
+    "sprout": {"copy": ["seed_1", "seed_2"], "grid": ["plot", "seed"]},
+    "leaf": {"by": {"die": "green"}, "list": [[[0, 0]], [[0, 0], [1, 0]], [[0, 0], [0, 1]], [[0, 0], [1, 0], [0, 1]], [[0, 0], [1, 0], [1, 1]], [[0, 0], [1, 0], [2, 0]]]}
+  },
+  "turn": [
+    {"action": "roll", "dice": "green"},
+    {"action": "place", "grid": "yard", "shape": "sprout", "touching": "marked"},
+    {"action": "place", "grid": ["plot", "seed"], "shape": "leaf", "touching": "sprout", "button": "Fai crescere qui"}
+  ]
+}
+```
+
+- `grid`: the group (or list of groups) of the grid where the shape goes.
+- `shape`: the shape. A list of `[column, row]` cells; or `copy`: the given boxes plus the marked ones joined to them on
+  a side, in the grid of `grid` (a patch on the sheet that grows), copied as it is; or `by` and `list`: the shape of the
+  list matching the value (1 = the first), for example the die.
+- `touching` (optional): `marked` = joined on a side to a marked box of the grid (anywhere if there is none); or a
+  `copy` shape of the same grid = joined to that patch.
+- `button` (optional): the button's text, **Draw here** by default.
+- Named shapes go in the `flow`'s `shapes`: in `shape` and `touching` the name is enough.
+- The drawn boxes are marked with their effects. If the shape has no room, the action is skipped. The `fits` condition
+  (conditions page) tells beforehand whether it has room.
+
+In the example the printed sprout (`seed_1`, `seed_2`, in the `seed` group with `printed`) is copied into the yard, the
+first time anywhere, then joined to what is already there; then the green die gives the piece that makes the sprout
+grow in the plot.
+
+### Lines between two boxes
+
+`line` waits for the player to draw a straight line between two boxes: they tap the first one (it gets circled), then
+the one where the line ends; tapping the first one again lets it go. The boxes a line can start from glow yellow.
+
+```json
+{"action": "line", "ends": "stake", "apart": true, "max": 2, "not_over": "bed", "dice": "pick", "per_use": true,
+ "do": [{"action": "set", "counter": "closed", "amount": {"isolated": "bed", "by": "stake"}}],
+ "skip": "Pass", "skip_do": [{"action": "mark_next", "group": "penalty"}]}
+```
+
+- `ends`: the group (or list of groups) of the boxes the lines go between.
+- `apart` (optional): `true` = the two ends cannot share a tag (`tags`), for example the same side of the sheet.
+- `max` (optional): how many lines a box holds at most. The same line is never drawn twice.
+- `not_over` (optional): groups whose marked boxes a line cannot cross.
+- `dice` (optional): a dice group of the `flow`. Each end wants a die that meets its box `dice` conditions (its number,
+  in `playable` → `zones`), different dice for the two ends; with `per_use`: `true` one more die for each line the end
+  already holds. If all the dice suit both ends, they are enough.
+- `do`: the actions after the line. `skip` (optional): a button to draw nothing, with the actions `skip_do`. Without
+  `skip`, if no line can be drawn the action is skipped.
+
+In the example a string is stretched between two stakes on different sides with the numbers of the dice, never over a
+sown bed; then the counter counts the closed beds (`isolated` values, conditions page); **Pass** marks a penalty.
+
+### Dice to use
+
+`assign` makes the player use the rolled dice one at a time, each for one thing. The player taps a small die (amber
+border), then where to use it: a box or a button. If they tap a box or a button right away, the engine picks the die:
+the one that fits or, among several, the one that fits the fewest places (so the most useful dice are kept); if dice
+with different numbers are still left, the player picks one.
+
+```json
+{
+  "flow": {
+    "dice": {"white": {"count": 3, "label": "Dadi"}},
+    "turn": [
+      {"action": "roll", "dice": "white"},
+      {
+        "action": "assign",
+        "dice": "white",
+        "count": 2,
+        "to": [
+          {"groups": ["grid_c1", "grid_c2", "grid_c3", "grid_c4", "grid_c5", "grid_c6"]},
+          {"label": "Incassa", "if": [{"type": "compare", "value": {"die": "white"}, "max": 2}], "do": [{"action": "add", "counter": "coins", "amount": {"die": "white"}}]}
+        ],
+        "change": [{"label": "+1", "amount": 1, "if": [{"type": "counter", "counter": "coins", "min": 1}], "do": [{"action": "add", "counter": "coins", "amount": -1}]}],
+        "unused": [{"action": "add", "counter": "coins", "amount": -1}],
+        "skip": "Basta così"
+      }
+    ]
+  }
+}
+```
+
+- `dice`: the dice group; `count` (optional): how many are used, all of them by default (a value works too).
+- `to`: where they are used. With `groups` and/or `zones`: boxes, which fit if their `playable` conditions hold with
+  the chosen die (for example `dice` with `value`: the column of the number) and the target's own `conditions` too
+  (optional, as in `touch`: two targets on the same boxes can want different dice and do different actions; the first
+  one that fits counts); they are marked with their effects.
+  With `label`: a button, enabled if `if` holds with the die; with `dice` (for example `2`) the button takes several
+  dice: after the first one the player taps the other small dice, then the actions start. `do`: the actions after
+  using it. With `mark`: `false`
+  the box is not marked and only the target's `conditions` count (to move a piece, pieces page).
+- In texts and actions `{"die": "white"}` is the die being used.
+- `change` (optional): buttons that change the chosen die before using it (`amount`: how much to add, even less than
+  zero; the die stays between 1 and 6), with `if` and `do` to pay.
+- `unused` (optional): the actions for each unused die. `skip` (optional): the text of the button to stop early.
+- The action ends when the dice to use run out or none fits anywhere any more.
+
+In the example two dice out of three are used: a die marks the next box of the grid column with its number or, if it
+shows 1 or 2, gives as many coins as it shows; paying a coin the chosen die counts one more; each unused die costs a
+coin.
+
+### Buttons always at hand
+
+`anytime` (in the `flow`) gives the player extra buttons, which stay in view while the game is waiting for one of their
+answers (a roll, a choice, a tap, a die to use): for items or powers to use whenever they like.
+
+```json
+{
+  "flow": {
+    "anytime": [
+      {"label": "Buy a star", "if": [{"type": "counter", "counter": "coins", "min": 2}], "do": [{"action": "add", "counter": "coins", "amount": -2}, {"action": "mark_next", "group": "star"}]}
+    ],
+    "turn": [{"action": "choose", "options": [{"label": "Work", "do": [{"action": "add", "counter": "coins", "amount": 1}]}]}]
+  }
+}
+```
+
+- Each button has `label`, `if` (it is shown only if it holds) and `do`: the actions, done at once; when they are over
+  the game goes back to what was going on. Actions that wait for the player (for example a `touch`) work too.
+- While its actions are being done, the other `anytime` buttons are not shown.
+
+In the example each turn **Work** gives a coin; with two coins **Buy a star** is in view and marks the next star,
+even while the game waits for **Work**.
+
+### Tables
+
+A table gives an entry from a roll; a pile gives an entry drawn at random, which never comes back. Tables go in
+`tables`, next to `flow` (they work only with `flow`), and are used with the `table` action, which happens by itself.
+
+```json
+{
+  "tables": {
+    "weather": {"label": "Tempo", "roll": {"dice": 1}, "rows": [
+      {"on": [1, 2], "label": "Vento", "do": [{"action": "add", "counter": "coins", "amount": -1}]},
+      {"on": [3, 5], "label": "Sereno"},
+      {"on": 6, "label": "Arcobaleno", "do": [{"action": "mark_next", "group": "star"}]}
+    ]},
+    "finds": {"label": "Scrigno", "draw": true, "scope": "shared", "rows": [
+      {"label": "Moneta", "copies": 3, "do": [{"action": "add", "counter": "coins", "amount": 1}]},
+      {"label": "Stella", "do": [{"action": "mark_next", "group": "star"}]}
+    ]}
+  },
+  "flow": {"turn": [
+    {"action": "table", "table": "weather"},
+    {"action": "table", "table": "finds", "log": "trova {label}"}
+  ]}
+}
+```
+
+- `label` (optional): the table's name for the players, in the history.
+- `roll`: the table's roll: `dice` dice (1 by default) with `sides` sides (6 by default), read with `read` as in values
+  (the sum by default; with `count` also `at_least`). Each entry of `rows` has `on`: the number or the range
+  `[from, to]`.
+- `draw`: `true` = pile: an entry is drawn at random among those left; `copies` = how many there are (1 by default).
+  `scope`: `player` (by default, one pile per player) or `shared` (one for everybody). When the pile runs out, the
+  action does nothing; with `when_empty`: `reshuffle` everything goes back into the pile.
+- Each entry has `label` (the name) and `do` (optional): the actions done when it comes up.
+- `{"action": "table", "table": "weather"}` rolls (or draws) and does the actions of the entry that came up; with
+  `value` it reads the table with a ready value, without rolling (a table without `roll` or `draw` can only be read
+  this way). If no entry covers the value, nothing happens. With `put_back` (a value, from 1) the entry with that
+  number goes back into the pile, unless all its copies are already there (e.g. an unfinished encounter can be drawn
+  again).
+- In texts `{label}` is the name of the entry that came up and `{value}` the value it came up with (or the die being
+  used, with `assign`).
+
+In the example, every turn a die is rolled for the weather (1 or 2 take away a coin, 6 marks a star) and an entry is
+drawn from the shared chest: three coins and a star, while there are any left.
+
+### Secrets
+
+Some things are seen only by whoever has them. A sheet group with `hidden`: `true` (in the sheet's `groups`) and a
+counter with `hidden`: `true` can be seen only on one's own sheet: whoever looks at someone else's sheet sees all the
+group's boxes covered (not which ones are marked) and the counter as **?**.
+
+```json
+{"groups": {"bonus_star": {"label": "Stelle segrete", "hidden": true}}}
+```
+
+```json
+{
+  "counters": {"stash": {"label": "Riserva", "hidden": true}},
+  "flow": {"turn": [
+    {"action": "add", "counter": "stash", "amount": 1},
+    {"action": "if", "if": [{"type": "counter", "counter": "stash", "min": 3, "player": "next"}], "then": [{"action": "reveal", "counter": "stash"}]}
+  ]}
+}
+```
+
+- The `reveal` action reveals a hidden group (`group`) or counter (`counter`) to everybody; with a hand (`hand`) the
+  history says the cards each player is holding. At the end of the game everything can be seen.
+- `player` (in the `counter`, `compare`, `marked`, `any`, `not`, `group_complete`, `group_open`, `min_marked`
+  conditions, and in the `counter` and `marked` values) looks at someone else's sheet: `next` the next player,
+  `previous` the previous one; only in conditions also `any_other` (at least one of the others) and `all_others` (all
+  the others). Playing alone there is nobody else and the condition doesn't hold.
+- `secret`: `true` on `choose`, `touch`, `assign` or `play` keeps its history line secret: the others only read
+  **Anna has chosen.** until the next round.
+- **Here, taking turns** whoever looks at the screen is the player whose turn it is (when it changes, the **Pass to
+  X** page covers everything until they tap **I'm X**); online everybody sees their own
+  secrets (the game state reaches everybody: the app covers the hidden parts).
+
+In the example the bonus stars are secret; every turn the secret stash grows by 1 and, when the next player has at
+least 3, the stashes are revealed.
+
+### Hands of cards
+
+A hand is a set of cards each player has and the others can't see (they only know there are some). The cards are the
+entries of a table, usually a pile. Hands go in `hands`, next to `tables`.
+
+```json
+{
+  "tables": {"finds": {"label": "Scrigno", "draw": true, "scope": "shared", "rows": [
+    {"label": "Moneta", "copies": 4, "do": [{"action": "add", "counter": "coins", "amount": 1}]},
+    {"label": "Stella", "copies": 2, "do": [{"action": "mark_next", "group": "star"}]}
+  ]}},
+  "hands": {"hand": {"label": "Mano", "from": "finds", "max": 3}},
+  "flow": {
+    "players": "together",
+    "setup": [{"action": "table", "table": "finds", "into": "hand"}, {"action": "table", "table": "finds", "into": "hand"}],
+    "turn": [
+      {"action": "play", "hand": "hand"},
+      {"action": "pass_hand", "hand": "hand", "to": "next"}
+    ]
+  }
+}
+```
+
+- `hands`: for each hand `label` (the name), `from` (the table the cards come from) and `max` (optional: the most
+  cards; with a full hand nothing is drawn).
+- `table` with `into`: the drawn entry goes into the hand instead of doing its actions at once. In the history the
+  others only read that the player took a card.
+- `play` waits for the player to choose a card from the hand (one button per card): the card leaves the hand and does
+  its `do` actions. `discard` is the same, without actions. With an empty hand the game goes on.
+- `pass_hand` (only with `players`: `"together"`): everybody passes the hand to the next player (`to`: `next`, by
+  default) or to the previous one (`previous`), when everybody has got there. This is the draft.
+
+In the example, everybody together: at the start each player draws two cards from the shared chest; every turn they
+play a card (a coin or a star) and pass the others to the next player.
+
+### A whole game
+
+Alone, on the test sheet: roll as long as you dare. Each turn two dice are rolled and their sum goes into the pot; a
+double loses the pot and one breath; stopping, every 5 in the pot moves the sequence on. Out of breath, you lose. Not
+one line of code for this game: it's all here.
+
+```json
+{
+  "counters": {
+    "breath": {"label": "Fiato", "start": 5, "min": 0, "max": 5, "show": {"zones": ["penalty_1", "penalty_2", "penalty_3", "penalty_4", "penalty_5"], "count": "missing", "look": "cross"}},
+    "pot": {"label": "Bottino", "reset": "turn", "show": {"zone": "score_b", "look": "number"}}
+  },
+  "flow": {
+    "players": "turns",
+    "rounds": 16,
+    "dice": {"white": {"count": 2}},
+    "turn": [
+      {"action": "repeat", "do": [
+        {"action": "roll", "dice": "white"},
+        {"action": "if", "if": [{"type": "dice_double"}], "then": [
+          {"action": "set", "counter": "pot", "amount": 0},
+          {"action": "add", "counter": "breath", "amount": -1, "log": "Doppio: bottino perso"},
+          {"action": "stop"}
+        ]},
+        {"action": "add", "counter": "pot", "amount": {"dice": "white", "read": "sum"}},
+        {"action": "choose", "text": "Bottino {counter:pot}: continui?", "options": [
+          {"label": "Ancora", "do": []},
+          {"label": "Mi fermo", "do": [{"action": "mark_next", "group": "sequence", "amount": {"counter": "pot", "divide": 5}}, {"action": "stop"}]}
+        ]}
+      ]},
+      {"action": "mark_next", "group": "round"}
+    ],
+    "end": [{"if": [{"type": "counter", "counter": "breath", "max": 0}], "result": "lost", "text": "Senza fiato"}]
+  },
+  "scoring": [{"label": "C", "type": "threshold", "group": "sequence", "values": [0, 2, 5, 9, 14, 20, 27, 35]}]
+}
+```
+
+The pot goes back to 0 every turn (`reset`) and shows written in the box `score_b`; lost breath is crossed out on the
+`penalty` boxes. The turn repeats roll and choice until a double or **Mi fermo** leaves the repeat (`stop`); then the
+round is marked.
+
+
+# When a box can be marked
+
+The `playable` entry says when a box can be marked by hand. Conditions are written per group (`groups`, for all its
+boxes) or per box (`zones`); they all apply together, the group's and the box's. A box without conditions can always be
+marked, with a move, as long as it is free.
+
+```json
+{
+  "playable": {
+    "groups": {
+      "grid_c1": [{"type": "in_order"}, {"type": "dice", "value": 1}]
+    },
+    "zones": {
+      "grid_c1_r3": [{"type": "dice_double"}]
+    }
+  }
+}
+```
+
+In the example, in the column `grid_c1` you mark the first free box with a die showing 1; its third box also needs a
+double. During the game the boxes that can be marked with the current dice light up in yellow.
+
+## Order
+
+- `never`: never marked by hand, only by effects (tracks, rewards, penalties).
+- `in_order`: only the group's first free box.
+- `after_last`: left to right, skipping: no box further along the group is marked (the skipped ones are lost).
+
+```json
+[{"type": "never"}]
+```
+
+## Dice
+
+- `dice`: you need a die with the value `value`. Optional: `dice` (the indexes of the dice that count, from 0; the
+  others don't), `sum` (how many dice added together make the value; `0` = all those that count), `symbol` (a die or a
+  card with that symbol, even without `value`).
+- `dice_double`: you need a double.
+- `row_or_column`: a die shows the number of the box's row or column in the group's grid (rows and columns counted
+  from 1, from the top and from the left). Optional `dice` (which dice) and `anywhere` (`true`: if there is no free box
+  in the die's row and column, the die is good for all the group's free boxes).
+- `nearest`: if no free box has the value of a die, the nearest value with more free boxes counts.
+
+```json
+[
+  {"type": "dice", "value": 7, "sum": 2},
+  {"type": "dice", "value": 3, "dice": [0]},
+  {"type": "dice", "symbol": "Star"},
+  {"type": "row_or_column", "dice": [0], "anywhere": true}
+]
+```
+
+In the example, one condition per line: two dice add up to 7; the first die (index 0) shows 3; a die or a card with
+the symbol **Star**; the first die gives the row or the column.
+
+## Other groups
+
+- `group_complete`: the group `group` must be fully marked.
+- `group_open`: the group `group` must **not** be fully marked.
+- `min_marked`: you need at least `count` marked boxes in the group `group`.
+- `max_marked`: the group (`group`, by default the box's own) has at most `count` marked boxes (`0` = only one box of
+  the group gets marked).
+- `rounds`: only in those rounds (`rounds`, counting the setup ones).
+- `uncovered`: no marked box of the groups `groups` at the same spot of the sheet (boxes on top of each other).
+
+```json
+[
+  {"type": "group_complete", "group": "grid_c1"},
+  {"type": "min_marked", "group": "sequence", "count": 3},
+  {"type": "max_marked", "count": 0},
+  {"type": "rounds", "rounds": [1, 2]},
+  {"type": "uncovered", "groups": ["rock"]}
+]
+```
+
+In the example, one condition per line: the column `grid_c1` must be full; you need at least 3 marks in `sequence`;
+only one box of the group gets marked; only in rounds 1 and 2; there is no marked box of `rock` at the same spot.
+
+## Numbers to write
+
+With `write` a number is written in the box instead of a cross:
+
+- by default a die's value; with `sum` and `dice` as for `dice`, the sum;
+- `times`: the number multiplied (e.g. `2` = doubled);
+- `face`: the sum of the dice equal to that face;
+- `combo`: if the dice make the combination, the points `points` are written (or, without them, the sum of the dice),
+  otherwise `0` (the box is crossed out). Combinations: `pair`, `two_pairs`, `three` (three of a kind), `four` (four
+  of a kind), `all_same` (all equal), `full` (full house), `small_straight` (straight of 4), `large_straight`
+  (straight of 5);
+- `change`: the number can be changed by up to ±N (`change_symbol`: only with a die or a card with that symbol).
+
+If more numbers are possible, the player chooses. Together with `write` these conditions on numbers apply:
+
+- `increasing`: the numbers written increase along the group (gaps allowed);
+- `unique_with`: the number differs from those written in the boxes `zones`;
+- `unique_column`: the number differs from those written in the same column of the sheet;
+- `at_least`: the number is not lower than `value` (e.g. the value printed in the box).
+
+```json
+[
+  {"type": "write", "sum": 0},
+  {"type": "increasing"},
+  {"type": "write", "combo": "full", "points": 15},
+  {"type": "at_least", "value": 4}
+]
+```
+
+In the example: you write the sum of all the dice, and the group's numbers must increase; in another box you write 15
+if the dice make a full house, otherwise 0; in yet another one the number written must be at least 4.
+
+## Neighbouring boxes and resources
+
+- `touches`: the box must touch a marked box (with `group`: of that group) or be one of the starting `zones`.
+- `cluster`: a move marks as many neighbouring boxes of the group as a die says (`dice`: which dice count). You tap
+  the first, then mark the others, always attached. Only allowed if they fit.
+- `cost`: marking it costs `amount` resources of the row `group`: the available resources are the marked boxes not yet
+  crossed out, and marking crosses out that many.
+
+```json
+[
+  {"type": "touches", "zones": ["start_1"]},
+  {"type": "cluster", "dice": []},
+  {"type": "cost", "group": "coins", "amount": 2}
+]
+```
+
+In the example, one condition per line: you start from `start_1` and go on next to the marks; a move marks as many
+attached boxes as any die says; marking costs 2 coins from the row `coins`.
+
+## Shapes, paths and symbols
+
+- `shape`: a move draws a shape from a turned card or from a die (round page). You tap the first box, then the others
+  of the shape; the shape can be moved and, if the deck allows it, rotated and flipped. Each box takes the card's
+  symbol.
+- `path`: a move draws the path piece of a die or a card, rotated as the player chooses. It must connect with a line
+  of the same type to a neighbouring piece or be in one of the starting `zones`, and it cannot touch a line of another
+  type. With `free`: `true` it goes anywhere.
+- `draw`: a move draws in the box the symbol of a die (the face's label) or of a card. With `cross` the symbol is the
+  one of another die (one die says where, the other what). With `setup` (a list of symbols) in the setup round you
+  choose among those symbols, each once.
+- `fits`: a whole shape has room, with `grid`, `shape` and `touching` as in the `place` action (round page). It doesn't
+  look at a box: it's fine in the `flow`'s buttons and `if`s, for example to choose only a die whose shape has room:
+  `{"type": "fits", "grid": "yard", "shape": "sprout", "touching": "marked"}`.
+- `step`: the box is one step away from the box marked last among those of the `from` groups (by default those of
+  `grid`), like a token that leaves a trail. `grid`: the groups of the grid (rows and columns from the drawing);
+  `directions` (optional): the directions, among `"n"`, `"e"`, `"s"`, `"w"` (all by default); `distance` (optional, a
+  number or a value): how many steps in a straight line (1 by default); `wrap` (optional, a value): if it is not 0 the
+  opposite edges touch. With no marked box it doesn't hold. Example: `{"type": "step", "grid": "path", "directions": ["n", "s"]}`.
+- `at`: the box is at column `column` and row `row` (two values, for example two dice) of the grid of the `grid`
+  groups (rows and columns from the drawing). Optional: `columns` and `rows`, the numbers printed above the columns
+  (from the left) and beside the rows (from the top), 1, 2, 3… by default; `any`, a value that matches every column and
+  every row; `block`, a value N: every other box of the N × N block (counted from the top left) of a matching box also
+  holds (0 = only the matching boxes). Without `column` every column matches, without `row` every row. Example, the red
+  die gives the column and the blue one the row, numbered 1 2 3 2 1, and a 6 matches all:
+  `{"type": "at", "grid": "yard", "column": {"die": "red"}, "row": {"die": "blue"}, "columns": [1, 2, 3, 2, 1], "rows": [1, 2, 3, 2, 1], "any": 6}`.
+
+```json
+[
+  {"type": "shape"},
+  {"type": "path", "zones": ["port_1"], "free": false},
+  {"type": "draw", "cross": true, "setup": ["Tower", "Bridge"]}
+]
+```
+
+In the example, one condition per line: a shape from the cards; a path piece starting from `port_1`; the other die's
+symbol, and during the setup a **Tower** and a **Bridge**.
+
+## Values and counters
+
+These conditions look at numbers: the counters (effects page), the marked boxes, the round.
+
+- `counter`: the counter `counter` is between `min` and `max` (either or both, included; numbers or values, e.g.
+  `"min": {"counter": "goal"}`).
+- `compare`: the value `value` is between `min` and `max` (numbers or values), or is one of the numbers in `in` (numbers or values).
+- `marked`: at least `min` boxes of the group `group` (or of the boxes `zones`) are marked (with `max`: at most).
+- `any`: at least one of the conditions in `of` holds; `all`: all of them hold (useful inside `any` and `not`); `not`:
+  none of them holds. Inside `of` go the conditions that
+  only look at the sheet (order, other groups, rounds, neighbouring boxes, values and `dice_double`), not those that
+  pick a die or a number to write.
+
+A value is a number or one of these entries: `counter` (the counter's value), `marked` (how many boxes of the group
+are marked), `available` (the resources at hand in a row: boxes marked and not crossed out, as for `cost`), `round` with
+`true` (the round number), `players` with `true` (how many are playing), `seat` with `true` (the player's seat at the table, from 0: e.g.
+the second and third start with something extra), `score` with `true` (the sheet's points right
+now: for conditions and the end, not in score entries). Optional, in this order: `times` (multiplied by: a number or
+another value), `divide` (divided by, rounded down), `plus` (added: a number or another value, e.g.
+`{"die": "jump", "plus": {"counter": "boots"}}`).
+
+In the course of the game (`flow`, round page) a value can also read the dice rolled in the turn: `die` (the only die
+of the group, only for one-die groups; with `assign` the die being used, and with `"read": "place"` its place in the
+group, from 1: e.g. the first two dice of a group give different things from the others) or `dice` with `read`: `"sum"` (the total), `"best"` (the highest), `"worst"`
+(the lowest), `"count"` (how many show at least `at_least` and/or at most `at_most`, numbers or values), `"pairs"` (how many pairs), `"tens"` (with two dice: the
+first gives the tens, the second the units, from 11 to 66), `"first"` (with `at_least` and/or `at_most` as in
+`"count"`: the place, from 1, of the first die that fits, 0 if none), `"hand"` (the dice as a poker hand: the higher, the
+better the hand; it is compared with a written hand, e.g. `{"hand": [5, 5, 5, 2, 2]}`, with `compare`). `ranks`
+(optional, the same in the rolled hand and in the written one) is the order of the hand types from the best, among
+`five`, `four`, `full`, `straight` (at least five dice all different and in a row), `three`, `two_pairs`, `pair` and
+`high`; with the same type, the most repeated faces count first, then the highest. With `places` (places from 1, e.g.
+`[1, 2]`) only those dice of the group are read. Before the roll the dice are worth 0. With lines (`line`,
+round page): `isolated` with `by` (how many marked boxes of the `isolated` groups are closed in by the lines between
+the boxes of `by`: apart from every other one and with only lines around; touching the border at one point is fine)
+and `unused` (how many boxes of the groups hold no line). With pieces on the sheet: `tokens` (how many pieces, pieces
+page, which also has their conditions `token`, `distance` and `reach`). With counters per box and maps (effects
+page): `counter` with `zone`, `written`, `zone_count` and `steps`. Examples:
+`{"die": "red"}`, `{"dice": "white", "read": "sum", "plus": 1}`, `{"dice": "white", "read": "count", "at_least": 5}`.
+
+```json
+[
+  {"type": "counter", "counter": "coins", "min": 3},
+  {"type": "compare", "value": {"marked": "star", "divide": 2, "plus": 1}, "min": 2},
+  {"type": "marked", "zones": ["bonus_star_1", "bonus_star_2"], "max": 0},
+  {"type": "any", "of": [{"type": "dice_double"}, {"type": "marked", "group": "star", "min": 3}]}
+]
+```
+
+In the example, one condition per line: at least 3 coins are needed; half the marked stars, plus one, makes at least 2;
+neither of the first two `bonus_star` boxes is marked; a double is needed, or at least 3 marked stars.
+
+## Why a tap does nothing
+
+If a player taps a box that cannot be marked, the **To do** line says why, in the words of the missing condition. The
+group names in those sentences are the groups' `label`: they are worth writing.
+
+
+# Effects, actions and powers
+
+## Chain effects
+
+An effect does something by itself when an event happens: the `effects` entry is a list of effects, each with the event
+(`when`) and the actions (`do`).
+
+```json
+{
+  "effects": [
+    {"when": "group_completed", "group": "grid_c1", "do": [{"action": "mark", "zone": "star_c1"}, {"action": "mark_next", "group": "sequence"}]},
+    {"when": "round_ended", "do": [{"action": "mark_next", "group": "round"}]},
+    {"when": "passed", "do": [{"action": "mark_next", "group": "penalty"}]},
+    {"when": "dice_double", "do": [{"action": "extra_move", "amount": 1}]}
+  ]
+}
+```
+
+The events:
+
+- `zone_marked`: a box gets marked (with `zone`: that box; with `group`: a box of the group).
+- `group_completed`: the group `group` is fully marked.
+- `count_reached`: the marked boxes reach `count`; it counts those with the tag `tag`, those of the group `group` or
+  those listed in `zones` (only one of the three).
+- `round_ended`: a round ends.
+- `round_started`: as soon as the dice are rolled; with `rounds` (e.g. `[3, 6, 9]`) only in those rounds, counted
+  without the setup.
+- `passed`: a player confirms without having made moves; with `roller`: `true` only if it is whoever rolled.
+- `dice_double`: at the start of the round, if the dice show a double.
+- `symbol_used`: a move used a die or a card with the symbol `symbol`.
+- `counter_changed`: a counter changes (below, **Counters**).
+- `zone_touched`: in the course of the game (`flow`) a player taps a box with the `touch` action, even when the tap
+  doesn't mark it (with `zone` or `group` like `zone_marked`): this way each box does its own thing, even when tapped
+  more than once.
+
+Any effect can have `if`: conditions that don't look at a box (counters, values, marked boxes, `any`, `all`, `not`…);
+if they don't hold the effect does nothing. Example: `{"when": "zone_marked", "zone": "gem_3", "if": [{"type":
+"counter", "counter": "lamp", "min": 1}], "do": [{"action": "mark_next", "group": "treasure"}]}` gives a treasure only
+with the lamp lit.
+
+The actions (`action`):
+
+- `mark`: marks the box `zone`.
+- `mark_next`: marks the next free box of the group `group` (with `amount`: the next N). With `write` a value is written in the marked boxes
+  (**Values and counters**, conditions page), as in a numbered score pad: e.g. `"write": {"dice": "roll", "read": "best"}`.
+  With `"spent": true` the marked boxes are crossed out at once (e.g. a monster that ran away in a row of monsters).
+- `spend`: crosses out `amount` resources of the row `group` (a number or a value; 1 by default): the first boxes
+  marked and not yet crossed out, as with the `cost` condition. If there are fewer, it crosses out those there are.
+- `mark_at`: marks the box of the grid `grid` (a group or a list) at column `column` and row `row` (numbers or
+  values, from 1; rows and columns come from the sheet drawing). If it is already marked nothing happens.
+- `extra_move`: `amount` extra moves in this round.
+- `close`: at the end of the round closes the group `group` for everyone: afterwards nobody marks it any more.
+- `add`, `set`: change a counter (below, **Counters**).
+- `bonus`: a free mark to choose among the boxes of the groups `targets`. It uses no moves and no dice and is used at
+  once, before confirming. `label` is its name (e.g. **Star**); `ignore` lists the conditions that don't count (e.g.
+  `["dice"]`); with `symbol` the box takes that symbol; with `after_moves`: `true` it is chosen after making the
+  round's moves.
+
+```json
+{"when": "count_reached", "tag": "star", "count": 3, "do": [{"action": "bonus", "label": "Star", "targets": ["grid_c1", "grid_c2"], "ignore": ["dice", "in_order"]}]}
+```
+
+In the example, when a player has marked 3 boxes tagged `star` they get a **Star**: they mark any box of the columns
+`grid_c1` or `grid_c2`, without a die and without following the order.
+
+Effects chain together: a box marked by an effect can complete a group, which triggers another effect. A chain
+that would never end (a counter that raises itself) stops on its own.
+
+## Counters
+
+A counter is a number the engine keeps for each player: coins, lives, moves left. It has a name in the file (the key),
+a starting value and, if needed, a minimum and a maximum. On the sheet it shows the way a player would mark it in
+pencil.
+
+```json
+{
+  "counters": {
+    "coins": {"label": "Coins", "start": 0, "max": 9, "show": {"zone": "score_b", "look": "number"}},
+    "lives": {"label": "Lives", "start": 5, "min": 0, "max": 5, "show": {"zones": ["penalty_1", "penalty_2", "penalty_3", "penalty_4", "penalty_5"], "count": "missing", "look": "cross"}}
+  }
+}
+```
+
+- `label`: the name players see; `start`: the starting value (0 by default); `min`, `max`: the limits, optional. A
+  value that would go past a limit stops at it.
+- `show` (optional): how it shows on the sheet.
+  - With `zones` (boxes in a row) and `count`: `"value"` (default: as many first boxes marked as the value),
+    `"missing"` (the boxes missing to the maximum are marked, e.g. lost lives crossed out; needs `max`) or
+    `"position"` (only the box of the value is marked, like a token on a track; the first box is `min`, 0 by
+    default) or `"log"` (a register, like a tally kept in pencil: the first box has the starting value printed and is
+    crossed out at the first change, then every new value is written in the next box and the previous one is crossed
+    out; when the boxes run out the last ones stay written; not with `scope` nor with `seats`).
+    `look` is the mark: `cross` (default), `circle`, `fill`, `strike`, `dot`, `star` or `cube` (a coloured cube, as
+    on a track: it goes well with `color` and `position`); or a list, one mark per box of the row (the same box can
+    come back: with `"zones": ["target_a", "target_a"]` and `"look": ["circle", "cross"]` at 1 the box is circled, at 2
+    it is circled and crossed out).
+  - With `zone` (one box): the value written inside (`look`: `number`); with `when`: `"end"` only once the game is over.
+  - With `seats` instead of `zones`: one row per seat at the table (all the same length), each player sees their value
+    in their own row (e.g. the character cards on a shared board). `from` (with `position`): the value of the first
+    box, if it is not `min`. `color`: the color of the mark, instead of the player's.
+- `public` (optional): `true` = everyone's sheet also shows the others' values, each in its owner's color (with
+  `seats`, in the boxes of their seat).
+- `scope` (optional, only with `flow`): `"player"` (default, one per player) or `"shared"` (a single one for the whole
+  table, for example a common supply).
+- `reset` (optional, only with `flow`): `"turn"` or `"round"`, the counter goes back to `start` at the beginning of
+  every turn or round (values that last one turn), without firing `counter_changed`.
+
+Counters change with two effect actions: `add` adds `amount` to the counter `counter` (a negative number takes away),
+`set` sets it to `amount`. `amount` is a number or a value (conditions page, **Values and counters**). When a counter
+changes, the event `counter_changed` fires, with `counter`; with `at_least` and `at_most` only when the value gets
+there (it wasn't before, it is now).
+
+```json
+[
+  {"when": "zone_marked", "group": "star", "do": [{"action": "add", "counter": "coins", "amount": 2}]},
+  {"when": "group_completed", "group": "sequence", "do": [{"action": "set", "counter": "lives", "amount": 5}]},
+  {"when": "counter_changed", "counter": "coins", "at_least": 9, "do": [{"action": "mark_next", "group": "sequence"}]}
+]
+```
+
+In the example each marked star gives 2 **Coins**; completing the sequence sets the **Lives** back to 5; when the coins
+reach 9 the next box of the sequence is marked.
+
+Counters also work in conditions (`counter`, `compare`) and in points (entry `counter`). Resources made with a row of
+boxes (condition `cost`) stay: a counter with `show` is the same thing, kept by the engine instead of the player.
+
+### Counters per box
+
+With `"scope": "zone"` the counter has a value for every box of the sheet, not per player: the terrain drawn in a hex
+of the map, how many times a crossing was passed, a box already visited. The starting value is `start`; `start_zones`
+gives the value of some boxes already printed on the sheet (e.g. `{"cell_c3": 2}`). They don't go with `reset`, `public` and
+`hidden`.
+
+```json
+{
+  "counters": {
+    "soil": {"label": "Terreno", "scope": "zone", "start": 0, "start_zones": {"cell_c3": 2},
+      "show": {"look": ["stamp", "stamp", "text"], "stamps": ["legend_a", "legend_b", ""], "texts": ["", "", "X"]}}
+  }
+}
+```
+
+- `show` (optional): how it looks in the boxes whose value is at least 1 and different from the starting one (printed
+  boxes stay as they are). `look` is one mark for all values or a list, one mark per value (the first for 1, the
+  second for 2…): `cross`, `circle`, `fill`, `strike`, `dot`, `star`, `outline` (the box's outline), `stamp` (copies the
+  legend box of `stamps` for that value, as it is drawn on the sheet) or `text` (writes the entry of `texts` for that
+  value, or the number; with `"look": ["text"]` and no `texts` every number different from the starting one is
+  written, 0 and below zero too). `color`: one color, or one per value, instead of the player's. `area` (`[x, y, width,
+  height]` in parts of the box, from 0 to 1): texts, stars and dots only in that part.
+
+The actions `add` and `set` say which box with `zone` (a spot, below) or `zones` (a selection of boxes, below);
+without them, the box just tapped. With several boxes `amount` can be a list: the first box takes the value number
+`from` of the list (0 by default, also a value such as a die), the others the following ones, starting again from the
+beginning when the list ends. In conditions and values `counter` looks at the box being checked (in `touch`,
+`playable`, in the targets of `assign`), or at the one of `zone`. The value `written` counts the boxes whose value
+differs from the starting one (e.g. one point for every drawn box).
+
+```json
+[
+  {"action": "set", "counter": "soil", "zones": {"around": {"token": "scout"}}, "amount": [1, 2, 1, 3, 1, 2], "from": {"die": "map"}},
+  {"action": "add", "counter": "soil", "zone": "touched", "amount": 1}
+]
+```
+
+In the example the boxes around the piece `scout` take, clockwise, the values of the list starting from the one of the
+die `map`; the tapped box goes up by 1.
+
+### Spots and selections of boxes
+
+The actions and values that look at the boxes of a map (counters per box, pieces) use the links between the boxes
+(`links`, package page). A **spot** is a single box: its name, `"touched"` (the box just tapped) or `{"token": "..."}`
+(where the first piece of the kind is). A **selection** is a list of boxes, in order:
+
+- a list of written boxes, or a spot;
+- `{"around": ...}`: the boxes next to the spot; with `"steps": [2, 3]` those from 2 to 3 steps away. The nearest
+  first and, at the same distance, clockwise starting from the northernmost one. With `if` (conditions as in
+  `playable`) only those where they hold;
+- `{"zones": [...]}` or `{"groups": [...]}` with `if`: the boxes where the conditions hold;
+- `{"path": ..., "to": {"zones": [...]}}` (or `groups`): the shortest way from the spot (included) to the nearest of
+  those boxes;
+- `{"column": ...}`: the spot and its neighbours above and below (with `if`, only those where they hold).
+
+Every selection written as a dictionary can also have `from` (a value: the box to start from, from 1, then the next
+ones going back to the first) and `count` (a value: only the first that many). E.g. three empty boxes of a row starting
+from the one of the die: `{"zones": ["ring_1", "ring_2", "ring_3", "ring_4"], "if": [{"type": "counter", "counter":
+"filled", "max": 0}], "from": {"die": "start"}, "count": 3}`.
+
+Values: `zone_count` (how many boxes a selection has; for example the neighbours still empty:
+`{"zone_count": {"around": {"token": "scout"}, "if": [{"type": "counter", "counter": "soil", "max": 0}]}}`) and
+`steps` with `to` (how many steps from the spot to the nearest of those boxes; -1 if it can't be reached). With a
+counter per box and a selection in `zones`: `total` (the sum of the values of the boxes, e.g.
+`{"total": "digit", "zones": ["top_1", "top_2"]}`) and `number` (the digits of the boxes read in order as a number:
+3, 1 and 5 make 315; e.g. `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`).
+
+## Actions with a limit per round
+
+In games where each round you do different things (e.g. **collect** once and **build** once), the `actions` entry
+splits the moves: each move by hand belongs to the action of its group, with a number of moves per round. With actions,
+only the boxes of their groups are marked by hand (the others by effects, free marks and powers).
+
+```json
+{
+  "actions": [
+    {"name": "collect", "label": "Collect", "groups": ["fruit", "wood"], "per_round": 1, "mandatory": false},
+    {"name": "build", "label": "Build", "groups": ["house"], "per_round": 1, "mandatory": true}
+  ]
+}
+```
+
+- `name`: the name in the file (unique); `label`: the name players see.
+- `groups`: the action's groups (a group belongs to one action only).
+- `per_round`: how many moves of this action in a round.
+- `mandatory`: `true` = by the end of the round it must have been done, if there was a possible box.
+
+In the round, `on_double` says which actions ignore the dice on a double (`free`) or are not done (`skip`).
+
+## Powers
+
+A power is a mark to spend: each marked and not yet spent box of the group `group` is an available power. Using it
+costs a move (unless it is `free`): you mark a box of the groups `targets` without looking at the conditions listed in
+`ignore`. The power's box stays marked and gets crossed out (spent).
+
+```json
+{
+  "powers": [
+    {"group": "star", "label": "Wild", "targets": ["grid_c1", "grid_c2", "grid_c3", "grid_c4", "grid_c5", "grid_c6"], "ignore": ["dice"]}
+  ]
+}
+```
+
+Optional:
+
+- `free`: `true` = it does not use the move.
+- `when`: `"any"` (default), `"double"` (only on a double) or `"no_double"` (never on a double).
+- `effect`: instead of marking a box it does something else:
+  - `extra_action`: one more move of the action `action`; with `free_action` the given action ignores the dice in this
+    round;
+  - `skip_action`: the action `action` is not done in this round;
+  - `replace`: removes the round's last mark among the `targets` and gives a free mark among the `targets`;
+  - `reroll`: whoever rolls gets one more reroll;
+  - `extra_die`: one more move, even with a die already used (with actions, of the action `action`);
+  - `set_die`: the die `die` (index, from 0) is worth, for whoever uses it, the number they choose, in this round.
+
+```json
+[
+  {"group": "potion", "label": "Potion", "effect": "reroll", "targets": []},
+  {"group": "key", "label": "Key", "effect": "set_die", "die": 0, "targets": []}
+]
+```
+
+In the example, each marked **Potion** is worth one more reroll; each marked **Key** lets you choose the value of the
+first die.
+
+During the game the available powers are buttons next to the actions.
+
+
+# Points
+
+The `scoring` entry is the list of score entries: a player's points are their sum. Each entry has a `type`, a `label`
+(the entry's name in the score box, usually the letter printed on the sheet) and the data of its type. Points are shown
+entry by entry during the game (**Points**) and at the end.
+
+```json
+{
+  "scoring": [
+    {"label": "B", "type": "per_complete_group", "groups": ["grid_c1", "grid_c2"], "points": 3},
+    {"label": "C", "type": "threshold", "group": "sequence", "values": [0, 2, 5, 9, 14, 20, 27, 35]},
+    {"label": "E", "type": "per_marked", "group": "penalty", "points": -3}
+  ]
+}
+```
+
+An entry about a group, with `only_complete`: `true`, counts only if the group is complete.
+
+With `if` (conditions that don't look at a box, as in the effects' `if`) the entry counts only if the conditions hold
+at the end of the game; otherwise it doesn't show. For example goals rolled at the start: each one is an entry with
+`"if": [{"type": "marked", "zones": ["goal_2"], "min": 1}]`.
+
+With `box` (a box) the entry's points are written in pencil in that box at the end of the game (several entries with
+the same box add up); `score_box`, next to `scoring`, is the box for the total.
+
+## Marked boxes
+
+- `per_marked`: `points` for each marked box of the group `group` (or of the boxes `zones`). Negative points for
+  penalties.
+- `per_unmarked`: `points` for each box left empty in the group `group` (or in the `zones`).
+- `per_available`: `points` for each box marked and not crossed out (e.g. the resources left).
+- `per_complete_group`: `points` for each complete group among `groups`.
+- `largest_region`: `points` for each box of the largest patch: marked boxes of the `groups` groups (printed ones too)
+  joined on a side, in the grid of those groups.
+- `threshold`: the value of `values` matching the group's last marked box (the first box = the first value).
+- `count_table`: the value of `values` matching how many boxes of the group are marked (1 = the first; past the last
+  one, the last one counts). With `groups` instead of `group` the table applies to each group and the points add up
+  (e.g. 10 points for each fully marked block).
+- `counter`: the points of the counter `counter` (effects page): `points` for each unit, or `values` as in
+  `count_table` (value 1 = the first; past the last one, the last one counts; 0 or less gives no points).
+- `first_complete`: for each group of `groups` completed, `first` points to whoever completed it first (several players
+  too, in the same round), `later` to whoever did later. With `sets` (lists of boxes, e.g. the columns) each list
+  counts as a group.
+- `times_lowest`: for each marked box of `group`, the points of the group with the fewest among `groups` (a group's
+  points are the sum of the other entries that name it).
+
+```json
+[
+  {"label": "Fruit", "type": "count_table", "group": "fruit", "values": [1, 3, 6, 10, 15]},
+  {"label": "Columns", "type": "first_complete", "groups": [], "sets": [["a_1", "a_2", "a_3"], ["b_1", "b_2", "b_3"]], "first": 5, "later": 2},
+  {"label": "Owls", "type": "times_lowest", "group": "owl", "groups": ["fruit", "wood", "stone"]}
+]
+```
+
+In the example: 1, 3, 6, 10 or 15 points for 1, 2, 3, 4 or 5 fruits marked; 5 points to whoever first completes
+column `a` or column `b`, 2 to whoever does later; each owl is worth the points of the group that scores least among
+fruit, wood and stone.
+
+## Values and majorities
+
+- `value`: the points are the value `value` (conditions page), e.g. the pieces left times their price.
+- `majority`: `points` to whoever has the highest value `value` of all (and more than 0); on a tie the points are
+  split (rounded down), with `"split": false` each one takes them whole. Alone: `points` if the value reaches `alone`
+  (1 by default).
+
+```json
+[
+  {"label": "Cookies sold", "type": "value", "value": {"marked": "cookie", "times": {"counter": "price"}}},
+  {"label": "Most stars", "type": "majority", "value": {"marked": "star"}, "points": 10, "alone": 5}
+]
+```
+
+In the example: each marked cookie is worth the price in the counter; 10 points to whoever has the most stars (alone
+with at least 5).
+
+## Written numbers
+
+- `sum_values`: the sum of the numbers written in the group `group`.
+- `last_value`: the last number written in the group `group`.
+- `sum_bonus`: `points` if the sum of the numbers written in the groups `groups` reaches `at_least`.
+
+```json
+[
+  {"label": "Total", "type": "sum_values", "group": "row_1"},
+  {"label": "Bonus", "type": "sum_bonus", "groups": ["row_1", "row_2"], "at_least": 40, "points": 10}
+]
+```
+
+In the example: the first row's numbers are added up; if the first two rows together make at least 40 there are 10
+extra points.
+
+## Symbols and areas
+
+For games where boxes take a symbol (card shapes, dice symbols):
+
+- `per_symbol`: `points` for each box with the symbol `symbol`; with `touching` (a symbol or a group) only those next
+  to a box with that symbol or of that group; with `touching_all` (a list) only those next to all of them.
+- `largest_area`: `points` for each box of the largest area of neighbouring boxes with the symbol `symbol`.
+- `areas`: `points` for each area of at least `size` neighbouring boxes with the symbol `symbol`.
+- `full_lines`: `points` for each fully marked row or column of the grid of the groups `groups`; `lines` is `"rows"`,
+  `"columns"` or `"both"`.
+- `row_areas`: points written at the end of each round on a track (`track`): the sum of the dice says which row of the
+  grid (`groups`) counts (`rows`: the sums of each row, from the top); each area of neighbouring boxes with the same
+  symbol touching the row gives the sum of the points printed in its boxes (`values`: box → points); `symbols`: the
+  symbols that count (empty = all). The entry is worth the sum of the numbers written on the track.
+
+```json
+[
+  {"label": "Forests", "type": "largest_area", "symbol": "Forest", "points": 1},
+  {"label": "Towers", "type": "per_symbol", "symbol": "Tower", "points": 2, "touching": "Bridge"},
+  {"label": "Lines", "type": "full_lines", "groups": ["map"], "points": 5, "lines": "both"}
+]
+```
+
+In the example: 1 point for each box of the largest forest; 2 points for each tower next to a bridge; 5 points for each
+full row or column of the map.
+
+## Paths
+
+- `networks`: for each network (boxes connected to each other by paths) the points of `values` according to how many
+  exits it touches (`exits`: the exit boxes; 1, 2, 3… exits; past the last one, the last one counts).
+- `longest_path`: `points` for each box of the longest path of the line type `line`, without going over a box twice.
+- `open_ends`: `points` (usually negative) for each line that ends towards a neighbouring box without connecting
+  (towards the edge it doesn't count).
+- `route`: the terminals are marked boxes of the groups `ends`, recognised by their symbol; the pair `from`–`to` is
+  worth `points` if connected, plus `per_cell` for each box of the shortest path; with `bonus` (a group) and
+  `bonus_points`, extra points if the shortest path passes through a box covered by that group.
+- `route_count`: the points of `values` according to how many terminals (of the groups `ends`) are connected to a
+  marked box of the group `to_group`.
+
+```json
+[
+  {"label": "Networks", "type": "networks", "exits": ["exit_1", "exit_2", "exit_3"], "values": [0, 4, 8, 12]},
+  {"label": "Trail", "type": "longest_path", "line": "Trail", "points": 1},
+  {"label": "Errors", "type": "open_ends", "points": -1},
+  {"label": "1-2", "type": "route", "ends": ["port"], "from": "1", "to": "2", "points": 4, "per_cell": 0, "bonus": "", "bonus_points": 0}
+]
+```
+
+In the example: a network is worth 0, 4, 8 or 12 points if it touches 1, 2, 3 or more exits; 1 point per box of the
+longest trail; −1 for each line left unfinished; 4 points if port **1** and port **2** are connected.
+
+## Fences
+
+For sheets with strokes between dots (boxes with the `line` mark) that close areas:
+
+- `fenced_areas`: the areas closed by the marked strokes of the group `group`; each is worth the value of `values`
+  according to how many boxes of the group `items` (e.g. printed trees) are inside (1, 2, 3…; none = 0). Optional
+  `walls` (groups of strokes always closed, e.g. a printed hedge) and `border` (`true` = the edge of the grid closes).
+- `largest_fenced_area`: `points` for each square of the largest closed area (with `group`, `walls`, `border`).
+
+```json
+{"label": "Areas", "type": "fenced_areas", "group": "fence", "items": "tree", "values": [1, 3, 6, 10], "walls": [], "border": true}
+```
+
+In the example a closed area with 1, 2, 3 or more trees inside is worth 1, 3, 6 or 10 points; the edge of the sheet
+counts as closed.
+
+## Tiebreak
+
+`tiebreak` is a list of entries like those of `scoring`, which are not added up: with equal points, whoever scores
+more in them wins, in order. If they are equal there too, they share the place.
+
+```json
+{"tiebreak": [{"label": "Largest area", "type": "largest_fenced_area", "group": "fence", "points": 1}]}
+```
+
+
+# Pieces
+
+For board games on a shared sheet: everyone plays on the same sheet and the pieces stand on the boxes, one per box.
+Pieces move along the links between boxes (the sheet's `links`). Usually players take turns, without dice:
+
+```json
+{
+  "round": {"dice": 0, "turns": "roller", "must_move": true},
+  "players": {"min": 2, "max": 2},
+  "pieces": {
+    "kinds": [
+      {"name": "Red piece", "color": "#c0392b", "owner": 1, "start": ["field_1", "field_2"], "move": "slide", "no_trap": true},
+      {"name": "Blue piece", "color": "#3f7fc4", "owner": 2, "start": ["field_9", "field_10"], "move": "slide", "no_trap": true},
+      {"name": "Marker", "color": "#8a5bb0", "owner": 0, "start": ["track_1"], "move": "track", "track": "track", "capture": {"to": "out"}}
+    ],
+    "goal": {"group": "home", "count": 5, "idle": 30}
+  }
+}
+```
+
+In the example two players play: each has two pieces, which slide in a straight line along the links; a marker belonging to nobody moves
+by itself around the group `track` and sends the pieces it surrounds to the group `out`; whoever first brings 5 pieces
+to the group `home` wins, and the game also ends after 30 rounds without arrivals.
+
+Each kind of piece (`kinds`):
+
+- `name` and `color`: its name and colour.
+- `owner`: the player it belongs to (1 = the first); `0` = nobody's, it moves by itself.
+- `start`: the boxes where it starts, one piece per box.
+- `move`: how it moves:
+  - `slide`: its owner moves it in a straight line along the links until the line ends or meets another piece, without
+    jumping or turning; with `no_trap`: `true` the move is not allowed if it leaves another piece, which could move
+    before, completely stuck;
+  - `track`: after each player's move it moves by itself along the group `track` (around, clockwise) by as many boxes
+    as the piece just moved went.
+- `capture` (optional), with `to` (a group): when it stops and there is a piece on every corner of its box, those
+  pieces go to the first free boxes of the group `to`.
+
+`goal` (optional): the game ends, at the end of a turn, when a player has `count` of their pieces in the boxes of the
+group `group`; each of their pieces there is worth one point. With `idle` it also ends when no piece gets there for
+that many rounds in a row. If nobody can move, the game always ends.
+
+During the game, the player whose turn it is taps one of their pieces, then the box where it goes.
+
+## Pieces on each player's sheet (`tokens`)
+
+In games with a course of the game (`flow`, round page) each player can have pieces on their own sheet: they are
+placed, moved along the links (`links`, package page) and carry tags (for example **stuck**). They are saved and
+undone with the marks on the sheet.
+
+```json
+{
+  "tokens": {
+    "explorer": {"label": "Explorer", "color": "#2e6fd6"},
+    "boulder": {"label": "Boulder", "color": "#7a6a5a", "shape": "square", "size": 0.12, "dim": ["stuck"]}
+  },
+  "flow": {
+    "dice": {"move": {"count": 1, "label": "Steps"}, "slope": {"count": 1, "label": "Slope", "color": "#444444"}},
+    "setup": [
+      {"action": "put_token", "kind": "explorer", "zone": "gate"},
+      {"action": "put_token", "kind": "boulder", "until": 3, "random": {"groups": ["path"], "conditions": [{"type": "distance", "zones": ["gate"], "at_least": 2}]}}
+    ],
+    "anytime": [
+      {"label": "Wedge a boulder", "if": [{"type": "counter", "counter": "wedges", "min": 1}], "do": [
+        {"action": "touch", "groups": ["path"], "mark": false, "skip": "Never mind", "conditions": [{"type": "token", "kind": "boulder", "without": ["stuck"]}, {"type": "distance", "token": "explorer", "at_most": 2}], "do": [{"action": "tag_token", "kind": "boulder", "zone": "touched", "add": "stuck"}, {"action": "add", "counter": "wedges", "amount": -1}]}
+      ]}
+    ],
+    "turn": [
+      {"action": "tag_token", "kind": "boulder", "remove": "stuck"},
+      {"action": "roll", "dice": "move"},
+      {"action": "touch", "groups": ["path"], "mark": false, "conditions": [{"type": "reach", "token": "explorer", "steps": {"die": "move"}, "line": true, "through": {"groups": ["path"], "free_of": ["boulder"]}}], "do": [{"action": "move_token", "kind": "explorer", "to": "touched", "trail": true}]},
+      {"action": "roll", "dice": "slope"},
+      {"action": "move_tokens", "kind": "boulder", "value": {"die": "slope"}, "chain": true, "still": ["stuck"], "plan": true},
+      {"action": "choose", "options": [{"label": "Roll the boulders"}]},
+      {"action": "move_tokens", "kind": "boulder", "value": {"die": "slope"}, "chain": true, "still": ["stuck"], "hit": "explorer", "hit_tag": "hit"},
+      {"action": "add", "counter": "bumps", "amount": {"tokens": "boulder", "with": ["hit"]}},
+      {"action": "tag_token", "kind": "boulder", "remove": "hit"}
+    ]
+  }
+}
+```
+
+In the example the explorer starts on the box `gate` and three boulders go at random on the path, at least two steps
+from the entrance. Each turn the explorer goes straight as many steps as the die says, only on the path and never over
+a boulder, and marks the boxes it crosses. Then the slope die: the sheet shows where the boulders will roll, the
+player taps **Roll the boulders** and each boulder follows the arrows of the sheet for that face; one that reaches the
+explorer stops just before and counts as a bump. With a wedge, **Wedge a boulder** keeps a nearby boulder still for
+the turn.
+
+Each kind of piece (the key is its name): `label`, `color`, `shape` (`circle`, the default, or `square`, a cube),
+`size` (its size compared with the box, 0.13 by default) and `dim` (tags that make it look lighter). With
+`"color": "player"` the piece has its owner's color; with `"public": true` everyone's sheet also shows the other
+players' pieces (a shared board where each one moves their own piece).
+
+The conditions on boxes (in `touch`, in the targets of `assign` and in `playable`), with `with` and `without` (tags the
+piece must have or not have):
+
+- `token`: there is a piece on the box (of kind `kind`, if given).
+- `distance`: the steps along the links from the nearest piece of kind `token` (or from the boxes of `zones` or
+  `groups`) are at least `at_least` and/or at most `at_most` (numbers or values). With no pieces, `at_least` always
+  holds.
+- `reach`: the piece `token` gets here in `steps` steps (a value), with `line` in a straight line; it only enters the
+  boxes of the groups of `through` (`groups`) and never where there is a piece of the kinds `free_of`. With `up_to`
+  it gets there in at most `steps` steps; with `stop` (`zones` or `groups`) it goes no further than those boxes (it
+  stops there, as in a shelter).
+
+The actions (also in effects), for the pieces of kind `kind`; `"touched"` is the box just tapped:
+
+- `put_token`: a piece on the box `zone`; with `random` (`groups` or `zones` and `conditions`) it places pieces at
+  random until there are `until`, where the conditions hold (if there is no room, on any free box).
+- `move_token`: the first piece of the kind (with `with` and `without`) goes to the box `to` (a spot or the first box
+  of a selection, effects page); with `trail` the boxes it crosses are marked, with `line` a line is drawn from the
+  previous box to the new one. With `map` instead of `to` (a table: for each box, the box to go to) every piece of the kind
+  goes where the table says for the box it is on, and those without an entry stay put: e.g. a conveyor belt that
+  carries each piece one box on,
+  `{"action": "move_token", "kind": "crate", "map": {"belt_1": "belt_2", "belt_2": "belt_3"}}`.
+- `remove_token`: removes the pieces of the kind (with `with` and `without`; with `zone`, only those on that box).
+- `tag_token`: `add` gives a tag, `remove` takes it away, to the pieces of the kind (only the one on `zone`, if given).
+- `move_tokens`: each piece of the kind, in the order it was placed, goes where the arrow of its box for `value`
+  points (the arrows are in the sheet's `arrows`, package page); with `chain` it goes on while the box it reaches has
+  the arrow for the same value in the same direction. It stops in front of another piece; the ones with a tag of
+  `still` stay put. If it finds the piece of kind `hit` it stops just before and gets the tag `hit_tag`. With `plan`
+  nothing moves: the sheet shows in red the ways they will go (until they really move).
+
+The value `tokens` counts the pieces of the kind (with `with` and `without`); with `near` only those at most `within`
+steps (1 by default) from a piece of that kind, with `zones` or `groups` only those on those boxes.
+
+
+# Learn to play
+
+**Learn to play** is a guided game, step by step, opened from the game's card. Each step is a speech bubble with a
+sentence; the step ends when the player does what it says (roll, mark the box shown, confirm, choose) or, if it is just
+to read, when they tap **Next**. Until the end only the step's move is allowed, and the dice are those written in the
+steps: the game always goes the same way, so the sentences stay true. The last step is to read: with **Done** you go
+back to the game's menu. The guided game is not saved and does not enter the best scores.
+
+It is written in the `tutorial` entry of the `game.json`:
+
+```json
+{
+  "tutorial": {
+    "players": 1,
+    "seed": 1,
+    "steps": [
+      {"text": "Welcome! Each round 2 dice are rolled and with one die you mark a box."},
+      {"text": "In the grid each column has a number.", "show": ["grid_c3"]},
+      {"text": "Tap the dice to roll them.", "do": "roll", "dice": [3, 5]},
+      {"text": "You rolled a 3: mark the first box of column 3.", "do": "mark", "zone": "grid_c3_r1"},
+      {"text": "Confirm to close the round.", "do": "confirm"},
+      {"text": "Here you see your points, entry by entry.", "at": "score"},
+      {"text": "Now you know how to play: tap **Done** and start a real game."}
+    ]
+  }
+}
+```
+
+- `players`: how many play, all on the same device (by default the game's minimum).
+- `seed`: the random seed, for everything the steps don't write.
+- `sheet`: with more sheets, the `name` of the one played on (by default the first).
+- `steps`: the steps, in order.
+
+Each step:
+
+- `text`: the bubble's sentence. Buttons and names quoted go in bold, between `**`.
+- `do`: what the player must do: `""` or nothing (just to read), `"roll"` (roll), `"mark"` (mark), `"confirm"`
+  (confirm), `"choose"` (press a choice button, in the course of the game).
+- `dice`: with `"roll"`, the dice values (otherwise from the seed).
+- `zone`: with `"mark"`, the box to tap; `value`: the number to write (or the number of the choice) if there is more
+  than one.
+- `choice`: with `"choose"`, the button to press; `throws`: the results of the rolls the choice makes, in order
+  (`[[5, 2], [3]]`).
+- `player`: the player who makes the move or whose sheet is shown (default 0, the first).
+- `show`: boxes or groups to show on the sheet.
+- `at`: where the bubble points outside the sheet: `dice` (the dice), `confirm` (the confirm button), `score` (the
+  points), `menu` (the menu), `players` (the players), `choices` (the choice buttons).
+
+**Check** plays the steps one by one and lists those that don't work (a box that cannot be marked with those dice, a
+choice that isn't there). A good tutorial is short (10 to 30 steps), shows every part of the sheet at least once and
+ends by saying how to win.
+
+The tutorial's texts, like the group names, stay in the language you write them in.
+
+
+# Writing the rules with an AI
+
+An AI (an assistant like Claude) can write the rules for you: you give it this manual, your sheet's boxes and the
+game's rules in words, and it writes the `game.json`. **Copy for the AI** puts everything together in one text to
+paste; below is the part that tells the AI what to do.
+
+## What to tell the AI
+
+1. Paste the text from **Copy for the AI** (this manual, plus your sheet's boxes and groups).
+2. Describe the game: paste the rulebook (even copied from the PDF) or write it in your own words: how many play, what
+   happens in a round, how each part of the sheet is marked (with its group's name), what happens by itself, how points
+   are scored, when the game ends.
+3. Ask for the `rules` section and read the list in sentences the AI writes after it: if a rule is wrong, tell it.
+4. Paste the answer with **Paste the rules…** (or copy the rules into the `game.json`), then in **Check** use **Copy
+   for the AI** and send it what it says, until everything is right.
+
+An example message:
+
+> Here is my game. It plays 1 to 4. Each round whoever rolls throws two dice and everyone uses the same dice. The grid
+> has six columns, groups `grid_c1` to `grid_c6`: with one die you mark the first free box of the column with that
+> number. Whoever marks nothing takes a penalty (group `penalty`). A full column is worth 3 points, each penalty −3.
+> The game ends after 16 rounds or with five penalties. Write me the `rules` section.
+
+## The text for the AI
+
+You are the assistant of someone creating a game for **One Page Tabletop**, an app that plays one-page roll & write
+games. Your task is to write the `rules` section of the `game.json` (and, if asked, the `tutorial`) for the game they
+describe. Follow these rules:
+
+1. **Use only what is in the manual.** Every entry, condition, event, action and score type must be written as in the
+   manual. Don't invent new entries: the app rejects them. If a rule of the game cannot be written with the manual,
+   say so clearly and suggest the closest thing that can be done.
+2. **Use the sheet's boxes and groups.** You are given the boxes' `id` and the groups' names: use only those. If a
+   rule needs a group that does not exist (e.g. a row split into two groups), say so: the boxes change, not the rules.
+3. **One rule at a time.** First the round (dice, moves, end of the game), then when each group is marked
+   (`playable`), then the effects, then the points, then the powers.
+4. **Ask questions** when the rulebook is unclear, instead of deciding on your own.
+5. **Answer with valid JSON**: the whole `rules` section, without comments in the JSON, then a short list in sentences
+   of how you translated each rule.
+6. **Give a `label` to the groups** players see named (in the sheet's `groups` section): the app's sentences use them.
+7. **After Check**: the creator sends you back the errors, the warnings and the summary of the rules in sentences.
+   Fix things until the summary says what the rulebook says.
+
+## Common mistakes
+
+- A group marked by effects but with normal conditions: it lacks `never` and can also be marked by hand.
+- `in_order` forgotten on a track: any box can be marked instead of the next one.
+- A box with the conditions of two groups: the group's conditions already apply to all its boxes, those in `zones` are
+  added.
+- Positive penalty points: penalties have negative `points`.
+- `values` of `threshold` with one value missing: the first value belongs to the first marked box.
+- A turn-based game written with `turns` `"all"`: if only whoever rolls marks, it needs `"roller"`.
+- Translated or invented types: types are always those of the manual, in English (`in_order`, never a translation).
+
+## Checking the work
+
+**Check** says three things: the **errors** (wrong entries the app discards), the **warnings** (things that are
+possible but suspicious, e.g. a group that is never marked) and the **summary** of the rules in sentences. Read the
+summary as if you were a player: if it says something different from the rulebook, the `game.json` needs fixing. Then
+**Try** plays a real game, and **Let the computer play** checks that the game ends.

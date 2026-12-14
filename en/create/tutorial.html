@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a1c13">
+<meta name="description" content="Bring your one-page pencil and paper game to One Page Tabletop: the creator's manual, step by step.">
+<title>Learn to play – One Page Tabletop</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../img/icon-192.png">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="stylesheet" href="../../style.css?v=0.1.0">
+<link rel="alternate" hreflang="it" href="../../crea/tutorial.html">
+</head>
+<body data-copy="Copy" data-copied="Copied">
+<main class="page">
+	<nav class="topbar">
+		<a class="brand" href="../../en/"><img src="../../img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
+		<div class="topbar-actions">
+			<a class="topbar-link" href="../../en/create/" aria-label="Create a game"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z"/><path d="M14 7l3 3"/></svg><span class="long">Create a game</span></a>
+			<a class="language" href="../../crea/tutorial.html" hreflang="it" lang="it" data-lang="it"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17.5 9.5H20a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg><span class="long">Italiano</span><span class="short">IT</span></a>
+			<a class="key primary small" href="../../gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Play</span></a>
+		</div>
+	</nav>
+
+	<div class="manual">
+		<details class="card manual-nav" id="manual-nav">
+			<summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Manual pages</span></summary>
+			<ol class="nav-list"><li><a href="index.html">Create a game</a></li><li class="nav-group">The manual<ol><li><a href="start.html">Create your game</a></li><li><a href="package.html">The game file and the sheet</a></li><li><a href="round.html">The round: dice, cards and the end of the game</a></li><li><a href="conditions.html">When a box can be marked</a></li><li><a href="effects.html">Effects, actions and powers</a></li><li><a href="scoring.html">Points</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="tutorial.html" aria-current="page">Learn to play</a></li><li><a href="ai.html">Writing the rules with an AI</a></li></ol></li></ol>
+		</details>
+		<article class="card manual-page">
+<h1 id="learn-to-play">Learn to play</h1>
+<p><b>Learn to play</b> is a guided game, step by step, opened from the game's card. Each step is a speech bubble with a sentence; the step ends when the player does what it says (roll, mark the box shown, confirm, choose) or, if it is just to read, when they tap <b>Next</b>. Until the end only the step's move is allowed, and the dice are those written in the steps: the game always goes the same way, so the sentences stay true. The last step is to read: with <b>Done</b> you go back to the game's menu. The guided game is not saved and does not enter the best scores.</p>
+<p>It is written in the <code>tutorial</code> entry of the <code>game.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;tutorial&quot;: {
+    &quot;players&quot;: 1,
+    &quot;seed&quot;: 1,
+    &quot;steps&quot;: [
+      {&quot;text&quot;: &quot;Welcome! Each round 2 dice are rolled and with one die you mark a box.&quot;},
+      {&quot;text&quot;: &quot;In the grid each column has a number.&quot;, &quot;show&quot;: [&quot;grid_c3&quot;]},
+      {&quot;text&quot;: &quot;Tap the dice to roll them.&quot;, &quot;do&quot;: &quot;roll&quot;, &quot;dice&quot;: [3, 5]},
+      {&quot;text&quot;: &quot;You rolled a 3: mark the first box of column 3.&quot;, &quot;do&quot;: &quot;mark&quot;, &quot;zone&quot;: &quot;grid_c3_r1&quot;},
+      {&quot;text&quot;: &quot;Confirm to close the round.&quot;, &quot;do&quot;: &quot;confirm&quot;},
+      {&quot;text&quot;: &quot;Here you see your points, entry by entry.&quot;, &quot;at&quot;: &quot;score&quot;},
+      {&quot;text&quot;: &quot;Now you know how to play: tap **Done** and start a real game.&quot;}
+    ]
+  }
+}</code></pre>
+<ul><li><code>players</code>: how many play, all on the same device (by default the game's minimum).</li><li><code>seed</code>: the random seed, for everything the steps don't write.</li><li><code>sheet</code>: with more sheets, the <code>name</code> of the one played on (by default the first).</li><li><code>steps</code>: the steps, in order.</li></ul>
+<p>Each step:</p>
+<ul><li><code>text</code>: the bubble's sentence. Buttons and names quoted go in bold, between <code>**</code>.</li><li><code>do</code>: what the player must do: <code>&quot;&quot;</code> or nothing (just to read), <code>&quot;roll&quot;</code> (roll), <code>&quot;mark&quot;</code> (mark), <code>&quot;confirm&quot;</code> (confirm), <code>&quot;choose&quot;</code> (press a choice button, in the course of the game).</li><li><code>dice</code>: with <code>&quot;roll&quot;</code>, the dice values (otherwise from the seed).</li><li><code>zone</code>: with <code>&quot;mark&quot;</code>, the box to tap; <code>value</code>: the number to write (or the number of the choice) if there is more than one.</li><li><code>choice</code>: with <code>&quot;choose&quot;</code>, the button to press; <code>throws</code>: the results of the rolls the choice makes, in order (<code>[[5, 2], [3]]</code>).</li><li><code>player</code>: the player who makes the move or whose sheet is shown (default 0, the first).</li><li><code>show</code>: boxes or groups to show on the sheet.</li><li><code>at</code>: where the bubble points outside the sheet: <code>dice</code> (the dice), <code>confirm</code> (the confirm button), <code>score</code> (the points), <code>menu</code> (the menu), <code>players</code> (the players), <code>choices</code> (the choice buttons).</li></ul>
+<p><b>Check</b> plays the steps one by one and lists those that don't work (a box that cannot be marked with those dice, a choice that isn't there). A good tutorial is short (10 to 30 steps), shows every part of the sheet at least once and ends by saying how to win.</p>
+<p>The tutorial's texts, like the group names, stay in the language you write them in.</p>
+			<nav class="pager" aria-label="Manual pages"><a class="key previous" href="pieces.html" rel="prev" title="Previous page"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Pieces</span></a><a class="key next" href="ai.html" rel="next" title="Next page"><span>Writing the rules with an AI</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
+		</article>
+	</div>
+
+	<footer class="footer">Version 0.1.0 · 14/12/2026 · <a href="../../licenze.txt">Licences</a></footer>
+</main>
+<script src="../../site.js?v=0.1.0"></script>
+</body>
+</html>

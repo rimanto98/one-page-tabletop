@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a1c13">
+<meta name="description" content="Bring your one-page pencil and paper game to One Page Tabletop: the creator's manual, step by step.">
+<title>Pieces – One Page Tabletop</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../img/icon-192.png">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="stylesheet" href="../../style.css?v=0.1.0">
+<link rel="alternate" hreflang="it" href="../../crea/pieces.html">
+</head>
+<body data-copy="Copy" data-copied="Copied">
+<main class="page">
+	<nav class="topbar">
+		<a class="brand" href="../../en/"><img src="../../img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
+		<div class="topbar-actions">
+			<a class="topbar-link" href="../../en/create/" aria-label="Create a game"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z"/><path d="M14 7l3 3"/></svg><span class="long">Create a game</span></a>
+			<a class="language" href="../../crea/pieces.html" hreflang="it" lang="it" data-lang="it"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17.5 9.5H20a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg><span class="long">Italiano</span><span class="short">IT</span></a>
+			<a class="key primary small" href="../../gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Play</span></a>
+		</div>
+	</nav>
+
+	<div class="manual">
+		<details class="card manual-nav" id="manual-nav">
+			<summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Manual pages</span></summary>
+			<ol class="nav-list"><li><a href="index.html">Create a game</a></li><li class="nav-group">The manual<ol><li><a href="start.html">Create your game</a></li><li><a href="package.html">The game file and the sheet</a></li><li><a href="round.html">The round: dice, cards and the end of the game</a></li><li><a href="conditions.html">When a box can be marked</a></li><li><a href="effects.html">Effects, actions and powers</a></li><li><a href="scoring.html">Points</a></li><li><a href="pieces.html" aria-current="page">Pieces</a><ol><li><a href="#pieces-on-each-player-s-sheet-tokens">Pieces on each player's sheet (<code>tokens</code>)</a></li></ol></li><li><a href="tutorial.html">Learn to play</a></li><li><a href="ai.html">Writing the rules with an AI</a></li></ol></li></ol>
+		</details>
+		<article class="card manual-page">
+<h1 id="pieces">Pieces</h1>
+<p>For board games on a shared sheet: everyone plays on the same sheet and the pieces stand on the boxes, one per box. Pieces move along the links between boxes (the sheet's <code>links</code>). Usually players take turns, without dice:</p>
+<pre><code class="language-json">{
+  &quot;round&quot;: {&quot;dice&quot;: 0, &quot;turns&quot;: &quot;roller&quot;, &quot;must_move&quot;: true},
+  &quot;players&quot;: {&quot;min&quot;: 2, &quot;max&quot;: 2},
+  &quot;pieces&quot;: {
+    &quot;kinds&quot;: [
+      {&quot;name&quot;: &quot;Red piece&quot;, &quot;color&quot;: &quot;#c0392b&quot;, &quot;owner&quot;: 1, &quot;start&quot;: [&quot;field_1&quot;, &quot;field_2&quot;], &quot;move&quot;: &quot;slide&quot;, &quot;no_trap&quot;: true},
+      {&quot;name&quot;: &quot;Blue piece&quot;, &quot;color&quot;: &quot;#3f7fc4&quot;, &quot;owner&quot;: 2, &quot;start&quot;: [&quot;field_9&quot;, &quot;field_10&quot;], &quot;move&quot;: &quot;slide&quot;, &quot;no_trap&quot;: true},
+      {&quot;name&quot;: &quot;Marker&quot;, &quot;color&quot;: &quot;#8a5bb0&quot;, &quot;owner&quot;: 0, &quot;start&quot;: [&quot;track_1&quot;], &quot;move&quot;: &quot;track&quot;, &quot;track&quot;: &quot;track&quot;, &quot;capture&quot;: {&quot;to&quot;: &quot;out&quot;}}
+    ],
+    &quot;goal&quot;: {&quot;group&quot;: &quot;home&quot;, &quot;count&quot;: 5, &quot;idle&quot;: 30}
+  }
+}</code></pre>
+<p>In the example two players play: each has two pieces, which slide in a straight line along the links; a marker belonging to nobody moves by itself around the group <code>track</code> and sends the pieces it surrounds to the group <code>out</code>; whoever first brings 5 pieces to the group <code>home</code> wins, and the game also ends after 30 rounds without arrivals.</p>
+<p>Each kind of piece (<code>kinds</code>):</p>
+<ul><li><code>name</code> and <code>color</code>: its name and colour.</li><li><code>owner</code>: the player it belongs to (1 = the first); <code>0</code> = nobody's, it moves by itself.</li><li><code>start</code>: the boxes where it starts, one piece per box.</li><li><code>move</code>: how it moves:<ul><li><code>slide</code>: its owner moves it in a straight line along the links until the line ends or meets another piece, without jumping or turning; with <code>no_trap</code>: <code>true</code> the move is not allowed if it leaves another piece, which could move before, completely stuck;</li><li><code>track</code>: after each player's move it moves by itself along the group <code>track</code> (around, clockwise) by as many boxes as the piece just moved went.</li></ul></li><li><code>capture</code> (optional), with <code>to</code> (a group): when it stops and there is a piece on every corner of its box, those pieces go to the first free boxes of the group <code>to</code>.</li></ul>
+<p><code>goal</code> (optional): the game ends, at the end of a turn, when a player has <code>count</code> of their pieces in the boxes of the group <code>group</code>; each of their pieces there is worth one point. With <code>idle</code> it also ends when no piece gets there for that many rounds in a row. If nobody can move, the game always ends.</p>
+<p>During the game, the player whose turn it is taps one of their pieces, then the box where it goes.</p>
+<h2 id="pieces-on-each-player-s-sheet-tokens">Pieces on each player's sheet (<code>tokens</code>)</h2>
+<p>In games with a course of the game (<code>flow</code>, round page) each player can have pieces on their own sheet: they are placed, moved along the links (<code>links</code>, package page) and carry tags (for example <b>stuck</b>). They are saved and undone with the marks on the sheet.</p>
+<pre><code class="language-json">{
+  &quot;tokens&quot;: {
+    &quot;explorer&quot;: {&quot;label&quot;: &quot;Explorer&quot;, &quot;color&quot;: &quot;#2e6fd6&quot;},
+    &quot;boulder&quot;: {&quot;label&quot;: &quot;Boulder&quot;, &quot;color&quot;: &quot;#7a6a5a&quot;, &quot;shape&quot;: &quot;square&quot;, &quot;size&quot;: 0.12, &quot;dim&quot;: [&quot;stuck&quot;]}
+  },
+  &quot;flow&quot;: {
+    &quot;dice&quot;: {&quot;move&quot;: {&quot;count&quot;: 1, &quot;label&quot;: &quot;Steps&quot;}, &quot;slope&quot;: {&quot;count&quot;: 1, &quot;label&quot;: &quot;Slope&quot;, &quot;color&quot;: &quot;#444444&quot;}},
+    &quot;setup&quot;: [
+      {&quot;action&quot;: &quot;put_token&quot;, &quot;kind&quot;: &quot;explorer&quot;, &quot;zone&quot;: &quot;gate&quot;},
+      {&quot;action&quot;: &quot;put_token&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;until&quot;: 3, &quot;random&quot;: {&quot;groups&quot;: [&quot;path&quot;], &quot;conditions&quot;: [{&quot;type&quot;: &quot;distance&quot;, &quot;zones&quot;: [&quot;gate&quot;], &quot;at_least&quot;: 2}]}}
+    ],
+    &quot;anytime&quot;: [
+      {&quot;label&quot;: &quot;Wedge a boulder&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;wedges&quot;, &quot;min&quot;: 1}], &quot;do&quot;: [
+        {&quot;action&quot;: &quot;touch&quot;, &quot;groups&quot;: [&quot;path&quot;], &quot;mark&quot;: false, &quot;skip&quot;: &quot;Never mind&quot;, &quot;conditions&quot;: [{&quot;type&quot;: &quot;token&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;without&quot;: [&quot;stuck&quot;]}, {&quot;type&quot;: &quot;distance&quot;, &quot;token&quot;: &quot;explorer&quot;, &quot;at_most&quot;: 2}], &quot;do&quot;: [{&quot;action&quot;: &quot;tag_token&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;zone&quot;: &quot;touched&quot;, &quot;add&quot;: &quot;stuck&quot;}, {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;wedges&quot;, &quot;amount&quot;: -1}]}
+      ]}
+    ],
+    &quot;turn&quot;: [
+      {&quot;action&quot;: &quot;tag_token&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;remove&quot;: &quot;stuck&quot;},
+      {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;move&quot;},
+      {&quot;action&quot;: &quot;touch&quot;, &quot;groups&quot;: [&quot;path&quot;], &quot;mark&quot;: false, &quot;conditions&quot;: [{&quot;type&quot;: &quot;reach&quot;, &quot;token&quot;: &quot;explorer&quot;, &quot;steps&quot;: {&quot;die&quot;: &quot;move&quot;}, &quot;line&quot;: true, &quot;through&quot;: {&quot;groups&quot;: [&quot;path&quot;], &quot;free_of&quot;: [&quot;boulder&quot;]}}], &quot;do&quot;: [{&quot;action&quot;: &quot;move_token&quot;, &quot;kind&quot;: &quot;explorer&quot;, &quot;to&quot;: &quot;touched&quot;, &quot;trail&quot;: true}]},
+      {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;slope&quot;},
+      {&quot;action&quot;: &quot;move_tokens&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;value&quot;: {&quot;die&quot;: &quot;slope&quot;}, &quot;chain&quot;: true, &quot;still&quot;: [&quot;stuck&quot;], &quot;plan&quot;: true},
+      {&quot;action&quot;: &quot;choose&quot;, &quot;options&quot;: [{&quot;label&quot;: &quot;Roll the boulders&quot;}]},
+      {&quot;action&quot;: &quot;move_tokens&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;value&quot;: {&quot;die&quot;: &quot;slope&quot;}, &quot;chain&quot;: true, &quot;still&quot;: [&quot;stuck&quot;], &quot;hit&quot;: &quot;explorer&quot;, &quot;hit_tag&quot;: &quot;hit&quot;},
+      {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;bumps&quot;, &quot;amount&quot;: {&quot;tokens&quot;: &quot;boulder&quot;, &quot;with&quot;: [&quot;hit&quot;]}},
+      {&quot;action&quot;: &quot;tag_token&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;remove&quot;: &quot;hit&quot;}
+    ]
+  }
+}</code></pre>
+<p>In the example the explorer starts on the box <code>gate</code> and three boulders go at random on the path, at least two steps from the entrance. Each turn the explorer goes straight as many steps as the die says, only on the path and never over a boulder, and marks the boxes it crosses. Then the slope die: the sheet shows where the boulders will roll, the player taps <b>Roll the boulders</b> and each boulder follows the arrows of the sheet for that face; one that reaches the explorer stops just before and counts as a bump. With a wedge, <b>Wedge a boulder</b> keeps a nearby boulder still for the turn.</p>
+<p>Each kind of piece (the key is its name): <code>label</code>, <code>color</code>, <code>shape</code> (<code>circle</code>, the default, or <code>square</code>, a cube), <code>size</code> (its size compared with the box, 0.13 by default) and <code>dim</code> (tags that make it look lighter). With <code>&quot;color&quot;: &quot;player&quot;</code> the piece has its owner's color; with <code>&quot;public&quot;: true</code> everyone's sheet also shows the other players' pieces (a shared board where each one moves their own piece).</p>
+<p>The conditions on boxes (in <code>touch</code>, in the targets of <code>assign</code> and in <code>playable</code>), with <code>with</code> and <code>without</code> (tags the piece must have or not have):</p>
+<ul><li><code>token</code>: there is a piece on the box (of kind <code>kind</code>, if given).</li><li><code>distance</code>: the steps along the links from the nearest piece of kind <code>token</code> (or from the boxes of <code>zones</code> or <code>groups</code>) are at least <code>at_least</code> and/or at most <code>at_most</code> (numbers or values). With no pieces, <code>at_least</code> always holds.</li><li><code>reach</code>: the piece <code>token</code> gets here in <code>steps</code> steps (a value), with <code>line</code> in a straight line; it only enters the boxes of the groups of <code>through</code> (<code>groups</code>) and never where there is a piece of the kinds <code>free_of</code>. With <code>up_to</code> it gets there in at most <code>steps</code> steps; with <code>stop</code> (<code>zones</code> or <code>groups</code>) it goes no further than those boxes (it stops there, as in a shelter).</li></ul>
+<p>The actions (also in effects), for the pieces of kind <code>kind</code>; <code>&quot;touched&quot;</code> is the box just tapped:</p>
+<ul><li><code>put_token</code>: a piece on the box <code>zone</code>; with <code>random</code> (<code>groups</code> or <code>zones</code> and <code>conditions</code>) it places pieces at random until there are <code>until</code>, where the conditions hold (if there is no room, on any free box).</li><li><code>move_token</code>: the first piece of the kind (with <code>with</code> and <code>without</code>) goes to the box <code>to</code> (a spot or the first box of a selection, effects page); with <code>trail</code> the boxes it crosses are marked, with <code>line</code> a line is drawn from the previous box to the new one. With <code>map</code> instead of <code>to</code> (a table: for each box, the box to go to) every piece of the kind goes where the table says for the box it is on, and those without an entry stay put: e.g. a conveyor belt that carries each piece one box on, <code>{&quot;action&quot;: &quot;move_token&quot;, &quot;kind&quot;: &quot;crate&quot;, &quot;map&quot;: {&quot;belt_1&quot;: &quot;belt_2&quot;, &quot;belt_2&quot;: &quot;belt_3&quot;}}</code>.</li><li><code>remove_token</code>: removes the pieces of the kind (with <code>with</code> and <code>without</code>; with <code>zone</code>, only those on that box).</li><li><code>tag_token</code>: <code>add</code> gives a tag, <code>remove</code> takes it away, to the pieces of the kind (only the one on <code>zone</code>, if given).</li><li><code>move_tokens</code>: each piece of the kind, in the order it was placed, goes where the arrow of its box for <code>value</code> points (the arrows are in the sheet's <code>arrows</code>, package page); with <code>chain</code> it goes on while the box it reaches has the arrow for the same value in the same direction. It stops in front of another piece; the ones with a tag of <code>still</code> stay put. If it finds the piece of kind <code>hit</code> it stops just before and gets the tag <code>hit_tag</code>. With <code>plan</code> nothing moves: the sheet shows in red the ways they will go (until they really move).</li></ul>
+<p>The value <code>tokens</code> counts the pieces of the kind (with <code>with</code> and <code>without</code>); with <code>near</code> only those at most <code>within</code> steps (1 by default) from a piece of that kind, with <code>zones</code> or <code>groups</code> only those on those boxes.</p>
+			<nav class="pager" aria-label="Manual pages"><a class="key previous" href="scoring.html" rel="prev" title="Previous page"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Points</span></a><a class="key next" href="tutorial.html" rel="next" title="Next page"><span>Learn to play</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
+		</article>
+	</div>
+
+	<footer class="footer">Version 0.1.0 · 14/12/2026 · <a href="../../licenze.txt">Licences</a></footer>
+</main>
+<script src="../../site.js?v=0.1.0"></script>
+</body>
+</html>

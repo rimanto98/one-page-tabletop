@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="it" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a1c13">
+<meta name="description" content="Porta in One Page Tabletop il tuo gioco carta e matita da una pagina: il manuale per chi crea, passo per passo.">
+<title>Il round: dadi, carte e fine della partita – One Page Tabletop</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../style.css?v=0.1.0">
+<link rel="alternate" hreflang="en" href="../en/create/round.html">
+</head>
+<body data-copy="Copia" data-copied="Copiato">
+<main class="page">
+	<nav class="topbar">
+		<a class="brand" href="../"><img src="../img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
+		<div class="topbar-actions">
+			<a class="topbar-link" href="../crea/" aria-label="Crea un gioco"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z"/><path d="M14 7l3 3"/></svg><span class="long">Crea un gioco</span></a>
+			<a class="language" href="../en/create/round.html" hreflang="en" lang="en" data-lang="en"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17.5 9.5H20a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg><span class="long">English</span><span class="short">EN</span></a>
+			<a class="key primary small" href="../gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Gioca</span></a>
+		</div>
+	</nav>
+
+	<div class="manual">
+		<details class="card manual-nav" id="manual-nav">
+			<summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Pagine del manuale</span></summary>
+			<ol class="nav-list"><li><a href="index.html">Crea un gioco</a></li><li class="nav-group">Il manuale<ol><li><a href="start.html">Crea il tuo gioco</a></li><li><a href="package.html">Il file del gioco e il foglio</a></li><li><a href="round.html" aria-current="page">Il round: dadi, carte e fine della partita</a><ol><li><a href="#dadi-e-mosse">Dadi e mosse</a></li><li><a href="#chi-segna">Chi segna</a></li><li><a href="#dadi-diversi-tra-loro">Dadi diversi tra loro</a></li><li><a href="#preparazione">Preparazione</a></li><li><a href="#fine-della-partita">Fine della partita</a></li><li><a href="#carte-al-posto-dei-dadi">Carte al posto dei dadi</a></li><li><a href="#forme">Forme</a></li><li><a href="#percorsi">Percorsi</a></li><li><a href="#il-corso-della-partita-flow">Il corso della partita (<code>flow</code>)</a></li></ol></li><li><a href="conditions.html">Quando si segna una casella</a></li><li><a href="effects.html">Effetti, azioni e poteri</a></li><li><a href="scoring.html">I punti</a></li><li><a href="pieces.html">Pedine</a></li><li><a href="tutorial.html">Impara a giocare</a></li><li><a href="ai.html">Scrivere le regole con un'IA</a></li></ol></li></ol>
+		</details>
+		<article class="card manual-page">
+<h1 id="il-round-dadi-carte-e-fine-della-partita">Il round: dadi, carte e fine della partita</h1>
+<p>La voce <code>round</code> delle regole dice come si svolge ogni round: quanti dadi, quante mosse, chi segna, quando finisce la partita. Ogni voce è facoltativa: quelle che mancano hanno il valore di base.</p>
+<pre><code class="language-json">{
+  &quot;round&quot;: {
+    &quot;dice&quot;: 2,
+    &quot;sides&quot;: 6,
+    &quot;moves&quot;: 1,
+    &quot;max_rounds&quot;: 16,
+    &quot;end_when_complete&quot;: [&quot;penalty&quot;]
+  }
+}</code></pre>
+<h2 id="dadi-e-mosse">Dadi e mosse</h2>
+<ul><li><code>dice</code>: quanti dadi si lanciano (di base 2). <code>0</code> = niente dadi né carte: il round comincia subito (es. giochi con le pedine).</li><li><code>sides</code>: le facce dei dadi: 4, 6, 8, 10, 12 o 20 (di base 6).</li><li><code>moves</code>: le mosse di ogni giocatore in un round (di base 1).</li><li><code>roller_moves</code>: mosse in più per chi lancia.</li><li><code>dice_once</code>: <code>true</code> = ogni dado vale per una mossa sola (usato un dado, per le altre mosse restano gli altri).</li><li><code>must_move</code>: <code>true</code> = si conferma solo dopo aver fatto tutte le mosse, se c'è una casella possibile.</li><li><code>face_labels</code>: cosa è stampato su ogni faccia, una scritta per faccia (anche simboli), es. <code>[&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;Stella&quot;]</code>.</li><li><code>face_legend</code>: <code>true</code> = le scritte di <code>face_labels</code> sono solo una legenda (sul foglio): i dadi mostrano i numeri.</li></ul>
+<h2 id="chi-segna">Chi segna</h2>
+<ul><li><code>turns</code>: <code>&quot;all&quot;</code> (di base: tutti segnano con gli stessi dadi) o <code>&quot;roller&quot;</code> (segna solo chi lancia: si gioca a turno; allora <code>max_rounds</code> sono i round di ognuno).</li><li><code>rerolls</code>: quante volte per round chi lancia può rilanciare i dadi che non tiene.</li><li><code>leftover</code>: <code>true</code> = prima segna chi lancia, poi gli altri usano solo i dadi che chi lancia non ha usato.</li><li><code>lower_to_others</code>: <code>true</code> = usato un dado, chi lancia mette da parte quelli più bassi: non li usa più e non li rilancia (con <code>leftover</code> restano agli altri).</li><li><code>draft</code>: <code>true</code> = i dadi sono una riserva comune: a partire da chi lancia, a turno, ognuno prende i suoi e quelli presi non valgono più per gli altri.</li><li><code>choose_dice</code>: <code>true</code> = chi lancia sceglie quali dadi lanciare (gli altri restano fermi, senza valore).</li><li><code>roller_colored</code>: <code>true</code> = le mosse di base di chi lancia non usano i dadi <code>roller_only</code> (sotto), quelle in più (<code>roller_moves</code>) devono usarne almeno uno.</li><li><code>on_double</code>: cosa cambia con un doppio: <code>less</code> = tante mosse in meno; con le azioni (pagina degli effetti) <code>free</code> = azioni che col doppio ignorano i dadi, <code>skip</code> = azioni che col doppio non si fanno.</li></ul>
+<pre><code class="language-json">{&quot;on_double&quot;: {&quot;less&quot;: 0, &quot;free&quot;: [&quot;collect&quot;], &quot;skip&quot;: []}}</code></pre>
+<h2 id="dadi-diversi-tra-loro">Dadi diversi tra loro</h2>
+<p>Con <code>dice_set</code> ogni dado ha il suo aspetto e le sue regole; il numero dei dadi è quello dell'elenco.</p>
+<pre><code class="language-json">{
+  &quot;dice_set&quot;: [
+    {&quot;label&quot;: &quot;Bianco&quot;, &quot;color&quot;: &quot;#f2ede3&quot;, &quot;faces&quot;: [], &quot;wild&quot;: [], &quot;roller_only&quot;: false},
+    {&quot;label&quot;: &quot;Rosso&quot;, &quot;color&quot;: &quot;#c0392b&quot;, &quot;faces&quot;: [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;X&quot;], &quot;wild&quot;: [6], &quot;roller_only&quot;: true}
+  ]
+}</code></pre>
+<ul><li><code>label</code>: il nome del dado nelle frasi; <code>color</code>: il colore (<code>&quot;&quot;</code> = quello scelto da chi gioca).</li><li><code>faces</code>: le scritte delle facce, una per faccia (<code>[]</code> = quelle del round).</li><li><code>wild</code>: le facce jolly, che valgono qualsiasi valore.</li><li><code>roller_only</code>: <code>true</code> = lo usa solo chi lancia.</li><li><code>pieces</code>: i pezzi di percorso delle sue facce (sotto, <b>Percorsi</b>).</li></ul>
+<h2 id="preparazione">Preparazione</h2>
+<ul><li><code>setup</code>: quanti round di preparazione ci sono all'inizio (prima della partita vera: niente effetti del round né punti del round; <code>max_rounds</code> non li conta).</li><li><code>setup_skips</code>: in tutta la preparazione si può passare tante volte.</li><li><code>setup_dice</code>: nella preparazione si lanciano solo i primi dadi (<code>0</code> = tutti).</li></ul>
+<h2 id="fine-della-partita">Fine della partita</h2>
+<p>La partita finisce alla fine del round in cui succede una di queste cose:</p>
+<ul><li><code>max_rounds</code>: si è giocato l'ultimo round (<code>0</code> = nessun limite);</li><li><code>end_when_complete</code>: un giocatore ha completato uno di questi gruppi;</li><li><code>end_when_count</code>: un giocatore ha <code>count</code> di questi gruppi completi o chiusi;</li><li>il mazzo è finito con <code>when_empty</code> <code>&quot;end&quot;</code>;</li><li>con <code>end_on_roll</code>, dal round <code>from</code> appena lanciati i dadi, se la loro somma è almeno il valore di quel round (<code>values</code>: il primo per il round <code>from</code>, poi uno per round; dopo l'ultimo non vale più).</li></ul>
+<pre><code class="language-json">{
+  &quot;end_when_count&quot;: {&quot;groups&quot;: [&quot;row_1&quot;, &quot;row_2&quot;, &quot;row_3&quot;, &quot;row_4&quot;], &quot;count&quot;: 2},
+  &quot;end_on_roll&quot;: {&quot;from&quot;: 5, &quot;values&quot;: [11, 10, 9]}
+}</code></pre>
+<p>Nell'esempio la partita finisce quando un giocatore ha due delle quattro righe complete, oppure se i dadi fanno almeno 11 nel round 5, almeno 10 nel round 6 o almeno 9 nel round 7.</p>
+<h2 id="carte-al-posto-dei-dadi">Carte al posto dei dadi</h2>
+<p>Con <code>deck</code> si girano carte invece di lanciare dadi: ogni carta girata vale come un dado (con il suo numero e il suo simbolo). Non ci sono dadi diversi, rilanci né dadi da scegliere.</p>
+<pre><code class="language-json">{
+  &quot;deck&quot;: {
+    &quot;cards&quot;: [
+      {&quot;value&quot;: 1, &quot;symbol&quot;: &quot;Foresta&quot;, &quot;count&quot;: 3},
+      {&quot;value&quot;: 0, &quot;symbol&quot;: &quot;Fattoria/Lago&quot;, &quot;count&quot;: 2, &quot;shapes&quot;: [[[0, 0], [1, 0], [0, 1]]]}
+    ],
+    &quot;draw&quot;: 2,
+    &quot;when_empty&quot;: &quot;reshuffle&quot;,
+    &quot;turn&quot;: true,
+    &quot;mirror&quot;: true,
+    &quot;colors&quot;: {&quot;Foresta&quot;: &quot;#4c9a4f&quot;, &quot;Fattoria&quot;: &quot;#e2b93b&quot;, &quot;Lago&quot;: &quot;#3f7fc4&quot;}
+  }
+}</code></pre>
+<ul><li><code>cards</code>: le carte: <code>value</code> (il numero, <code>0</code> = nessuno), <code>symbol</code> (la scritta, <code>&quot;&quot;</code> = nessuna; con <b>/</b> le alternative tra cui chi gioca sceglie), <code>count</code> (quante copie); facoltativi <code>shapes</code> (forme da disegnare) e <code>piece</code> (un pezzo di percorso).</li><li><code>draw</code>: quante carte si girano per round.</li><li><code>when_empty</code>: <code>&quot;reshuffle&quot;</code> (si rimescola tutto il mazzo) o <code>&quot;end&quot;</code> (la partita finisce quando le carte non bastano più).</li><li><code>turn</code> e <code>mirror</code>: le forme delle carte si girano e si capovolgono (<code>mirror</code> <code>false</code> = si girano soltanto).</li><li><code>colors</code>: il colore di ogni simbolo disegnato sul foglio (<code>&quot;&quot;</code> = a matita, senza colore).</li></ul>
+<h2 id="forme">Forme</h2>
+<p>Una forma è un elenco di celle <code>[colonna, riga]</code> (un polimino). Le forme si disegnano sulla griglia dei gruppi con la condizione <code>shape</code>. Vengono dalle carte (<code>shapes</code>) o dalle facce dei dadi:</p>
+<pre><code class="language-json">{&quot;shapes&quot;: {&quot;faces&quot;: [[[[0, 0]]], [[[0, 0], [1, 0]]], [], [], [], []], &quot;turn&quot;: true, &quot;mirror&quot;: false}}</code></pre>
+<p><code>faces</code> ha una voce per faccia: l'elenco delle forme di quella faccia (<code>[]</code> = nessuna).</p>
+<h2 id="percorsi">Percorsi</h2>
+<p>Un pezzo di percorso ha linee dal centro della casella verso i lati <code>n</code>, <code>e</code>, <code>s</code>, <code>w</code> (nord, est, sud, ovest), ognuna di un tipo; oppure passaggi da un lato all'altro (<code>ns</code>, <code>ew</code>, <code>ne</code>, <code>es</code>, <code>sw</code>, <code>nw</code>), che non passano per il centro.</p>
+<pre><code class="language-json">{
+  &quot;paths&quot;: {
+    &quot;lines&quot;: [&quot;Sentiero&quot;, &quot;Canale&quot;],
+    &quot;faces&quot;: [{&quot;n&quot;: &quot;Sentiero&quot;, &quot;s&quot;: &quot;Sentiero&quot;}, {&quot;e&quot;: &quot;Canale&quot;, &quot;w&quot;: &quot;Canale&quot;}, {&quot;n&quot;: &quot;Sentiero&quot;, &quot;e&quot;: &quot;Sentiero&quot;}, {&quot;ns&quot;: &quot;Canale&quot;, &quot;ew&quot;: &quot;Sentiero&quot;}, {&quot;n&quot;: &quot;Sentiero&quot;, &quot;e&quot;: &quot;Sentiero&quot;, &quot;s&quot;: &quot;Sentiero&quot;}, {&quot;n&quot;: &quot;Canale&quot;, &quot;s&quot;: &quot;Sentiero&quot;}],
+    &quot;turn&quot;: true
+  }
+}</code></pre>
+<ul><li><code>lines</code>: i tipi di linea, in ordine (danno l'aspetto delle linee).</li><li><code>faces</code>: il pezzo di ogni faccia dei dadi (<code>[]</code> se non ci sono). Anche un dado di <code>dice_set</code> (<code>pieces</code>) o una carta (<code>piece</code>) possono avere i loro pezzi.</li><li><code>turn</code>: <code>true</code> = i pezzi si capovolgono, oltre a girarsi.</li></ul>
+<h2 id="il-corso-della-partita-flow">Il corso della partita (<code>flow</code>)</h2>
+<p>Con <code>flow</code> il gioco non usa il round normale: ogni turno fa, una dopo l'altra, le azioni scritte qui. <code>playable</code>, <code>effects</code>, <code>counters</code> e <code>scoring</code> valgono come sempre. Le azioni si fanno da sole, tranne i tiri dei dadi (sotto, <b>I dadi</b>), le scelte (<b>Scelte</b>) e i tocchi (<b>Caselle da toccare</b>), che aspettano chi gioca; il turno si chiude con <b>Confermo</b> quando le azioni sono finite. Prima di confermare, <b>↶ Annulla</b> toglie l'ultimo tocco o l'ultima scelta; ciò che lascia qualcosa al caso (un tiro, una tabella, una carta pescata) non si annulla, e nemmeno ciò che c'era prima.</p>
+<pre><code class="language-json">{
+  &quot;flow&quot;: {
+    &quot;players&quot;: &quot;turns&quot;,
+    &quot;rounds&quot;: 8,
+    &quot;setup&quot;: [{&quot;action&quot;: &quot;set&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: 2}],
+    &quot;turn&quot;: [
+      {&quot;action&quot;: &quot;repeat&quot;, &quot;times&quot;: 2, &quot;do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;sequence&quot;}]},
+      {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: {&quot;marked&quot;: &quot;sequence&quot;, &quot;divide&quot;: 2}},
+      {&quot;action&quot;: &quot;if&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 5}], &quot;then&quot;: [{&quot;action&quot;: &quot;run&quot;, &quot;part&quot;: &quot;shop&quot;}], &quot;else&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;round&quot;}]}
+    ],
+    &quot;parts&quot;: {&quot;shop&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -5}, {&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;, &quot;log&quot;: &quot;Compra una stella&quot;}]},
+    &quot;end&quot;: [{&quot;if&quot;: [{&quot;type&quot;: &quot;group_complete&quot;, &quot;group&quot;: &quot;star&quot;}], &quot;result&quot;: &quot;won&quot;, &quot;text&quot;: &quot;Tutte le stelle&quot;, &quot;now&quot;: true}]
+  }
+}</code></pre>
+<ul><li><code>players</code>: <code>&quot;turns&quot;</code> (di base: a turno; da soli uno solo) o <code>&quot;together&quot;</code> (tutti insieme, ognuno sul suo foglio).</li><li><code>rounds</code>: dopo tanti round la partita finisce (facoltativo: senza, finisce solo con una fine). A turno un round è un turno di ognuno: il valore <code>round</code> conta i round così.</li><li><code>setup</code>: azioni di ogni giocatore all'inizio della partita, una volta sola.</li><li><code>turn</code>: le azioni di un turno, in ordine.</li><li><code>parts</code> (facoltativo): elenchi di azioni con un nome, da usare in più posti con <code>run</code>.</li><li><code>end</code>: le fini. Ognuna ha <code>if</code> (le condizioni), <code>result</code> (<code>&quot;won&quot;</code> vince chi ci arriva, <code>&quot;lost&quot;</code> perde chi ci arriva, <code>&quot;over&quot;</code> la partita finisce e vale la classifica) e <code>text</code> (il motivo, a fine partita). Si guardano a fine turno; con <code>now</code>: <code>true</code> dopo ogni azione (il turno si ferma subito). Con <code>who</code>: <code>&quot;all&quot;</code> la fine vale per tutti (<code>&quot;won&quot;</code> vincono tutti insieme, <code>&quot;lost&quot;</code> perdono tutti); con <code>score</code>: <code>false</code> chi perde fa 0 punti (con <code>&quot;won&quot;</code>, tutti gli altri). Chi vince è primo in classifica.</li></ul>
+<p>Le azioni: quelle degli effetti (<code>mark</code>, <code>mark_next</code>, <code>close</code>, <code>add</code>, <code>set</code>) e queste:</p>
+<ul><li><code>if</code>: se valgono le condizioni <code>if</code> fa le azioni <code>then</code>, altrimenti quelle di <code>else</code> (facoltativo).</li><li><code>repeat</code>: fa le azioni <code>do</code> per <code>times</code> volte (un numero o un valore), oppure finché valgono le condizioni <code>while</code>, oppure, senza le due, finché un <code>stop</code> la ferma.</li><li><code>stop</code>: esce dal <code>repeat</code> in cui si trova; fuori da un <code>repeat</code> finisce il turno.</li><li><code>run</code>: fa le azioni della parte <code>part</code>.</li><li><code>end</code>: la partita finisce, con <code>result</code> e <code>text</code> come nelle fini.</li></ul>
+<p>Ogni azione può avere <code>log</code>: la riga della cronologia (<b>Cosa è successo</b>) quando succede. Nelle condizioni di <code>if</code>, <code>while</code> ed <code>end</code> valgono quelle che non guardano una casella: <code>dice_double</code>, <code>group_complete</code>, <code>group_open</code>, <code>min_marked</code>, <code>rounds</code> e quelle sui valori.</p>
+<pre><code class="language-json">[
+  {&quot;action&quot;: &quot;repeat&quot;, &quot;while&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;max&quot;: 3}], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: 1}]},
+  {&quot;action&quot;: &quot;repeat&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;sequence&quot;}, {&quot;action&quot;: &quot;if&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;marked&quot;, &quot;group&quot;: &quot;sequence&quot;, &quot;min&quot;: 4}], &quot;then&quot;: [{&quot;action&quot;: &quot;stop&quot;}]}]},
+  {&quot;action&quot;: &quot;end&quot;, &quot;result&quot;: &quot;lost&quot;, &quot;text&quot;: &quot;Troppo tardi&quot;}
+]</code></pre>
+<p>Nell'esempio, una riga per azione: si aggiunge una moneta finché sono al massimo 3; si segna la sequenza finché ha 4 caselle segnate; la partita finisce e chi ci arriva perde.</p>
+<h3 id="i-dadi">I dadi</h3>
+<p>I dadi del gioco stanno in <code>dice</code>, a gruppi con un nome: ogni gruppo ha <code>count</code> dadi a sei facce, <code>label</code> (il nome per chi gioca, di base il nome del gruppo) e <code>color</code> (facoltativo, il colore dei dadi; oppure <code>colors</code>, un colore per dado, es. <code>[&quot;#f4efe3&quot;, &quot;#f4efe3&quot;, &quot;#2b2b2b&quot;]</code> per due dadi chiari e uno scuro). Dadi con compiti diversi (uno dà la colonna, l'altro la riga) vanno in gruppi diversi.</p>
+<pre><code class="language-json">{
+  &quot;flow&quot;: {
+    &quot;dice&quot;: {&quot;white&quot;: {&quot;count&quot;: 3, &quot;label&quot;: &quot;Bianchi&quot;}, &quot;red&quot;: {&quot;count&quot;: 1, &quot;label&quot;: &quot;Rosso&quot;, &quot;color&quot;: &quot;#c0392b&quot;}},
+    &quot;turn&quot;: [
+      {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;white&quot;},
+      {&quot;action&quot;: &quot;reroll&quot;, &quot;dice&quot;: &quot;white&quot;, &quot;times&quot;: 2, &quot;lock&quot;: [1], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -1}]},
+      {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: {&quot;dice&quot;: &quot;white&quot;, &quot;read&quot;: &quot;count&quot;, &quot;at_least&quot;: 5}},
+      {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;red&quot;, &quot;auto&quot;: true},
+      {&quot;action&quot;: &quot;if&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;compare&quot;, &quot;value&quot;: {&quot;die&quot;: &quot;red&quot;}, &quot;min&quot;: 5}], &quot;then&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;}]}
+    ]
+  }
+}</code></pre>
+<ul><li><code>roll</code>: chi gioca tocca <b>Tira i dadi</b> e si tirano i dadi del gruppo <code>dice</code> (con più gruppi il pulsante dice quale). Con <code>count</code> (un numero o un valore) si tirano tanti dadi invece di quelli del gruppo; con <code>auto</code>: <code>true</code> si tirano da soli. Tutti insieme si tira una volta per tutti, quando tutti ci sono arrivati: tocca <b>Tira i dadi</b> chiunque. Con <code>button</code> il pulsante ha quella scritta (es. <b>Tira per il seme</b>).</li><li><code>reroll</code>: chi gioca tocca i dadi da tenere e con <b>Ritira (N)</b> ritira gli altri, fino a <code>times</code> volte (di base 1); <b>Basta così</b> smette prima. I dadi con una faccia di <code>lock</code>, uscita, restano fermi e non si ritirano più. Le azioni di <code>do</code> si fanno a ogni ritiro (per esempio pagarlo). Con <code>max</code> si ritira solo se i dadi da ritirare sono al massimo tanti (es. <code>1</code>: un dado solo). Solo con <code>players</code> <code>&quot;turns&quot;</code>. Con <code>lock_places</code> (posti da 1) restano fermi solo i dadi di quei posti; con <code>lock_first</code>: <code>true</code> solo le facce di <code>lock</code> uscite prima del primo ritiro. <code>unlock</code> lascia toccare, una volta per azione, un dado fermo che mostra una delle facce di <code>faces</code>, per ritirarlo con gli altri (con <code>if</code>, facoltativo, solo se valgono quelle condizioni).</li><li><code>set_die</code>: il dado del gruppo <code>dice</code> al posto <code>place</code> (da 1, un numero o un valore) prende il valore <code>value</code>; con <code>fix</code>: <code>true</code> resta fermo, non si tira né si ritira finché <code>free_die</code> (con <code>place</code>, o senza per tutti i dadi del gruppo) non lo lascia di nuovo. Un dado a 0 è messo da parte e non conta. Es. <code>{&quot;action&quot;: &quot;set_die&quot;, &quot;dice&quot;: &quot;white&quot;, &quot;place&quot;: 1, &quot;value&quot;: 6, &quot;fix&quot;: true}</code>: il primo dado bianco vale 6 fino a <code>{&quot;action&quot;: &quot;free_die&quot;, &quot;dice&quot;: &quot;white&quot;, &quot;place&quot;: 1}</code>.</li></ul>
+<p>A ogni turno i dadi si tirano di nuovo. Nella cronologia ogni tiro scrive i dadi usciti. I valori dei dadi (<code>die</code> e <code>dice</code>, nella pagina delle condizioni) dicono quanto fanno, per le azioni e le condizioni del turno.</p>
+<p>Nell'esempio, una riga per azione: si tirano i tre dadi bianchi; si possono ritirare due volte, pagando una moneta ogni volta, e gli 1 restano; si prende una moneta per ogni dado bianco da 5 in su; il dado rosso si tira da solo; con 5 o 6 si segna una stella.</p>
+<h3 id="scelte">Scelte</h3>
+<p><code>choose</code> mostra dei pulsanti e aspetta che chi gioca ne tocchi uno.</p>
+<pre><code class="language-json">{
+  &quot;action&quot;: &quot;choose&quot;,
+  &quot;text&quot;: &quot;Monete {counter:coins}: cosa compri?&quot;,
+  &quot;again&quot;: true,
+  &quot;options&quot;: [
+    {&quot;label&quot;: &quot;Una stella (3)&quot;, &quot;id&quot;: &quot;star&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 3}], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -3}, {&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;}]},
+    {&quot;label&quot;: &quot;Un passo (1)&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 1}], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -1}, {&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;sequence&quot;}]},
+    {&quot;label&quot;: &quot;Esci&quot;, &quot;id&quot;: &quot;out&quot;, &quot;done&quot;: true}
+  ]
+}</code></pre>
+<ul><li><code>options</code>: i pulsanti. <code>label</code> è la scritta, <code>if</code> (facoltativo) le condizioni: se non valgono il pulsante è spento. <code>do</code> sono le azioni del pulsante (anche <code>stop</code>, per uscire da una ripetizione). <code>id</code> (facoltativo) è il nome della scelta per <b>Impara a giocare</b> (passo <code>choose</code> con <code>choice</code>); di base è il numero del pulsante, da <code>1</code>.</li><li><code>again</code>: <code>true</code> = dopo una scelta si torna ai pulsanti, finché si sceglie un pulsante con <code>done</code>: <code>true</code> (un mercato: si compra più volte, poi <b>Esci</b>). Senza, si sceglie una volta e si va avanti.</li><li>Se nessun pulsante è acceso la scelta si salta. Nella cronologia resta il pulsante scelto.</li></ul>
+<p>Nei testi (<code>text</code>, <code>log</code>, <code>label</code>) <code>{counter:coins}</code> diventa il valore del contatore <code>coins</code> e <code>{dice:white}</code> i dadi del gruppo <code>white</code> usciti nel turno. Un mercato, uno scambio o una ricetta sono scelte: <code>if</code> dice se si può pagare, <code>do</code> paga e dà.</p>
+<h3 id="caselle-da-toccare">Caselle da toccare</h3>
+<p><code>touch</code> aspetta che chi gioca tocchi una casella: quelle che si possono toccare respirano in giallo.</p>
+<pre><code class="language-json">[
+  {&quot;action&quot;: &quot;touch&quot;, &quot;groups&quot;: [&quot;star&quot;], &quot;conditions&quot;: [{&quot;type&quot;: &quot;in_order&quot;}], &quot;text&quot;: &quot;Tocca una stella&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: 2}]},
+  {&quot;action&quot;: &quot;touch&quot;, &quot;zones&quot;: [&quot;bonus_star_1&quot;, &quot;bonus_star_2&quot;], &quot;mark&quot;: false, &quot;skip&quot;: &quot;Nessuno&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -1}]}
+]</code></pre>
+<ul><li><code>groups</code> e/o <code>zones</code>: le caselle tra cui scegliere.</li><li><code>conditions</code> (facoltativo): le condizioni che la casella deve rispettare, come in <code>playable</code> (per esempio <code>in_order</code>); valgono con i dadi tirati nel turno. Con <code>&quot;own&quot;: true</code> valgono anche le condizioni di ogni casella in <code>playable</code> (pagina delle condizioni): così caselle diverse possono avere condizioni diverse, per esempio un costo diverso per ogni casella di un negozio (e con l'evento <code>zone_touched</code> azioni diverse).</li><li>La casella toccata si segna, con i suoi effetti; con <code>mark</code>: <code>false</code> no (e si possono toccare anche caselle segnate).</li><li><code>do</code>: le azioni dopo il tocco (le azioni delle pedine vedono la casella toccata come <code>&quot;touched&quot;</code>). <code>skip</code> (facoltativo): la scritta di un pulsante per non toccare niente, con le azioni <code>skip_do</code>.</li><li>Se nessuna casella si può toccare, si va avanti. Con <code>&quot;auto&quot;: true</code>, se la casella che si può toccare è una sola, si tocca da sé (es. un premio con un solo posto libero). Con <code>&quot;until_skip&quot;: true</code> si aspetta comunque il pulsante <code>skip</code>, anche quando non c'è niente da toccare (es. in una fila di azioni che si ripete finché chi gioca non dice basta, mentre un pulsante <code>anytime</code> può rendere toccabili altre caselle).</li></ul>
+<p>Nell'esempio, una riga per azione: si tocca la prossima stella in ordine, che si segna e dà 2 monete; poi si può toccare una delle due caselle <code>bonus_star</code> senza segnarla, pagando una moneta, oppure <b>Nessuno</b>.</p>
+<h3 id="forme-intere">Forme intere</h3>
+<p><code>place</code> aspetta che chi gioca metta una forma intera su una griglia di caselle: tocca la griglia e la forma compare velata nel posto più centrato sul tocco; toccandola ancora passa al posto dopo; il pulsante la disegna. La forma si sposta, mai girata né capovolta, e va solo su caselle libere. Righe e colonne della griglia vengono dal disegno del foglio.</p>
+<pre><code class="language-json">{
+  &quot;shapes&quot;: {
+    &quot;sprout&quot;: {&quot;copy&quot;: [&quot;seed_1&quot;, &quot;seed_2&quot;], &quot;grid&quot;: [&quot;plot&quot;, &quot;seed&quot;]},
+    &quot;leaf&quot;: {&quot;by&quot;: {&quot;die&quot;: &quot;green&quot;}, &quot;list&quot;: [[[0, 0]], [[0, 0], [1, 0]], [[0, 0], [0, 1]], [[0, 0], [1, 0], [0, 1]], [[0, 0], [1, 0], [1, 1]], [[0, 0], [1, 0], [2, 0]]]}
+  },
+  &quot;turn&quot;: [
+    {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;green&quot;},
+    {&quot;action&quot;: &quot;place&quot;, &quot;grid&quot;: &quot;yard&quot;, &quot;shape&quot;: &quot;sprout&quot;, &quot;touching&quot;: &quot;marked&quot;},
+    {&quot;action&quot;: &quot;place&quot;, &quot;grid&quot;: [&quot;plot&quot;, &quot;seed&quot;], &quot;shape&quot;: &quot;leaf&quot;, &quot;touching&quot;: &quot;sprout&quot;, &quot;button&quot;: &quot;Fai crescere qui&quot;}
+  ]
+}</code></pre>
+<ul><li><code>grid</code>: il gruppo (o l'elenco dei gruppi) della griglia dove va la forma.</li><li><code>shape</code>: la forma. Un elenco di celle <code>[colonna, riga]</code>; oppure <code>copy</code>: le caselle indicate più quelle segnate attaccate a loro di lato, nella griglia di <code>grid</code> (una macchia sul foglio che cresce), ricopiata uguale; oppure <code>by</code> e <code>list</code>: la forma della lista che corrisponde al valore (1 = la prima), per esempio il dado.</li><li><code>touching</code> (facoltativo): <code>marked</code> = attaccata di lato a una casella segnata della griglia (ovunque se non ce n'è); oppure una forma <code>copy</code> della stessa griglia = attaccata a quella macchia.</li><li><code>button</code> (facoltativo): la scritta del pulsante, di base <b>Disegna qui</b>.</li><li>Le forme con un nome stanno in <code>shapes</code> del <code>flow</code>: in <code>shape</code> e <code>touching</code> basta il nome.</li><li>Le caselle disegnate si segnano con i loro effetti. Se la forma non ha posto, l'azione si salta. La condizione <code>fits</code> (pagina delle condizioni) dice prima se ha posto.</li></ul>
+<p>Nell'esempio il germoglio stampato (<code>seed_1</code>, <code>seed_2</code>, nel gruppo <code>seed</code> con <code>printed</code>) si ricopia nel cortile, la prima volta dove si vuole, poi attaccato a ciò che c'è già; poi il dado verde dà il pezzo che fa crescere il germoglio nell'orto.</p>
+<h3 id="linee-tra-due-caselle">Linee tra due caselle</h3>
+<p><code>line</code> aspetta che chi gioca tracci una linea dritta tra due caselle: tocca la prima (si cerchia), poi quella dove la linea finisce; toccare di nuovo la prima la lascia. Le caselle da cui una linea può partire respirano in giallo.</p>
+<pre><code class="language-json">{&quot;action&quot;: &quot;line&quot;, &quot;ends&quot;: &quot;stake&quot;, &quot;apart&quot;: true, &quot;max&quot;: 2, &quot;not_over&quot;: &quot;bed&quot;, &quot;dice&quot;: &quot;pick&quot;, &quot;per_use&quot;: true,
+ &quot;do&quot;: [{&quot;action&quot;: &quot;set&quot;, &quot;counter&quot;: &quot;closed&quot;, &quot;amount&quot;: {&quot;isolated&quot;: &quot;bed&quot;, &quot;by&quot;: &quot;stake&quot;}}],
+ &quot;skip&quot;: &quot;Passo&quot;, &quot;skip_do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;penalty&quot;}]}</code></pre>
+<ul><li><code>ends</code>: il gruppo (o l'elenco dei gruppi) delle caselle tra cui si tracciano le linee.</li><li><code>apart</code> (facoltativo): <code>true</code> = i due estremi non possono avere un'etichetta (<code>tags</code>) in comune, per esempio lo stesso lato del foglio.</li><li><code>max</code> (facoltativo): quante linee regge al massimo una casella. La stessa linea non si traccia due volte.</li><li><code>not_over</code> (facoltativo): gruppi le cui caselle segnate una linea non può attraversare.</li><li><code>dice</code> (facoltativo): un gruppo di dadi del <code>flow</code>. Ogni estremo vuole un dado che rispetti le sue condizioni <code>dice</code> di casella (il suo numero, in <code>playable</code> → <code>zones</code>), dadi diversi per i due estremi; con <code>per_use</code>: <code>true</code> un dado in più per ogni linea che l'estremo regge già. Se tutti i dadi vanno bene per tutti e due gli estremi, bastano.</li><li><code>do</code>: le azioni dopo la linea. <code>skip</code> (facoltativo): un pulsante per non tracciare niente, con le azioni <code>skip_do</code>. Senza <code>skip</code>, se nessuna linea si può tracciare l'azione si salta.</li></ul>
+<p>Nell'esempio si tende uno spago tra due paletti di lati diversi con i numeri dei dadi, mai sopra un'aiuola seminata; poi il contatore conta le aiuole chiuse (valori <code>isolated</code>, pagina delle condizioni); <b>Passo</b> segna una penalità.</p>
+<h3 id="dadi-da-usare">Dadi da usare</h3>
+<p><code>assign</code> fa usare i dadi tirati uno alla volta, ognuno per una cosa. Chi gioca tocca un dado piccolo (bordo ambra), poi dove usarlo: una casella o un pulsante. Se tocca subito una casella o un pulsante, il dado lo sceglie il motore: quello che va bene o, tra più dadi, quello che va bene in meno posti (così restano i dadi che servono di più); se anche così restano dadi con numeri diversi, va scelto.</p>
+<pre><code class="language-json">{
+  &quot;flow&quot;: {
+    &quot;dice&quot;: {&quot;white&quot;: {&quot;count&quot;: 3, &quot;label&quot;: &quot;Dadi&quot;}},
+    &quot;turn&quot;: [
+      {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;white&quot;},
+      {
+        &quot;action&quot;: &quot;assign&quot;,
+        &quot;dice&quot;: &quot;white&quot;,
+        &quot;count&quot;: 2,
+        &quot;to&quot;: [
+          {&quot;groups&quot;: [&quot;grid_c1&quot;, &quot;grid_c2&quot;, &quot;grid_c3&quot;, &quot;grid_c4&quot;, &quot;grid_c5&quot;, &quot;grid_c6&quot;]},
+          {&quot;label&quot;: &quot;Incassa&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;compare&quot;, &quot;value&quot;: {&quot;die&quot;: &quot;white&quot;}, &quot;max&quot;: 2}], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: {&quot;die&quot;: &quot;white&quot;}}]}
+        ],
+        &quot;change&quot;: [{&quot;label&quot;: &quot;+1&quot;, &quot;amount&quot;: 1, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 1}], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -1}]}],
+        &quot;unused&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -1}],
+        &quot;skip&quot;: &quot;Basta così&quot;
+      }
+    ]
+  }
+}</code></pre>
+<ul><li><code>dice</code>: il gruppo di dadi; <code>count</code> (facoltativo): quanti se ne usano, di base tutti (anche un valore).</li><li><code>to</code>: dove si usano. Con <code>groups</code> e/o <code>zones</code>: caselle, che vanno bene se le loro condizioni di <code>playable</code> valgono con il dado scelto (per esempio <code>dice</code> con <code>value</code>: la colonna del numero) e anche le <code>conditions</code> del bersaglio (facoltative, come in <code>touch</code>: due bersagli sulle stesse caselle possono volere dadi diversi e fare azioni diverse; vale il primo che va bene); si segnano con i loro effetti. Con <code>label</code>: un pulsante, acceso se <code>if</code> vale con il dado; con <code>dice</code> (per esempio <code>2</code>) il pulsante prende più dadi: dopo il primo chi gioca tocca gli altri dadi piccoli, poi partono le azioni. <code>do</code>: le azioni dopo averlo usato. Con <code>mark</code>: <code>false</code> la casella non si segna e contano solo le <code>conditions</code> del bersaglio (per spostare una pedina, pagina delle pedine).</li><li>Nei testi e nelle azioni <code>{&quot;die&quot;: &quot;white&quot;}</code> vale il dado che si sta usando.</li><li><code>change</code> (facoltativo): pulsanti che cambiano il dado scelto prima di usarlo (<code>amount</code>: quanto aggiungere, anche meno; il dado resta tra 1 e 6), con <code>if</code> e <code>do</code> per pagare.</li><li><code>unused</code> (facoltativo): le azioni per ogni dado non usato. <code>skip</code> (facoltativo): la scritta del pulsante per smettere prima.</li><li>L'azione finisce quando i dadi da usare sono finiti o nessuno va più bene da nessuna parte.</li></ul>
+<p>Nell'esempio si usano due dadi su tre: un dado segna la prossima casella della colonna della griglia con il suo numero, oppure, se fa 1 o 2, dà tante monete quanto vale; pagando una moneta il dado scelto vale uno in più; ogni dado non usato costa una moneta.</p>
+<h3 id="pulsanti-sempre-a-disposizione">Pulsanti sempre a disposizione</h3>
+<p><code>anytime</code> (nel <code>flow</code>) dà a chi gioca dei pulsanti in più, che restano in vista mentre il gioco aspetta una sua risposta (un tiro, una scelta, un tocco, un dado da usare): per oggetti o poteri da usare quando si vuole.</p>
+<pre><code class="language-json">{
+  &quot;flow&quot;: {
+    &quot;anytime&quot;: [
+      {&quot;label&quot;: &quot;Compra una stella&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 2}], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -2}, {&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;}]}
+    ],
+    &quot;turn&quot;: [{&quot;action&quot;: &quot;choose&quot;, &quot;options&quot;: [{&quot;label&quot;: &quot;Lavora&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: 1}]}]}]
+  }
+}</code></pre>
+<ul><li>Ogni pulsante ha <code>label</code>, <code>if</code> (si vede solo se vale) e <code>do</code>: le azioni, che si fanno subito; finite, si torna a ciò che si stava facendo. Anche le azioni che aspettano chi gioca (per esempio un <code>touch</code>).</li><li>Mentre si fanno le sue azioni, gli altri pulsanti <code>anytime</code> non si vedono.</li></ul>
+<p>Nell'esempio a ogni turno <b>Lavora</b> dà una moneta; con due monete <b>Compra una stella</b> è in vista e segna la prossima stella, anche mentre si aspetta di scegliere <b>Lavora</b>.</p>
+<h3 id="tabelle">Tabelle</h3>
+<p>Una tabella dà una voce secondo un tiro; un mucchio dà una voce pescata a caso, che non torna più. Le tabelle stanno in <code>tables</code>, accanto a <code>flow</code> (valgono solo con il <code>flow</code>), e si usano con l'azione <code>table</code>, che si fa da sola.</p>
+<pre><code class="language-json">{
+  &quot;tables&quot;: {
+    &quot;weather&quot;: {&quot;label&quot;: &quot;Tempo&quot;, &quot;roll&quot;: {&quot;dice&quot;: 1}, &quot;rows&quot;: [
+      {&quot;on&quot;: [1, 2], &quot;label&quot;: &quot;Vento&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -1}]},
+      {&quot;on&quot;: [3, 5], &quot;label&quot;: &quot;Sereno&quot;},
+      {&quot;on&quot;: 6, &quot;label&quot;: &quot;Arcobaleno&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;}]}
+    ]},
+    &quot;finds&quot;: {&quot;label&quot;: &quot;Scrigno&quot;, &quot;draw&quot;: true, &quot;scope&quot;: &quot;shared&quot;, &quot;rows&quot;: [
+      {&quot;label&quot;: &quot;Moneta&quot;, &quot;copies&quot;: 3, &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: 1}]},
+      {&quot;label&quot;: &quot;Stella&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;}]}
+    ]}
+  },
+  &quot;flow&quot;: {&quot;turn&quot;: [
+    {&quot;action&quot;: &quot;table&quot;, &quot;table&quot;: &quot;weather&quot;},
+    {&quot;action&quot;: &quot;table&quot;, &quot;table&quot;: &quot;finds&quot;, &quot;log&quot;: &quot;trova {label}&quot;}
+  ]}
+}</code></pre>
+<ul><li><code>label</code> (facoltativo): il nome della tabella per chi gioca, nella cronologia.</li><li><code>roll</code>: il tiro della tabella: <code>dice</code> dadi (di base 1) con <code>sides</code> facce (di base 6), letti con <code>read</code> come i valori (di base la somma; con <code>count</code> anche <code>at_least</code>). Ogni voce di <code>rows</code> ha <code>on</code>: il numero o l'intervallo <code>[da, a]</code>.</li><li><code>draw</code>: <code>true</code> = mucchio: si pesca una voce a caso tra quelle rimaste; <code>copies</code> = quante ce ne sono (di base 1). <code>scope</code>: <code>player</code> (di base, un mucchio per giocatore) o <code>shared</code> (uno per tutti). Finito il mucchio, l'azione non fa niente; con <code>when_empty</code>: <code>reshuffle</code> si rimette tutto nel mucchio.</li><li>Ogni voce ha <code>label</code> (il nome) e <code>do</code> (facoltativo): le azioni che si fanno quando esce.</li><li><code>{&quot;action&quot;: &quot;table&quot;, &quot;table&quot;: &quot;weather&quot;}</code> tira (o pesca) e fa le azioni della voce uscita; con <code>value</code> legge la tabella con un valore già pronto, senza tirare (una tabella senza <code>roll</code> né <code>draw</code> si legge solo così). Se nessuna voce comprende il valore, non succede niente. Con <code>put_back</code> (un valore, da 1) la voce di quel numero torna nel mucchio, se non ci sono già tutte le sue copie (es. un incontro non concluso si potrà ripescare).</li><li>Nei testi <code>{label}</code> è il nome della voce uscita e <code>{value}</code> il valore con cui è uscita (o il dado che si sta usando, con <code>assign</code>).</li></ul>
+<p>Nell'esempio, a ogni turno si tira un dado sul tempo (1 o 2 tolgono una moneta, 6 segna una stella) e si pesca dallo scrigno comune: tre monete e una stella, finché ce ne sono.</p>
+<h3 id="segreti">Segreti</h3>
+<p>Alcune cose le vede solo chi le ha. Un gruppo del foglio con <code>hidden</code>: <code>true</code> (in <code>groups</code> del foglio) e un contatore con <code>hidden</code>: <code>true</code> si vedono solo sul proprio foglio: chi guarda il foglio di un altro vede le caselle del gruppo tutte coperte (non quali sono segnate) e il contatore come <b>?</b>.</p>
+<pre><code class="language-json">{&quot;groups&quot;: {&quot;bonus_star&quot;: {&quot;label&quot;: &quot;Stelle segrete&quot;, &quot;hidden&quot;: true}}}</code></pre>
+<pre><code class="language-json">{
+  &quot;counters&quot;: {&quot;stash&quot;: {&quot;label&quot;: &quot;Riserva&quot;, &quot;hidden&quot;: true}},
+  &quot;flow&quot;: {&quot;turn&quot;: [
+    {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;stash&quot;, &quot;amount&quot;: 1},
+    {&quot;action&quot;: &quot;if&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;stash&quot;, &quot;min&quot;: 3, &quot;player&quot;: &quot;next&quot;}], &quot;then&quot;: [{&quot;action&quot;: &quot;reveal&quot;, &quot;counter&quot;: &quot;stash&quot;}]}
+  ]}
+}</code></pre>
+<ul><li>L'azione <code>reveal</code> svela a tutti un gruppo (<code>group</code>) o un contatore (<code>counter</code>) nascosto; con una mano (<code>hand</code>) la cronologia dice le carte che ha in mano ognuno. A fine partita si vede tutto.</li><li><code>player</code> (nelle condizioni <code>counter</code>, <code>compare</code>, <code>marked</code>, <code>any</code>, <code>not</code>, <code>group_complete</code>, <code>group_open</code>, <code>min_marked</code>, e nei valori <code>counter</code> e <code>marked</code>) guarda il foglio di un altro: <code>next</code> chi segue, <code>previous</code> chi precede; solo nelle condizioni anche <code>any_other</code> (almeno uno degli altri) e <code>all_others</code> (tutti gli altri). Da soli non c'è nessun altro e la condizione non vale.</li><li><code>secret</code>: <code>true</code> su <code>choose</code>, <code>touch</code>, <code>assign</code> o <code>play</code> tiene segreta la sua riga della cronologia: gli altri leggono solo <b>Anna ha scelto.</b> fino al round dopo.</li><li><b>Qui, a turno</b> chi guarda lo schermo è chi ha il turno (quando cambia, la pagina <b>Passa a X</b> copre tutto finché non tocca <b>Sono X</b>); online ognuno vede i propri segreti (lo stato della partita arriva a tutti: le parti nascoste le copre l'app).</li></ul>
+<p>Nell'esempio le stelle bonus sono segrete; a ogni turno la riserva segreta cresce di 1 e, quando chi segue ne ha almeno 3, le riserve si svelano.</p>
+<h3 id="mani-di-carte">Mani di carte</h3>
+<p>Una mano è un gruppo di carte che ha ogni giocatore e che gli altri non vedono (sanno solo che ci sono). Le carte sono le voci di una tabella, di solito un mucchio. Le mani stanno in <code>hands</code>, accanto a <code>tables</code>.</p>
+<pre><code class="language-json">{
+  &quot;tables&quot;: {&quot;finds&quot;: {&quot;label&quot;: &quot;Scrigno&quot;, &quot;draw&quot;: true, &quot;scope&quot;: &quot;shared&quot;, &quot;rows&quot;: [
+    {&quot;label&quot;: &quot;Moneta&quot;, &quot;copies&quot;: 4, &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: 1}]},
+    {&quot;label&quot;: &quot;Stella&quot;, &quot;copies&quot;: 2, &quot;do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;}]}
+  ]}},
+  &quot;hands&quot;: {&quot;hand&quot;: {&quot;label&quot;: &quot;Mano&quot;, &quot;from&quot;: &quot;finds&quot;, &quot;max&quot;: 3}},
+  &quot;flow&quot;: {
+    &quot;players&quot;: &quot;together&quot;,
+    &quot;setup&quot;: [{&quot;action&quot;: &quot;table&quot;, &quot;table&quot;: &quot;finds&quot;, &quot;into&quot;: &quot;hand&quot;}, {&quot;action&quot;: &quot;table&quot;, &quot;table&quot;: &quot;finds&quot;, &quot;into&quot;: &quot;hand&quot;}],
+    &quot;turn&quot;: [
+      {&quot;action&quot;: &quot;play&quot;, &quot;hand&quot;: &quot;hand&quot;},
+      {&quot;action&quot;: &quot;pass_hand&quot;, &quot;hand&quot;: &quot;hand&quot;, &quot;to&quot;: &quot;next&quot;}
+    ]
+  }
+}</code></pre>
+<ul><li><code>hands</code>: per ogni mano <code>label</code> (il nome), <code>from</code> (la tabella da cui vengono le carte) e <code>max</code> (facoltativo: le carte al massimo; con la mano piena non si pesca).</li><li><code>table</code> con <code>into</code>: la voce pescata va nella mano invece di fare subito le sue azioni. Nella cronologia gli altri leggono solo che chi gioca ha preso una carta.</li><li><code>play</code> aspetta che chi gioca scelga una carta della mano (un pulsante per carta): la carta lascia la mano e fa le sue azioni <code>do</code>. <code>discard</code> è uguale, ma senza azioni. Con la mano vuota si va avanti.</li><li><code>pass_hand</code> (solo con <code>players</code>: <code>&quot;together&quot;</code>): ognuno passa la mano a chi segue (<code>to</code>: <code>next</code>, di base) o a chi precede (<code>previous</code>), quando tutti ci sono arrivati. È il draft.</li></ul>
+<p>Nell'esempio, tutti insieme: all'inizio ognuno pesca due carte dallo scrigno comune; a ogni turno gioca una carta (una moneta o una stella) e passa le altre a chi segue.</p>
+<h3 id="un-gioco-intero">Un gioco intero</h3>
+<p>Da soli, sul foglio di prova: si tira finché si osa. Ogni turno si tirano due dadi e la somma va nel bottino; con un doppio si perdono il bottino e un fiato; fermandosi, ogni 5 di bottino fa avanzare la sequenza. Senza fiato si perde. Nessuna riga di codice per questo gioco: è tutto qui.</p>
+<pre><code class="language-json">{
+  &quot;counters&quot;: {
+    &quot;breath&quot;: {&quot;label&quot;: &quot;Fiato&quot;, &quot;start&quot;: 5, &quot;min&quot;: 0, &quot;max&quot;: 5, &quot;show&quot;: {&quot;zones&quot;: [&quot;penalty_1&quot;, &quot;penalty_2&quot;, &quot;penalty_3&quot;, &quot;penalty_4&quot;, &quot;penalty_5&quot;], &quot;count&quot;: &quot;missing&quot;, &quot;look&quot;: &quot;cross&quot;}},
+    &quot;pot&quot;: {&quot;label&quot;: &quot;Bottino&quot;, &quot;reset&quot;: &quot;turn&quot;, &quot;show&quot;: {&quot;zone&quot;: &quot;score_b&quot;, &quot;look&quot;: &quot;number&quot;}}
+  },
+  &quot;flow&quot;: {
+    &quot;players&quot;: &quot;turns&quot;,
+    &quot;rounds&quot;: 16,
+    &quot;dice&quot;: {&quot;white&quot;: {&quot;count&quot;: 2}},
+    &quot;turn&quot;: [
+      {&quot;action&quot;: &quot;repeat&quot;, &quot;do&quot;: [
+        {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;white&quot;},
+        {&quot;action&quot;: &quot;if&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;dice_double&quot;}], &quot;then&quot;: [
+          {&quot;action&quot;: &quot;set&quot;, &quot;counter&quot;: &quot;pot&quot;, &quot;amount&quot;: 0},
+          {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;breath&quot;, &quot;amount&quot;: -1, &quot;log&quot;: &quot;Doppio: bottino perso&quot;},
+          {&quot;action&quot;: &quot;stop&quot;}
+        ]},
+        {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;pot&quot;, &quot;amount&quot;: {&quot;dice&quot;: &quot;white&quot;, &quot;read&quot;: &quot;sum&quot;}},
+        {&quot;action&quot;: &quot;choose&quot;, &quot;text&quot;: &quot;Bottino {counter:pot}: continui?&quot;, &quot;options&quot;: [
+          {&quot;label&quot;: &quot;Ancora&quot;, &quot;do&quot;: []},
+          {&quot;label&quot;: &quot;Mi fermo&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;sequence&quot;, &quot;amount&quot;: {&quot;counter&quot;: &quot;pot&quot;, &quot;divide&quot;: 5}}, {&quot;action&quot;: &quot;stop&quot;}]}
+        ]}
+      ]},
+      {&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;round&quot;}
+    ],
+    &quot;end&quot;: [{&quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;breath&quot;, &quot;max&quot;: 0}], &quot;result&quot;: &quot;lost&quot;, &quot;text&quot;: &quot;Senza fiato&quot;}]
+  },
+  &quot;scoring&quot;: [{&quot;label&quot;: &quot;C&quot;, &quot;type&quot;: &quot;threshold&quot;, &quot;group&quot;: &quot;sequence&quot;, &quot;values&quot;: [0, 2, 5, 9, 14, 20, 27, 35]}]
+}</code></pre>
+<p>Il bottino torna a 0 a ogni turno (<code>reset</code>) e si vede scritto nella casella <code>score_b</code>; il fiato perso si barra sulle caselle <code>penalty</code>. Il turno ripete tiro e scelta finché un doppio o <b>Mi fermo</b> non escono dalla ripetizione (<code>stop</code>); poi si segna il round.</p>
+			<nav class="pager" aria-label="Pagine del manuale"><a class="key previous" href="package.html" rel="prev" title="Pagina prima"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Il file del gioco e il foglio</span></a><a class="key next" href="conditions.html" rel="next" title="Pagina dopo"><span>Quando si segna una casella</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
+		</article>
+	</div>
+
+	<footer class="footer">Versione 0.1.0 · 14/12/2026 · <a href="../licenze.txt">Licenze</a></footer>
+</main>
+<script src="../site.js?v=0.1.0"></script>
+</body>
+</html>

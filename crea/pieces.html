@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a1c13">
+<meta name="description" content="Porta in One Page Tabletop il tuo gioco carta e matita da una pagina: il manuale per chi crea, passo per passo.">
+<title>Pedine – One Page Tabletop</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../style.css?v=0.1.0">
+<link rel="alternate" hreflang="en" href="../en/create/pieces.html">
+</head>
+<body data-copy="Copia" data-copied="Copiato">
+<main class="page">
+	<nav class="topbar">
+		<a class="brand" href="../"><img src="../img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
+		<div class="topbar-actions">
+			<a class="topbar-link" href="../crea/" aria-label="Crea un gioco"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z"/><path d="M14 7l3 3"/></svg><span class="long">Crea un gioco</span></a>
+			<a class="language" href="../en/create/pieces.html" hreflang="en" lang="en" data-lang="en"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17.5 9.5H20a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg><span class="long">English</span><span class="short">EN</span></a>
+			<a class="key primary small" href="../gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Gioca</span></a>
+		</div>
+	</nav>
+
+	<div class="manual">
+		<details class="card manual-nav" id="manual-nav">
+			<summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Pagine del manuale</span></summary>
+			<ol class="nav-list"><li><a href="index.html">Crea un gioco</a></li><li class="nav-group">Il manuale<ol><li><a href="start.html">Crea il tuo gioco</a></li><li><a href="package.html">Il file del gioco e il foglio</a></li><li><a href="round.html">Il round: dadi, carte e fine della partita</a></li><li><a href="conditions.html">Quando si segna una casella</a></li><li><a href="effects.html">Effetti, azioni e poteri</a></li><li><a href="scoring.html">I punti</a></li><li><a href="pieces.html" aria-current="page">Pedine</a><ol><li><a href="#pedine-sul-foglio-di-ognuno-tokens">Pedine sul foglio di ognuno (<code>tokens</code>)</a></li></ol></li><li><a href="tutorial.html">Impara a giocare</a></li><li><a href="ai.html">Scrivere le regole con un'IA</a></li></ol></li></ol>
+		</details>
+		<article class="card manual-page">
+<h1 id="pedine">Pedine</h1>
+<p>Per i giochi da tabellone su un foglio comune: tutti giocano sullo stesso foglio e le pedine stanno sulle caselle, una per casella. Le pedine si muovono lungo i collegamenti tra le caselle (<code>links</code> del foglio). Di solito si gioca a turno e senza dadi:</p>
+<pre><code class="language-json">{
+  &quot;round&quot;: {&quot;dice&quot;: 0, &quot;turns&quot;: &quot;roller&quot;, &quot;must_move&quot;: true},
+  &quot;players&quot;: {&quot;min&quot;: 2, &quot;max&quot;: 2},
+  &quot;pieces&quot;: {
+    &quot;kinds&quot;: [
+      {&quot;name&quot;: &quot;Pedina rossa&quot;, &quot;color&quot;: &quot;#c0392b&quot;, &quot;owner&quot;: 1, &quot;start&quot;: [&quot;field_1&quot;, &quot;field_2&quot;], &quot;move&quot;: &quot;slide&quot;, &quot;no_trap&quot;: true},
+      {&quot;name&quot;: &quot;Pedina blu&quot;, &quot;color&quot;: &quot;#3f7fc4&quot;, &quot;owner&quot;: 2, &quot;start&quot;: [&quot;field_9&quot;, &quot;field_10&quot;], &quot;move&quot;: &quot;slide&quot;, &quot;no_trap&quot;: true},
+      {&quot;name&quot;: &quot;Segnalino&quot;, &quot;color&quot;: &quot;#8a5bb0&quot;, &quot;owner&quot;: 0, &quot;start&quot;: [&quot;track_1&quot;], &quot;move&quot;: &quot;track&quot;, &quot;track&quot;: &quot;track&quot;, &quot;capture&quot;: {&quot;to&quot;: &quot;out&quot;}}
+    ],
+    &quot;goal&quot;: {&quot;group&quot;: &quot;home&quot;, &quot;count&quot;: 5, &quot;idle&quot;: 30}
+  }
+}</code></pre>
+<p>Nell'esempio si gioca in due: ognuno ha due pedine, che scivolano in linea retta lungo i collegamenti; un segnalino di nessuno gira da solo sul gruppo <code>track</code> e porta nel gruppo <code>out</code> le pedine che circonda; vince chi porta per primo 5 pedine nel gruppo <code>home</code>, e la partita finisce anche dopo 30 round senza arrivi.</p>
+<p>Ogni tipo di pedina (<code>kinds</code>):</p>
+<ul><li><code>name</code> e <code>color</code>: il nome e il colore.</li><li><code>owner</code>: il giocatore a cui appartiene (1 = il primo); <code>0</code> = di nessuno, si muove da sola.</li><li><code>start</code>: le caselle dove comincia, una pedina per casella.</li><li><code>move</code>: come si muove:<ul><li><code>slide</code>: chi la possiede la porta in linea retta lungo i collegamenti finché la linea finisce o trova un'altra pedina, senza saltare né piegare; con <code>no_trap</code>: <code>true</code> la mossa non vale se lascia del tutto bloccata un'altra pedina che prima si poteva muovere;</li><li><code>track</code>: dopo ogni mossa di un giocatore avanza da sola lungo il gruppo <code>track</code> (in giro, in senso orario) di tante caselle quante ne ha fatte la pedina appena mossa.</li></ul></li><li><code>capture</code> (facoltativo), con <code>to</code> (un gruppo): quando si ferma e su ogni angolo della sua casella c'è una pedina, quelle pedine vanno nelle prime caselle libere del gruppo <code>to</code>.</li></ul>
+<p><code>goal</code> (facoltativo): la partita finisce, a fine turno, quando un giocatore ha <code>count</code> sue pedine nelle caselle del gruppo <code>group</code>; ogni sua pedina lì vale un punto. Con <code>idle</code> finisce anche quando per tanti round di fila nessuna pedina ci arriva. Se nessuno può muovere, la partita finisce sempre.</p>
+<p>In partita chi ha il turno tocca una sua pedina, poi la casella dove va.</p>
+<h2 id="pedine-sul-foglio-di-ognuno-tokens">Pedine sul foglio di ognuno (<code>tokens</code>)</h2>
+<p>Nei giochi con il corso della partita (<code>flow</code>, pagina del round) ognuno può avere delle pedine sul suo foglio: si mettono, si spostano sui collegamenti (<code>links</code>, pagina del pacchetto) e portano dei segni (per esempio <b>ferma</b>). Si salvano e si annullano con i segni del foglio.</p>
+<pre><code class="language-json">{
+  &quot;tokens&quot;: {
+    &quot;explorer&quot;: {&quot;label&quot;: &quot;Esploratore&quot;, &quot;color&quot;: &quot;#2e6fd6&quot;},
+    &quot;boulder&quot;: {&quot;label&quot;: &quot;Masso&quot;, &quot;color&quot;: &quot;#7a6a5a&quot;, &quot;shape&quot;: &quot;square&quot;, &quot;size&quot;: 0.12, &quot;dim&quot;: [&quot;stuck&quot;]}
+  },
+  &quot;flow&quot;: {
+    &quot;dice&quot;: {&quot;move&quot;: {&quot;count&quot;: 1, &quot;label&quot;: &quot;Passi&quot;}, &quot;slope&quot;: {&quot;count&quot;: 1, &quot;label&quot;: &quot;Pendio&quot;, &quot;color&quot;: &quot;#444444&quot;}},
+    &quot;setup&quot;: [
+      {&quot;action&quot;: &quot;put_token&quot;, &quot;kind&quot;: &quot;explorer&quot;, &quot;zone&quot;: &quot;gate&quot;},
+      {&quot;action&quot;: &quot;put_token&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;until&quot;: 3, &quot;random&quot;: {&quot;groups&quot;: [&quot;path&quot;], &quot;conditions&quot;: [{&quot;type&quot;: &quot;distance&quot;, &quot;zones&quot;: [&quot;gate&quot;], &quot;at_least&quot;: 2}]}}
+    ],
+    &quot;anytime&quot;: [
+      {&quot;label&quot;: &quot;Blocca un masso&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;wedges&quot;, &quot;min&quot;: 1}], &quot;do&quot;: [
+        {&quot;action&quot;: &quot;touch&quot;, &quot;groups&quot;: [&quot;path&quot;], &quot;mark&quot;: false, &quot;skip&quot;: &quot;Lascia stare&quot;, &quot;conditions&quot;: [{&quot;type&quot;: &quot;token&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;without&quot;: [&quot;stuck&quot;]}, {&quot;type&quot;: &quot;distance&quot;, &quot;token&quot;: &quot;explorer&quot;, &quot;at_most&quot;: 2}], &quot;do&quot;: [{&quot;action&quot;: &quot;tag_token&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;zone&quot;: &quot;touched&quot;, &quot;add&quot;: &quot;stuck&quot;}, {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;wedges&quot;, &quot;amount&quot;: -1}]}
+      ]}
+    ],
+    &quot;turn&quot;: [
+      {&quot;action&quot;: &quot;tag_token&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;remove&quot;: &quot;stuck&quot;},
+      {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;move&quot;},
+      {&quot;action&quot;: &quot;touch&quot;, &quot;groups&quot;: [&quot;path&quot;], &quot;mark&quot;: false, &quot;conditions&quot;: [{&quot;type&quot;: &quot;reach&quot;, &quot;token&quot;: &quot;explorer&quot;, &quot;steps&quot;: {&quot;die&quot;: &quot;move&quot;}, &quot;line&quot;: true, &quot;through&quot;: {&quot;groups&quot;: [&quot;path&quot;], &quot;free_of&quot;: [&quot;boulder&quot;]}}], &quot;do&quot;: [{&quot;action&quot;: &quot;move_token&quot;, &quot;kind&quot;: &quot;explorer&quot;, &quot;to&quot;: &quot;touched&quot;, &quot;trail&quot;: true}]},
+      {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;slope&quot;},
+      {&quot;action&quot;: &quot;move_tokens&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;value&quot;: {&quot;die&quot;: &quot;slope&quot;}, &quot;chain&quot;: true, &quot;still&quot;: [&quot;stuck&quot;], &quot;plan&quot;: true},
+      {&quot;action&quot;: &quot;choose&quot;, &quot;options&quot;: [{&quot;label&quot;: &quot;Fai rotolare i massi&quot;}]},
+      {&quot;action&quot;: &quot;move_tokens&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;value&quot;: {&quot;die&quot;: &quot;slope&quot;}, &quot;chain&quot;: true, &quot;still&quot;: [&quot;stuck&quot;], &quot;hit&quot;: &quot;explorer&quot;, &quot;hit_tag&quot;: &quot;hit&quot;},
+      {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;bumps&quot;, &quot;amount&quot;: {&quot;tokens&quot;: &quot;boulder&quot;, &quot;with&quot;: [&quot;hit&quot;]}},
+      {&quot;action&quot;: &quot;tag_token&quot;, &quot;kind&quot;: &quot;boulder&quot;, &quot;remove&quot;: &quot;hit&quot;}
+    ]
+  }
+}</code></pre>
+<p>Nell'esempio l'esploratore parte dalla casella <code>gate</code> e tre massi vanno a caso sul sentiero, ad almeno due passi dall'ingresso. A ogni turno l'esploratore va dritto di tanti passi quanti ne dice il dado, solo sul sentiero e mai sopra un masso, e segna le caselle che attraversa. Poi il dado del pendio: si vede dove rotoleranno i massi, si tocca <b>Fai rotolare i massi</b> e ogni masso segue le frecce del foglio per quella faccia; chi arriva sull'esploratore si ferma prima e conta un urto. Con un cuneo, <b>Blocca un masso</b> tiene fermo per il turno un masso vicino.</p>
+<p>Ogni tipo di pedina (la chiave è il suo nome): <code>label</code>, <code>color</code>, <code>shape</code> (<code>circle</code>, di base, o <code>square</code>, un cubetto), <code>size</code> (la grandezza rispetto alla casella, di base 0.13) e <code>dim</code> (segni che la fanno vedere più chiara). Con <code>&quot;color&quot;: &quot;player&quot;</code> la pedina ha il colore di chi la ha; con <code>&quot;public&quot;: true</code> sul foglio di ognuno si vedono anche quelle degli altri (un tabellone comune dove ognuno muove la sua pedina).</p>
+<p>Le condizioni sulle caselle (in <code>touch</code>, nei bersagli di <code>assign</code> e in <code>playable</code>), con <code>with</code> e <code>without</code> (segni che la pedina deve avere o non avere):</p>
+<ul><li><code>token</code>: sulla casella c'è una pedina (del tipo <code>kind</code>, se c'è).</li><li><code>distance</code>: i passi sui collegamenti dalla pedina più vicina del tipo <code>token</code> (o dalle caselle di <code>zones</code> o <code>groups</code>) sono almeno <code>at_least</code> e/o al massimo <code>at_most</code> (numeri o valori). Senza pedine <code>at_least</code> vale sempre.</li><li><code>reach</code>: la pedina <code>token</code> arriva qui in <code>steps</code> passi (un valore), con <code>line</code> in linea dritta; entra solo nelle caselle dei gruppi di <code>through</code> (<code>groups</code>) e mai dove c'è una pedina dei tipi <code>free_of</code>. Con <code>up_to</code> arriva in al massimo <code>steps</code> passi; con <code>stop</code> (<code>zones</code> o <code>groups</code>) non va oltre quelle caselle (ci si ferma, come in un rifugio).</li></ul>
+<p>Le azioni (anche negli effetti), per le pedine del tipo <code>kind</code>; <code>&quot;touched&quot;</code> è la casella appena toccata:</p>
+<ul><li><code>put_token</code>: una pedina sulla casella <code>zone</code>; con <code>random</code> (<code>groups</code> o <code>zones</code> e <code>conditions</code>) ne mette a caso finché sono <code>until</code>, dove le condizioni valgono (se non c'è posto, su una casella libera qualsiasi).</li><li><code>move_token</code>: la prima pedina del tipo (con <code>with</code> e <code>without</code>) va sulla casella <code>to</code> (un posto o la prima casella di una scelta, pagina degli effetti); con <code>trail</code> si segnano le caselle attraversate, con <code>line</code> si traccia una linea dalla casella di prima a quella nuova. Con <code>map</code> al posto di <code>to</code> (una tabella: per ogni casella, quella dove si va) tutte le pedine del tipo vanno dove dice la tabella per la casella in cui sono, e quelle senza voce restano lì: es. un nastro che porta avanti ogni pedina di una casella, <code>{&quot;action&quot;: &quot;move_token&quot;, &quot;kind&quot;: &quot;crate&quot;, &quot;map&quot;: {&quot;belt_1&quot;: &quot;belt_2&quot;, &quot;belt_2&quot;: &quot;belt_3&quot;}}</code>.</li><li><code>remove_token</code>: toglie le pedine del tipo (con <code>with</code> e <code>without</code>; con <code>zone</code>, solo quelle su quella casella).</li><li><code>tag_token</code>: <code>add</code> dà un segno, <code>remove</code> lo toglie, alle pedine del tipo (solo quella su <code>zone</code>, se c'è).</li><li><code>move_tokens</code>: ogni pedina del tipo, nell'ordine in cui è stata messa, va dove porta la freccia della sua casella per <code>value</code> (le frecce stanno in <code>arrows</code> del foglio, pagina del pacchetto); con <code>chain</code> continua finché la casella dove arriva ha la freccia per lo stesso valore nella stessa direzione. Si ferma davanti a un'altra pedina; quelle con un segno di <code>still</code> restano ferme. Se trova la pedina di tipo <code>hit</code> si ferma prima e prende il segno <code>hit_tag</code>. Con <code>plan</code> non si muove niente: sul foglio si vedono in rosso le strade che faranno (finché non si muovono davvero).</li></ul>
+<p>Il valore <code>tokens</code> conta le pedine del tipo (con <code>with</code> e <code>without</code>); con <code>near</code> solo quelle a non più di <code>within</code> passi (di base 1) da una pedina di quel tipo, con <code>zones</code> o <code>groups</code> solo quelle in quelle caselle.</p>
+			<nav class="pager" aria-label="Pagine del manuale"><a class="key previous" href="scoring.html" rel="prev" title="Pagina prima"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>I punti</span></a><a class="key next" href="tutorial.html" rel="next" title="Pagina dopo"><span>Impara a giocare</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
+		</article>
+	</div>
+
+	<footer class="footer">Versione 0.1.0 · 14/12/2026 · <a href="../licenze.txt">Licenze</a></footer>
+</main>
+<script src="../site.js?v=0.1.0"></script>
+</body>
+</html>

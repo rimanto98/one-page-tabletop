@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a1c13">
+<meta name="description" content="Bring your one-page pencil and paper game to One Page Tabletop: the creator's manual, step by step.">
+<title>The round: dice, cards and the end of the game – One Page Tabletop</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../img/icon-192.png">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="stylesheet" href="../../style.css?v=0.1.0">
+<link rel="alternate" hreflang="it" href="../../crea/round.html">
+</head>
+<body data-copy="Copy" data-copied="Copied">
+<main class="page">
+	<nav class="topbar">
+		<a class="brand" href="../../en/"><img src="../../img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
+		<div class="topbar-actions">
+			<a class="topbar-link" href="../../en/create/" aria-label="Create a game"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z"/><path d="M14 7l3 3"/></svg><span class="long">Create a game</span></a>
+			<a class="language" href="../../crea/round.html" hreflang="it" lang="it" data-lang="it"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17.5 9.5H20a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg><span class="long">Italiano</span><span class="short">IT</span></a>
+			<a class="key primary small" href="../../gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Play</span></a>
+		</div>
+	</nav>
+
+	<div class="manual">
+		<details class="card manual-nav" id="manual-nav">
+			<summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Manual pages</span></summary>
+			<ol class="nav-list"><li><a href="index.html">Create a game</a></li><li class="nav-group">The manual<ol><li><a href="start.html">Create your game</a></li><li><a href="package.html">The game file and the sheet</a></li><li><a href="round.html" aria-current="page">The round: dice, cards and the end of the game</a><ol><li><a href="#dice-and-moves">Dice and moves</a></li><li><a href="#who-marks">Who marks</a></li><li><a href="#dice-that-differ">Dice that differ</a></li><li><a href="#setup">Setup</a></li><li><a href="#end-of-the-game">End of the game</a></li><li><a href="#cards-instead-of-dice">Cards instead of dice</a></li><li><a href="#shapes">Shapes</a></li><li><a href="#paths">Paths</a></li><li><a href="#the-course-of-the-game-flow">The course of the game (<code>flow</code>)</a></li></ol></li><li><a href="conditions.html">When a box can be marked</a></li><li><a href="effects.html">Effects, actions and powers</a></li><li><a href="scoring.html">Points</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="tutorial.html">Learn to play</a></li><li><a href="ai.html">Writing the rules with an AI</a></li></ol></li></ol>
+		</details>
+		<article class="card manual-page">
+<h1 id="the-round-dice-cards-and-the-end-of-the-game">The round: dice, cards and the end of the game</h1>
+<p>The <code>round</code> entry of the rules says how each round goes: how many dice, how many moves, who marks, when the game ends. Every entry is optional: missing ones take their default value.</p>
+<pre><code class="language-json">{
+  &quot;round&quot;: {
+    &quot;dice&quot;: 2,
+    &quot;sides&quot;: 6,
+    &quot;moves&quot;: 1,
+    &quot;max_rounds&quot;: 16,
+    &quot;end_when_complete&quot;: [&quot;penalty&quot;]
+  }
+}</code></pre>
+<h2 id="dice-and-moves">Dice and moves</h2>
+<ul><li><code>dice</code>: how many dice are rolled (default 2). <code>0</code> = no dice and no cards: the round starts right away (e.g. games with pieces).</li><li><code>sides</code>: the dice's faces: 4, 6, 8, 10, 12 or 20 (default 6).</li><li><code>moves</code>: each player's moves in a round (default 1).</li><li><code>roller_moves</code>: extra moves for whoever rolls.</li><li><code>dice_once</code>: <code>true</code> = each die is good for one move only (once a die is used, the other moves use the others).</li><li><code>must_move</code>: <code>true</code> = you can confirm only after making all your moves, if there is a possible box.</li><li><code>face_labels</code>: what is printed on each face, one label per face (symbols too), e.g. <code>[&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;Star&quot;]</code>.</li><li><code>face_legend</code>: <code>true</code> = the <code>face_labels</code> are only a legend (on the sheet): the dice show the numbers.</li></ul>
+<h2 id="who-marks">Who marks</h2>
+<ul><li><code>turns</code>: <code>&quot;all&quot;</code> (default: everyone marks with the same dice) or <code>&quot;roller&quot;</code> (only whoever rolls marks: players take turns; then <code>max_rounds</code> are each player's rounds).</li><li><code>rerolls</code>: how many times per round whoever rolls can reroll the dice they don't keep.</li><li><code>leftover</code>: <code>true</code> = whoever rolls marks first, then the others use only the dice the roller did not use.</li><li><code>lower_to_others</code>: <code>true</code> = after using a die, whoever rolls sets aside the lower ones: they no longer use or reroll them (with <code>leftover</code> they stay for the others).</li><li><code>draft</code>: <code>true</code> = the dice are a shared pool: starting from whoever rolls, in turn, each player takes theirs and the dice taken are no longer good for the others.</li><li><code>choose_dice</code>: <code>true</code> = whoever rolls chooses which dice to roll (the others stay still, without a value).</li><li><code>roller_colored</code>: <code>true</code> = the roller's basic moves don't use the <code>roller_only</code> dice (below), the extra ones (<code>roller_moves</code>) must use at least one.</li><li><code>on_double</code>: what changes with a double: <code>less</code> = that many fewer moves; with actions (effects page) <code>free</code> = actions that ignore the dice on a double, <code>skip</code> = actions that are not done on a double.</li></ul>
+<pre><code class="language-json">{&quot;on_double&quot;: {&quot;less&quot;: 0, &quot;free&quot;: [&quot;collect&quot;], &quot;skip&quot;: []}}</code></pre>
+<h2 id="dice-that-differ">Dice that differ</h2>
+<p>With <code>dice_set</code> each die has its own look and rules; the number of dice is the number of entries.</p>
+<pre><code class="language-json">{
+  &quot;dice_set&quot;: [
+    {&quot;label&quot;: &quot;White&quot;, &quot;color&quot;: &quot;#f2ede3&quot;, &quot;faces&quot;: [], &quot;wild&quot;: [], &quot;roller_only&quot;: false},
+    {&quot;label&quot;: &quot;Red&quot;, &quot;color&quot;: &quot;#c0392b&quot;, &quot;faces&quot;: [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;X&quot;], &quot;wild&quot;: [6], &quot;roller_only&quot;: true}
+  ]
+}</code></pre>
+<ul><li><code>label</code>: the die's name in sentences; <code>color</code>: its colour (<code>&quot;&quot;</code> = the one chosen by the player).</li><li><code>faces</code>: the faces' labels, one per face (<code>[]</code> = the round's ones).</li><li><code>wild</code>: the wild faces, which are worth any value.</li><li><code>roller_only</code>: <code>true</code> = only whoever rolls uses it.</li><li><code>pieces</code>: the path pieces of its faces (below, <b>Paths</b>).</li></ul>
+<h2 id="setup">Setup</h2>
+<ul><li><code>setup</code>: how many setup rounds there are at the start (before the real game: no round effects and no round points; <code>max_rounds</code> does not count them).</li><li><code>setup_skips</code>: during the whole setup you may pass that many times.</li><li><code>setup_dice</code>: during the setup only the first dice are rolled (<code>0</code> = all).</li></ul>
+<h2 id="end-of-the-game">End of the game</h2>
+<p>The game ends at the end of the round in which one of these things happens:</p>
+<ul><li><code>max_rounds</code>: the last round has been played (<code>0</code> = no limit);</li><li><code>end_when_complete</code>: a player has completed one of these groups;</li><li><code>end_when_count</code>: a player has <code>count</code> of these groups complete or closed;</li><li>the deck has run out with <code>when_empty</code> <code>&quot;end&quot;</code>;</li><li>with <code>end_on_roll</code>, from round <code>from</code>, as soon as the dice are rolled, if their sum is at least that round's value (<code>values</code>: the first for round <code>from</code>, then one per round; after the last one it no longer applies).</li></ul>
+<pre><code class="language-json">{
+  &quot;end_when_count&quot;: {&quot;groups&quot;: [&quot;row_1&quot;, &quot;row_2&quot;, &quot;row_3&quot;, &quot;row_4&quot;], &quot;count&quot;: 2},
+  &quot;end_on_roll&quot;: {&quot;from&quot;: 5, &quot;values&quot;: [11, 10, 9]}
+}</code></pre>
+<p>In the example the game ends when a player has two of the four rows complete, or if the dice make at least 11 in round 5, at least 10 in round 6 or at least 9 in round 7.</p>
+<h2 id="cards-instead-of-dice">Cards instead of dice</h2>
+<p>With <code>deck</code>, cards are turned instead of rolling dice: each turned card counts as a die (with its number and its symbol). There are no different dice, rerolls or dice to choose.</p>
+<pre><code class="language-json">{
+  &quot;deck&quot;: {
+    &quot;cards&quot;: [
+      {&quot;value&quot;: 1, &quot;symbol&quot;: &quot;Forest&quot;, &quot;count&quot;: 3},
+      {&quot;value&quot;: 0, &quot;symbol&quot;: &quot;Farm/Lake&quot;, &quot;count&quot;: 2, &quot;shapes&quot;: [[[0, 0], [1, 0], [0, 1]]]}
+    ],
+    &quot;draw&quot;: 2,
+    &quot;when_empty&quot;: &quot;reshuffle&quot;,
+    &quot;turn&quot;: true,
+    &quot;mirror&quot;: true,
+    &quot;colors&quot;: {&quot;Forest&quot;: &quot;#4c9a4f&quot;, &quot;Farm&quot;: &quot;#e2b93b&quot;, &quot;Lake&quot;: &quot;#3f7fc4&quot;}
+  }
+}</code></pre>
+<ul><li><code>cards</code>: the cards: <code>value</code> (the number, <code>0</code> = none), <code>symbol</code> (the label, <code>&quot;&quot;</code> = none; with <b>/</b> the alternatives the player chooses from), <code>count</code> (how many copies); optional <code>shapes</code> (shapes to draw) and <code>piece</code> (a path piece).</li><li><code>draw</code>: how many cards are turned per round.</li><li><code>when_empty</code>: <code>&quot;reshuffle&quot;</code> (the whole deck is shuffled again) or <code>&quot;end&quot;</code> (the game ends when there are not enough cards).</li><li><code>turn</code> and <code>mirror</code>: the cards' shapes can be rotated and flipped (<code>mirror</code> <code>false</code> = rotated only).</li><li><code>colors</code>: the colour of each symbol drawn on the sheet (<code>&quot;&quot;</code> = in pencil, without colour).</li></ul>
+<h2 id="shapes">Shapes</h2>
+<p>A shape is a list of cells <code>[column, row]</code> (a polyomino). Shapes are drawn on the grid of the groups with the <code>shape</code> condition. They come from the cards (<code>shapes</code>) or from the dice faces:</p>
+<pre><code class="language-json">{&quot;shapes&quot;: {&quot;faces&quot;: [[[[0, 0]]], [[[0, 0], [1, 0]]], [], [], [], []], &quot;turn&quot;: true, &quot;mirror&quot;: false}}</code></pre>
+<p><code>faces</code> has one entry per face: the list of that face's shapes (<code>[]</code> = none).</p>
+<h2 id="paths">Paths</h2>
+<p>A path piece has lines from the centre of the box towards the sides <code>n</code>, <code>e</code>, <code>s</code>, <code>w</code> (north, east, south, west), each of a type; or passages from one side to another (<code>ns</code>, <code>ew</code>, <code>ne</code>, <code>es</code>, <code>sw</code>, <code>nw</code>), which do not pass through the centre.</p>
+<pre><code class="language-json">{
+  &quot;paths&quot;: {
+    &quot;lines&quot;: [&quot;Trail&quot;, &quot;Canal&quot;],
+    &quot;faces&quot;: [{&quot;n&quot;: &quot;Trail&quot;, &quot;s&quot;: &quot;Trail&quot;}, {&quot;e&quot;: &quot;Canal&quot;, &quot;w&quot;: &quot;Canal&quot;}, {&quot;n&quot;: &quot;Trail&quot;, &quot;e&quot;: &quot;Trail&quot;}, {&quot;ns&quot;: &quot;Canal&quot;, &quot;ew&quot;: &quot;Trail&quot;}, {&quot;n&quot;: &quot;Trail&quot;, &quot;e&quot;: &quot;Trail&quot;, &quot;s&quot;: &quot;Trail&quot;}, {&quot;n&quot;: &quot;Canal&quot;, &quot;s&quot;: &quot;Trail&quot;}],
+    &quot;turn&quot;: true
+  }
+}</code></pre>
+<ul><li><code>lines</code>: the line types, in order (they set how the lines look).</li><li><code>faces</code>: the piece of each face of the dice (<code>[]</code> if there are none). A <code>dice_set</code> die (<code>pieces</code>) or a card (<code>piece</code>) can also have their own pieces.</li><li><code>turn</code>: <code>true</code> = pieces can be flipped, besides being rotated.</li></ul>
+<h2 id="the-course-of-the-game-flow">The course of the game (<code>flow</code>)</h2>
+<p>With <code>flow</code> the game doesn't use the normal round: each turn does, one after the other, the actions written here. <code>playable</code>, <code>effects</code>, <code>counters</code> and <code>scoring</code> work as always. Actions run by themselves, except dice rolls (below, <b>Dice</b>), choices (<b>Choices</b>) and taps (<b>Boxes to tap</b>), which wait for the player; the turn ends with <b>Confirm</b> when the actions are over. Before confirming, <b>↶ Undo</b> takes back the last tap or choice; anything that leaves something to chance (a roll, a table, a drawn card) can't be undone, and neither can what came before it.</p>
+<pre><code class="language-json">{
+  &quot;flow&quot;: {
+    &quot;players&quot;: &quot;turns&quot;,
+    &quot;rounds&quot;: 8,
+    &quot;setup&quot;: [{&quot;action&quot;: &quot;set&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: 2}],
+    &quot;turn&quot;: [
+      {&quot;action&quot;: &quot;repeat&quot;, &quot;times&quot;: 2, &quot;do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;sequence&quot;}]},
+      {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: {&quot;marked&quot;: &quot;sequence&quot;, &quot;divide&quot;: 2}},
+      {&quot;action&quot;: &quot;if&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 5}], &quot;then&quot;: [{&quot;action&quot;: &quot;run&quot;, &quot;part&quot;: &quot;shop&quot;}], &quot;else&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;round&quot;}]}
+    ],
+    &quot;parts&quot;: {&quot;shop&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -5}, {&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;, &quot;log&quot;: &quot;Compra una stella&quot;}]},
+    &quot;end&quot;: [{&quot;if&quot;: [{&quot;type&quot;: &quot;group_complete&quot;, &quot;group&quot;: &quot;star&quot;}], &quot;result&quot;: &quot;won&quot;, &quot;text&quot;: &quot;Tutte le stelle&quot;, &quot;now&quot;: true}]
+  }
+}</code></pre>
+<ul><li><code>players</code>: <code>&quot;turns&quot;</code> (default: taking turns; alone, just one) or <code>&quot;together&quot;</code> (everyone together, each on their own sheet).</li><li><code>rounds</code>: after that many rounds the game ends (optional: without it, it ends only with an ending). Taking turns, a round is one turn of each player: the <code>round</code> value counts rounds this way.</li><li><code>setup</code>: each player's actions at the start of the game, once.</li><li><code>turn</code>: the actions of a turn, in order.</li><li><code>parts</code> (optional): named lists of actions, to use in several places with <code>run</code>.</li><li><code>end</code>: the endings. Each has <code>if</code> (the conditions), <code>result</code> (<code>&quot;won&quot;</code> whoever gets there wins, <code>&quot;lost&quot;</code> whoever gets there loses, <code>&quot;over&quot;</code> the game ends and the ranking counts) and <code>text</code> (the reason, at the end of the game). They are checked at the end of the turn; with <code>now</code>: <code>true</code> after every action (the turn stops at once). With <code>who</code>: <code>&quot;all&quot;</code> the ending counts for everybody (<code>&quot;won&quot;</code> everybody wins together, <code>&quot;lost&quot;</code> everybody loses); with <code>score</code>: <code>false</code> whoever loses scores 0 points (with <code>&quot;won&quot;</code>, all the others). Whoever wins is first in the ranking.</li></ul>
+<p>The actions: the effect ones (<code>mark</code>, <code>mark_next</code>, <code>close</code>, <code>add</code>, <code>set</code>) and these:</p>
+<ul><li><code>if</code>: if the conditions <code>if</code> hold, does the actions <code>then</code>, otherwise those of <code>else</code> (optional).</li><li><code>repeat</code>: does the actions <code>do</code> <code>times</code> times (a number or a value), or while the conditions <code>while</code> hold, or, without either, until a <code>stop</code> ends it.</li><li><code>stop</code>: leaves the <code>repeat</code> it is in; outside a <code>repeat</code> it ends the turn.</li><li><code>run</code>: does the actions of the part <code>part</code>.</li><li><code>end</code>: the game ends, with <code>result</code> and <code>text</code> as in the endings.</li></ul>
+<p>Every action can have <code>log</code>: the history line (<b>What happened</b>) when it happens. In the conditions of <code>if</code>, <code>while</code> and <code>end</code> only those that don't look at a box work: <code>dice_double</code>, <code>group_complete</code>, <code>group_open</code>, <code>min_marked</code>, <code>rounds</code> and the value ones.</p>
+<pre><code class="language-json">[
+  {&quot;action&quot;: &quot;repeat&quot;, &quot;while&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;max&quot;: 3}], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: 1}]},
+  {&quot;action&quot;: &quot;repeat&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;sequence&quot;}, {&quot;action&quot;: &quot;if&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;marked&quot;, &quot;group&quot;: &quot;sequence&quot;, &quot;min&quot;: 4}], &quot;then&quot;: [{&quot;action&quot;: &quot;stop&quot;}]}]},
+  {&quot;action&quot;: &quot;end&quot;, &quot;result&quot;: &quot;lost&quot;, &quot;text&quot;: &quot;Troppo tardi&quot;}
+]</code></pre>
+<p>In the example, one line per action: a coin is added while there are at most 3; the sequence is marked until it has 4 marked boxes; the game ends and whoever gets there loses.</p>
+<h3 id="dice">Dice</h3>
+<p>The game's dice go in <code>dice</code>, in groups with a name: each group has <code>count</code> six-sided dice, <code>label</code> (the name players see, by default the group's name) and <code>color</code> (optional, the dice color; or <code>colors</code>, one color per die, e.g. <code>[&quot;#f4efe3&quot;, &quot;#f4efe3&quot;, &quot;#2b2b2b&quot;]</code> for two light dice and a dark one). Dice with different jobs (one gives the column, the other the row) go in different groups.</p>
+<pre><code class="language-json">{
+  &quot;flow&quot;: {
+    &quot;dice&quot;: {&quot;white&quot;: {&quot;count&quot;: 3, &quot;label&quot;: &quot;Bianchi&quot;}, &quot;red&quot;: {&quot;count&quot;: 1, &quot;label&quot;: &quot;Rosso&quot;, &quot;color&quot;: &quot;#c0392b&quot;}},
+    &quot;turn&quot;: [
+      {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;white&quot;},
+      {&quot;action&quot;: &quot;reroll&quot;, &quot;dice&quot;: &quot;white&quot;, &quot;times&quot;: 2, &quot;lock&quot;: [1], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -1}]},
+      {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: {&quot;dice&quot;: &quot;white&quot;, &quot;read&quot;: &quot;count&quot;, &quot;at_least&quot;: 5}},
+      {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;red&quot;, &quot;auto&quot;: true},
+      {&quot;action&quot;: &quot;if&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;compare&quot;, &quot;value&quot;: {&quot;die&quot;: &quot;red&quot;}, &quot;min&quot;: 5}], &quot;then&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;}]}
+    ]
+  }
+}</code></pre>
+<ul><li><code>roll</code>: the player taps <b>Roll the dice</b> and the dice of group <code>dice</code> are rolled (with several groups the button says which). With <code>count</code> (a number or a value) that many dice are rolled instead of the group's; with <code>auto</code>: <code>true</code> they roll by themselves. Playing together, the dice are rolled once for everyone, when everyone has got there: anyone taps <b>Roll the dice</b>. With <code>button</code> the button has that text (e.g. <b>Roll for the seed</b>).</li><li><code>reroll</code>: the player taps the dice to keep and with <b>Reroll (N)</b> rerolls the others, up to <code>times</code> times (default 1); <b>That's enough</b> stops earlier. Dice showing a face of <code>lock</code> stay put and are never rerolled. The actions in <code>do</code> run on every reroll (for example to pay for it). With <code>max</code> the reroll is only allowed when the dice to reroll are at most that many (e.g. <code>1</code>: a single die). Only with <code>players</code> <code>&quot;turns&quot;</code>. With <code>lock_places</code> (places from 1) only the dice in those places stay put; with <code>lock_first</code>: <code>true</code> only the <code>lock</code> faces rolled before the first reroll. <code>unlock</code> lets the player tap, once per action, a locked die showing one of the faces in <code>faces</code>, to reroll it with the others (with <code>if</code>, optional, only when those conditions hold).</li><li><code>set_die</code>: the die of the <code>dice</code> group in place <code>place</code> (from 1, a number or a value) takes the value <code>value</code>; with <code>fix</code>: <code>true</code> it stays put, it is neither rolled nor rerolled until <code>free_die</code> (with <code>place</code>, or without it for all the dice of the group) lets it go again. A die at 0 is set aside and does not count. E.g. <code>{&quot;action&quot;: &quot;set_die&quot;, &quot;dice&quot;: &quot;white&quot;, &quot;place&quot;: 1, &quot;value&quot;: 6, &quot;fix&quot;: true}</code>: the first white die is worth 6 until <code>{&quot;action&quot;: &quot;free_die&quot;, &quot;dice&quot;: &quot;white&quot;, &quot;place&quot;: 1}</code>.</li></ul>
+<p>Every turn the dice are rolled again. Each roll writes the dice in the history. The dice values (<code>die</code> and <code>dice</code>, on the conditions page) tell what they show, for the turn's actions and conditions.</p>
+<p>In the example, one line per action: the three white dice are rolled; they can be rerolled twice, paying a coin each time, and the 1s stay; a coin for each white die showing 5 or more; the red die rolls by itself; with 5 or 6 a star is marked.</p>
+<h3 id="choices">Choices</h3>
+<p><code>choose</code> shows some buttons and waits for the player to tap one.</p>
+<pre><code class="language-json">{
+  &quot;action&quot;: &quot;choose&quot;,
+  &quot;text&quot;: &quot;Monete {counter:coins}: cosa compri?&quot;,
+  &quot;again&quot;: true,
+  &quot;options&quot;: [
+    {&quot;label&quot;: &quot;Una stella (3)&quot;, &quot;id&quot;: &quot;star&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 3}], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -3}, {&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;}]},
+    {&quot;label&quot;: &quot;Un passo (1)&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 1}], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -1}, {&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;sequence&quot;}]},
+    {&quot;label&quot;: &quot;Esci&quot;, &quot;id&quot;: &quot;out&quot;, &quot;done&quot;: true}
+  ]
+}</code></pre>
+<ul><li><code>options</code>: the buttons. <code>label</code> is the text, <code>if</code> (optional) the conditions: if they don't hold the button is off. <code>do</code> are the button's actions (<code>stop</code> too, to leave a repeat). <code>id</code> (optional) is the choice's name for <b>Learn to play</b> (a <code>choose</code> step with <code>choice</code>); by default it's the button's number, from <code>1</code>.</li><li><code>again</code>: <code>true</code> = after a choice the buttons come back, until a button with <code>done</code>: <code>true</code> is chosen (a market: buy several times, then <b>Leave</b>). Without it, one choice and the game goes on.</li><li>If no button is on, the choice is skipped. The history keeps the chosen button.</li></ul>
+<p>In texts (<code>text</code>, <code>log</code>, <code>label</code>) <code>{counter:coins}</code> becomes the value of the counter <code>coins</code> and <code>{dice:white}</code> the dice of group <code>white</code> rolled in the turn. A market, a trade or a recipe are choices: <code>if</code> says whether you can pay, <code>do</code> pays and gives.</p>
+<h3 id="boxes-to-tap">Boxes to tap</h3>
+<p><code>touch</code> waits for the player to tap a box: the boxes that can be tapped breathe in yellow.</p>
+<pre><code class="language-json">[
+  {&quot;action&quot;: &quot;touch&quot;, &quot;groups&quot;: [&quot;star&quot;], &quot;conditions&quot;: [{&quot;type&quot;: &quot;in_order&quot;}], &quot;text&quot;: &quot;Tocca una stella&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: 2}]},
+  {&quot;action&quot;: &quot;touch&quot;, &quot;zones&quot;: [&quot;bonus_star_1&quot;, &quot;bonus_star_2&quot;], &quot;mark&quot;: false, &quot;skip&quot;: &quot;Nessuno&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -1}]}
+]</code></pre>
+<ul><li><code>groups</code> and/or <code>zones</code>: the boxes to choose from.</li><li><code>conditions</code> (optional): the conditions the box must meet, as in <code>playable</code> (for example <code>in_order</code>); they work with the dice rolled in the turn. With <code>&quot;own&quot;: true</code> the conditions of each box in <code>playable</code> (conditions page) apply too: so different boxes can have different conditions, for example a different cost for each box of a shop (and with the <code>zone_touched</code> event different actions).</li><li>The tapped box is marked, with its effects; with <code>mark</code>: <code>false</code> it isn't (and marked boxes can be tapped too).</li><li><code>do</code>: the actions after the tap (piece actions see the tapped box as <code>&quot;touched&quot;</code>). <code>skip</code> (optional): the text of a button to tap nothing, with the actions <code>skip_do</code>.</li><li>If no box can be tapped, the game goes on. With <code>&quot;auto&quot;: true</code>, if only one box can be tapped, it is tapped by itself (e.g. a reward with only one free spot). With <code>&quot;until_skip&quot;: true</code> the game waits for the <code>skip</code> button anyway, even when there is nothing to tap (e.g. in a repeated row of actions that lasts until the player says enough, while an <code>anytime</code> button can make other boxes tappable).</li></ul>
+<p>In the example, one line per action: the player taps the next star in order, which is marked and gives 2 coins; then they can tap one of the two <code>bonus_star</code> boxes without marking it, paying a coin, or <b>Nessuno</b>.</p>
+<h3 id="whole-shapes">Whole shapes</h3>
+<p><code>place</code> waits for the player to put a whole shape on a grid of boxes: they tap the grid and the shape appears veiled in the place most centred on the tap; tapping it again moves it to the next place; the button draws it. The shape is moved, never rotated or flipped, and goes only on free boxes. The grid's rows and columns come from the sheet's drawing.</p>
+<pre><code class="language-json">{
+  &quot;shapes&quot;: {
+    &quot;sprout&quot;: {&quot;copy&quot;: [&quot;seed_1&quot;, &quot;seed_2&quot;], &quot;grid&quot;: [&quot;plot&quot;, &quot;seed&quot;]},
+    &quot;leaf&quot;: {&quot;by&quot;: {&quot;die&quot;: &quot;green&quot;}, &quot;list&quot;: [[[0, 0]], [[0, 0], [1, 0]], [[0, 0], [0, 1]], [[0, 0], [1, 0], [0, 1]], [[0, 0], [1, 0], [1, 1]], [[0, 0], [1, 0], [2, 0]]]}
+  },
+  &quot;turn&quot;: [
+    {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;green&quot;},
+    {&quot;action&quot;: &quot;place&quot;, &quot;grid&quot;: &quot;yard&quot;, &quot;shape&quot;: &quot;sprout&quot;, &quot;touching&quot;: &quot;marked&quot;},
+    {&quot;action&quot;: &quot;place&quot;, &quot;grid&quot;: [&quot;plot&quot;, &quot;seed&quot;], &quot;shape&quot;: &quot;leaf&quot;, &quot;touching&quot;: &quot;sprout&quot;, &quot;button&quot;: &quot;Fai crescere qui&quot;}
+  ]
+}</code></pre>
+<ul><li><code>grid</code>: the group (or list of groups) of the grid where the shape goes.</li><li><code>shape</code>: the shape. A list of <code>[column, row]</code> cells; or <code>copy</code>: the given boxes plus the marked ones joined to them on a side, in the grid of <code>grid</code> (a patch on the sheet that grows), copied as it is; or <code>by</code> and <code>list</code>: the shape of the list matching the value (1 = the first), for example the die.</li><li><code>touching</code> (optional): <code>marked</code> = joined on a side to a marked box of the grid (anywhere if there is none); or a <code>copy</code> shape of the same grid = joined to that patch.</li><li><code>button</code> (optional): the button's text, <b>Draw here</b> by default.</li><li>Named shapes go in the <code>flow</code>'s <code>shapes</code>: in <code>shape</code> and <code>touching</code> the name is enough.</li><li>The drawn boxes are marked with their effects. If the shape has no room, the action is skipped. The <code>fits</code> condition (conditions page) tells beforehand whether it has room.</li></ul>
+<p>In the example the printed sprout (<code>seed_1</code>, <code>seed_2</code>, in the <code>seed</code> group with <code>printed</code>) is copied into the yard, the first time anywhere, then joined to what is already there; then the green die gives the piece that makes the sprout grow in the plot.</p>
+<h3 id="lines-between-two-boxes">Lines between two boxes</h3>
+<p><code>line</code> waits for the player to draw a straight line between two boxes: they tap the first one (it gets circled), then the one where the line ends; tapping the first one again lets it go. The boxes a line can start from glow yellow.</p>
+<pre><code class="language-json">{&quot;action&quot;: &quot;line&quot;, &quot;ends&quot;: &quot;stake&quot;, &quot;apart&quot;: true, &quot;max&quot;: 2, &quot;not_over&quot;: &quot;bed&quot;, &quot;dice&quot;: &quot;pick&quot;, &quot;per_use&quot;: true,
+ &quot;do&quot;: [{&quot;action&quot;: &quot;set&quot;, &quot;counter&quot;: &quot;closed&quot;, &quot;amount&quot;: {&quot;isolated&quot;: &quot;bed&quot;, &quot;by&quot;: &quot;stake&quot;}}],
+ &quot;skip&quot;: &quot;Pass&quot;, &quot;skip_do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;penalty&quot;}]}</code></pre>
+<ul><li><code>ends</code>: the group (or list of groups) of the boxes the lines go between.</li><li><code>apart</code> (optional): <code>true</code> = the two ends cannot share a tag (<code>tags</code>), for example the same side of the sheet.</li><li><code>max</code> (optional): how many lines a box holds at most. The same line is never drawn twice.</li><li><code>not_over</code> (optional): groups whose marked boxes a line cannot cross.</li><li><code>dice</code> (optional): a dice group of the <code>flow</code>. Each end wants a die that meets its box <code>dice</code> conditions (its number, in <code>playable</code> → <code>zones</code>), different dice for the two ends; with <code>per_use</code>: <code>true</code> one more die for each line the end already holds. If all the dice suit both ends, they are enough.</li><li><code>do</code>: the actions after the line. <code>skip</code> (optional): a button to draw nothing, with the actions <code>skip_do</code>. Without <code>skip</code>, if no line can be drawn the action is skipped.</li></ul>
+<p>In the example a string is stretched between two stakes on different sides with the numbers of the dice, never over a sown bed; then the counter counts the closed beds (<code>isolated</code> values, conditions page); <b>Pass</b> marks a penalty.</p>
+<h3 id="dice-to-use">Dice to use</h3>
+<p><code>assign</code> makes the player use the rolled dice one at a time, each for one thing. The player taps a small die (amber border), then where to use it: a box or a button. If they tap a box or a button right away, the engine picks the die: the one that fits or, among several, the one that fits the fewest places (so the most useful dice are kept); if dice with different numbers are still left, the player picks one.</p>
+<pre><code class="language-json">{
+  &quot;flow&quot;: {
+    &quot;dice&quot;: {&quot;white&quot;: {&quot;count&quot;: 3, &quot;label&quot;: &quot;Dadi&quot;}},
+    &quot;turn&quot;: [
+      {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;white&quot;},
+      {
+        &quot;action&quot;: &quot;assign&quot;,
+        &quot;dice&quot;: &quot;white&quot;,
+        &quot;count&quot;: 2,
+        &quot;to&quot;: [
+          {&quot;groups&quot;: [&quot;grid_c1&quot;, &quot;grid_c2&quot;, &quot;grid_c3&quot;, &quot;grid_c4&quot;, &quot;grid_c5&quot;, &quot;grid_c6&quot;]},
+          {&quot;label&quot;: &quot;Incassa&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;compare&quot;, &quot;value&quot;: {&quot;die&quot;: &quot;white&quot;}, &quot;max&quot;: 2}], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: {&quot;die&quot;: &quot;white&quot;}}]}
+        ],
+        &quot;change&quot;: [{&quot;label&quot;: &quot;+1&quot;, &quot;amount&quot;: 1, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 1}], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -1}]}],
+        &quot;unused&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -1}],
+        &quot;skip&quot;: &quot;Basta così&quot;
+      }
+    ]
+  }
+}</code></pre>
+<ul><li><code>dice</code>: the dice group; <code>count</code> (optional): how many are used, all of them by default (a value works too).</li><li><code>to</code>: where they are used. With <code>groups</code> and/or <code>zones</code>: boxes, which fit if their <code>playable</code> conditions hold with the chosen die (for example <code>dice</code> with <code>value</code>: the column of the number) and the target's own <code>conditions</code> too (optional, as in <code>touch</code>: two targets on the same boxes can want different dice and do different actions; the first one that fits counts); they are marked with their effects. With <code>label</code>: a button, enabled if <code>if</code> holds with the die; with <code>dice</code> (for example <code>2</code>) the button takes several dice: after the first one the player taps the other small dice, then the actions start. <code>do</code>: the actions after using it. With <code>mark</code>: <code>false</code> the box is not marked and only the target's <code>conditions</code> count (to move a piece, pieces page).</li><li>In texts and actions <code>{&quot;die&quot;: &quot;white&quot;}</code> is the die being used.</li><li><code>change</code> (optional): buttons that change the chosen die before using it (<code>amount</code>: how much to add, even less than zero; the die stays between 1 and 6), with <code>if</code> and <code>do</code> to pay.</li><li><code>unused</code> (optional): the actions for each unused die. <code>skip</code> (optional): the text of the button to stop early.</li><li>The action ends when the dice to use run out or none fits anywhere any more.</li></ul>
+<p>In the example two dice out of three are used: a die marks the next box of the grid column with its number or, if it shows 1 or 2, gives as many coins as it shows; paying a coin the chosen die counts one more; each unused die costs a coin.</p>
+<h3 id="buttons-always-at-hand">Buttons always at hand</h3>
+<p><code>anytime</code> (in the <code>flow</code>) gives the player extra buttons, which stay in view while the game is waiting for one of their answers (a roll, a choice, a tap, a die to use): for items or powers to use whenever they like.</p>
+<pre><code class="language-json">{
+  &quot;flow&quot;: {
+    &quot;anytime&quot;: [
+      {&quot;label&quot;: &quot;Buy a star&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 2}], &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -2}, {&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;}]}
+    ],
+    &quot;turn&quot;: [{&quot;action&quot;: &quot;choose&quot;, &quot;options&quot;: [{&quot;label&quot;: &quot;Work&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: 1}]}]}]
+  }
+}</code></pre>
+<ul><li>Each button has <code>label</code>, <code>if</code> (it is shown only if it holds) and <code>do</code>: the actions, done at once; when they are over the game goes back to what was going on. Actions that wait for the player (for example a <code>touch</code>) work too.</li><li>While its actions are being done, the other <code>anytime</code> buttons are not shown.</li></ul>
+<p>In the example each turn <b>Work</b> gives a coin; with two coins <b>Buy a star</b> is in view and marks the next star, even while the game waits for <b>Work</b>.</p>
+<h3 id="tables">Tables</h3>
+<p>A table gives an entry from a roll; a pile gives an entry drawn at random, which never comes back. Tables go in <code>tables</code>, next to <code>flow</code> (they work only with <code>flow</code>), and are used with the <code>table</code> action, which happens by itself.</p>
+<pre><code class="language-json">{
+  &quot;tables&quot;: {
+    &quot;weather&quot;: {&quot;label&quot;: &quot;Tempo&quot;, &quot;roll&quot;: {&quot;dice&quot;: 1}, &quot;rows&quot;: [
+      {&quot;on&quot;: [1, 2], &quot;label&quot;: &quot;Vento&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: -1}]},
+      {&quot;on&quot;: [3, 5], &quot;label&quot;: &quot;Sereno&quot;},
+      {&quot;on&quot;: 6, &quot;label&quot;: &quot;Arcobaleno&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;}]}
+    ]},
+    &quot;finds&quot;: {&quot;label&quot;: &quot;Scrigno&quot;, &quot;draw&quot;: true, &quot;scope&quot;: &quot;shared&quot;, &quot;rows&quot;: [
+      {&quot;label&quot;: &quot;Moneta&quot;, &quot;copies&quot;: 3, &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: 1}]},
+      {&quot;label&quot;: &quot;Stella&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;}]}
+    ]}
+  },
+  &quot;flow&quot;: {&quot;turn&quot;: [
+    {&quot;action&quot;: &quot;table&quot;, &quot;table&quot;: &quot;weather&quot;},
+    {&quot;action&quot;: &quot;table&quot;, &quot;table&quot;: &quot;finds&quot;, &quot;log&quot;: &quot;trova {label}&quot;}
+  ]}
+}</code></pre>
+<ul><li><code>label</code> (optional): the table's name for the players, in the history.</li><li><code>roll</code>: the table's roll: <code>dice</code> dice (1 by default) with <code>sides</code> sides (6 by default), read with <code>read</code> as in values (the sum by default; with <code>count</code> also <code>at_least</code>). Each entry of <code>rows</code> has <code>on</code>: the number or the range <code>[from, to]</code>.</li><li><code>draw</code>: <code>true</code> = pile: an entry is drawn at random among those left; <code>copies</code> = how many there are (1 by default). <code>scope</code>: <code>player</code> (by default, one pile per player) or <code>shared</code> (one for everybody). When the pile runs out, the action does nothing; with <code>when_empty</code>: <code>reshuffle</code> everything goes back into the pile.</li><li>Each entry has <code>label</code> (the name) and <code>do</code> (optional): the actions done when it comes up.</li><li><code>{&quot;action&quot;: &quot;table&quot;, &quot;table&quot;: &quot;weather&quot;}</code> rolls (or draws) and does the actions of the entry that came up; with <code>value</code> it reads the table with a ready value, without rolling (a table without <code>roll</code> or <code>draw</code> can only be read this way). If no entry covers the value, nothing happens. With <code>put_back</code> (a value, from 1) the entry with that number goes back into the pile, unless all its copies are already there (e.g. an unfinished encounter can be drawn again).</li><li>In texts <code>{label}</code> is the name of the entry that came up and <code>{value}</code> the value it came up with (or the die being used, with <code>assign</code>).</li></ul>
+<p>In the example, every turn a die is rolled for the weather (1 or 2 take away a coin, 6 marks a star) and an entry is drawn from the shared chest: three coins and a star, while there are any left.</p>
+<h3 id="secrets">Secrets</h3>
+<p>Some things are seen only by whoever has them. A sheet group with <code>hidden</code>: <code>true</code> (in the sheet's <code>groups</code>) and a counter with <code>hidden</code>: <code>true</code> can be seen only on one's own sheet: whoever looks at someone else's sheet sees all the group's boxes covered (not which ones are marked) and the counter as <b>?</b>.</p>
+<pre><code class="language-json">{&quot;groups&quot;: {&quot;bonus_star&quot;: {&quot;label&quot;: &quot;Stelle segrete&quot;, &quot;hidden&quot;: true}}}</code></pre>
+<pre><code class="language-json">{
+  &quot;counters&quot;: {&quot;stash&quot;: {&quot;label&quot;: &quot;Riserva&quot;, &quot;hidden&quot;: true}},
+  &quot;flow&quot;: {&quot;turn&quot;: [
+    {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;stash&quot;, &quot;amount&quot;: 1},
+    {&quot;action&quot;: &quot;if&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;stash&quot;, &quot;min&quot;: 3, &quot;player&quot;: &quot;next&quot;}], &quot;then&quot;: [{&quot;action&quot;: &quot;reveal&quot;, &quot;counter&quot;: &quot;stash&quot;}]}
+  ]}
+}</code></pre>
+<ul><li>The <code>reveal</code> action reveals a hidden group (<code>group</code>) or counter (<code>counter</code>) to everybody; with a hand (<code>hand</code>) the history says the cards each player is holding. At the end of the game everything can be seen.</li><li><code>player</code> (in the <code>counter</code>, <code>compare</code>, <code>marked</code>, <code>any</code>, <code>not</code>, <code>group_complete</code>, <code>group_open</code>, <code>min_marked</code> conditions, and in the <code>counter</code> and <code>marked</code> values) looks at someone else's sheet: <code>next</code> the next player, <code>previous</code> the previous one; only in conditions also <code>any_other</code> (at least one of the others) and <code>all_others</code> (all the others). Playing alone there is nobody else and the condition doesn't hold.</li><li><code>secret</code>: <code>true</code> on <code>choose</code>, <code>touch</code>, <code>assign</code> or <code>play</code> keeps its history line secret: the others only read <b>Anna has chosen.</b> until the next round.</li><li><b>Here, taking turns</b> whoever looks at the screen is the player whose turn it is (when it changes, the <b>Pass to X</b> page covers everything until they tap <b>I'm X</b>); online everybody sees their own secrets (the game state reaches everybody: the app covers the hidden parts).</li></ul>
+<p>In the example the bonus stars are secret; every turn the secret stash grows by 1 and, when the next player has at least 3, the stashes are revealed.</p>
+<h3 id="hands-of-cards">Hands of cards</h3>
+<p>A hand is a set of cards each player has and the others can't see (they only know there are some). The cards are the entries of a table, usually a pile. Hands go in <code>hands</code>, next to <code>tables</code>.</p>
+<pre><code class="language-json">{
+  &quot;tables&quot;: {&quot;finds&quot;: {&quot;label&quot;: &quot;Scrigno&quot;, &quot;draw&quot;: true, &quot;scope&quot;: &quot;shared&quot;, &quot;rows&quot;: [
+    {&quot;label&quot;: &quot;Moneta&quot;, &quot;copies&quot;: 4, &quot;do&quot;: [{&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;amount&quot;: 1}]},
+    {&quot;label&quot;: &quot;Stella&quot;, &quot;copies&quot;: 2, &quot;do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;star&quot;}]}
+  ]}},
+  &quot;hands&quot;: {&quot;hand&quot;: {&quot;label&quot;: &quot;Mano&quot;, &quot;from&quot;: &quot;finds&quot;, &quot;max&quot;: 3}},
+  &quot;flow&quot;: {
+    &quot;players&quot;: &quot;together&quot;,
+    &quot;setup&quot;: [{&quot;action&quot;: &quot;table&quot;, &quot;table&quot;: &quot;finds&quot;, &quot;into&quot;: &quot;hand&quot;}, {&quot;action&quot;: &quot;table&quot;, &quot;table&quot;: &quot;finds&quot;, &quot;into&quot;: &quot;hand&quot;}],
+    &quot;turn&quot;: [
+      {&quot;action&quot;: &quot;play&quot;, &quot;hand&quot;: &quot;hand&quot;},
+      {&quot;action&quot;: &quot;pass_hand&quot;, &quot;hand&quot;: &quot;hand&quot;, &quot;to&quot;: &quot;next&quot;}
+    ]
+  }
+}</code></pre>
+<ul><li><code>hands</code>: for each hand <code>label</code> (the name), <code>from</code> (the table the cards come from) and <code>max</code> (optional: the most cards; with a full hand nothing is drawn).</li><li><code>table</code> with <code>into</code>: the drawn entry goes into the hand instead of doing its actions at once. In the history the others only read that the player took a card.</li><li><code>play</code> waits for the player to choose a card from the hand (one button per card): the card leaves the hand and does its <code>do</code> actions. <code>discard</code> is the same, without actions. With an empty hand the game goes on.</li><li><code>pass_hand</code> (only with <code>players</code>: <code>&quot;together&quot;</code>): everybody passes the hand to the next player (<code>to</code>: <code>next</code>, by default) or to the previous one (<code>previous</code>), when everybody has got there. This is the draft.</li></ul>
+<p>In the example, everybody together: at the start each player draws two cards from the shared chest; every turn they play a card (a coin or a star) and pass the others to the next player.</p>
+<h3 id="a-whole-game">A whole game</h3>
+<p>Alone, on the test sheet: roll as long as you dare. Each turn two dice are rolled and their sum goes into the pot; a double loses the pot and one breath; stopping, every 5 in the pot moves the sequence on. Out of breath, you lose. Not one line of code for this game: it's all here.</p>
+<pre><code class="language-json">{
+  &quot;counters&quot;: {
+    &quot;breath&quot;: {&quot;label&quot;: &quot;Fiato&quot;, &quot;start&quot;: 5, &quot;min&quot;: 0, &quot;max&quot;: 5, &quot;show&quot;: {&quot;zones&quot;: [&quot;penalty_1&quot;, &quot;penalty_2&quot;, &quot;penalty_3&quot;, &quot;penalty_4&quot;, &quot;penalty_5&quot;], &quot;count&quot;: &quot;missing&quot;, &quot;look&quot;: &quot;cross&quot;}},
+    &quot;pot&quot;: {&quot;label&quot;: &quot;Bottino&quot;, &quot;reset&quot;: &quot;turn&quot;, &quot;show&quot;: {&quot;zone&quot;: &quot;score_b&quot;, &quot;look&quot;: &quot;number&quot;}}
+  },
+  &quot;flow&quot;: {
+    &quot;players&quot;: &quot;turns&quot;,
+    &quot;rounds&quot;: 16,
+    &quot;dice&quot;: {&quot;white&quot;: {&quot;count&quot;: 2}},
+    &quot;turn&quot;: [
+      {&quot;action&quot;: &quot;repeat&quot;, &quot;do&quot;: [
+        {&quot;action&quot;: &quot;roll&quot;, &quot;dice&quot;: &quot;white&quot;},
+        {&quot;action&quot;: &quot;if&quot;, &quot;if&quot;: [{&quot;type&quot;: &quot;dice_double&quot;}], &quot;then&quot;: [
+          {&quot;action&quot;: &quot;set&quot;, &quot;counter&quot;: &quot;pot&quot;, &quot;amount&quot;: 0},
+          {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;breath&quot;, &quot;amount&quot;: -1, &quot;log&quot;: &quot;Doppio: bottino perso&quot;},
+          {&quot;action&quot;: &quot;stop&quot;}
+        ]},
+        {&quot;action&quot;: &quot;add&quot;, &quot;counter&quot;: &quot;pot&quot;, &quot;amount&quot;: {&quot;dice&quot;: &quot;white&quot;, &quot;read&quot;: &quot;sum&quot;}},
+        {&quot;action&quot;: &quot;choose&quot;, &quot;text&quot;: &quot;Bottino {counter:pot}: continui?&quot;, &quot;options&quot;: [
+          {&quot;label&quot;: &quot;Ancora&quot;, &quot;do&quot;: []},
+          {&quot;label&quot;: &quot;Mi fermo&quot;, &quot;do&quot;: [{&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;sequence&quot;, &quot;amount&quot;: {&quot;counter&quot;: &quot;pot&quot;, &quot;divide&quot;: 5}}, {&quot;action&quot;: &quot;stop&quot;}]}
+        ]}
+      ]},
+      {&quot;action&quot;: &quot;mark_next&quot;, &quot;group&quot;: &quot;round&quot;}
+    ],
+    &quot;end&quot;: [{&quot;if&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;breath&quot;, &quot;max&quot;: 0}], &quot;result&quot;: &quot;lost&quot;, &quot;text&quot;: &quot;Senza fiato&quot;}]
+  },
+  &quot;scoring&quot;: [{&quot;label&quot;: &quot;C&quot;, &quot;type&quot;: &quot;threshold&quot;, &quot;group&quot;: &quot;sequence&quot;, &quot;values&quot;: [0, 2, 5, 9, 14, 20, 27, 35]}]
+}</code></pre>
+<p>The pot goes back to 0 every turn (<code>reset</code>) and shows written in the box <code>score_b</code>; lost breath is crossed out on the <code>penalty</code> boxes. The turn repeats roll and choice until a double or <b>Mi fermo</b> leaves the repeat (<code>stop</code>); then the round is marked.</p>
+			<nav class="pager" aria-label="Manual pages"><a class="key previous" href="package.html" rel="prev" title="Previous page"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>The game file and the sheet</span></a><a class="key next" href="conditions.html" rel="next" title="Next page"><span>When a box can be marked</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
+		</article>
+	</div>
+
+	<footer class="footer">Version 0.1.0 · 14/12/2026 · <a href="../../licenze.txt">Licences</a></footer>
+</main>
+<script src="../../site.js?v=0.1.0"></script>
+</body>
+</html>

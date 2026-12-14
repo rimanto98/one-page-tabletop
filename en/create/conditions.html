@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a1c13">
+<meta name="description" content="Bring your one-page pencil and paper game to One Page Tabletop: the creator's manual, step by step.">
+<title>When a box can be marked – One Page Tabletop</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../img/icon-192.png">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="stylesheet" href="../../style.css?v=0.1.0">
+<link rel="alternate" hreflang="it" href="../../crea/conditions.html">
+</head>
+<body data-copy="Copy" data-copied="Copied">
+<main class="page">
+	<nav class="topbar">
+		<a class="brand" href="../../en/"><img src="../../img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
+		<div class="topbar-actions">
+			<a class="topbar-link" href="../../en/create/" aria-label="Create a game"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z"/><path d="M14 7l3 3"/></svg><span class="long">Create a game</span></a>
+			<a class="language" href="../../crea/conditions.html" hreflang="it" lang="it" data-lang="it"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17.5 9.5H20a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg><span class="long">Italiano</span><span class="short">IT</span></a>
+			<a class="key primary small" href="../../gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Play</span></a>
+		</div>
+	</nav>
+
+	<div class="manual">
+		<details class="card manual-nav" id="manual-nav">
+			<summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Manual pages</span></summary>
+			<ol class="nav-list"><li><a href="index.html">Create a game</a></li><li class="nav-group">The manual<ol><li><a href="start.html">Create your game</a></li><li><a href="package.html">The game file and the sheet</a></li><li><a href="round.html">The round: dice, cards and the end of the game</a></li><li><a href="conditions.html" aria-current="page">When a box can be marked</a><ol><li><a href="#order">Order</a></li><li><a href="#dice">Dice</a></li><li><a href="#other-groups">Other groups</a></li><li><a href="#numbers-to-write">Numbers to write</a></li><li><a href="#neighbouring-boxes-and-resources">Neighbouring boxes and resources</a></li><li><a href="#shapes-paths-and-symbols">Shapes, paths and symbols</a></li><li><a href="#values-and-counters">Values and counters</a></li><li><a href="#why-a-tap-does-nothing">Why a tap does nothing</a></li></ol></li><li><a href="effects.html">Effects, actions and powers</a></li><li><a href="scoring.html">Points</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="tutorial.html">Learn to play</a></li><li><a href="ai.html">Writing the rules with an AI</a></li></ol></li></ol>
+		</details>
+		<article class="card manual-page">
+<h1 id="when-a-box-can-be-marked">When a box can be marked</h1>
+<p>The <code>playable</code> entry says when a box can be marked by hand. Conditions are written per group (<code>groups</code>, for all its boxes) or per box (<code>zones</code>); they all apply together, the group's and the box's. A box without conditions can always be marked, with a move, as long as it is free.</p>
+<pre><code class="language-json">{
+  &quot;playable&quot;: {
+    &quot;groups&quot;: {
+      &quot;grid_c1&quot;: [{&quot;type&quot;: &quot;in_order&quot;}, {&quot;type&quot;: &quot;dice&quot;, &quot;value&quot;: 1}]
+    },
+    &quot;zones&quot;: {
+      &quot;grid_c1_r3&quot;: [{&quot;type&quot;: &quot;dice_double&quot;}]
+    }
+  }
+}</code></pre>
+<p>In the example, in the column <code>grid_c1</code> you mark the first free box with a die showing 1; its third box also needs a double. During the game the boxes that can be marked with the current dice light up in yellow.</p>
+<h2 id="order">Order</h2>
+<ul><li><code>never</code>: never marked by hand, only by effects (tracks, rewards, penalties).</li><li><code>in_order</code>: only the group's first free box.</li><li><code>after_last</code>: left to right, skipping: no box further along the group is marked (the skipped ones are lost).</li></ul>
+<pre><code class="language-json">[{&quot;type&quot;: &quot;never&quot;}]</code></pre>
+<h2 id="dice">Dice</h2>
+<ul><li><code>dice</code>: you need a die with the value <code>value</code>. Optional: <code>dice</code> (the indexes of the dice that count, from 0; the others don't), <code>sum</code> (how many dice added together make the value; <code>0</code> = all those that count), <code>symbol</code> (a die or a card with that symbol, even without <code>value</code>).</li><li><code>dice_double</code>: you need a double.</li><li><code>row_or_column</code>: a die shows the number of the box's row or column in the group's grid (rows and columns counted from 1, from the top and from the left). Optional <code>dice</code> (which dice) and <code>anywhere</code> (<code>true</code>: if there is no free box in the die's row and column, the die is good for all the group's free boxes).</li><li><code>nearest</code>: if no free box has the value of a die, the nearest value with more free boxes counts.</li></ul>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;dice&quot;, &quot;value&quot;: 7, &quot;sum&quot;: 2},
+  {&quot;type&quot;: &quot;dice&quot;, &quot;value&quot;: 3, &quot;dice&quot;: [0]},
+  {&quot;type&quot;: &quot;dice&quot;, &quot;symbol&quot;: &quot;Star&quot;},
+  {&quot;type&quot;: &quot;row_or_column&quot;, &quot;dice&quot;: [0], &quot;anywhere&quot;: true}
+]</code></pre>
+<p>In the example, one condition per line: two dice add up to 7; the first die (index 0) shows 3; a die or a card with the symbol <b>Star</b>; the first die gives the row or the column.</p>
+<h2 id="other-groups">Other groups</h2>
+<ul><li><code>group_complete</code>: the group <code>group</code> must be fully marked.</li><li><code>group_open</code>: the group <code>group</code> must <b>not</b> be fully marked.</li><li><code>min_marked</code>: you need at least <code>count</code> marked boxes in the group <code>group</code>.</li><li><code>max_marked</code>: the group (<code>group</code>, by default the box's own) has at most <code>count</code> marked boxes (<code>0</code> = only one box of the group gets marked).</li><li><code>rounds</code>: only in those rounds (<code>rounds</code>, counting the setup ones).</li><li><code>uncovered</code>: no marked box of the groups <code>groups</code> at the same spot of the sheet (boxes on top of each other).</li></ul>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;group_complete&quot;, &quot;group&quot;: &quot;grid_c1&quot;},
+  {&quot;type&quot;: &quot;min_marked&quot;, &quot;group&quot;: &quot;sequence&quot;, &quot;count&quot;: 3},
+  {&quot;type&quot;: &quot;max_marked&quot;, &quot;count&quot;: 0},
+  {&quot;type&quot;: &quot;rounds&quot;, &quot;rounds&quot;: [1, 2]},
+  {&quot;type&quot;: &quot;uncovered&quot;, &quot;groups&quot;: [&quot;rock&quot;]}
+]</code></pre>
+<p>In the example, one condition per line: the column <code>grid_c1</code> must be full; you need at least 3 marks in <code>sequence</code>; only one box of the group gets marked; only in rounds 1 and 2; there is no marked box of <code>rock</code> at the same spot.</p>
+<h2 id="numbers-to-write">Numbers to write</h2>
+<p>With <code>write</code> a number is written in the box instead of a cross:</p>
+<ul><li>by default a die's value; with <code>sum</code> and <code>dice</code> as for <code>dice</code>, the sum;</li><li><code>times</code>: the number multiplied (e.g. <code>2</code> = doubled);</li><li><code>face</code>: the sum of the dice equal to that face;</li><li><code>combo</code>: if the dice make the combination, the points <code>points</code> are written (or, without them, the sum of the dice), otherwise <code>0</code> (the box is crossed out). Combinations: <code>pair</code>, <code>two_pairs</code>, <code>three</code> (three of a kind), <code>four</code> (four of a kind), <code>all_same</code> (all equal), <code>full</code> (full house), <code>small_straight</code> (straight of 4), <code>large_straight</code> (straight of 5);</li><li><code>change</code>: the number can be changed by up to ±N (<code>change_symbol</code>: only with a die or a card with that symbol).</li></ul>
+<p>If more numbers are possible, the player chooses. Together with <code>write</code> these conditions on numbers apply:</p>
+<ul><li><code>increasing</code>: the numbers written increase along the group (gaps allowed);</li><li><code>unique_with</code>: the number differs from those written in the boxes <code>zones</code>;</li><li><code>unique_column</code>: the number differs from those written in the same column of the sheet;</li><li><code>at_least</code>: the number is not lower than <code>value</code> (e.g. the value printed in the box).</li></ul>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;write&quot;, &quot;sum&quot;: 0},
+  {&quot;type&quot;: &quot;increasing&quot;},
+  {&quot;type&quot;: &quot;write&quot;, &quot;combo&quot;: &quot;full&quot;, &quot;points&quot;: 15},
+  {&quot;type&quot;: &quot;at_least&quot;, &quot;value&quot;: 4}
+]</code></pre>
+<p>In the example: you write the sum of all the dice, and the group's numbers must increase; in another box you write 15 if the dice make a full house, otherwise 0; in yet another one the number written must be at least 4.</p>
+<h2 id="neighbouring-boxes-and-resources">Neighbouring boxes and resources</h2>
+<ul><li><code>touches</code>: the box must touch a marked box (with <code>group</code>: of that group) or be one of the starting <code>zones</code>.</li><li><code>cluster</code>: a move marks as many neighbouring boxes of the group as a die says (<code>dice</code>: which dice count). You tap the first, then mark the others, always attached. Only allowed if they fit.</li><li><code>cost</code>: marking it costs <code>amount</code> resources of the row <code>group</code>: the available resources are the marked boxes not yet crossed out, and marking crosses out that many.</li></ul>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;touches&quot;, &quot;zones&quot;: [&quot;start_1&quot;]},
+  {&quot;type&quot;: &quot;cluster&quot;, &quot;dice&quot;: []},
+  {&quot;type&quot;: &quot;cost&quot;, &quot;group&quot;: &quot;coins&quot;, &quot;amount&quot;: 2}
+]</code></pre>
+<p>In the example, one condition per line: you start from <code>start_1</code> and go on next to the marks; a move marks as many attached boxes as any die says; marking costs 2 coins from the row <code>coins</code>.</p>
+<h2 id="shapes-paths-and-symbols">Shapes, paths and symbols</h2>
+<ul><li><code>shape</code>: a move draws a shape from a turned card or from a die (round page). You tap the first box, then the others of the shape; the shape can be moved and, if the deck allows it, rotated and flipped. Each box takes the card's symbol.</li><li><code>path</code>: a move draws the path piece of a die or a card, rotated as the player chooses. It must connect with a line of the same type to a neighbouring piece or be in one of the starting <code>zones</code>, and it cannot touch a line of another type. With <code>free</code>: <code>true</code> it goes anywhere.</li><li><code>draw</code>: a move draws in the box the symbol of a die (the face's label) or of a card. With <code>cross</code> the symbol is the one of another die (one die says where, the other what). With <code>setup</code> (a list of symbols) in the setup round you choose among those symbols, each once.</li><li><code>fits</code>: a whole shape has room, with <code>grid</code>, <code>shape</code> and <code>touching</code> as in the <code>place</code> action (round page). It doesn't look at a box: it's fine in the <code>flow</code>'s buttons and <code>if</code>s, for example to choose only a die whose shape has room: <code>{&quot;type&quot;: &quot;fits&quot;, &quot;grid&quot;: &quot;yard&quot;, &quot;shape&quot;: &quot;sprout&quot;, &quot;touching&quot;: &quot;marked&quot;}</code>.</li><li><code>step</code>: the box is one step away from the box marked last among those of the <code>from</code> groups (by default those of <code>grid</code>), like a token that leaves a trail. <code>grid</code>: the groups of the grid (rows and columns from the drawing); <code>directions</code> (optional): the directions, among <code>&quot;n&quot;</code>, <code>&quot;e&quot;</code>, <code>&quot;s&quot;</code>, <code>&quot;w&quot;</code> (all by default); <code>distance</code> (optional, a number or a value): how many steps in a straight line (1 by default); <code>wrap</code> (optional, a value): if it is not 0 the opposite edges touch. With no marked box it doesn't hold. Example: <code>{&quot;type&quot;: &quot;step&quot;, &quot;grid&quot;: &quot;path&quot;, &quot;directions&quot;: [&quot;n&quot;, &quot;s&quot;]}</code>.</li><li><code>at</code>: the box is at column <code>column</code> and row <code>row</code> (two values, for example two dice) of the grid of the <code>grid</code> groups (rows and columns from the drawing). Optional: <code>columns</code> and <code>rows</code>, the numbers printed above the columns (from the left) and beside the rows (from the top), 1, 2, 3… by default; <code>any</code>, a value that matches every column and every row; <code>block</code>, a value N: every other box of the N × N block (counted from the top left) of a matching box also holds (0 = only the matching boxes). Without <code>column</code> every column matches, without <code>row</code> every row. Example, the red die gives the column and the blue one the row, numbered 1 2 3 2 1, and a 6 matches all: <code>{&quot;type&quot;: &quot;at&quot;, &quot;grid&quot;: &quot;yard&quot;, &quot;column&quot;: {&quot;die&quot;: &quot;red&quot;}, &quot;row&quot;: {&quot;die&quot;: &quot;blue&quot;}, &quot;columns&quot;: [1, 2, 3, 2, 1], &quot;rows&quot;: [1, 2, 3, 2, 1], &quot;any&quot;: 6}</code>.</li></ul>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;shape&quot;},
+  {&quot;type&quot;: &quot;path&quot;, &quot;zones&quot;: [&quot;port_1&quot;], &quot;free&quot;: false},
+  {&quot;type&quot;: &quot;draw&quot;, &quot;cross&quot;: true, &quot;setup&quot;: [&quot;Tower&quot;, &quot;Bridge&quot;]}
+]</code></pre>
+<p>In the example, one condition per line: a shape from the cards; a path piece starting from <code>port_1</code>; the other die's symbol, and during the setup a <b>Tower</b> and a <b>Bridge</b>.</p>
+<h2 id="values-and-counters">Values and counters</h2>
+<p>These conditions look at numbers: the counters (effects page), the marked boxes, the round.</p>
+<ul><li><code>counter</code>: the counter <code>counter</code> is between <code>min</code> and <code>max</code> (either or both, included; numbers or values, e.g. <code>&quot;min&quot;: {&quot;counter&quot;: &quot;goal&quot;}</code>).</li><li><code>compare</code>: the value <code>value</code> is between <code>min</code> and <code>max</code> (numbers or values), or is one of the numbers in <code>in</code> (numbers or values).</li><li><code>marked</code>: at least <code>min</code> boxes of the group <code>group</code> (or of the boxes <code>zones</code>) are marked (with <code>max</code>: at most).</li><li><code>any</code>: at least one of the conditions in <code>of</code> holds; <code>all</code>: all of them hold (useful inside <code>any</code> and <code>not</code>); <code>not</code>: none of them holds. Inside <code>of</code> go the conditions that only look at the sheet (order, other groups, rounds, neighbouring boxes, values and <code>dice_double</code>), not those that pick a die or a number to write.</li></ul>
+<p>A value is a number or one of these entries: <code>counter</code> (the counter's value), <code>marked</code> (how many boxes of the group are marked), <code>available</code> (the resources at hand in a row: boxes marked and not crossed out, as for <code>cost</code>), <code>round</code> with <code>true</code> (the round number), <code>players</code> with <code>true</code> (how many are playing), <code>seat</code> with <code>true</code> (the player's seat at the table, from 0: e.g. the second and third start with something extra), <code>score</code> with <code>true</code> (the sheet's points right now: for conditions and the end, not in score entries). Optional, in this order: <code>times</code> (multiplied by: a number or another value), <code>divide</code> (divided by, rounded down), <code>plus</code> (added: a number or another value, e.g. <code>{&quot;die&quot;: &quot;jump&quot;, &quot;plus&quot;: {&quot;counter&quot;: &quot;boots&quot;}}</code>).</p>
+<p>In the course of the game (<code>flow</code>, round page) a value can also read the dice rolled in the turn: <code>die</code> (the only die of the group, only for one-die groups; with <code>assign</code> the die being used, and with <code>&quot;read&quot;: &quot;place&quot;</code> its place in the group, from 1: e.g. the first two dice of a group give different things from the others) or <code>dice</code> with <code>read</code>: <code>&quot;sum&quot;</code> (the total), <code>&quot;best&quot;</code> (the highest), <code>&quot;worst&quot;</code> (the lowest), <code>&quot;count&quot;</code> (how many show at least <code>at_least</code> and/or at most <code>at_most</code>, numbers or values), <code>&quot;pairs&quot;</code> (how many pairs), <code>&quot;tens&quot;</code> (with two dice: the first gives the tens, the second the units, from 11 to 66), <code>&quot;first&quot;</code> (with <code>at_least</code> and/or <code>at_most</code> as in <code>&quot;count&quot;</code>: the place, from 1, of the first die that fits, 0 if none), <code>&quot;hand&quot;</code> (the dice as a poker hand: the higher, the better the hand; it is compared with a written hand, e.g. <code>{&quot;hand&quot;: [5, 5, 5, 2, 2]}</code>, with <code>compare</code>). <code>ranks</code> (optional, the same in the rolled hand and in the written one) is the order of the hand types from the best, among <code>five</code>, <code>four</code>, <code>full</code>, <code>straight</code> (at least five dice all different and in a row), <code>three</code>, <code>two_pairs</code>, <code>pair</code> and <code>high</code>; with the same type, the most repeated faces count first, then the highest. With <code>places</code> (places from 1, e.g. <code>[1, 2]</code>) only those dice of the group are read. Before the roll the dice are worth 0. With lines (<code>line</code>, round page): <code>isolated</code> with <code>by</code> (how many marked boxes of the <code>isolated</code> groups are closed in by the lines between the boxes of <code>by</code>: apart from every other one and with only lines around; touching the border at one point is fine) and <code>unused</code> (how many boxes of the groups hold no line). With pieces on the sheet: <code>tokens</code> (how many pieces, pieces page, which also has their conditions <code>token</code>, <code>distance</code> and <code>reach</code>). With counters per box and maps (effects page): <code>counter</code> with <code>zone</code>, <code>written</code>, <code>zone_count</code> and <code>steps</code>. Examples: <code>{&quot;die&quot;: &quot;red&quot;}</code>, <code>{&quot;dice&quot;: &quot;white&quot;, &quot;read&quot;: &quot;sum&quot;, &quot;plus&quot;: 1}</code>, <code>{&quot;dice&quot;: &quot;white&quot;, &quot;read&quot;: &quot;count&quot;, &quot;at_least&quot;: 5}</code>.</p>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 3},
+  {&quot;type&quot;: &quot;compare&quot;, &quot;value&quot;: {&quot;marked&quot;: &quot;star&quot;, &quot;divide&quot;: 2, &quot;plus&quot;: 1}, &quot;min&quot;: 2},
+  {&quot;type&quot;: &quot;marked&quot;, &quot;zones&quot;: [&quot;bonus_star_1&quot;, &quot;bonus_star_2&quot;], &quot;max&quot;: 0},
+  {&quot;type&quot;: &quot;any&quot;, &quot;of&quot;: [{&quot;type&quot;: &quot;dice_double&quot;}, {&quot;type&quot;: &quot;marked&quot;, &quot;group&quot;: &quot;star&quot;, &quot;min&quot;: 3}]}
+]</code></pre>
+<p>In the example, one condition per line: at least 3 coins are needed; half the marked stars, plus one, makes at least 2; neither of the first two <code>bonus_star</code> boxes is marked; a double is needed, or at least 3 marked stars.</p>
+<h2 id="why-a-tap-does-nothing">Why a tap does nothing</h2>
+<p>If a player taps a box that cannot be marked, the <b>To do</b> line says why, in the words of the missing condition. The group names in those sentences are the groups' <code>label</code>: they are worth writing.</p>
+			<nav class="pager" aria-label="Manual pages"><a class="key previous" href="round.html" rel="prev" title="Previous page"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>The round: dice, cards and the end of the game</span></a><a class="key next" href="effects.html" rel="next" title="Next page"><span>Effects, actions and powers</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
+		</article>
+	</div>
+
+	<footer class="footer">Version 0.1.0 · 14/12/2026 · <a href="../../licenze.txt">Licences</a></footer>
+</main>
+<script src="../../site.js?v=0.1.0"></script>
+</body>
+</html>

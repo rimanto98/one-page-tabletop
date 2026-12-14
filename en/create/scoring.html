@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a1c13">
+<meta name="description" content="Bring your one-page pencil and paper game to One Page Tabletop: the creator's manual, step by step.">
+<title>Points – One Page Tabletop</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../img/icon-192.png">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="stylesheet" href="../../style.css?v=0.1.0">
+<link rel="alternate" hreflang="it" href="../../crea/scoring.html">
+</head>
+<body data-copy="Copy" data-copied="Copied">
+<main class="page">
+	<nav class="topbar">
+		<a class="brand" href="../../en/"><img src="../../img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
+		<div class="topbar-actions">
+			<a class="topbar-link" href="../../en/create/" aria-label="Create a game"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z"/><path d="M14 7l3 3"/></svg><span class="long">Create a game</span></a>
+			<a class="language" href="../../crea/scoring.html" hreflang="it" lang="it" data-lang="it"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17.5 9.5H20a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg><span class="long">Italiano</span><span class="short">IT</span></a>
+			<a class="key primary small" href="../../gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Play</span></a>
+		</div>
+	</nav>
+
+	<div class="manual">
+		<details class="card manual-nav" id="manual-nav">
+			<summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Manual pages</span></summary>
+			<ol class="nav-list"><li><a href="index.html">Create a game</a></li><li class="nav-group">The manual<ol><li><a href="start.html">Create your game</a></li><li><a href="package.html">The game file and the sheet</a></li><li><a href="round.html">The round: dice, cards and the end of the game</a></li><li><a href="conditions.html">When a box can be marked</a></li><li><a href="effects.html">Effects, actions and powers</a></li><li><a href="scoring.html" aria-current="page">Points</a><ol><li><a href="#marked-boxes">Marked boxes</a></li><li><a href="#values-and-majorities">Values and majorities</a></li><li><a href="#written-numbers">Written numbers</a></li><li><a href="#symbols-and-areas">Symbols and areas</a></li><li><a href="#paths">Paths</a></li><li><a href="#fences">Fences</a></li><li><a href="#tiebreak">Tiebreak</a></li></ol></li><li><a href="pieces.html">Pieces</a></li><li><a href="tutorial.html">Learn to play</a></li><li><a href="ai.html">Writing the rules with an AI</a></li></ol></li></ol>
+		</details>
+		<article class="card manual-page">
+<h1 id="points">Points</h1>
+<p>The <code>scoring</code> entry is the list of score entries: a player's points are their sum. Each entry has a <code>type</code>, a <code>label</code> (the entry's name in the score box, usually the letter printed on the sheet) and the data of its type. Points are shown entry by entry during the game (<b>Points</b>) and at the end.</p>
+<pre><code class="language-json">{
+  &quot;scoring&quot;: [
+    {&quot;label&quot;: &quot;B&quot;, &quot;type&quot;: &quot;per_complete_group&quot;, &quot;groups&quot;: [&quot;grid_c1&quot;, &quot;grid_c2&quot;], &quot;points&quot;: 3},
+    {&quot;label&quot;: &quot;C&quot;, &quot;type&quot;: &quot;threshold&quot;, &quot;group&quot;: &quot;sequence&quot;, &quot;values&quot;: [0, 2, 5, 9, 14, 20, 27, 35]},
+    {&quot;label&quot;: &quot;E&quot;, &quot;type&quot;: &quot;per_marked&quot;, &quot;group&quot;: &quot;penalty&quot;, &quot;points&quot;: -3}
+  ]
+}</code></pre>
+<p>An entry about a group, with <code>only_complete</code>: <code>true</code>, counts only if the group is complete.</p>
+<p>With <code>if</code> (conditions that don't look at a box, as in the effects' <code>if</code>) the entry counts only if the conditions hold at the end of the game; otherwise it doesn't show. For example goals rolled at the start: each one is an entry with <code>&quot;if&quot;: [{&quot;type&quot;: &quot;marked&quot;, &quot;zones&quot;: [&quot;goal_2&quot;], &quot;min&quot;: 1}]</code>.</p>
+<p>With <code>box</code> (a box) the entry's points are written in pencil in that box at the end of the game (several entries with the same box add up); <code>score_box</code>, next to <code>scoring</code>, is the box for the total.</p>
+<h2 id="marked-boxes">Marked boxes</h2>
+<ul><li><code>per_marked</code>: <code>points</code> for each marked box of the group <code>group</code> (or of the boxes <code>zones</code>). Negative points for penalties.</li><li><code>per_unmarked</code>: <code>points</code> for each box left empty in the group <code>group</code> (or in the <code>zones</code>).</li><li><code>per_available</code>: <code>points</code> for each box marked and not crossed out (e.g. the resources left).</li><li><code>per_complete_group</code>: <code>points</code> for each complete group among <code>groups</code>.</li><li><code>largest_region</code>: <code>points</code> for each box of the largest patch: marked boxes of the <code>groups</code> groups (printed ones too) joined on a side, in the grid of those groups.</li><li><code>threshold</code>: the value of <code>values</code> matching the group's last marked box (the first box = the first value).</li><li><code>count_table</code>: the value of <code>values</code> matching how many boxes of the group are marked (1 = the first; past the last one, the last one counts). With <code>groups</code> instead of <code>group</code> the table applies to each group and the points add up (e.g. 10 points for each fully marked block).</li><li><code>counter</code>: the points of the counter <code>counter</code> (effects page): <code>points</code> for each unit, or <code>values</code> as in <code>count_table</code> (value 1 = the first; past the last one, the last one counts; 0 or less gives no points).</li><li><code>first_complete</code>: for each group of <code>groups</code> completed, <code>first</code> points to whoever completed it first (several players too, in the same round), <code>later</code> to whoever did later. With <code>sets</code> (lists of boxes, e.g. the columns) each list counts as a group.</li><li><code>times_lowest</code>: for each marked box of <code>group</code>, the points of the group with the fewest among <code>groups</code> (a group's points are the sum of the other entries that name it).</li></ul>
+<pre><code class="language-json">[
+  {&quot;label&quot;: &quot;Fruit&quot;, &quot;type&quot;: &quot;count_table&quot;, &quot;group&quot;: &quot;fruit&quot;, &quot;values&quot;: [1, 3, 6, 10, 15]},
+  {&quot;label&quot;: &quot;Columns&quot;, &quot;type&quot;: &quot;first_complete&quot;, &quot;groups&quot;: [], &quot;sets&quot;: [[&quot;a_1&quot;, &quot;a_2&quot;, &quot;a_3&quot;], [&quot;b_1&quot;, &quot;b_2&quot;, &quot;b_3&quot;]], &quot;first&quot;: 5, &quot;later&quot;: 2},
+  {&quot;label&quot;: &quot;Owls&quot;, &quot;type&quot;: &quot;times_lowest&quot;, &quot;group&quot;: &quot;owl&quot;, &quot;groups&quot;: [&quot;fruit&quot;, &quot;wood&quot;, &quot;stone&quot;]}
+]</code></pre>
+<p>In the example: 1, 3, 6, 10 or 15 points for 1, 2, 3, 4 or 5 fruits marked; 5 points to whoever first completes column <code>a</code> or column <code>b</code>, 2 to whoever does later; each owl is worth the points of the group that scores least among fruit, wood and stone.</p>
+<h2 id="values-and-majorities">Values and majorities</h2>
+<ul><li><code>value</code>: the points are the value <code>value</code> (conditions page), e.g. the pieces left times their price.</li><li><code>majority</code>: <code>points</code> to whoever has the highest value <code>value</code> of all (and more than 0); on a tie the points are split (rounded down), with <code>&quot;split&quot;: false</code> each one takes them whole. Alone: <code>points</code> if the value reaches <code>alone</code> (1 by default).</li></ul>
+<pre><code class="language-json">[
+  {&quot;label&quot;: &quot;Cookies sold&quot;, &quot;type&quot;: &quot;value&quot;, &quot;value&quot;: {&quot;marked&quot;: &quot;cookie&quot;, &quot;times&quot;: {&quot;counter&quot;: &quot;price&quot;}}},
+  {&quot;label&quot;: &quot;Most stars&quot;, &quot;type&quot;: &quot;majority&quot;, &quot;value&quot;: {&quot;marked&quot;: &quot;star&quot;}, &quot;points&quot;: 10, &quot;alone&quot;: 5}
+]</code></pre>
+<p>In the example: each marked cookie is worth the price in the counter; 10 points to whoever has the most stars (alone with at least 5).</p>
+<h2 id="written-numbers">Written numbers</h2>
+<ul><li><code>sum_values</code>: the sum of the numbers written in the group <code>group</code>.</li><li><code>last_value</code>: the last number written in the group <code>group</code>.</li><li><code>sum_bonus</code>: <code>points</code> if the sum of the numbers written in the groups <code>groups</code> reaches <code>at_least</code>.</li></ul>
+<pre><code class="language-json">[
+  {&quot;label&quot;: &quot;Total&quot;, &quot;type&quot;: &quot;sum_values&quot;, &quot;group&quot;: &quot;row_1&quot;},
+  {&quot;label&quot;: &quot;Bonus&quot;, &quot;type&quot;: &quot;sum_bonus&quot;, &quot;groups&quot;: [&quot;row_1&quot;, &quot;row_2&quot;], &quot;at_least&quot;: 40, &quot;points&quot;: 10}
+]</code></pre>
+<p>In the example: the first row's numbers are added up; if the first two rows together make at least 40 there are 10 extra points.</p>
+<h2 id="symbols-and-areas">Symbols and areas</h2>
+<p>For games where boxes take a symbol (card shapes, dice symbols):</p>
+<ul><li><code>per_symbol</code>: <code>points</code> for each box with the symbol <code>symbol</code>; with <code>touching</code> (a symbol or a group) only those next to a box with that symbol or of that group; with <code>touching_all</code> (a list) only those next to all of them.</li><li><code>largest_area</code>: <code>points</code> for each box of the largest area of neighbouring boxes with the symbol <code>symbol</code>.</li><li><code>areas</code>: <code>points</code> for each area of at least <code>size</code> neighbouring boxes with the symbol <code>symbol</code>.</li><li><code>full_lines</code>: <code>points</code> for each fully marked row or column of the grid of the groups <code>groups</code>; <code>lines</code> is <code>&quot;rows&quot;</code>, <code>&quot;columns&quot;</code> or <code>&quot;both&quot;</code>.</li><li><code>row_areas</code>: points written at the end of each round on a track (<code>track</code>): the sum of the dice says which row of the grid (<code>groups</code>) counts (<code>rows</code>: the sums of each row, from the top); each area of neighbouring boxes with the same symbol touching the row gives the sum of the points printed in its boxes (<code>values</code>: box → points); <code>symbols</code>: the symbols that count (empty = all). The entry is worth the sum of the numbers written on the track.</li></ul>
+<pre><code class="language-json">[
+  {&quot;label&quot;: &quot;Forests&quot;, &quot;type&quot;: &quot;largest_area&quot;, &quot;symbol&quot;: &quot;Forest&quot;, &quot;points&quot;: 1},
+  {&quot;label&quot;: &quot;Towers&quot;, &quot;type&quot;: &quot;per_symbol&quot;, &quot;symbol&quot;: &quot;Tower&quot;, &quot;points&quot;: 2, &quot;touching&quot;: &quot;Bridge&quot;},
+  {&quot;label&quot;: &quot;Lines&quot;, &quot;type&quot;: &quot;full_lines&quot;, &quot;groups&quot;: [&quot;map&quot;], &quot;points&quot;: 5, &quot;lines&quot;: &quot;both&quot;}
+]</code></pre>
+<p>In the example: 1 point for each box of the largest forest; 2 points for each tower next to a bridge; 5 points for each full row or column of the map.</p>
+<h2 id="paths">Paths</h2>
+<ul><li><code>networks</code>: for each network (boxes connected to each other by paths) the points of <code>values</code> according to how many exits it touches (<code>exits</code>: the exit boxes; 1, 2, 3… exits; past the last one, the last one counts).</li><li><code>longest_path</code>: <code>points</code> for each box of the longest path of the line type <code>line</code>, without going over a box twice.</li><li><code>open_ends</code>: <code>points</code> (usually negative) for each line that ends towards a neighbouring box without connecting (towards the edge it doesn't count).</li><li><code>route</code>: the terminals are marked boxes of the groups <code>ends</code>, recognised by their symbol; the pair <code>from</code>–<code>to</code> is worth <code>points</code> if connected, plus <code>per_cell</code> for each box of the shortest path; with <code>bonus</code> (a group) and <code>bonus_points</code>, extra points if the shortest path passes through a box covered by that group.</li><li><code>route_count</code>: the points of <code>values</code> according to how many terminals (of the groups <code>ends</code>) are connected to a marked box of the group <code>to_group</code>.</li></ul>
+<pre><code class="language-json">[
+  {&quot;label&quot;: &quot;Networks&quot;, &quot;type&quot;: &quot;networks&quot;, &quot;exits&quot;: [&quot;exit_1&quot;, &quot;exit_2&quot;, &quot;exit_3&quot;], &quot;values&quot;: [0, 4, 8, 12]},
+  {&quot;label&quot;: &quot;Trail&quot;, &quot;type&quot;: &quot;longest_path&quot;, &quot;line&quot;: &quot;Trail&quot;, &quot;points&quot;: 1},
+  {&quot;label&quot;: &quot;Errors&quot;, &quot;type&quot;: &quot;open_ends&quot;, &quot;points&quot;: -1},
+  {&quot;label&quot;: &quot;1-2&quot;, &quot;type&quot;: &quot;route&quot;, &quot;ends&quot;: [&quot;port&quot;], &quot;from&quot;: &quot;1&quot;, &quot;to&quot;: &quot;2&quot;, &quot;points&quot;: 4, &quot;per_cell&quot;: 0, &quot;bonus&quot;: &quot;&quot;, &quot;bonus_points&quot;: 0}
+]</code></pre>
+<p>In the example: a network is worth 0, 4, 8 or 12 points if it touches 1, 2, 3 or more exits; 1 point per box of the longest trail; −1 for each line left unfinished; 4 points if port <b>1</b> and port <b>2</b> are connected.</p>
+<h2 id="fences">Fences</h2>
+<p>For sheets with strokes between dots (boxes with the <code>line</code> mark) that close areas:</p>
+<ul><li><code>fenced_areas</code>: the areas closed by the marked strokes of the group <code>group</code>; each is worth the value of <code>values</code> according to how many boxes of the group <code>items</code> (e.g. printed trees) are inside (1, 2, 3…; none = 0). Optional <code>walls</code> (groups of strokes always closed, e.g. a printed hedge) and <code>border</code> (<code>true</code> = the edge of the grid closes).</li><li><code>largest_fenced_area</code>: <code>points</code> for each square of the largest closed area (with <code>group</code>, <code>walls</code>, <code>border</code>).</li></ul>
+<pre><code class="language-json">{&quot;label&quot;: &quot;Areas&quot;, &quot;type&quot;: &quot;fenced_areas&quot;, &quot;group&quot;: &quot;fence&quot;, &quot;items&quot;: &quot;tree&quot;, &quot;values&quot;: [1, 3, 6, 10], &quot;walls&quot;: [], &quot;border&quot;: true}</code></pre>
+<p>In the example a closed area with 1, 2, 3 or more trees inside is worth 1, 3, 6 or 10 points; the edge of the sheet counts as closed.</p>
+<h2 id="tiebreak">Tiebreak</h2>
+<p><code>tiebreak</code> is a list of entries like those of <code>scoring</code>, which are not added up: with equal points, whoever scores more in them wins, in order. If they are equal there too, they share the place.</p>
+<pre><code class="language-json">{&quot;tiebreak&quot;: [{&quot;label&quot;: &quot;Largest area&quot;, &quot;type&quot;: &quot;largest_fenced_area&quot;, &quot;group&quot;: &quot;fence&quot;, &quot;points&quot;: 1}]}</code></pre>
+			<nav class="pager" aria-label="Manual pages"><a class="key previous" href="effects.html" rel="prev" title="Previous page"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Effects, actions and powers</span></a><a class="key next" href="pieces.html" rel="next" title="Next page"><span>Pieces</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
+		</article>
+	</div>
+
+	<footer class="footer">Version 0.1.0 · 14/12/2026 · <a href="../../licenze.txt">Licences</a></footer>
+</main>
+<script src="../../site.js?v=0.1.0"></script>
+</body>
+</html>

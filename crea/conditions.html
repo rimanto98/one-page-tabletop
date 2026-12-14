@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a1c13">
+<meta name="description" content="Porta in One Page Tabletop il tuo gioco carta e matita da una pagina: il manuale per chi crea, passo per passo.">
+<title>Quando si segna una casella – One Page Tabletop</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../style.css?v=0.1.0">
+<link rel="alternate" hreflang="en" href="../en/create/conditions.html">
+</head>
+<body data-copy="Copia" data-copied="Copiato">
+<main class="page">
+	<nav class="topbar">
+		<a class="brand" href="../"><img src="../img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
+		<div class="topbar-actions">
+			<a class="topbar-link" href="../crea/" aria-label="Crea un gioco"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z"/><path d="M14 7l3 3"/></svg><span class="long">Crea un gioco</span></a>
+			<a class="language" href="../en/create/conditions.html" hreflang="en" lang="en" data-lang="en"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17.5 9.5H20a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg><span class="long">English</span><span class="short">EN</span></a>
+			<a class="key primary small" href="../gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Gioca</span></a>
+		</div>
+	</nav>
+
+	<div class="manual">
+		<details class="card manual-nav" id="manual-nav">
+			<summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Pagine del manuale</span></summary>
+			<ol class="nav-list"><li><a href="index.html">Crea un gioco</a></li><li class="nav-group">Il manuale<ol><li><a href="start.html">Crea il tuo gioco</a></li><li><a href="package.html">Il file del gioco e il foglio</a></li><li><a href="round.html">Il round: dadi, carte e fine della partita</a></li><li><a href="conditions.html" aria-current="page">Quando si segna una casella</a><ol><li><a href="#ordine">Ordine</a></li><li><a href="#dadi">Dadi</a></li><li><a href="#altri-gruppi">Altri gruppi</a></li><li><a href="#numeri-da-scrivere">Numeri da scrivere</a></li><li><a href="#caselle-vicine-e-risorse">Caselle vicine e risorse</a></li><li><a href="#forme-percorsi-e-simboli">Forme, percorsi e simboli</a></li><li><a href="#valori-e-contatori">Valori e contatori</a></li><li><a href="#il-motivo-dei-tocchi-a-vuoto">Il motivo dei tocchi a vuoto</a></li></ol></li><li><a href="effects.html">Effetti, azioni e poteri</a></li><li><a href="scoring.html">I punti</a></li><li><a href="pieces.html">Pedine</a></li><li><a href="tutorial.html">Impara a giocare</a></li><li><a href="ai.html">Scrivere le regole con un'IA</a></li></ol></li></ol>
+		</details>
+		<article class="card manual-page">
+<h1 id="quando-si-segna-una-casella">Quando si segna una casella</h1>
+<p>La voce <code>playable</code> dice quando una casella si può segnare a mano. Le condizioni si scrivono per gruppo (<code>groups</code>, per tutte le sue caselle) o per casella (<code>zones</code>); valgono tutte insieme, quelle del gruppo e quelle della casella. Una casella senza condizioni si può segnare sempre, con una mossa, finché è libera.</p>
+<pre><code class="language-json">{
+  &quot;playable&quot;: {
+    &quot;groups&quot;: {
+      &quot;grid_c1&quot;: [{&quot;type&quot;: &quot;in_order&quot;}, {&quot;type&quot;: &quot;dice&quot;, &quot;value&quot;: 1}]
+    },
+    &quot;zones&quot;: {
+      &quot;grid_c1_r3&quot;: [{&quot;type&quot;: &quot;dice_double&quot;}]
+    }
+  }
+}</code></pre>
+<p>Nell'esempio, nella colonna <code>grid_c1</code> si segna la prima casella libera con un dado che fa 1; la sua terza casella vuole in più un doppio. In partita le caselle che si possono segnare con i dadi del momento si illuminano di giallo.</p>
+<h2 id="ordine">Ordine</h2>
+<ul><li><code>never</code>: non si segna mai a mano, solo con gli effetti (tracciati, premi, penalità).</li><li><code>in_order</code>: solo la prima casella libera del gruppo.</li><li><code>after_last</code>: da sinistra a destra saltando: nessuna casella più avanti nel gruppo è segnata (quelle saltate sono perse).</li></ul>
+<pre><code class="language-json">[{&quot;type&quot;: &quot;never&quot;}]</code></pre>
+<h2 id="dadi">Dadi</h2>
+<ul><li><code>dice</code>: serve un dado con il valore <code>value</code>. Facoltativi: <code>dice</code> (gli indici dei dadi che valgono, da 0; gli altri no), <code>sum</code> (quanti dadi sommati fanno il valore; <code>0</code> = tutti quelli che valgono), <code>symbol</code> (un dado o una carta con quel simbolo, anche senza <code>value</code>).</li><li><code>dice_double</code>: serve un doppio.</li><li><code>row_or_column</code>: un dado ha il numero della riga o della colonna della casella nella griglia del gruppo (righe e colonne contate dall'1, dall'alto e da sinistra). Facoltativi <code>dice</code> (quali dadi) e <code>anywhere</code> (<code>true</code>: se nella riga e nella colonna del dado non c'è una casella libera, il dado vale per tutte le caselle libere del gruppo).</li><li><code>nearest</code>: se nessuna casella libera ha il valore di un dado, vale il valore più vicino con più caselle libere.</li></ul>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;dice&quot;, &quot;value&quot;: 7, &quot;sum&quot;: 2},
+  {&quot;type&quot;: &quot;dice&quot;, &quot;value&quot;: 3, &quot;dice&quot;: [0]},
+  {&quot;type&quot;: &quot;dice&quot;, &quot;symbol&quot;: &quot;Stella&quot;},
+  {&quot;type&quot;: &quot;row_or_column&quot;, &quot;dice&quot;: [0], &quot;anywhere&quot;: true}
+]</code></pre>
+<p>Nell'esempio, una condizione per riga: la somma di due dadi fa 7; il primo dado (indice 0) fa 3; un dado o una carta con il simbolo <b>Stella</b>; il primo dado dice la riga o la colonna.</p>
+<h2 id="altri-gruppi">Altri gruppi</h2>
+<ul><li><code>group_complete</code>: il gruppo <code>group</code> deve essere tutto segnato.</li><li><code>group_open</code>: il gruppo <code>group</code> <b>non</b> deve essere tutto segnato.</li><li><code>min_marked</code>: servono almeno <code>count</code> caselle segnate nel gruppo <code>group</code>.</li><li><code>max_marked</code>: nel gruppo (<code>group</code>, di base quello della casella) ci sono al massimo <code>count</code> caselle segnate (<code>0</code> = si segna una sola casella del gruppo).</li><li><code>rounds</code>: solo in quei round (<code>rounds</code>, contati con quelli di preparazione).</li><li><code>uncovered</code>: nessuna casella segnata dei gruppi <code>groups</code> nello stesso punto del foglio (caselle una sopra l'altra).</li></ul>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;group_complete&quot;, &quot;group&quot;: &quot;grid_c1&quot;},
+  {&quot;type&quot;: &quot;min_marked&quot;, &quot;group&quot;: &quot;sequence&quot;, &quot;count&quot;: 3},
+  {&quot;type&quot;: &quot;max_marked&quot;, &quot;count&quot;: 0},
+  {&quot;type&quot;: &quot;rounds&quot;, &quot;rounds&quot;: [1, 2]},
+  {&quot;type&quot;: &quot;uncovered&quot;, &quot;groups&quot;: [&quot;rock&quot;]}
+]</code></pre>
+<p>Nell'esempio, una condizione per riga: la colonna <code>grid_c1</code> deve essere piena; servono almeno 3 segni in <code>sequence</code>; del gruppo si segna una casella sola; solo nei round 1 e 2; nello stesso punto non c'è una casella segnata di <code>rock</code>.</p>
+<h2 id="numeri-da-scrivere">Numeri da scrivere</h2>
+<p>Con <code>write</code> nella casella si scrive un numero invece di una croce:</p>
+<ul><li>di base il valore di un dado; con <code>sum</code> e <code>dice</code> come per <code>dice</code>, la somma;</li><li><code>times</code>: il numero moltiplicato (es. <code>2</code> = il doppio);</li><li><code>face</code>: la somma dei dadi uguali a quella faccia;</li><li><code>combo</code>: se i dadi formano la combinazione si scrivono i punti <code>points</code> (o, senza, la somma dei dadi), altrimenti <code>0</code> (la casella si barra). Combinazioni: <code>pair</code> (coppia), <code>two_pairs</code> (doppia coppia), <code>three</code> (tris), <code>four</code> (quattro uguali), <code>all_same</code> (tutti uguali), <code>full</code> (tris e coppia), <code>small_straight</code> (scala di 4), <code>large_straight</code> (scala di 5);</li><li><code>change</code>: il numero si può cambiare fino a ±N (<code>change_symbol</code>: solo con un dado o una carta con quel simbolo).</li></ul>
+<p>Se i numeri possibili sono più d'uno, chi gioca sceglie. Insieme a <code>write</code> valgono queste condizioni sui numeri:</p>
+<ul><li><code>increasing</code>: i numeri scritti crescono lungo il gruppo (si può saltare);</li><li><code>unique_with</code>: il numero è diverso da quelli scritti nelle caselle <code>zones</code>;</li><li><code>unique_column</code>: il numero è diverso da quelli scritti nella stessa colonna del foglio;</li><li><code>at_least</code>: il numero non è più basso di <code>value</code> (es. il valore stampato nella casella).</li></ul>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;write&quot;, &quot;sum&quot;: 0},
+  {&quot;type&quot;: &quot;increasing&quot;},
+  {&quot;type&quot;: &quot;write&quot;, &quot;combo&quot;: &quot;full&quot;, &quot;points&quot;: 15},
+  {&quot;type&quot;: &quot;at_least&quot;, &quot;value&quot;: 4}
+]</code></pre>
+<p>Nell'esempio: si scrive la somma di tutti i dadi, e i numeri del gruppo devono crescere; in un'altra casella si scrive 15 se i dadi fanno un full, se no 0; in un'altra ancora il numero scritto deve essere almeno 4.</p>
+<h2 id="caselle-vicine-e-risorse">Caselle vicine e risorse</h2>
+<ul><li><code>touches</code>: la casella deve toccare una casella segnata (con <code>group</code>: di quel gruppo) o essere una delle <code>zones</code> di partenza.</li><li><code>cluster</code>: una mossa segna tante caselle vicine del gruppo quante ne dice un dado (<code>dice</code>: quali dadi valgono). Si tocca la prima, poi si segnano le altre, sempre attaccate. Si può solo se ci stanno.</li><li><code>cost</code>: segnarla costa <code>amount</code> risorse della fila <code>group</code>: le risorse disponibili sono le caselle segnate e non ancora barrate, e segnando se ne barrano tante.</li></ul>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;touches&quot;, &quot;zones&quot;: [&quot;start_1&quot;]},
+  {&quot;type&quot;: &quot;cluster&quot;, &quot;dice&quot;: []},
+  {&quot;type&quot;: &quot;cost&quot;, &quot;group&quot;: &quot;coins&quot;, &quot;amount&quot;: 2}
+]</code></pre>
+<p>Nell'esempio, una condizione per riga: si parte da <code>start_1</code> e si continua accanto ai segni; una mossa segna tante caselle attaccate quante ne dice un dado qualsiasi; segnare costa 2 monete della fila <code>coins</code>.</p>
+<h2 id="forme-percorsi-e-simboli">Forme, percorsi e simboli</h2>
+<ul><li><code>shape</code>: una mossa disegna una forma di una carta girata o di un dado (pagina del round). Si tocca la prima casella, poi le altre della forma; la forma si può spostare e, se il mazzo lo permette, girare e capovolgere. Ogni casella prende il simbolo della carta.</li><li><code>path</code>: una mossa disegna il pezzo di percorso di un dado o di una carta, girato come sceglie chi gioca. Deve collegarsi con una linea dello stesso tipo a un pezzo vicino o stare in una delle <code>zones</code> di partenza, e non può toccare una linea di un altro tipo. Con <code>free</code>: <code>true</code> va dove si vuole.</li><li><code>draw</code>: una mossa disegna nella casella il simbolo di un dado (la scritta della faccia) o di una carta. Con <code>cross</code> il simbolo è quello di un altro dado (un dado dice dove, l'altro cosa). Con <code>setup</code> (un elenco di simboli) nel round di preparazione si sceglie tra quei simboli, ognuno una volta.</li><li><code>fits</code>: una forma intera ha posto, con <code>grid</code>, <code>shape</code> e <code>touching</code> come nell'azione <code>place</code> (pagina del round). Non guarda una casella: va bene nei pulsanti e negli <code>if</code> del <code>flow</code>, per esempio per scegliere solo un dado la cui forma ha posto: <code>{&quot;type&quot;: &quot;fits&quot;, &quot;grid&quot;: &quot;yard&quot;, &quot;shape&quot;: &quot;sprout&quot;, &quot;touching&quot;: &quot;marked&quot;}</code>.</li><li><code>step</code>: la casella è a un passo dalla casella segnata per ultima tra quelle dei gruppi <code>from</code> (di base quelli di <code>grid</code>), come un segnalino che lascia la traccia. <code>grid</code>: i gruppi della griglia (righe e colonne dal disegno); <code>directions</code> (facoltativo): le direzioni, tra <code>&quot;n&quot;</code>, <code>&quot;e&quot;</code>, <code>&quot;s&quot;</code>, <code>&quot;w&quot;</code> (di base tutte); <code>distance</code> (facoltativo, un numero o un valore): quanti passi in linea retta (di base 1); <code>wrap</code> (facoltativo, un valore): se non è 0 i bordi opposti si toccano. Senza caselle segnate non vale. Esempio: <code>{&quot;type&quot;: &quot;step&quot;, &quot;grid&quot;: &quot;path&quot;, &quot;directions&quot;: [&quot;n&quot;, &quot;s&quot;]}</code>.</li><li><code>at</code>: la casella sta alla colonna <code>column</code> e alla riga <code>row</code> (due valori, per esempio due dadi) della griglia dei gruppi <code>grid</code> (righe e colonne dal disegno). Facoltativi: <code>columns</code> e <code>rows</code>, i numeri stampati sopra le colonne (da sinistra) e accanto alle righe (dall'alto), di base 1, 2, 3…; <code>any</code>, un valore che vale ogni colonna e ogni riga; <code>block</code>, un valore N: vale anche ogni altra casella del riquadro N × N (contato dall'alto a sinistra) di una casella giusta (0 = solo le caselle giuste). Senza <code>column</code> vale ogni colonna, senza <code>row</code> ogni riga. Esempio, il dado rosso dice la colonna e il blu la riga, numerate 1 2 3 2 1, e il 6 vale tutte: <code>{&quot;type&quot;: &quot;at&quot;, &quot;grid&quot;: &quot;yard&quot;, &quot;column&quot;: {&quot;die&quot;: &quot;red&quot;}, &quot;row&quot;: {&quot;die&quot;: &quot;blue&quot;}, &quot;columns&quot;: [1, 2, 3, 2, 1], &quot;rows&quot;: [1, 2, 3, 2, 1], &quot;any&quot;: 6}</code>.</li></ul>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;shape&quot;},
+  {&quot;type&quot;: &quot;path&quot;, &quot;zones&quot;: [&quot;port_1&quot;], &quot;free&quot;: false},
+  {&quot;type&quot;: &quot;draw&quot;, &quot;cross&quot;: true, &quot;setup&quot;: [&quot;Torre&quot;, &quot;Ponte&quot;]}
+]</code></pre>
+<p>Nell'esempio, una condizione per riga: una forma delle carte; un pezzo di percorso che parte da <code>port_1</code>; il simbolo dell'altro dado, e nella preparazione una <b>Torre</b> e un <b>Ponte</b>.</p>
+<h2 id="valori-e-contatori">Valori e contatori</h2>
+<p>Queste condizioni guardano dei numeri: i contatori (pagina degli effetti), le caselle segnate, il round.</p>
+<ul><li><code>counter</code>: il contatore <code>counter</code> è tra <code>min</code> e <code>max</code> (uno dei due o tutti e due, compresi; numeri o valori, es. <code>&quot;min&quot;: {&quot;counter&quot;: &quot;goal&quot;}</code>).</li><li><code>compare</code>: il valore <code>value</code> è tra <code>min</code> e <code>max</code> (numeri o valori), oppure è uno dei numeri di <code>in</code> (numeri o valori).</li><li><code>marked</code>: del gruppo <code>group</code> (o delle caselle <code>zones</code>) sono segnate almeno <code>min</code> caselle (con <code>max</code>: al massimo).</li><li><code>any</code>: vale almeno una delle condizioni di <code>of</code>; <code>all</code>: valgono tutte (serve dentro <code>any</code> e <code>not</code>); <code>not</code>: non ne vale nessuna. In <code>of</code> vanno le condizioni che guardano solo il foglio (ordine, altri gruppi, round, caselle vicine, valori e <code>dice_double</code>), non quelle che scelgono un dado o un numero da scrivere.</li></ul>
+<p>Un valore è un numero oppure una di queste voci: <code>counter</code> (il valore del contatore), <code>marked</code> (quante caselle del gruppo sono segnate), <code>available</code> (le risorse a disposizione di una fila: caselle segnate e non barrate, come per <code>cost</code>), <code>round</code> con <code>true</code> (il numero del round), <code>players</code> con <code>true</code> (quanti giocano), <code>seat</code> con <code>true</code> (il posto al tavolo di chi gioca, da 0: es. il secondo e il terzo partono con qualcosa in più), <code>score</code> con <code>true</code> (i punti del foglio adesso: per le condizioni e la fine, non nelle voci di punteggio). Facoltativi, in quest'ordine: <code>times</code> (per: un numero o un altro valore), <code>divide</code> (diviso, per difetto), <code>plus</code> (più: un numero o un altro valore, es. <code>{&quot;die&quot;: &quot;jump&quot;, &quot;plus&quot;: {&quot;counter&quot;: &quot;boots&quot;}}</code>).</p>
+<p>Nel corso della partita (<code>flow</code>, pagina del round) un valore legge anche i dadi tirati nel turno: <code>die</code> (l'unico dado del gruppo, solo per i gruppi di un dado; con <code>assign</code> il dado che si sta usando, e con <code>&quot;read&quot;: &quot;place&quot;</code> il suo posto nel gruppo, da 1: es. i primi due dadi di un gruppo danno cose diverse dagli altri) oppure <code>dice</code> con <code>read</code>: <code>&quot;sum&quot;</code> (la somma), <code>&quot;best&quot;</code> (il più alto), <code>&quot;worst&quot;</code> (il più basso), <code>&quot;count&quot;</code> (quanti fanno almeno <code>at_least</code> e/o al massimo <code>at_most</code>, numeri o valori), <code>&quot;pairs&quot;</code> (quante coppie), <code>&quot;tens&quot;</code> (con due dadi: il primo le decine, il secondo le unità, da 11 a 66), <code>&quot;first&quot;</code> (con <code>at_least</code> e/o <code>at_most</code> come <code>&quot;count&quot;</code>: il posto, da 1, del primo dado che ci sta, 0 se nessuno), <code>&quot;hand&quot;</code> (la mano dei dadi come al poker: più è alto, migliore è la mano; si confronta con una mano scritta, es. <code>{&quot;hand&quot;: [5, 5, 5, 2, 2]}</code>, con <code>compare</code>). <code>ranks</code> (facoltativo, uguale nella mano tirata e in quella scritta) è l'ordine dei tipi di mano dal migliore, tra <code>five</code>, <code>four</code>, <code>full</code>, <code>straight</code> (almeno cinque dadi tutti diversi e di fila), <code>three</code>, <code>two_pairs</code>, <code>pair</code> e <code>high</code>; a parità di tipo contano prima le facce ripetute di più, poi le più alte. Con <code>places</code> (posti da 1, es. <code>[1, 2]</code>) si leggono solo quei dadi del gruppo. Prima del tiro i dadi valgono 0. Con le linee (<code>line</code>, pagina del round): <code>isolated</code> con <code>by</code> (quante caselle segnate dei gruppi di <code>isolated</code> sono chiuse dalle linee tra le caselle di <code>by</code>: separate da ogni altra e con attorno solo linee; toccare il bordo in un punto va bene) e <code>unused</code> (quante caselle dei gruppi non reggono nessuna linea). Con le pedine sul foglio: <code>tokens</code> (quante pedine, pagina delle pedine, dove ci sono anche le loro condizioni <code>token</code>, <code>distance</code> e <code>reach</code>). Con i contatori per casella e le mappe (pagina degli effetti): <code>counter</code> con <code>zone</code>, <code>written</code>, <code>zone_count</code> e <code>steps</code>. Esempi: <code>{&quot;die&quot;: &quot;red&quot;}</code>, <code>{&quot;dice&quot;: &quot;white&quot;, &quot;read&quot;: &quot;sum&quot;, &quot;plus&quot;: 1}</code>, <code>{&quot;dice&quot;: &quot;white&quot;, &quot;read&quot;: &quot;count&quot;, &quot;at_least&quot;: 5}</code>.</p>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 3},
+  {&quot;type&quot;: &quot;compare&quot;, &quot;value&quot;: {&quot;marked&quot;: &quot;star&quot;, &quot;divide&quot;: 2, &quot;plus&quot;: 1}, &quot;min&quot;: 2},
+  {&quot;type&quot;: &quot;marked&quot;, &quot;zones&quot;: [&quot;bonus_star_1&quot;, &quot;bonus_star_2&quot;], &quot;max&quot;: 0},
+  {&quot;type&quot;: &quot;any&quot;, &quot;of&quot;: [{&quot;type&quot;: &quot;dice_double&quot;}, {&quot;type&quot;: &quot;marked&quot;, &quot;group&quot;: &quot;star&quot;, &quot;min&quot;: 3}]}
+]</code></pre>
+<p>Nell'esempio, una condizione per riga: servono almeno 3 monete; metà delle stelle segnate, più uno, fa almeno 2; nessuna delle prime due caselle <code>bonus_star</code> è segnata; serve un doppio oppure almeno 3 stelle segnate.</p>
+<h2 id="il-motivo-dei-tocchi-a-vuoto">Il motivo dei tocchi a vuoto</h2>
+<p>Se chi gioca tocca una casella che non si può segnare, la riga <b>Da fare</b> dice il perché, con le parole della condizione che manca. I nomi dei gruppi nelle frasi sono i <code>label</code> dei gruppi: vale la pena scriverli.</p>
+			<nav class="pager" aria-label="Pagine del manuale"><a class="key previous" href="round.html" rel="prev" title="Pagina prima"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Il round: dadi, carte e fine della partita</span></a><a class="key next" href="effects.html" rel="next" title="Pagina dopo"><span>Effetti, azioni e poteri</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
+		</article>
+	</div>
+
+	<footer class="footer">Versione 0.1.0 · 14/12/2026 · <a href="../licenze.txt">Licenze</a></footer>
+</main>
+<script src="../site.js?v=0.1.0"></script>
+</body>
+</html>

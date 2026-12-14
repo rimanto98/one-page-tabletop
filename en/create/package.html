@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a1c13">
+<meta name="description" content="Bring your one-page pencil and paper game to One Page Tabletop: the creator's manual, step by step.">
+<title>The game file and the sheet – One Page Tabletop</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../img/icon-192.png">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="stylesheet" href="../../style.css?v=0.1.0">
+<link rel="alternate" hreflang="it" href="../../crea/package.html">
+</head>
+<body data-copy="Copy" data-copied="Copied">
+<main class="page">
+	<nav class="topbar">
+		<a class="brand" href="../../en/"><img src="../../img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
+		<div class="topbar-actions">
+			<a class="topbar-link" href="../../en/create/" aria-label="Create a game"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z"/><path d="M14 7l3 3"/></svg><span class="long">Create a game</span></a>
+			<a class="language" href="../../crea/package.html" hreflang="it" lang="it" data-lang="it"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17.5 9.5H20a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg><span class="long">Italiano</span><span class="short">IT</span></a>
+			<a class="key primary small" href="../../gioca/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Play</span></a>
+		</div>
+	</nav>
+
+	<div class="manual">
+		<details class="card manual-nav" id="manual-nav">
+			<summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Manual pages</span></summary>
+			<ol class="nav-list"><li><a href="index.html">Create a game</a></li><li class="nav-group">The manual<ol><li><a href="start.html">Create your game</a></li><li><a href="package.html" aria-current="page">The game file and the sheet</a><ol><li><a href="#the-folder">The folder</a></li><li><a href="#the-game-json">The game.json</a></li><li><a href="#boxes">Boxes</a></li><li><a href="#links">Links</a></li><li><a href="#more-sheets">More sheets</a></li><li><a href="#how-many-players">How many players</a></li></ol></li><li><a href="round.html">The round: dice, cards and the end of the game</a></li><li><a href="conditions.html">When a box can be marked</a></li><li><a href="effects.html">Effects, actions and powers</a></li><li><a href="scoring.html">Points</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="tutorial.html">Learn to play</a></li><li><a href="ai.html">Writing the rules with an AI</a></li></ol></li></ol>
+		</details>
+		<article class="card manual-page">
+<h1 id="the-game-file-and-the-sheet">The game file and the sheet</h1>
+<p>A game is a folder holding the sheet image and the <code>game.json</code>. When shared it becomes an <code>.optgame</code> file (the same folder in an archive): it contains only images, texts, music and data, never programs.</p>
+<h2 id="the-folder">The folder</h2>
+<pre><code class="language-text">game.json
+sheet.png
+sheet_2.png
+icon.png
+rulebook/page_001.png
+aid/page_001.png
+music/01_theme.ogg</code></pre>
+<ul><li><code>game.json</code>: the whole game, written in JSON.</li><li><code>sheet.png</code>: the sheet image (at most 4096 pixels per side). With more sheets, the others are <code>sheet_2.png</code>, <code>sheet_3.png</code>… (at most 10 sheets).</li><li><code>icon.png</code> (optional): the game's icon in the library, square.</li><li><code>rulebook/</code> (optional): the rulebook pages to leaf through during the game.</li><li><code>aid/</code> (optional): the player aid pages, always at hand next to the sheet.</li><li><code>music/</code> (optional): the game's music tracks (<code>ogg</code>, <code>mp3</code> or <code>wav</code>).</li></ul>
+<h2 id="the-game-json">The game.json</h2>
+<pre><code class="language-json">{
+  &quot;format_version&quot;: 1,
+  &quot;id&quot;: &quot;test_sheet&quot;,
+  &quot;name&quot;: &quot;Test sheet&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;sheet&quot;: {&quot;image&quot;: &quot;sheet.png&quot;, &quot;groups&quot;: {}, &quot;zones&quot;: []},
+  &quot;rules&quot;: {},
+  &quot;rulebook&quot;: {&quot;pages&quot;: [&quot;rulebook/page_001.png&quot;]},
+  &quot;aid&quot;: {&quot;pages&quot;: [&quot;aid/page_001.png&quot;]},
+  &quot;music&quot;: {&quot;tracks&quot;: [&quot;music/01_theme.ogg&quot;]},
+  &quot;tutorial&quot;: {&quot;steps&quot;: []}
+}</code></pre>
+<ul><li><code>format_version</code>: the format version, today always <code>1</code>.</li><li><code>id</code>: the game's identity. It is chosen once and <b>never changes</b>, not even when the game is renamed: the best scores and the saved game belong to it, and an <code>.optgame</code> with the same <code>id</code> replaces the game already there. Only lowercase letters, digits and underscores, with a random part so that it is unique (e.g. <code>my_game_4821</code>).</li><li><code>name</code>: the game's name in the library.</li><li><code>version</code>: the game's version (e.g. <code>&quot;1.0.0&quot;</code>), to raise when you change it. Online, the host sends the game to whoever does not have it or has it with different rules.</li><li><code>sheet</code>: the sheet and its boxes (below). With more sheets, the others go in <code>more_sheets</code>.</li><li><code>rules</code>: the rules (next pages).</li><li><code>rulebook</code>, <code>aid</code>, <code>music</code>: the pages and the tracks, with their path inside the folder.</li><li><code>tutorial</code>: <b>Learn to play</b> (its own page).</li></ul>
+<p>The entries <code>name</code>, <code>version</code>, <code>rulebook</code>, <code>aid</code>, <code>music</code> and <code>tutorial</code> do not change how the game is played: after changing them, whoever has the game can still play online with whoever has the new version.</p>
+<h2 id="boxes">Boxes</h2>
+<p>Positions are <b>proportions of the image</b>, from 0 to 1: <code>[0, 0]</code> is the top left corner, <code>[1, 1]</code> the bottom right one. This way the boxes stay in place whatever the size of the image.</p>
+<pre><code class="language-json">{
+  &quot;image&quot;: &quot;sheet.png&quot;,
+  &quot;groups&quot;: {
+    &quot;grid_c1&quot;: {&quot;mark&quot;: &quot;cross&quot;, &quot;label&quot;: &quot;Column 1&quot;},
+    &quot;star&quot;: {&quot;mark&quot;: &quot;circle&quot;}
+  },
+  &quot;zones&quot;: [
+    {&quot;id&quot;: &quot;grid_c1_r1&quot;, &quot;group&quot;: &quot;grid_c1&quot;, &quot;tags&quot;: [], &quot;shape&quot;: &quot;rect&quot;, &quot;rect&quot;: [0.0455, 0.1176, 0.0455, 0.0588]},
+    {&quot;id&quot;: &quot;star_c1&quot;, &quot;group&quot;: &quot;star&quot;, &quot;tags&quot;: [&quot;star&quot;], &quot;shape&quot;: &quot;ellipse&quot;, &quot;rect&quot;: [0.05, 0.31, 0.04, 0.04]},
+    {&quot;id&quot;: &quot;fence_1&quot;, &quot;group&quot;: &quot;fence&quot;, &quot;tags&quot;: [], &quot;shape&quot;: &quot;polygon&quot;, &quot;points&quot;: [[0.1, 0.5], [0.12, 0.48], [0.14, 0.5], [0.12, 0.52]], &quot;mark&quot;: &quot;line&quot;}
+  ]
+}</code></pre>
+<p>Each box:</p>
+<ul><li><code>id</code>: unique in the sheet. The rules use it for single boxes.</li><li><code>group</code>: its group. Boxes with the same <code>group</code> form the group.</li><li><code>shape</code>: the shape of the area you tap: <code>rect</code> (rectangle), <code>ellipse</code> (circle or oval inside the rectangle) or <code>polygon</code>.</li><li><code>rect</code>: <code>[x, y, width, height]</code>, for <code>rect</code> and <code>ellipse</code>. For <code>polygon</code> use <code>points</code> instead: at least three points <code>[x, y]</code>.</li><li><code>mark</code> (optional): this box's mark, if different from its group's.</li><li><code>mark_rect</code> (optional): <code>[x, y, width, height]</code> where the mark is drawn, if different from the area you tap (e.g. you tap a large drawing, but the cross goes in the small square next to it); with <code>fill</code> the round inside it is filled instead of the whole box.</li><li><code>tags</code> (optional): free labels to count boxes of different groups (the <code>count_reached</code> event with <code>tag</code>).</li></ul>
+<p>The marks (<code>mark</code>): <code>cross</code> (the default), <code>circle</code>, <code>fill</code> (filled box), <code>check</code> (a tick), <code>line</code> (a stroke, for fences between two dots).</p>
+<p>In <code>groups</code> each group can have:</p>
+<ul><li><code>mark</code>: the mark of its boxes;</li><li><code>label</code>: the name players see, used in sentences (<b>To do</b>, <b>What happened</b>) instead of the <code>id</code>;</li><li><code>printed</code>: <code>true</code> if its boxes are already filled on the printed sheet (a drawn shape, boxes already blacked out): they count as marked from the start, but nothing is drawn on them (their mark, <code>printed</code>, can't be seen).</li></ul>
+<p><b>The order of a group's boxes</b> matters (the first free one, the next one, left to right): in a straight row the boxes follow their order on the sheet, in the direction given by the first boxes of the file (usually left to right or top to bottom); in a path that turns, the order of the file counts.</p>
+<p><b>Neighbouring boxes</b>: for the rules about adjacent boxes (shapes, paths, areas) the app works them out from the drawing: two boxes are neighbours if they touch side by side or one above the other, not diagonally.</p>
+<h2 id="links">Links</h2>
+<p>For pieces and for games with a map, boxes are linked in pairs, in <code>links</code> inside <code>sheet</code>:</p>
+<pre><code class="language-json">{&quot;links&quot;: [[&quot;field_1&quot;, &quot;field_2&quot;], [&quot;field_2&quot;, &quot;field_3&quot;]]}</code></pre>
+<p>The <b>arrows</b> printed on the sheet, which pieces follow by themselves (<code>move_tokens</code>, pieces page), go in <code>arrows</code> inside <code>sheet</code>: for each box, a value (usually a die face) and the box it points to.</p>
+<pre><code class="language-json">{&quot;arrows&quot;: {&quot;field_1&quot;: {&quot;1&quot;: &quot;field_2&quot;, &quot;4&quot;: &quot;field_5&quot;}}}</code></pre>
+<h2 id="more-sheets">More sheets</h2>
+<p>A game can have more sheets (e.g. side A and side B): players choose one at the start for the whole table. The first is <code>sheet</code>, the others go in <code>more_sheets</code>, each with a <code>name</code> and its own image. The rules are the same for all the sheets and talk about groups: every sheet must have the groups the rules name. Best scores are kept per sheet.</p>
+<pre><code class="language-json">{
+  &quot;sheet&quot;: {&quot;name&quot;: &quot;A&quot;, &quot;image&quot;: &quot;sheet.png&quot;, &quot;groups&quot;: {}, &quot;zones&quot;: []},
+  &quot;more_sheets&quot;: [{&quot;name&quot;: &quot;B&quot;, &quot;image&quot;: &quot;sheet_2.png&quot;, &quot;groups&quot;: {}, &quot;zones&quot;: []}]
+}</code></pre>
+<h2 id="how-many-players">How many players</h2>
+<p>In <code>rules</code>, <code>players</code> says how many can play (by default from 1 to 10):</p>
+<pre><code class="language-json">{&quot;players&quot;: {&quot;min&quot;: 2, &quot;max&quot;: 4}}</code></pre>
+			<nav class="pager" aria-label="Manual pages"><a class="key previous" href="start.html" rel="prev" title="Previous page"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Create your game</span></a><a class="key next" href="round.html" rel="next" title="Next page"><span>The round: dice, cards and the end of the game</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
+		</article>
+	</div>
+
+	<footer class="footer">Version 0.1.0 · 14/12/2026 · <a href="../../licenze.txt">Licences</a></footer>
+</main>
+<script src="../../site.js?v=0.1.0"></script>
+</body>
+</html>
