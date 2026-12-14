@@ -45,13 +45,20 @@
 <ol class="steps">
 	<li><span class="die">1</span><p><b>Nuovo gioco</b>: scegli l'immagine o il PDF del foglio (stampato e fotografato, scansionato o disegnato al computer) e dai un nome al gioco.</p></li>
 	<li><span class="die">2</span><p><b>Caselle</b>: con la <b>Bacchetta</b> tocca dentro ogni casella che si segna, poi dai un nome a ogni gruppo di caselle con <b>Gruppo…</b>: una riga, una colonna, un tracciato. <b>Ripeti</b> copia le caselle in fila.</p></li>
-	<li><span class="die">3</span><p><b>Regole</b>: scrivi il <code>game.json</code> seguendo il manuale, da solo o con un'IA: <b>Copia per l'IA</b> prepara il testo da darle, <b>Incolla le regole</b> prende la sua risposta.</p></li>
+	<li><span class="die">3</span><p><b>Regole</b>: scrivi il <code>game.json</code> seguendo il manuale, da solo o con un'IA. In questa scheda del programma <b>Copia per l'IA</b> prepara il testo da darle e <b>Incolla le regole…</b> prende la sua risposta: i passi sono qui sotto, in <b>Con un'IA</b>.</p></li>
 	<li><span class="die">4</span><p><b>Controlla</b>: il programma dice gli errori e racconta le regole in frasi, così vedi se ha capito quello che volevi.</p></li>
 	<li><span class="die">5</span><p><b>Prova</b>: una partita vera, da solo o a turno; <b>Fai giocare il computer</b> controlla che la partita finisca.</p></li>
 	<li><span class="die">6</span><p><b>Condividi</b>: regolamento, musica e icona se vuoi, poi <b>Crea il file .optgame</b> da condividere. Chi lo riceve lo apre con <b>Importa</b> e gioca.</p></li>
 </ol>
 <h2 id="ai">Con un'IA</h2>
-<p>Un'IA, come Claude, può scrivere le regole al posto tuo: le dai il manuale, le caselle del tuo foglio e il regolamento, e lei scrive il <code>game.json</code>. Con <b>Copia il manuale</b> hai tutto il manuale in un testo solo, pronto da incollare.</p>
+<p>Un'IA, come Claude, può scrivere le regole al posto tuo. Le servono il manuale, le caselle del tuo foglio e il regolamento del gioco; il programma per creare le prepara per te:</p>
+<ol>
+	<li>Apri il programma (<b>Apri nel browser</b> qui sopra), crea il gioco con <b>Nuovo gioco</b> e nella scheda <b>Caselle</b> segna le caselle e dai un nome ai gruppi: l'IA userà quei nomi. Poi, nella scheda <b>Regole</b>, tocca <b>Copia per l'IA</b>: copia in un testo solo il manuale e le caselle e i gruppi del tuo foglio.</li>
+	<li>Apri la chat dell'IA, incolla il testo e aggiungi il regolamento (anche copiato dal PDF) o racconta il gioco con parole tue. Chiedile la sezione <code>rules</code>.</li>
+	<li>Copia la risposta dell'IA, torna al programma e incollala con <b>Incolla le regole…</b> nella scheda <b>Regole</b>.</li>
+	<li>Nella scheda <b>Controlla</b> tocca di nuovo <b>Copia per l'IA</b> e incolla il testo nella chat: l'IA vede errori e regole in frasi e corregge. Ripeti finché le regole dicono quello che vuoi.</li>
+</ol>
+<p><b>Copia il manuale</b>, in cima a questa pagina, copia solo il manuale, senza le caselle del tuo foglio: serve per leggerlo o per fare domande all'IA prima di cominciare.</p>
 <p><a href="ai.html">Come scrivere le regole con un'IA</a></p>
 <h2 id="share">Il tuo gioco, per tutti</h2>
 <p>Il file <code>.optgame</code> contiene il foglio e le regole del tuo gioco. Chi lo riceve lo aggiunge con <b>Importa</b> e lo gioca sul telefono, sul computer o nel browser, da solo o con gli altri; online il gioco arriva da solo a chi entra nella partita.</p>

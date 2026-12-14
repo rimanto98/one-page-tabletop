@@ -45,13 +45,20 @@
 <ol class="steps">
 	<li><span class="die">1</span><p><b>New game</b>: choose the picture or PDF of the sheet (printed and photographed, scanned or drawn on a computer) and give the game a name.</p></li>
 	<li><span class="die">2</span><p><b>Boxes</b>: with the <b>Wand</b> tap inside every box that gets marked, then name each group of boxes with <b>Group…</b>: a row, a column, a track. <b>Repeat</b> copies boxes in a row.</p></li>
-	<li><span class="die">3</span><p><b>Rules</b>: write the <code>game.json</code> following the manual, on your own or with an AI: <b>Copy for the AI</b> prepares the text to give it, <b>Paste the rules</b> takes its answer.</p></li>
+	<li><span class="die">3</span><p><b>Rules</b>: write the <code>game.json</code> following the manual, on your own or with an AI. In this tab of the program <b>Copy for the AI</b> prepares the text to give it and <b>Paste the rules…</b> takes its answer: the steps are below, in <b>With an AI</b>.</p></li>
 	<li><span class="die">4</span><p><b>Check</b>: the program lists the errors and tells the rules back in sentences, so you see whether it understood what you meant.</p></li>
 	<li><span class="die">5</span><p><b>Try</b>: a real game, solo or taking turns; <b>Let the computer play</b> checks that the game comes to an end.</p></li>
 	<li><span class="die">6</span><p><b>Share</b>: a rulebook, music and an icon if you like, then <b>Create the .optgame file</b> to share. Whoever receives it opens it with <b>Import</b> and plays.</p></li>
 </ol>
 <h2 id="ai">With an AI</h2>
-<p>An AI, such as Claude, can write the rules for you: you give it the manual, the boxes of your sheet and the rulebook, and it writes the <code>game.json</code>. With <b>Copy the manual</b> you get the whole manual in a single text, ready to paste.</p>
+<p>An AI, such as Claude, can write the rules for you. It needs the manual, the boxes of your sheet and the game's rulebook; the creator program prepares them for you:</p>
+<ol>
+	<li>Open the program (<b>Open in the browser</b> above), create the game with <b>New game</b> and in the <b>Boxes</b> tab mark the boxes and name the groups: the AI will use those names. Then, in the <b>Rules</b> tab, tap <b>Copy for the AI</b>: it copies the manual and your sheet's boxes and groups into a single text.</li>
+	<li>Open the AI's chat, paste the text and add the rulebook (even copied from the PDF) or describe the game in your own words. Ask it for the <code>rules</code> section.</li>
+	<li>Copy the AI's answer, go back to the program and paste it with <b>Paste the rules…</b> in the <b>Rules</b> tab.</li>
+	<li>In the <b>Check</b> tab tap <b>Copy for the AI</b> again and paste the text into the chat: the AI sees the errors and the rules in sentences and fixes them. Repeat until the rules say what you want.</li>
+</ol>
+<p><b>Copy the manual</b>, at the top of this page, copies only the manual, without your sheet's boxes: use it to read it or to ask the AI questions before you start.</p>
 <p><a href="ai.html">How to write the rules with an AI</a></p>
 <h2 id="share">Your game, for everyone</h2>
 <p>The <code>.optgame</code> file holds the sheet and the rules of your game. Whoever receives it adds it with <b>Import</b> and plays it on a phone, a computer or in the browser, solo or with others; online, the game reaches whoever joins by itself.</p>

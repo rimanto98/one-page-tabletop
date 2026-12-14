@@ -2,7 +2,8 @@
 
 This manual explains how to turn a one-page **roll & write** game (dice or cards, a pencil, a sheet) into a game for
 **One Page Tabletop**. It is written for creators and also for an AI helping them: every entry has an example you
-can copy.
+can copy. Every page can also be read on its own: if you only want to know how to have an AI write the rules, go to
+the page **Writing the rules with an AI**.
 
 ## What you need
 
@@ -17,7 +18,8 @@ not to a single game.
 
 ## How it works
 
-You work with the **creator program** (One Page Tabletop Creator, for Windows or in the browser), one tab per step:
+You work with the **creator program** (One Page Tabletop Creator), one tab per step. You open it from the website, on
+the page **Create a game**: **Open in the browser**, with nothing to install, or **Download for Windows**.
 
 1. **New game**: choose the image or PDF of the sheet and give the game a name.
 2. **Boxes**: with the **Wand** tap inside every box that gets marked (it finds the edge by itself; where it cannot,
@@ -48,11 +50,14 @@ You work with the **creator program** (One Page Tabletop Creator, for Windows or
 
 ## What to read
 
-You don't need to read everything. For a game with dice (or cards) and boxes to mark, this page and the next five are
-enough: the file and the sheet, the round, the conditions, the effects and the points. Pieces are only for board
-games, the course of the game (`flow`, on the round page) for games very different from a roll & write.
-**Learn to play** is optional but recommended.
-If you write the rules with an AI, read the last page too.
+You don't need to read everything. **If you write the rules with an AI**, this page and **Writing the rules with an
+AI** are enough: the AI gets the other pages with **Copy for the AI**, and you only need them to understand what it
+wrote.
+
+If you write them on your own, for a game with dice (or cards) and boxes to mark this page and the next five are
+enough: **The game file and the sheet**, **The round**, **When a box can be marked**, **Effects, actions and powers**
+and **Points**. The page **Pieces** is only for board games, the course of the game (`flow`, on the page **The
+round**) for games very different from a roll & write. **Learn to play** is optional but recommended.
 
 ## Reading JSON
 
@@ -76,12 +81,12 @@ Here there are two entries, `round` and `players`, whose value is other entries;
 
 ## The first example
 
-The app's test sheet has a grid of six columns (groups `grid_c1` to `grid_c6`, three boxes each), a round track
-(`round`) and a row of penalties (`penalty`). These rules are enough to play it: each round two dice are rolled, with
+The manual's examples use an invented test sheet: a grid of six columns (groups `grid_c1` to `grid_c6`, three boxes
+each), a round track (`round`) and a row of penalties (`penalty`). These rules are enough to play it: each round two dice are rolled, with
 one die you mark the first free box of the column with that number, whoever marks nothing takes a penalty, and the
 game ends after 16 rounds or with five penalties.
 
-This is the `rules` section of the `game.json`: the next page shows the whole file.
+This is the `rules` section of the `game.json`: the page **The game file and the sheet** shows the whole file.
 
 ```json
 {
@@ -120,14 +125,19 @@ It reads like this:
   marks the next penalty.
 - `scoring`: 3 points for each full column, −3 for each penalty. `label` is the name of the entry in the score.
 
-The next pages explain every part: the file and the sheet, the round, the conditions, the effects, the points, the
-pieces and **Learn to play**.
+The next pages explain every part: **The game file and the sheet**, **The round**, **When a box can be marked**,
+**Effects, actions and powers**, **Points**, **Pieces** and **Learn to play**.
 
 
 # The game file and the sheet
 
 A game is a folder holding the sheet image and the `game.json`. When shared it becomes an `.optgame` file (the same
 folder in an archive): it contains only images, texts, music and data, never programs.
+
+You don't have to write all of it by hand: the creator program prepares the folder and the `game.json` for you. The
+boxes you mark in the **Boxes** tab become the `sheet` entry, the name and files of the **Share** tab the other
+entries; by hand (or with an AI) you only write `rules`, the rules. This page helps you understand the file and touch
+it up, if you want.
 
 ## The folder
 
@@ -174,9 +184,10 @@ music/01_theme.ogg
 - `version`: the game's version (e.g. `"1.0.0"`), to raise when you change it. Online, the host sends the game to
   whoever does not have it or has it with different rules.
 - `sheet`: the sheet and its boxes (below). With more sheets, the others go in `more_sheets`.
-- `rules`: the rules (next pages).
+- `rules`: the rules (pages **The round**, **When a box can be marked**, **Effects, actions and powers**,
+  **Points**, **Pieces**).
 - `rulebook`, `aid`, `music`: the pages and the tracks, with their path inside the folder.
-- `tutorial`: **Learn to play** (its own page).
+- `tutorial`: the guided game (page **Learn to play**).
 
 The entries `name`, `version`, `rulebook`, `aid`, `music` and `tutorial` do not change how the game is played: after
 changing them, whoever has the game can still play online with whoever has the new version.
@@ -240,7 +251,7 @@ For pieces and for games with a map, boxes are linked in pairs, in `links` insid
 {"links": [["field_1", "field_2"], ["field_2", "field_3"]]}
 ```
 
-The **arrows** printed on the sheet, which pieces follow by themselves (`move_tokens`, pieces page), go in `arrows`
+The **arrows** printed on the sheet, which pieces follow by themselves (`move_tokens`, page **Pieces**), go in `arrows`
 inside `sheet`: for each box, a value (usually a die face) and the box it points to.
 
 ```json
@@ -270,6 +281,10 @@ In `rules`, `players` says how many can play (by default from 1 to 10):
 
 
 # The round: dice, cards and the end of the game
+
+> A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
+> (page **The game file and the sheet**). This page explains the `round` entry (and the course of the game, `flow`). If an AI writes the rules, it gets this page
+> with **Copy for the AI** (creator program, **Rules** tab): you need it to understand what it wrote.
 
 The `round` entry of the rules says how each round goes: how many dice, how many moves, who marks, when the game ends.
 Every entry is optional: missing ones take their default value.
@@ -312,7 +327,7 @@ Every entry is optional: missing ones take their default value.
 - `choose_dice`: `true` = whoever rolls chooses which dice to roll (the others stay still, without a value).
 - `roller_colored`: `true` = the roller's basic moves don't use the `roller_only` dice (below), the extra ones
   (`roller_moves`) must use at least one.
-- `on_double`: what changes with a double: `less` = that many fewer moves; with actions (effects page) `free` =
+- `on_double`: what changes with a double: `less` = that many fewer moves; with actions (page **Effects, actions and powers**) `free` =
   actions that ignore the dice on a double, `skip` = actions that are not done on a double.
 
 ```json
@@ -529,7 +544,7 @@ column, the other the row) go in different groups.
   `{"action": "free_die", "dice": "white", "place": 1}`.
 
 Every turn the dice are rolled again. Each roll writes the dice in the history. The dice values (`die` and `dice`, on
-the conditions page) tell what they show, for the turn's actions and conditions.
+the page **When a box can be marked**) tell what they show, for the turn's actions and conditions.
 
 In the example, one line per action: the three white dice are rolled; they can be rerolled twice, paying a coin each
 time, and the 1s stay; a coin for each white die showing 5 or more; the red die rolls by itself; with 5 or 6 a star is
@@ -576,7 +591,7 @@ dice of group `white` rolled in the turn. A market, a trade or a recipe are choi
 
 - `groups` and/or `zones`: the boxes to choose from.
 - `conditions` (optional): the conditions the box must meet, as in `playable` (for example `in_order`); they work with
-  the dice rolled in the turn. With `"own": true` the conditions of each box in `playable` (conditions page) apply too:
+  the dice rolled in the turn. With `"own": true` the conditions of each box in `playable` (page **When a box can be marked**) apply too:
   so different boxes can have different conditions, for example a different cost for each box of a shop (and with
   the `zone_touched` event different actions).
 - The tapped box is marked, with its effects; with `mark`: `false` it isn't (and marked boxes can be tapped too).
@@ -620,7 +635,7 @@ drawing.
 - `button` (optional): the button's text, **Draw here** by default.
 - Named shapes go in the `flow`'s `shapes`: in `shape` and `touching` the name is enough.
 - The drawn boxes are marked with their effects. If the shape has no room, the action is skipped. The `fits` condition
-  (conditions page) tells beforehand whether it has room.
+  (page **When a box can be marked**) tells beforehand whether it has room.
 
 In the example the printed sprout (`seed_1`, `seed_2`, in the `seed` group with `printed`) is copied into the yard, the
 first time anywhere, then joined to what is already there; then the green die gives the piece that makes the sprout
@@ -648,7 +663,7 @@ the one where the line ends; tapping the first one again lets it go. The boxes a
   `skip`, if no line can be drawn the action is skipped.
 
 In the example a string is stretched between two stakes on different sides with the numbers of the dice, never over a
-sown bed; then the counter counts the closed beds (`isolated` values, conditions page); **Pass** marks a penalty.
+sown bed; then the counter counts the closed beds (`isolated` values, page **When a box can be marked**); **Pass** marks a penalty.
 
 ### Dice to use
 
@@ -688,7 +703,7 @@ with different numbers are still left, the player picks one.
   With `label`: a button, enabled if `if` holds with the die; with `dice` (for example `2`) the button takes several
   dice: after the first one the player taps the other small dice, then the actions start. `do`: the actions after
   using it. With `mark`: `false`
-  the box is not marked and only the target's `conditions` count (to move a piece, pieces page).
+  the box is not marked and only the target's `conditions` count (to move a piece, page **Pieces**).
 - In texts and actions `{"die": "white"}` is the die being used.
 - `change` (optional): buttons that change the chosen die before using it (`amount`: how much to add, even less than
   zero; the die stays between 1 and 6), with `if` and `do` to pay.
@@ -881,6 +896,10 @@ round is marked.
 
 # When a box can be marked
 
+> A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
+> (page **The game file and the sheet**). This page explains the `playable` entry. If an AI writes the rules, it gets this page
+> with **Copy for the AI** (creator program, **Rules** tab): you need it to understand what it wrote.
+
 The `playable` entry says when a box can be marked by hand. Conditions are written per group (`groups`, for all its
 boxes) or per box (`zones`); they all apply together, the group's and the box's. A box without conditions can always be
 marked, with a move, as long as it is free.
@@ -1011,7 +1030,7 @@ attached boxes as any die says; marking costs 2 coins from the row `coins`.
 
 ## Shapes, paths and symbols
 
-- `shape`: a move draws a shape from a turned card or from a die (round page). You tap the first box, then the others
+- `shape`: a move draws a shape from a turned card or from a die (page **The round**). You tap the first box, then the others
   of the shape; the shape can be moved and, if the deck allows it, rotated and flipped. Each box takes the card's
   symbol.
 - `path`: a move draws the path piece of a die or a card, rotated as the player chooses. It must connect with a line
@@ -1020,7 +1039,7 @@ attached boxes as any die says; marking costs 2 coins from the row `coins`.
 - `draw`: a move draws in the box the symbol of a die (the face's label) or of a card. With `cross` the symbol is the
   one of another die (one die says where, the other what). With `setup` (a list of symbols) in the setup round you
   choose among those symbols, each once.
-- `fits`: a whole shape has room, with `grid`, `shape` and `touching` as in the `place` action (round page). It doesn't
+- `fits`: a whole shape has room, with `grid`, `shape` and `touching` as in the `place` action (page **The round**). It doesn't
   look at a box: it's fine in the `flow`'s buttons and `if`s, for example to choose only a die whose shape has room:
   `{"type": "fits", "grid": "yard", "shape": "sprout", "touching": "marked"}`.
 - `step`: the box is one step away from the box marked last among those of the `from` groups (by default those of
@@ -1049,7 +1068,7 @@ symbol, and during the setup a **Tower** and a **Bridge**.
 
 ## Values and counters
 
-These conditions look at numbers: the counters (effects page), the marked boxes, the round.
+These conditions look at numbers: the counters (page **Effects, actions and powers**), the marked boxes, the round.
 
 - `counter`: the counter `counter` is between `min` and `max` (either or both, included; numbers or values, e.g.
   `"min": {"counter": "goal"}`).
@@ -1068,7 +1087,7 @@ now: for conditions and the end, not in score entries). Optional, in this order:
 another value), `divide` (divided by, rounded down), `plus` (added: a number or another value, e.g.
 `{"die": "jump", "plus": {"counter": "boots"}}`).
 
-In the course of the game (`flow`, round page) a value can also read the dice rolled in the turn: `die` (the only die
+In the course of the game (`flow`, page **The round**) a value can also read the dice rolled in the turn: `die` (the only die
 of the group, only for one-die groups; with `assign` the die being used, and with `"read": "place"` its place in the
 group, from 1: e.g. the first two dice of a group give different things from the others) or `dice` with `read`: `"sum"` (the total), `"best"` (the highest), `"worst"`
 (the lowest), `"count"` (how many show at least `at_least` and/or at most `at_most`, numbers or values), `"pairs"` (how many pairs), `"tens"` (with two dice: the
@@ -1079,11 +1098,9 @@ better the hand; it is compared with a written hand, e.g. `{"hand": [5, 5, 5, 2,
 `five`, `four`, `full`, `straight` (at least five dice all different and in a row), `three`, `two_pairs`, `pair` and
 `high`; with the same type, the most repeated faces count first, then the highest. With `places` (places from 1, e.g.
 `[1, 2]`) only those dice of the group are read. Before the roll the dice are worth 0. With lines (`line`,
-round page): `isolated` with `by` (how many marked boxes of the `isolated` groups are closed in by the lines between
+page **The round**): `isolated` with `by` (how many marked boxes of the `isolated` groups are closed in by the lines between
 the boxes of `by`: apart from every other one and with only lines around; touching the border at one point is fine)
-and `unused` (how many boxes of the groups hold no line). With pieces on the sheet: `tokens` (how many pieces, pieces
-page, which also has their conditions `token`, `distance` and `reach`). With counters per box and maps (effects
-page): `counter` with `zone`, `written`, `zone_count` and `steps`. Examples:
+and `unused` (how many boxes of the groups hold no line). With pieces on the sheet: `tokens` (how many pieces, page **Pieces**, which also has their conditions `token`, `distance` and `reach`). With counters per box and maps (page **Effects, actions and powers**): `counter` with `zone`, `written`, `zone_count` and `steps`. Examples:
 `{"die": "red"}`, `{"dice": "white", "read": "sum", "plus": 1}`, `{"dice": "white", "read": "count", "at_least": 5}`.
 
 ```json
@@ -1105,6 +1122,10 @@ group names in those sentences are the groups' `label`: they are worth writing.
 
 
 # Effects, actions and powers
+
+> A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
+> (page **The game file and the sheet**). This page explains the `effects`, `counters`, `actions` and `powers` entries. If an AI writes the rules, it gets this page
+> with **Copy for the AI** (creator program, **Rules** tab): you need it to understand what it wrote.
 
 ## Chain effects
 
@@ -1148,7 +1169,7 @@ The actions (`action`):
 
 - `mark`: marks the box `zone`.
 - `mark_next`: marks the next free box of the group `group` (with `amount`: the next N). With `write` a value is written in the marked boxes
-  (**Values and counters**, conditions page), as in a numbered score pad: e.g. `"write": {"dice": "roll", "read": "best"}`.
+  (**Values and counters**, page **When a box can be marked**), as in a numbered score pad: e.g. `"write": {"dice": "roll", "read": "best"}`.
   With `"spent": true` the marked boxes are crossed out at once (e.g. a monster that ran away in a row of monsters).
 - `spend`: crosses out `amount` resources of the row `group` (a number or a value; 1 by default): the first boxes
   marked and not yet crossed out, as with the `cost` condition. If there are fewer, it crosses out those there are.
@@ -1212,7 +1233,7 @@ pencil.
   every turn or round (values that last one turn), without firing `counter_changed`.
 
 Counters change with two effect actions: `add` adds `amount` to the counter `counter` (a negative number takes away),
-`set` sets it to `amount`. `amount` is a number or a value (conditions page, **Values and counters**). When a counter
+`set` sets it to `amount`. `amount` is a number or a value (page **When a box can be marked**, **Values and counters**). When a counter
 changes, the event `counter_changed` fires, with `counter`; with `at_least` and `at_most` only when the value gets
 there (it wasn't before, it is now).
 
@@ -1274,7 +1295,7 @@ die `map`; the tapped box goes up by 1.
 ### Spots and selections of boxes
 
 The actions and values that look at the boxes of a map (counters per box, pieces) use the links between the boxes
-(`links`, package page). A **spot** is a single box: its name, `"touched"` (the box just tapped) or `{"token": "..."}`
+(`links`, page **The game file and the sheet**). A **spot** is a single box: its name, `"touched"` (the box just tapped) or `{"token": "..."}`
 (where the first piece of the kind is). A **selection** is a list of boxes, in order:
 
 - a list of written boxes, or a spot;
@@ -1362,6 +1383,10 @@ During the game the available powers are buttons next to the actions.
 
 # Points
 
+> A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
+> (page **The game file and the sheet**). This page explains the `scoring` and `tiebreak` entries. If an AI writes the rules, it gets this page
+> with **Copy for the AI** (creator program, **Rules** tab): you need it to understand what it wrote.
+
 The `scoring` entry is the list of score entries: a player's points are their sum. Each entry has a `type`, a `label`
 (the entry's name in the score box, usually the letter printed on the sheet) and the data of its type. Points are shown
 entry by entry during the game (**Points**) and at the end.
@@ -1399,7 +1424,7 @@ in `playable` their group is `never`.
 - `count_table`: the value of `values` matching how many boxes of the group are marked (1 = the first; past the last
   one, the last one counts). With `groups` instead of `group` the table applies to each group and the points add up
   (e.g. 10 points for each fully marked block).
-- `counter`: the points of the counter `counter` (effects page): `points` for each unit, or `values` as in
+- `counter`: the points of the counter `counter` (page **Effects, actions and powers**): `points` for each unit, or `values` as in
   `count_table` (value 1 = the first; past the last one, the last one counts; 0 or less gives no points).
 - `first_complete`: for each group of `groups` completed, `first` points to whoever completed it first (several players
   too, in the same round), `later` to whoever did later. With `sets` (lists of boxes, e.g. the columns) each list
@@ -1421,7 +1446,7 @@ fruit, wood and stone.
 
 ## Values and majorities
 
-- `value`: the points are the value `value` (conditions page), e.g. the pieces left times their price.
+- `value`: the points are the value `value` (page **When a box can be marked**), e.g. the pieces left times their price.
 - `majority`: `points` to whoever has the highest value `value` of all (and more than 0); on a tie the points are
   split (rounded down), with `"split": false` each one takes them whole. Alone: `points` if the value reaches `alone`
   (1 by default).
@@ -1531,6 +1556,10 @@ more in them wins, in order. If they are equal there too, they share the place.
 
 # Pieces
 
+> A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
+> (page **The game file and the sheet**). This page explains the `pieces` and `tokens` entries. If an AI writes the rules, it gets this page
+> with **Copy for the AI** (creator program, **Rules** tab): you need it to understand what it wrote.
+
 For board games on a shared sheet: everyone plays on the same sheet and the pieces stand on the boxes, one per box.
 Pieces move along the links between boxes (the sheet's `links`). Usually players take turns, without dice:
 
@@ -1575,8 +1604,8 @@ During the game, the player whose turn it is taps one of their pieces, then the 
 
 ## Pieces on each player's sheet (`tokens`)
 
-In games with a course of the game (`flow`, round page) each player can have pieces on their own sheet: they are
-placed, moved along the links (`links`, package page) and carry tags (for example **stuck**). They are saved and
+In games with a course of the game (`flow`, page **The round**) each player can have pieces on their own sheet: they are
+placed, moved along the links (`links`, page **The game file and the sheet**) and carry tags (for example **stuck**). They are saved and
 undone with the marks on the sheet.
 
 ```json
@@ -1640,7 +1669,7 @@ The actions (also in effects), for the pieces of kind `kind`; `"touched"` is the
 - `put_token`: a piece on the box `zone`; with `random` (`groups` or `zones` and `conditions`) it places pieces at
   random until there are `until`, where the conditions hold (if there is no room, on any free box).
 - `move_token`: the first piece of the kind (with `with` and `without`) goes to the box `to` (a spot or the first box
-  of a selection, effects page); with `trail` the boxes it crosses are marked, with `line` a line is drawn from the
+  of a selection, page **Effects, actions and powers**); with `trail` the boxes it crosses are marked, with `line` a line is drawn from the
   previous box to the new one. With `map` instead of `to` (a table: for each box, the box to go to) every piece of the kind
   goes where the table says for the box it is on, and those without an entry stay put: e.g. a conveyor belt that
   carries each piece one box on,
@@ -1648,7 +1677,7 @@ The actions (also in effects), for the pieces of kind `kind`; `"touched"` is the
 - `remove_token`: removes the pieces of the kind (with `with` and `without`; with `zone`, only those on that box).
 - `tag_token`: `add` gives a tag, `remove` takes it away, to the pieces of the kind (only the one on `zone`, if given).
 - `move_tokens`: each piece of the kind, in the order it was placed, goes where the arrow of its box for `value`
-  points (the arrows are in the sheet's `arrows`, package page); with `chain` it goes on while the box it reaches has
+  points (the arrows are in the sheet's `arrows`, page **The game file and the sheet**); with `chain` it goes on while the box it reaches has
   the arrow for the same value in the same direction. It stops in front of another piece; the ones with a tag of
   `still` stay put. If it finds the piece of kind `hit` it stops just before and gets the tag `hit_tag`. With `plan`
   nothing moves: the sheet shows in red the ways they will go (until they really move).
@@ -1665,7 +1694,10 @@ to read, when they tap **Next**. Until the end only the step's move is allowed, 
 steps: the game always goes the same way, so the sentences stay true. The last step is to read: with **Done** you go
 back to the game's menu. The guided game is not saved and does not enter the best scores.
 
-It is written in the `tutorial` entry of the `game.json`:
+Players find it in the app, under **Play** on the game's card. It is written in the `tutorial` entry of the
+`game.json`, the game file (page **The game file and the sheet**), after the rules: the steps use the sheet's boxes. An
+AI can write it too: it gets this page with **Copy for the AI** (creator program, **Rules** tab), just ask it for the
+`tutorial`.
 
 ```json
 {
@@ -1715,18 +1747,26 @@ The tutorial's texts, like the group names, stay in the language you write them 
 # Writing the rules with an AI
 
 An AI (an assistant like Claude) can write the rules for you: you give it this manual, your sheet's boxes and the
-game's rules in words, and it writes the `game.json`. **Copy for the AI** puts everything together in one text to
-paste; below is the part that tells the AI what to do.
+game's rules in words, and it writes the `game.json`. In the creator program, in the **Rules** tab, the **Copy for
+the AI** button puts everything together in one text to paste; below is the part that tells the AI what to do. (**Copy
+the manual**, on the website, copies only the manual, without your sheet's boxes.)
+
+Before calling the AI you need the game in the creator program (on the website, page **Create a game**: **Open in the
+browser** or **Download for Windows**): **New game** with the image or PDF of the sheet, then in the **Boxes** tab mark
+the boxes and with **Group…** give each group a name (a row, a column, a track). The AI writes the rules using exactly
+those names, so choose clear ones. The **Copy for the AI** text is long (the whole manual is in it): if a chat cuts
+it or says it is too long, you need an AI that accepts longer texts.
 
 ## What to tell the AI
 
-1. Paste the text from **Copy for the AI** (this manual, plus your sheet's boxes and groups).
+1. In the **Rules** tab tap **Copy for the AI** and paste the text into the AI's chat (this manual, plus your sheet's
+   boxes and groups).
 2. Describe the game: paste the rulebook (even copied from the PDF) or write it in your own words: how many play, what
    happens in a round, how each part of the sheet is marked (with its group's name), what happens by itself, how points
    are scored, when the game ends.
 3. Ask for the `rules` section and read the list in sentences the AI writes after it: if a rule is wrong, tell it.
-4. Paste the answer with **Paste the rules…** (or copy the rules into the `game.json`), then in **Check** use **Copy
-   for the AI** and send it what it says, until everything is right.
+4. Paste the answer in the **Rules** tab with **Paste the rules…** (or copy the rules into the `game.json`), then in
+   the **Check** tab tap **Copy for the AI** again and paste the text into the chat, until everything is right.
 
 An example message:
 

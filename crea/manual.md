@@ -2,7 +2,8 @@
 
 Questo manuale spiega come trasformare un gioco **roll & write** da una pagina (dadi o carte, matita, un foglio) in
 un gioco per **One Page Tabletop**. È scritto per chi crea e anche per un'IA che lo aiuta: ogni voce ha un esempio
-che si può copiare.
+che si può copiare. Ogni pagina si legge anche da sola: se vuoi solo sapere come far scrivere le regole a un'IA, vai
+alla pagina **Scrivere le regole con un'IA**.
 
 ## Cosa ti serve
 
@@ -17,7 +18,8 @@ singolo gioco.
 
 ## Come si lavora
 
-Si lavora con il **programma per creare** (One Page Tabletop Creator, per Windows o nel browser), una scheda per passo:
+Si lavora con il **programma per creare** (One Page Tabletop Creator), una scheda per passo. Si apre dal sito, nella
+pagina **Crea un gioco**: **Apri nel browser**, senza installare niente, o **Scarica per Windows**.
 
 1. **Nuovo gioco**: scegli l'immagine o il PDF del foglio e dai un nome al gioco.
 2. **Caselle**: con la **Bacchetta** tocca dentro ogni casella che si segna (ne trova il bordo da sola; dove non ci
@@ -49,11 +51,13 @@ Si lavora con il **programma per creare** (One Page Tabletop Creator, per Window
 
 ## Cosa leggere
 
-Non serve leggere tutto. Per un gioco con dadi (o carte) e caselle da segnare bastano questa pagina e le cinque dopo:
-il file e il foglio, il round, le condizioni, gli effetti e i punti. Le pedine servono solo ai giochi da tabellone,
-il corso della partita (`flow`, nella pagina del round) ai giochi molto diversi da un roll & write.
-**Impara a giocare** è facoltativo ma consigliato.
-Se scrivi le regole con un'IA, leggi anche l'ultima pagina.
+Non serve leggere tutto. **Se scrivi le regole con un'IA** bastano questa pagina e **Scrivere le regole con un'IA**:
+le altre pagine l'IA le riceve con **Copia per l'IA**, e a te servono solo per capire cosa ha scritto.
+
+Se le scrivi da solo, per un gioco con dadi (o carte) e caselle da segnare bastano questa pagina e le cinque dopo:
+**Il file del gioco e il foglio**, **Il round**, **Quando si segna una casella**, **Effetti, azioni e poteri** e
+**I punti**. La pagina **Pedine** serve solo ai giochi da tabellone, il corso della partita (`flow`, nella pagina
+**Il round**) ai giochi molto diversi da un roll & write. **Impara a giocare** è facoltativo ma consigliato.
 
 ## Leggere il JSON
 
@@ -77,12 +81,13 @@ come valore un elenco. Se il file ha un errore di scrittura, **Controlla** dice 
 
 ## Il primo esempio
 
-Il foglio di prova dell'app ha una griglia di sei colonne (gruppi da `grid_c1` a `grid_c6`, tre caselle ognuna), un
-tracciato dei round (`round`) e una fila di penalità (`penalty`). Queste regole bastano per giocarci: ogni round si
+Gli esempi del manuale usano un foglio di prova inventato: una griglia di sei colonne (gruppi da `grid_c1` a
+`grid_c6`, tre caselle ognuna), un tracciato dei round (`round`) e una fila di penalità (`penalty`). Queste regole
+bastano per giocarci: ogni round si
 lanciano due dadi, con un dado si segna la prima casella libera della colonna con quel numero, chi non segna niente
 prende una penalità, la partita finisce dopo 16 round o con cinque penalità.
 
-Questa è la sezione `rules` del `game.json`: la pagina dopo mostra il file intero.
+Questa è la sezione `rules` del `game.json`: la pagina **Il file del gioco e il foglio** mostra il file intero.
 
 ```json
 {
@@ -121,14 +126,18 @@ Si legge così:
   prossima penalità.
 - `scoring`: 3 punti per ogni colonna completa, −3 per ogni penalità. `label` è il nome della voce nei punti.
 
-Le pagine dopo spiegano ogni parte: il file e il foglio, il round, le condizioni, gli effetti, i punti, le pedine
-e **Impara a giocare**.
+Le pagine dopo spiegano ogni parte: **Il file del gioco e il foglio**, **Il round**, **Quando si segna una
+casella**, **Effetti, azioni e poteri**, **I punti**, **Pedine** e **Impara a giocare**.
 
 
 # Il file del gioco e il foglio
 
 Un gioco è una cartella con dentro l'immagine del foglio e il `game.json`. Condiviso, diventa un file `.optgame`
 (la stessa cartella in un archivio): contiene solo immagini, testi, musica e dati, mai programmi.
+
+Non devi scrivere tutto a mano: il programma per creare prepara la cartella e il `game.json` per te. Le caselle che
+segni nella scheda **Caselle** diventano la voce `sheet`, nome e file della scheda **Condividi** le altre voci; a mano
+(o con un'IA) si scrive solo `rules`, con le regole. Questa pagina serve per capire il file e ritoccarlo, se vuoi.
 
 ## La cartella
 
@@ -175,9 +184,10 @@ music/01_theme.ogg
 - `version`: la versione del gioco (es. `"1.0.0"`), da aumentare quando lo cambi. Online chi ospita manda il gioco a
   chi non ce l'ha o ce l'ha con regole diverse.
 - `sheet`: il foglio e le sue caselle (sotto). Con più fogli, gli altri in `more_sheets`.
-- `rules`: le regole (pagine dopo).
+- `rules`: le regole (pagine **Il round**, **Quando si segna una casella**, **Effetti, azioni e poteri**, **I punti**,
+  **Pedine**).
 - `rulebook`, `aid`, `music`: le pagine e i brani, con il percorso dentro la cartella.
-- `tutorial`: **Impara a giocare** (pagina apposta).
+- `tutorial`: la partita guidata (pagina **Impara a giocare**).
 
 Le voci `name`, `version`, `rulebook`, `aid`, `music` e `tutorial` non cambiano il modo di giocare: cambiandole, chi ha
 già il gioco può ancora giocare online con chi ha la versione nuova.
@@ -241,7 +251,7 @@ Per le pedine e per i giochi con una mappa le caselle si collegano a coppie, in 
 {"links": [["field_1", "field_2"], ["field_2", "field_3"]]}
 ```
 
-Le **frecce** stampate sul foglio, che le pedine seguono da sole (`move_tokens`, pagina delle pedine), stanno in
+Le **frecce** stampate sul foglio, che le pedine seguono da sole (`move_tokens`, pagina **Pedine**), stanno in
 `arrows` dentro `sheet`: per ogni casella, un valore (di solito la faccia di un dado) e la casella dove porta.
 
 ```json
@@ -272,6 +282,11 @@ In `rules`, `players` dice quanti possono giocare (di base da 1 a 10):
 
 
 # Il round: dadi, carte e fine della partita
+
+> Le regole di un gioco stanno nella sezione `rules` del `game.json`, il file del gioco che il programma per creare
+> prepara per te (pagina **Il file del gioco e il foglio**). Questa pagina spiega la voce `round` (e il corso della partita, `flow`). Se le regole le scrive
+> un'IA, questa pagina le arriva con **Copia per l'IA** (programma per creare, scheda **Regole**): a te serve per
+> capire cosa ha scritto.
 
 La voce `round` delle regole dice come si svolge ogni round: quanti dadi, quante mosse, chi segna, quando finisce la
 partita. Ogni voce è facoltativa: quelle che mancano hanno il valore di base.
@@ -314,7 +329,7 @@ partita. Ogni voce è facoltativa: quelle che mancano hanno il valore di base.
 - `choose_dice`: `true` = chi lancia sceglie quali dadi lanciare (gli altri restano fermi, senza valore).
 - `roller_colored`: `true` = le mosse di base di chi lancia non usano i dadi `roller_only` (sotto), quelle in più
   (`roller_moves`) devono usarne almeno uno.
-- `on_double`: cosa cambia con un doppio: `less` = tante mosse in meno; con le azioni (pagina degli effetti) `free` =
+- `on_double`: cosa cambia con un doppio: `less` = tante mosse in meno; con le azioni (pagina **Effetti, azioni e poteri**) `free` =
   azioni che col doppio ignorano i dadi, `skip` = azioni che col doppio non si fanno.
 
 ```json
@@ -531,7 +546,7 @@ colonna, l'altro la riga) vanno in gruppi diversi.
   `{"action": "free_die", "dice": "white", "place": 1}`.
 
 A ogni turno i dadi si tirano di nuovo. Nella cronologia ogni tiro scrive i dadi usciti. I valori dei dadi (`die` e
-`dice`, nella pagina delle condizioni) dicono quanto fanno, per le azioni e le condizioni del turno.
+`dice`, nella pagina **Quando si segna una casella**) dicono quanto fanno, per le azioni e le condizioni del turno.
 
 Nell'esempio, una riga per azione: si tirano i tre dadi bianchi; si possono ritirare due volte, pagando una moneta ogni
 volta, e gli 1 restano; si prende una moneta per ogni dado bianco da 5 in su; il dado rosso si tira da solo; con 5 o 6
@@ -579,7 +594,7 @@ paga e dà.
 - `groups` e/o `zones`: le caselle tra cui scegliere.
 - `conditions` (facoltativo): le condizioni che la casella deve rispettare, come in `playable` (per esempio
   `in_order`); valgono con i dadi tirati nel turno. Con `"own": true` valgono anche le condizioni di ogni casella in
-  `playable` (pagina delle condizioni): così caselle diverse possono avere condizioni diverse, per esempio un costo
+  `playable` (pagina **Quando si segna una casella**): così caselle diverse possono avere condizioni diverse, per esempio un costo
   diverso per ogni casella di un negozio (e con l'evento `zone_touched` azioni diverse).
 - La casella toccata si segna, con i suoi effetti; con `mark`: `false` no (e si possono toccare anche caselle segnate).
 - `do`: le azioni dopo il tocco (le azioni delle pedine vedono la casella toccata come `"touched"`). `skip`
@@ -622,7 +637,7 @@ foglio.
 - `button` (facoltativo): la scritta del pulsante, di base **Disegna qui**.
 - Le forme con un nome stanno in `shapes` del `flow`: in `shape` e `touching` basta il nome.
 - Le caselle disegnate si segnano con i loro effetti. Se la forma non ha posto, l'azione si salta. La condizione `fits`
-  (pagina delle condizioni) dice prima se ha posto.
+  (pagina **Quando si segna una casella**) dice prima se ha posto.
 
 Nell'esempio il germoglio stampato (`seed_1`, `seed_2`, nel gruppo `seed` con `printed`) si ricopia nel cortile, la
 prima volta dove si vuole, poi attaccato a ciò che c'è già; poi il dado verde dà il pezzo che fa crescere il germoglio
@@ -651,7 +666,7 @@ la linea finisce; toccare di nuovo la prima la lascia. Le caselle da cui una lin
   Senza `skip`, se nessuna linea si può tracciare l'azione si salta.
 
 Nell'esempio si tende uno spago tra due paletti di lati diversi con i numeri dei dadi, mai sopra un'aiuola seminata;
-poi il contatore conta le aiuole chiuse (valori `isolated`, pagina delle condizioni); **Passo** segna una penalità.
+poi il contatore conta le aiuole chiuse (valori `isolated`, pagina **Quando si segna una casella**); **Passo** segna una penalità.
 
 ### Dadi da usare
 
@@ -690,7 +705,7 @@ anche così restano dadi con numeri diversi, va scelto.
   vale il primo che va bene); si segnano con i loro effetti. Con
   `label`: un pulsante, acceso se `if` vale con il dado; con `dice` (per esempio `2`) il pulsante prende più dadi:
   dopo il primo chi gioca tocca gli altri dadi piccoli, poi partono le azioni. `do`: le azioni dopo averlo usato. Con `mark`: `false` la
-  casella non si segna e contano solo le `conditions` del bersaglio (per spostare una pedina, pagina delle pedine).
+  casella non si segna e contano solo le `conditions` del bersaglio (per spostare una pedina, pagina **Pedine**).
 - Nei testi e nelle azioni `{"die": "white"}` vale il dado che si sta usando.
 - `change` (facoltativo): pulsanti che cambiano il dado scelto prima di usarlo (`amount`: quanto aggiungere, anche
   meno; il dado resta tra 1 e 6), con `if` e `do` per pagare.
@@ -882,6 +897,11 @@ poi si segna il round.
 
 # Quando si segna una casella
 
+> Le regole di un gioco stanno nella sezione `rules` del `game.json`, il file del gioco che il programma per creare
+> prepara per te (pagina **Il file del gioco e il foglio**). Questa pagina spiega la voce `playable`. Se le regole le scrive
+> un'IA, questa pagina le arriva con **Copia per l'IA** (programma per creare, scheda **Regole**): a te serve per
+> capire cosa ha scritto.
+
 La voce `playable` dice quando una casella si può segnare a mano. Le condizioni si scrivono per gruppo (`groups`, per
 tutte le sue caselle) o per casella (`zones`); valgono tutte insieme, quelle del gruppo e quelle della casella. Una
 casella senza condizioni si può segnare sempre, con una mossa, finché è libera.
@@ -1014,7 +1034,7 @@ caselle attaccate quante ne dice un dado qualsiasi; segnare costa 2 monete della
 
 ## Forme, percorsi e simboli
 
-- `shape`: una mossa disegna una forma di una carta girata o di un dado (pagina del round). Si tocca la prima casella,
+- `shape`: una mossa disegna una forma di una carta girata o di un dado (pagina **Il round**). Si tocca la prima casella,
   poi le altre della forma; la forma si può spostare e, se il mazzo lo permette, girare e capovolgere. Ogni casella
   prende il simbolo della carta.
 - `path`: una mossa disegna il pezzo di percorso di un dado o di una carta, girato come sceglie chi gioca. Deve
@@ -1023,7 +1043,7 @@ caselle attaccate quante ne dice un dado qualsiasi; segnare costa 2 monete della
 - `draw`: una mossa disegna nella casella il simbolo di un dado (la scritta della faccia) o di una carta. Con `cross`
   il simbolo è quello di un altro dado (un dado dice dove, l'altro cosa). Con `setup` (un elenco di simboli) nel round
   di preparazione si sceglie tra quei simboli, ognuno una volta.
-- `fits`: una forma intera ha posto, con `grid`, `shape` e `touching` come nell'azione `place` (pagina del round). Non
+- `fits`: una forma intera ha posto, con `grid`, `shape` e `touching` come nell'azione `place` (pagina **Il round**). Non
   guarda una casella: va bene nei pulsanti e negli `if` del `flow`, per esempio per scegliere solo un dado la cui forma
   ha posto: `{"type": "fits", "grid": "yard", "shape": "sprout", "touching": "marked"}`.
 - `step`: la casella è a un passo dalla casella segnata per ultima tra quelle dei gruppi `from` (di base quelli di
@@ -1052,7 +1072,7 @@ dell'altro dado, e nella preparazione una **Torre** e un **Ponte**.
 
 ## Valori e contatori
 
-Queste condizioni guardano dei numeri: i contatori (pagina degli effetti), le caselle segnate, il round.
+Queste condizioni guardano dei numeri: i contatori (pagina **Effetti, azioni e poteri**), le caselle segnate, il round.
 
 - `counter`: il contatore `counter` è tra `min` e `max` (uno dei due o tutti e due, compresi; numeri o valori, es.
   `"min": {"counter": "goal"}`).
@@ -1071,7 +1091,7 @@ del foglio adesso: per le condizioni e la fine, non nelle voci di punteggio). Fa
 un numero o un altro valore), `divide` (diviso, per difetto), `plus` (più: un numero o un altro valore, es.
 `{"die": "jump", "plus": {"counter": "boots"}}`).
 
-Nel corso della partita (`flow`, pagina del round) un valore legge anche i dadi tirati nel turno: `die` (l'unico dado
+Nel corso della partita (`flow`, pagina **Il round**) un valore legge anche i dadi tirati nel turno: `die` (l'unico dado
 del gruppo, solo per i gruppi di un dado; con `assign` il dado che si sta usando, e con `"read": "place"` il suo posto nel
 gruppo, da 1: es. i primi due dadi di un gruppo danno cose diverse dagli altri) oppure `dice` con `read`: `"sum"` (la somma), `"best"` (il più alto),
 `"worst"` (il più basso), `"count"` (quanti fanno almeno `at_least` e/o al massimo `at_most`, numeri o valori), `"pairs"` (quante coppie), `"tens"` (con due
@@ -1082,11 +1102,10 @@ nella mano tirata e in quella scritta) è l'ordine dei tipi di mano dal migliore
 (almeno cinque dadi tutti diversi e di fila), `three`, `two_pairs`, `pair` e `high`; a parità di tipo contano prima le
 facce ripetute di più, poi le più alte. Con `places` (posti da 1, es. `[1, 2]`) si leggono solo quei dadi del gruppo.
 Prima del tiro i dadi valgono 0. Con le linee (`line`,
-pagina del round): `isolated` con `by` (quante caselle segnate dei gruppi di `isolated` sono chiuse dalle linee tra le
+pagina **Il round**): `isolated` con `by` (quante caselle segnate dei gruppi di `isolated` sono chiuse dalle linee tra le
 caselle di `by`: separate da ogni altra e con attorno solo linee; toccare il bordo in un punto va bene) e `unused`
-(quante caselle dei gruppi non reggono nessuna linea). Con le pedine sul foglio: `tokens` (quante pedine, pagina delle
-pedine, dove ci sono anche le loro condizioni `token`, `distance` e `reach`). Con i contatori per casella e le mappe
-(pagina degli effetti): `counter` con `zone`, `written`, `zone_count` e `steps`. Esempi:
+(quante caselle dei gruppi non reggono nessuna linea). Con le pedine sul foglio: `tokens` (quante pedine, pagina **Pedine**, dove ci sono anche le loro condizioni `token`, `distance` e `reach`). Con i contatori per casella e le mappe
+(pagina **Effetti, azioni e poteri**): `counter` con `zone`, `written`, `zone_count` e `steps`. Esempi:
 `{"die": "red"}`, `{"dice": "white", "read": "sum", "plus": 1}`, `{"dice": "white", "read": "count", "at_least": 5}`.
 
 ```json
@@ -1108,6 +1127,11 @@ condizione che manca. I nomi dei gruppi nelle frasi sono i `label` dei gruppi: v
 
 
 # Effetti, azioni e poteri
+
+> Le regole di un gioco stanno nella sezione `rules` del `game.json`, il file del gioco che il programma per creare
+> prepara per te (pagina **Il file del gioco e il foglio**). Questa pagina spiega le voci `effects`, `counters`, `actions` e `powers`. Se le regole le scrive
+> un'IA, questa pagina le arriva con **Copia per l'IA** (programma per creare, scheda **Regole**): a te serve per
+> capire cosa ha scritto.
 
 ## Effetti a catena
 
@@ -1151,7 +1175,7 @@ Le azioni (`action`):
 
 - `mark`: segna la casella `zone`.
 - `mark_next`: segna la prossima casella libera del gruppo `group` (con `amount`: le prossime N). Con `write` nelle caselle segnate si scrive un valore
-  (**Valori e contatori**, pagina delle condizioni), come in un segnapunti a numeri: es. `"write": {"dice": "roll", "read": "best"}`.
+  (**Valori e contatori**, pagina **Quando si segna una casella**), come in un segnapunti a numeri: es. `"write": {"dice": "roll", "read": "best"}`.
   Con `"spent": true` le caselle segnate si barrano subito (es. un mostro scappato in una fila di mostri).
 - `spend`: barra `amount` risorse della fila `group` (un numero o un valore; di base 1): le prime caselle segnate e
   non ancora barrate, come la condizione `cost`. Se sono meno, barra quelle che ci sono.
@@ -1215,7 +1239,7 @@ segnerebbe a matita.
   o di ogni round (valori che durano un turno), senza far scattare `counter_changed`.
 
 I contatori cambiano con due azioni degli effetti: `add` aggiunge `amount` al contatore `counter` (un numero negativo
-toglie), `set` lo porta ad `amount`. `amount` è un numero o un valore (pagina delle condizioni, **Valori e
+toglie), `set` lo porta ad `amount`. `amount` è un numero o un valore (pagina **Quando si segna una casella**, **Valori e
 contatori**). Quando un contatore cambia scatta l'evento `counter_changed`, con `counter`; con `at_least` e `at_most`
 solo quando il valore ci arriva (prima non c'era, ora sì).
 
@@ -1279,7 +1303,7 @@ del dado `map`; la casella toccata aumenta di 1.
 ### Posti e scelte di caselle
 
 Le azioni e i valori che guardano le caselle di una mappa (contatori per casella, pedine) usano i collegamenti tra le
-caselle (`links`, pagina del pacchetto). Un **posto** è una casella sola: il suo nome, `"touched"` (la casella appena
+caselle (`links`, pagina **Il file del gioco e il foglio**). Un **posto** è una casella sola: il suo nome, `"touched"` (la casella appena
 toccata) o `{"token": "..."}` (dove sta la prima pedina del tipo). Una **scelta** è un elenco di caselle, in
 ordine:
 
@@ -1368,6 +1392,11 @@ In partita i poteri disponibili sono pulsanti accanto alle azioni.
 
 # I punti
 
+> Le regole di un gioco stanno nella sezione `rules` del `game.json`, il file del gioco che il programma per creare
+> prepara per te (pagina **Il file del gioco e il foglio**). Questa pagina spiega le voci `scoring` e `tiebreak`. Se le regole le scrive
+> un'IA, questa pagina le arriva con **Copia per l'IA** (programma per creare, scheda **Regole**): a te serve per
+> capire cosa ha scritto.
+
 La voce `scoring` è l'elenco delle voci di punteggio: i punti di un giocatore sono la loro somma. Ogni voce ha un
 `type`, un `label` (il nome della voce nel riquadro dei punti, di solito la lettera stampata sul foglio) e i dati del
 suo tipo. I punti si vedono durante la partita voce per voce (**Punti**) e a fine partita.
@@ -1406,7 +1435,7 @@ a mano: in `playable` il loro gruppo è `never`.
 - `count_table`: il valore di `values` che corrisponde a quante caselle del gruppo sono segnate (1 = il primo; oltre
   l'ultimo vale l'ultimo). Con `groups` al posto di `group` la tabella vale per ogni gruppo e i punti si sommano (es.
   10 punti per ogni riquadro tutto segnato).
-- `counter`: i punti del contatore `counter` (pagina degli effetti): `points` per ogni unità, oppure `values` come in
+- `counter`: i punti del contatore `counter` (pagina **Effetti, azioni e poteri**): `points` per ogni unità, oppure `values` come in
   `count_table` (il valore 1 = il primo; oltre l'ultimo vale l'ultimo, 0 o meno non dà punti).
 - `first_complete`: per ogni gruppo di `groups` completato, `first` punti a chi l'ha completato per primo (anche in
   tanti nello stesso round), `later` a chi dopo. Con `sets` (elenchi di caselle, es. le colonne) ogni elenco conta come
@@ -1427,7 +1456,7 @@ Nell'esempio: 1, 3, 6, 10 o 15 punti per 1, 2, 3, 4 o 5 frutti segnati; 5 punti 
 
 ## Valori e maggioranze
 
-- `value`: i punti sono il valore `value` (pagina delle condizioni), es. i pezzi rimasti per il loro prezzo.
+- `value`: i punti sono il valore `value` (pagina **Quando si segna una casella**), es. i pezzi rimasti per il loro prezzo.
 - `majority`: `points` a chi ha il valore `value` più alto di tutti (e più di 0); a pari merito i punti si dividono
   (per difetto), con `"split": false` li prende intero ognuno. Da soli: `points` se il valore arriva ad `alone` (di
   base 1).
@@ -1536,6 +1565,11 @@ più, nell'ordine. Se sono pari anche lì, il posto è lo stesso.
 
 # Pedine
 
+> Le regole di un gioco stanno nella sezione `rules` del `game.json`, il file del gioco che il programma per creare
+> prepara per te (pagina **Il file del gioco e il foglio**). Questa pagina spiega le voci `pieces` e `tokens`. Se le regole le scrive
+> un'IA, questa pagina le arriva con **Copia per l'IA** (programma per creare, scheda **Regole**): a te serve per
+> capire cosa ha scritto.
+
 Per i giochi da tabellone su un foglio comune: tutti giocano sullo stesso foglio e le pedine stanno sulle caselle, una
 per casella. Le pedine si muovono lungo i collegamenti tra le caselle (`links` del foglio). Di solito si gioca a turno
 e senza dadi:
@@ -1581,8 +1615,8 @@ In partita chi ha il turno tocca una sua pedina, poi la casella dove va.
 
 ## Pedine sul foglio di ognuno (`tokens`)
 
-Nei giochi con il corso della partita (`flow`, pagina del round) ognuno può avere delle pedine sul suo foglio: si
-mettono, si spostano sui collegamenti (`links`, pagina del pacchetto) e portano dei segni (per esempio **ferma**). Si
+Nei giochi con il corso della partita (`flow`, pagina **Il round**) ognuno può avere delle pedine sul suo foglio: si
+mettono, si spostano sui collegamenti (`links`, pagina **Il file del gioco e il foglio**) e portano dei segni (per esempio **ferma**). Si
 salvano e si annullano con i segni del foglio.
 
 ```json
@@ -1644,7 +1678,7 @@ Le azioni (anche negli effetti), per le pedine del tipo `kind`; `"touched"` è l
 - `put_token`: una pedina sulla casella `zone`; con `random` (`groups` o `zones` e `conditions`) ne mette a caso finché
   sono `until`, dove le condizioni valgono (se non c'è posto, su una casella libera qualsiasi).
 - `move_token`: la prima pedina del tipo (con `with` e `without`) va sulla casella `to` (un posto o la prima casella di
-  una scelta, pagina degli effetti); con `trail` si segnano le caselle attraversate, con `line` si traccia una linea
+  una scelta, pagina **Effetti, azioni e poteri**); con `trail` si segnano le caselle attraversate, con `line` si traccia una linea
   dalla casella di prima a quella nuova. Con `map` al posto di `to` (una tabella: per ogni casella, quella dove si va)
   tutte le pedine del tipo vanno dove dice la tabella per la casella in cui sono, e quelle senza voce restano lì: es.
   un nastro che porta avanti ogni pedina di una casella,
@@ -1652,7 +1686,7 @@ Le azioni (anche negli effetti), per le pedine del tipo `kind`; `"touched"` è l
 - `remove_token`: toglie le pedine del tipo (con `with` e `without`; con `zone`, solo quelle su quella casella).
 - `tag_token`: `add` dà un segno, `remove` lo toglie, alle pedine del tipo (solo quella su `zone`, se c'è).
 - `move_tokens`: ogni pedina del tipo, nell'ordine in cui è stata messa, va dove porta la freccia della sua casella
-  per `value` (le frecce stanno in `arrows` del foglio, pagina del pacchetto); con `chain` continua finché la casella
+  per `value` (le frecce stanno in `arrows` del foglio, pagina **Il file del gioco e il foglio**); con `chain` continua finché la casella
   dove arriva ha la freccia per lo stesso valore nella stessa direzione. Si ferma davanti a un'altra pedina; quelle con
   un segno di `still` restano ferme. Se trova la pedina di tipo `hit` si ferma prima e prende il segno `hit_tag`. Con
   `plan` non si muove niente: sul foglio si vedono in rosso le strade che faranno (finché non si muovono davvero).
@@ -1669,7 +1703,10 @@ conferma, sceglie) o, se è solo da leggere, quando tocca **Avanti**. Fino alla 
 dadi sono quelli scritti nei passi: la partita va sempre allo stesso modo, così le frasi restano vere. L'ultimo passo è
 da leggere: con **Fine** si torna al menu del gioco. La partita guidata non si salva e non entra nei migliori punteggi.
 
-Si scrive nella voce `tutorial` del `game.json`:
+Chi gioca lo trova nell'app, sotto **Gioca** nella scheda del gioco. Si scrive nella voce `tutorial` del `game.json`,
+il file del gioco (pagina **Il file del gioco e il foglio**), dopo le regole: i passi usano le caselle del foglio. Lo può
+scrivere anche un'IA: questa pagina le arriva con **Copia per l'IA** (programma per creare, scheda **Regole**), basta
+chiederle il `tutorial`.
 
 ```json
 {
@@ -1719,18 +1756,26 @@ I testi del tutorial, come i nomi dei gruppi, restano nella lingua in cui li scr
 # Scrivere le regole con un'IA
 
 Un'IA (un assistente come Claude) può scrivere le regole al posto tuo: le dai questo manuale, le caselle del tuo foglio
-e le regole del gioco a parole, e lei scrive il `game.json`. **Copia per l'IA** prepara tutto in un testo solo da
-incollare; qui sotto c'è la parte che spiega all'IA cosa deve fare.
+e le regole del gioco a parole, e lei scrive il `game.json`. Nel programma per creare, nella scheda **Regole**, il
+pulsante **Copia per l'IA** prepara tutto in un testo solo da incollare; qui sotto c'è la parte che spiega all'IA cosa
+deve fare. (**Copia il manuale**, sul sito, copia solo il manuale, senza le caselle del tuo foglio.)
+
+Prima di chiamare l'IA serve il gioco nel programma per creare (sul sito, pagina **Crea un gioco**: **Apri nel
+browser** o **Scarica per Windows**): **Nuovo gioco** con l'immagine o il PDF del foglio, poi nella scheda **Caselle**
+segna le caselle e con **Gruppo…** dai un nome a ogni gruppo (una riga, una colonna, un tracciato). L'IA scrive le
+regole usando proprio quei nomi, quindi sceglili chiari. Il testo di **Copia per l'IA** è lungo (c'è tutto il
+manuale): se una chat lo taglia o dice che è troppo lungo, serve un'IA che accetti testi più lunghi.
 
 ## Cosa dire all'IA
 
-1. Incolla il testo di **Copia per l'IA** (questo manuale, le caselle e i gruppi del tuo foglio).
+1. Nella scheda **Regole** tocca **Copia per l'IA** e incolla il testo nella chat dell'IA (questo manuale, le caselle e
+   i gruppi del tuo foglio).
 2. Racconta il gioco: incolla il regolamento (anche copiato dal PDF) o scrivilo con parole tue: quanti giocano, cosa si
    fa in un round, come si segna ogni parte del foglio (con il nome del suo gruppo), cosa succede da solo, come si
    fanno i punti, quando finisce la partita.
 3. Chiedi la sezione `rules` e leggi l'elenco in frasi che l'IA scrive dopo: se una regola non torna, diglielo.
-4. Incolla la risposta con **Incolla le regole…** (o copia le regole nel `game.json`), poi in **Controlla** usa
-   **Copia per l'IA** e rimandale quello che dice, finché è tutto giusto.
+4. Incolla la risposta nella scheda **Regole** con **Incolla le regole…** (o copia le regole nel `game.json`), poi
+   nella scheda **Controlla** tocca di nuovo **Copia per l'IA** e incolla il testo nella chat, finché è tutto giusto.
 
 Un esempio di messaggio:
 
