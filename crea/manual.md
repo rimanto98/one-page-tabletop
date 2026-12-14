@@ -415,8 +415,9 @@ simbolo). Non ci sono dadi diversi, rilanci né dadi da scegliere.
 
 ## Forme
 
-Una forma è un elenco di celle `[colonna, riga]` (un polimino). Le forme si disegnano sulla griglia dei gruppi con la
-condizione `shape`. Vengono dalle carte (`shapes`) o dalle facce dei dadi:
+Una forma è un elenco di celle `[colonna, riga]` (un polimino: quadretti attaccati di lato). Le forme si disegnano
+sulla griglia dei gruppi con la condizione `shape` (pagina **Quando si segna una casella**). Vengono dalle carte
+(`shapes`) o dalle facce dei dadi:
 
 ```json
 {"shapes": {"faces": [[[[0, 0]]], [[[0, 0], [1, 0]]], [], [], [], []], "turn": true, "mirror": false}}
@@ -451,7 +452,8 @@ Con `flow` il gioco non usa il round normale: ogni turno fa, una dopo l'altra, l
 dadi**), le scelte (**Scelte**) e i tocchi (**Caselle da toccare**), che aspettano chi gioca; il turno si chiude con
 **Confermo** quando le azioni sono finite. Prima di confermare, **↶ Annulla** toglie l'ultimo tocco o l'ultima scelta;
 ciò che lascia qualcosa al caso (un tiro, una tabella, una carta pescata) non si annulla, e nemmeno ciò che c'era
-prima.
+prima. Gli esempi usano dei contatori, numeri che ogni giocatore ha (come le monete, `coins`): sono spiegati nella
+pagina **Effetti, azioni e poteri**, sezione **Contatori**.
 
 ```json
 {
@@ -482,7 +484,8 @@ prima.
   vincono tutti insieme, `"lost"` perdono tutti); con `score`: `false` chi perde fa 0 punti (con `"won"`, tutti gli
   altri). Chi vince è primo in classifica.
 
-Le azioni: quelle degli effetti (`mark`, `mark_next`, `close`, `add`, `set`) e queste:
+Le azioni: quelle degli effetti (`mark`, `mark_next`, `close`, `add`, `set`, pagina **Effetti, azioni e poteri**) e
+queste:
 
 - `if`: se valgono le condizioni `if` fa le azioni `then`, altrimenti quelle di `else` (facoltativo).
 - `repeat`: fa le azioni `do` per `times` volte (un numero o un valore), oppure finché valgono le condizioni `while`,
@@ -671,7 +674,7 @@ poi il contatore conta le aiuole chiuse (valori `isolated`, pagina **Quando si s
 ### Dadi da usare
 
 `assign` fa usare i dadi tirati uno alla volta, ognuno per una cosa. Chi gioca tocca un dado piccolo (bordo ambra),
-poi dove usarlo: una casella o un pulsante. Se tocca subito una casella o un pulsante, il dado lo sceglie il motore:
+poi dove usarlo: una casella o un pulsante. Se tocca subito una casella o un pulsante, il dado lo sceglie l'app:
 quello che va bene o, tra più dadi, quello che va bene in meno posti (così restano i dadi che servono di più); se
 anche così restano dadi con numeri diversi, va scelto.
 
@@ -854,7 +857,7 @@ moneta o una stella) e passa le altre a chi segue.
 
 ### Un gioco intero
 
-Da soli, sul foglio di prova: si tira finché si osa. Ogni turno si tirano due dadi e la somma va nel bottino; con un
+Da soli, sul foglio di prova degli esempi (pagina **Crea il tuo gioco**): si tira finché si osa. Ogni turno si tirano due dadi e la somma va nel bottino; con un
 doppio si perdono il bottino e un fiato; fermandosi, ogni 5 di bottino fa avanzare la sequenza. Senza fiato si perde.
 Nessuna riga di codice per questo gioco: è tutto qui.
 
@@ -1083,30 +1086,49 @@ Queste condizioni guardano dei numeri: i contatori (pagina **Effetti, azioni e p
   guardano solo il foglio (ordine, altri gruppi, round, caselle vicine, valori e `dice_double`), non quelle che
   scelgono un dado o un numero da scrivere.
 
-Un valore è un numero oppure una di queste voci: `counter` (il valore del contatore), `marked` (quante caselle del
-gruppo sono segnate), `available` (le risorse a disposizione di una fila: caselle segnate e non barrate, come per
-`cost`), `round` con `true` (il numero del round), `players` con `true` (quanti giocano), `seat` con `true` (il posto al tavolo di chi gioca, da 0: es. il
-secondo e il terzo partono con qualcosa in più), `score` con `true` (i punti
-del foglio adesso: per le condizioni e la fine, non nelle voci di punteggio). Facoltativi, in quest'ordine: `times` (per:
-un numero o un altro valore), `divide` (diviso, per difetto), `plus` (più: un numero o un altro valore, es.
-`{"die": "jump", "plus": {"counter": "boots"}}`).
+Un **valore** è un numero calcolato durante la partita. Si scrive come un numero oppure con una di queste voci:
 
-Nel corso della partita (`flow`, pagina **Il round**) un valore legge anche i dadi tirati nel turno: `die` (l'unico dado
-del gruppo, solo per i gruppi di un dado; con `assign` il dado che si sta usando, e con `"read": "place"` il suo posto nel
-gruppo, da 1: es. i primi due dadi di un gruppo danno cose diverse dagli altri) oppure `dice` con `read`: `"sum"` (la somma), `"best"` (il più alto),
-`"worst"` (il più basso), `"count"` (quanti fanno almeno `at_least` e/o al massimo `at_most`, numeri o valori), `"pairs"` (quante coppie), `"tens"` (con due
-dadi: il primo le decine, il secondo le unità, da 11 a 66), `"first"` (con `at_least` e/o `at_most` come `"count"`: il
-posto, da 1, del primo dado che ci sta, 0 se nessuno), `"hand"` (la mano dei dadi come al poker: più è alto, migliore è
-la mano; si confronta con una mano scritta, es. `{"hand": [5, 5, 5, 2, 2]}`, con `compare`). `ranks` (facoltativo, uguale
-nella mano tirata e in quella scritta) è l'ordine dei tipi di mano dal migliore, tra `five`, `four`, `full`, `straight`
-(almeno cinque dadi tutti diversi e di fila), `three`, `two_pairs`, `pair` e `high`; a parità di tipo contano prima le
-facce ripetute di più, poi le più alte. Con `places` (posti da 1, es. `[1, 2]`) si leggono solo quei dadi del gruppo.
-Prima del tiro i dadi valgono 0. Con le linee (`line`,
-pagina **Il round**): `isolated` con `by` (quante caselle segnate dei gruppi di `isolated` sono chiuse dalle linee tra le
-caselle di `by`: separate da ogni altra e con attorno solo linee; toccare il bordo in un punto va bene) e `unused`
-(quante caselle dei gruppi non reggono nessuna linea). Con le pedine sul foglio: `tokens` (quante pedine, pagina **Pedine**, dove ci sono anche le loro condizioni `token`, `distance` e `reach`). Con i contatori per casella e le mappe
-(pagina **Effetti, azioni e poteri**): `counter` con `zone`, `written`, `zone_count` e `steps`. Esempi:
-`{"die": "red"}`, `{"dice": "white", "read": "sum", "plus": 1}`, `{"dice": "white", "read": "count", "at_least": 5}`.
+- `counter`: il valore del contatore;
+- `marked`: quante caselle del gruppo sono segnate;
+- `available`: le risorse a disposizione di una fila (caselle segnate e non barrate, come per `cost`);
+- `round` con `true`: il numero del round;
+- `players` con `true`: quanti giocano;
+- `seat` con `true`: il posto al tavolo di chi gioca, da 0 (es. il secondo e il terzo partono con qualcosa in più);
+- `score` con `true`: i punti del foglio adesso (per le condizioni e la fine, non nelle voci di punteggio).
+
+Facoltativi, in quest'ordine: `times` (per: un numero o un altro valore), `divide` (diviso, per difetto), `plus` (più:
+un numero o un altro valore, es. `{"die": "jump", "plus": {"counter": "boots"}}`).
+
+Nel corso della partita (`flow`, pagina **Il round**) un valore legge anche i dadi tirati nel turno (prima del tiro i
+dadi valgono 0):
+
+- `die`: l'unico dado del gruppo, solo per i gruppi di un dado; con `assign` il dado che si sta usando, e con
+  `"read": "place"` il suo posto nel gruppo, da 1 (es. i primi due dadi di un gruppo danno cose diverse dagli altri).
+- `dice` con `read`:
+  - `"sum"`: la somma; `"best"`: il più alto; `"worst"`: il più basso;
+  - `"count"`: quanti fanno almeno `at_least` e/o al massimo `at_most` (numeri o valori);
+  - `"pairs"`: quante coppie;
+  - `"tens"`: con due dadi, il primo le decine e il secondo le unità (da 11 a 66);
+  - `"first"`: con `at_least` e/o `at_most` come `"count"`, il posto (da 1) del primo dado che ci sta, 0 se nessuno;
+  - `"hand"`: la mano dei dadi come al poker (più è alto, migliore è la mano); si confronta con una mano scritta, es.
+    `{"hand": [5, 5, 5, 2, 2]}`, con `compare`. `ranks` (facoltativo, uguale nella mano tirata e in quella scritta) è
+    l'ordine dei tipi di mano dal migliore, tra `five`, `four`, `full`, `straight` (almeno cinque dadi tutti diversi e
+    di fila), `three`, `two_pairs`, `pair` e `high`; a parità di tipo contano prima le facce ripetute di più, poi le
+    più alte.
+- `places` (posti da 1, es. `[1, 2]`): si leggono solo quei dadi del gruppo.
+
+Altri valori, per meccaniche particolari:
+
+- con le linee (`line`, pagina **Il round**): `isolated` con `by` (quante caselle segnate dei gruppi di `isolated` sono
+  chiuse dalle linee tra le caselle di `by`: separate da ogni altra e con attorno solo linee; toccare il bordo in un
+  punto va bene) e `unused` (quante caselle dei gruppi non reggono nessuna linea);
+- con le pedine sul foglio: `tokens` (quante pedine, pagina **Pedine**, dove ci sono anche le loro condizioni `token`,
+  `distance` e `reach`);
+- con i contatori per casella e le mappe (pagina **Effetti, azioni e poteri**): `counter` con `zone`, `written`,
+  `zone_count` e `steps`.
+
+Esempi: `{"die": "red"}`, `{"dice": "white", "read": "sum", "plus": 1}`,
+`{"dice": "white", "read": "count", "at_least": 5}`.
 
 ```json
 [
@@ -1201,7 +1223,7 @@ effetto. Una catena che non finirebbe mai (un contatore che si aumenta da solo) 
 
 ## Contatori
 
-Un contatore è un numero che il motore tiene per ogni giocatore: monete, vite, mosse rimaste. Ha un nome nel file
+Un contatore è un numero che l'app tiene per ogni giocatore: monete, vite, mosse rimaste. Ha un nome nel file
 (la chiave), un valore di partenza e, se servono, un minimo e un massimo. Sul foglio si vede come chi gioca lo
 segnerebbe a matita.
 
@@ -1255,7 +1277,7 @@ Nell'esempio ogni stella segnata dà 2 **Monete**; completando la sequenza le **
 arrivano a 9 si segna la prossima casella della sequenza.
 
 I contatori valgono anche nelle condizioni (`counter`, `compare`) e nei punti (voce `counter`). Le risorse fatte con
-una fila di caselle (condizione `cost`) restano: un contatore con `show` è la stessa cosa, tenuta dal motore invece che
+una fila di caselle (condizione `cost`) restano: un contatore con `show` è la stessa cosa, tenuta dall'app invece che
 da chi gioca.
 
 ### Contatori per casella
@@ -1321,12 +1343,15 @@ seguenti ricominciando dalla prima) e `count` (un valore: solo le prime tante). 
 partire da quella del dado: `{"zones": ["ring_1", "ring_2", "ring_3", "ring_4"], "if": [{"type": "counter", "counter":
 "filled", "max": 0}], "from": {"die": "start"}, "count": 3}`.
 
-Valori: `zone_count` (quante caselle ha una scelta; per esempio le vicine ancora vuote:
-`{"zone_count": {"around": {"token": "scout"}, "if": [{"type": "counter", "counter": "soil", "max": 0}]}}`) e
-`steps` con `to` (quanti passi dal posto alla casella più vicina tra quelle; -1 se non ci si arriva). Con un
-contatore per casella e una scelta in `zones`: `total` (la somma dei valori delle caselle, es.
-`{"total": "digit", "zones": ["top_1", "top_2"]}`) e `number` (le cifre delle caselle lette in ordine come un numero:
-3, 1 e 5 fanno 315; es. `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`).
+I valori (pagina **Quando si segna una casella**, **Valori e contatori**) che guardano posti e scelte:
+
+- `zone_count`: quante caselle ha una scelta; per esempio le vicine ancora vuote:
+  `{"zone_count": {"around": {"token": "scout"}, "if": [{"type": "counter", "counter": "soil", "max": 0}]}}`;
+- `steps` con `to`: quanti passi dal posto alla casella più vicina tra quelle (-1 se non ci si arriva);
+- con un contatore per casella e una scelta in `zones`, `total`: la somma dei valori delle caselle, es.
+  `{"total": "digit", "zones": ["top_1", "top_2"]}`;
+- allo stesso modo `number`: le cifre delle caselle lette in ordine come un numero (3, 1 e 5 fanno 315), es.
+  `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`.
 
 ## Azioni con un limite per round
 
@@ -1413,7 +1438,7 @@ suo tipo. I punti si vedono durante la partita voce per voce (**Punti**) e a fin
 
 Una voce che parla di un gruppo, con `only_complete`: `true`, vale solo se il gruppo è completo.
 
-Con `if` (le condizioni che non guardano una casella, come negli `if` degli effetti) la voce vale solo se le condizioni
+Con `if` (le condizioni che non guardano una casella, come negli `if` degli effetti, pagina **Effetti, azioni e poteri**) la voce vale solo se le condizioni
 valgono a fine partita; altrimenti non compare. Per esempio gli obiettivi tirati all'inizio: ognuno è una voce con
 `"if": [{"type": "marked", "zones": ["goal_2"], "min": 1}]`.
 
@@ -1571,7 +1596,7 @@ più, nell'ordine. Se sono pari anche lì, il posto è lo stesso.
 > capire cosa ha scritto.
 
 Per i giochi da tabellone su un foglio comune: tutti giocano sullo stesso foglio e le pedine stanno sulle caselle, una
-per casella. Le pedine si muovono lungo i collegamenti tra le caselle (`links` del foglio). Di solito si gioca a turno
+per casella. Le pedine si muovono lungo i collegamenti tra le caselle (`links` del foglio, pagina **Il file del gioco e il foglio**). Di solito si gioca a turno
 e senza dadi:
 
 ```json

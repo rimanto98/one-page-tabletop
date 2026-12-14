@@ -412,8 +412,9 @@ symbol). There are no different dice, rerolls or dice to choose.
 
 ## Shapes
 
-A shape is a list of cells `[column, row]` (a polyomino). Shapes are drawn on the grid of the groups with the `shape`
-condition. They come from the cards (`shapes`) or from the dice faces:
+A shape is a list of cells `[column, row]` (a polyomino: squares joined by their sides). Shapes are drawn on the grid
+of the groups with the `shape` condition (page **When a box can be marked**). They come from the cards (`shapes`) or
+from the dice faces:
 
 ```json
 {"shapes": {"faces": [[[[0, 0]]], [[[0, 0], [1, 0]]], [], [], [], []], "turn": true, "mirror": false}}
@@ -448,7 +449,9 @@ With `flow` the game doesn't use the normal round: each turn does, one after the
 `playable`, `effects`, `counters` and `scoring` work as always. Actions run by themselves, except dice rolls (below,
 **Dice**), choices (**Choices**) and taps (**Boxes to tap**), which wait for the player; the turn ends with **Confirm**
 when the actions are over. Before confirming, **↶ Undo** takes back the last tap or choice; anything that leaves
-something to chance (a roll, a table, a drawn card) can't be undone, and neither can what came before it.
+something to chance (a roll, a table, a drawn card) can't be undone, and neither can what came before it. The
+examples use counters, numbers each player has (like the coins, `coins`): they are explained on the page **Effects,
+actions and powers**, section **Counters**.
 
 ```json
 {
@@ -480,7 +483,8 @@ something to chance (a roll, a table, a drawn card) can't be undone, and neither
   the ending counts for everybody (`"won"` everybody wins together, `"lost"` everybody loses); with `score`: `false`
   whoever loses scores 0 points (with `"won"`, all the others). Whoever wins is first in the ranking.
 
-The actions: the effect ones (`mark`, `mark_next`, `close`, `add`, `set`) and these:
+The actions: the effect ones (`mark`, `mark_next`, `close`, `add`, `set`, page **Effects, actions and powers**) and
+these:
 
 - `if`: if the conditions `if` hold, does the actions `then`, otherwise those of `else` (optional).
 - `repeat`: does the actions `do` `times` times (a number or a value), or while the conditions `while` hold, or,
@@ -668,7 +672,7 @@ sown bed; then the counter counts the closed beds (`isolated` values, page **Whe
 ### Dice to use
 
 `assign` makes the player use the rolled dice one at a time, each for one thing. The player taps a small die (amber
-border), then where to use it: a box or a button. If they tap a box or a button right away, the engine picks the die:
+border), then where to use it: a box or a button. If they tap a box or a button right away, the app picks the die:
 the one that fits or, among several, the one that fits the fewest places (so the most useful dice are kept); if dice
 with different numbers are still left, the player picks one.
 
@@ -853,7 +857,7 @@ play a card (a coin or a star) and pass the others to the next player.
 
 ### A whole game
 
-Alone, on the test sheet: roll as long as you dare. Each turn two dice are rolled and their sum goes into the pot; a
+Alone, on the examples' test sheet (page **Create your game**): roll as long as you dare. Each turn two dice are rolled and their sum goes into the pot; a
 double loses the pot and one breath; stopping, every 5 in the pot moves the sequence on. Out of breath, you lose. Not
 one line of code for this game: it's all here.
 
@@ -1079,29 +1083,51 @@ These conditions look at numbers: the counters (page **Effects, actions and powe
   only look at the sheet (order, other groups, rounds, neighbouring boxes, values and `dice_double`), not those that
   pick a die or a number to write.
 
-A value is a number or one of these entries: `counter` (the counter's value), `marked` (how many boxes of the group
-are marked), `available` (the resources at hand in a row: boxes marked and not crossed out, as for `cost`), `round` with
-`true` (the round number), `players` with `true` (how many are playing), `seat` with `true` (the player's seat at the table, from 0: e.g.
-the second and third start with something extra), `score` with `true` (the sheet's points right
-now: for conditions and the end, not in score entries). Optional, in this order: `times` (multiplied by: a number or
-another value), `divide` (divided by, rounded down), `plus` (added: a number or another value, e.g.
-`{"die": "jump", "plus": {"counter": "boots"}}`).
+A **value** is a number worked out during the game. It is written as a number or with one of these entries:
 
-In the course of the game (`flow`, page **The round**) a value can also read the dice rolled in the turn: `die` (the only die
-of the group, only for one-die groups; with `assign` the die being used, and with `"read": "place"` its place in the
-group, from 1: e.g. the first two dice of a group give different things from the others) or `dice` with `read`: `"sum"` (the total), `"best"` (the highest), `"worst"`
-(the lowest), `"count"` (how many show at least `at_least` and/or at most `at_most`, numbers or values), `"pairs"` (how many pairs), `"tens"` (with two dice: the
-first gives the tens, the second the units, from 11 to 66), `"first"` (with `at_least` and/or `at_most` as in
-`"count"`: the place, from 1, of the first die that fits, 0 if none), `"hand"` (the dice as a poker hand: the higher, the
-better the hand; it is compared with a written hand, e.g. `{"hand": [5, 5, 5, 2, 2]}`, with `compare`). `ranks`
-(optional, the same in the rolled hand and in the written one) is the order of the hand types from the best, among
-`five`, `four`, `full`, `straight` (at least five dice all different and in a row), `three`, `two_pairs`, `pair` and
-`high`; with the same type, the most repeated faces count first, then the highest. With `places` (places from 1, e.g.
-`[1, 2]`) only those dice of the group are read. Before the roll the dice are worth 0. With lines (`line`,
-page **The round**): `isolated` with `by` (how many marked boxes of the `isolated` groups are closed in by the lines between
-the boxes of `by`: apart from every other one and with only lines around; touching the border at one point is fine)
-and `unused` (how many boxes of the groups hold no line). With pieces on the sheet: `tokens` (how many pieces, page **Pieces**, which also has their conditions `token`, `distance` and `reach`). With counters per box and maps (page **Effects, actions and powers**): `counter` with `zone`, `written`, `zone_count` and `steps`. Examples:
-`{"die": "red"}`, `{"dice": "white", "read": "sum", "plus": 1}`, `{"dice": "white", "read": "count", "at_least": 5}`.
+- `counter`: the counter's value;
+- `marked`: how many boxes of the group are marked;
+- `available`: the resources at hand in a row (boxes marked and not crossed out, as for `cost`);
+- `round` with `true`: the round number;
+- `players` with `true`: how many are playing;
+- `seat` with `true`: the player's seat at the table, from 0 (e.g. the second and third start with something extra);
+- `score` with `true`: the sheet's points right now (for conditions and the end, not in score entries).
+
+Optional, in this order: `times` (multiplied by: a number or another value), `divide` (divided by, rounded down),
+`plus` (added: a number or another value, e.g. `{"die": "jump", "plus": {"counter": "boots"}}`).
+
+In the course of the game (`flow`, page **The round**) a value can also read the dice rolled in the turn (before the
+roll the dice are worth 0):
+
+- `die`: the only die of the group, only for one-die groups; with `assign` the die being used, and with
+  `"read": "place"` its place in the group, from 1 (e.g. the first two dice of a group give different things from the
+  others).
+- `dice` with `read`:
+  - `"sum"`: the total; `"best"`: the highest; `"worst"`: the lowest;
+  - `"count"`: how many show at least `at_least` and/or at most `at_most` (numbers or values);
+  - `"pairs"`: how many pairs;
+  - `"tens"`: with two dice, the first gives the tens and the second the units (from 11 to 66);
+  - `"first"`: with `at_least` and/or `at_most` as in `"count"`, the place (from 1) of the first die that fits, 0 if
+    none;
+  - `"hand"`: the dice as a poker hand (the higher, the better the hand); it is compared with a written hand, e.g.
+    `{"hand": [5, 5, 5, 2, 2]}`, with `compare`. `ranks` (optional, the same in the rolled hand and in the written one)
+    is the order of the hand types from the best, among `five`, `four`, `full`, `straight` (at least five dice all
+    different and in a row), `three`, `two_pairs`, `pair` and `high`; with the same type, the most repeated faces
+    count first, then the highest.
+- `places` (places from 1, e.g. `[1, 2]`): only those dice of the group are read.
+
+Other values, for particular mechanics:
+
+- with lines (`line`, page **The round**): `isolated` with `by` (how many marked boxes of the `isolated` groups are
+  closed in by the lines between the boxes of `by`: apart from every other one and with only lines around; touching
+  the border at one point is fine) and `unused` (how many boxes of the groups hold no line);
+- with pieces on the sheet: `tokens` (how many pieces, page **Pieces**, which also has their conditions `token`,
+  `distance` and `reach`);
+- with counters per box and maps (page **Effects, actions and powers**): `counter` with `zone`, `written`,
+  `zone_count` and `steps`.
+
+Examples: `{"die": "red"}`, `{"dice": "white", "read": "sum", "plus": 1}`,
+`{"dice": "white", "read": "count", "at_least": 5}`.
 
 ```json
 [
@@ -1195,7 +1221,7 @@ that would never end (a counter that raises itself) stops on its own.
 
 ## Counters
 
-A counter is a number the engine keeps for each player: coins, lives, moves left. It has a name in the file (the key),
+A counter is a number the app keeps for each player: coins, lives, moves left. It has a name in the file (the key),
 a starting value and, if needed, a minimum and a maximum. On the sheet it shows the way a player would mark it in
 pencil.
 
@@ -1249,7 +1275,7 @@ In the example each marked star gives 2 **Coins**; completing the sequence sets 
 reach 9 the next box of the sequence is marked.
 
 Counters also work in conditions (`counter`, `compare`) and in points (entry `counter`). Resources made with a row of
-boxes (condition `cost`) stay: a counter with `show` is the same thing, kept by the engine instead of the player.
+boxes (condition `cost`) stay: a counter with `show` is the same thing, kept by the app instead of the player.
 
 ### Counters per box
 
@@ -1312,12 +1338,15 @@ ones going back to the first) and `count` (a value: only the first that many). E
 from the one of the die: `{"zones": ["ring_1", "ring_2", "ring_3", "ring_4"], "if": [{"type": "counter", "counter":
 "filled", "max": 0}], "from": {"die": "start"}, "count": 3}`.
 
-Values: `zone_count` (how many boxes a selection has; for example the neighbours still empty:
-`{"zone_count": {"around": {"token": "scout"}, "if": [{"type": "counter", "counter": "soil", "max": 0}]}}`) and
-`steps` with `to` (how many steps from the spot to the nearest of those boxes; -1 if it can't be reached). With a
-counter per box and a selection in `zones`: `total` (the sum of the values of the boxes, e.g.
-`{"total": "digit", "zones": ["top_1", "top_2"]}`) and `number` (the digits of the boxes read in order as a number:
-3, 1 and 5 make 315; e.g. `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`).
+The values (page **When a box can be marked**, **Values and counters**) that look at spots and selections:
+
+- `zone_count`: how many boxes a selection has; for example the neighbours still empty:
+  `{"zone_count": {"around": {"token": "scout"}, "if": [{"type": "counter", "counter": "soil", "max": 0}]}}`;
+- `steps` with `to`: how many steps from the spot to the nearest of those boxes (-1 if it can't be reached);
+- with a counter per box and a selection in `zones`, `total`: the sum of the values of the boxes, e.g.
+  `{"total": "digit", "zones": ["top_1", "top_2"]}`;
+- in the same way `number`: the digits of the boxes read in order as a number (3, 1 and 5 make 315), e.g.
+  `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`.
 
 ## Actions with a limit per round
 
@@ -1403,7 +1432,7 @@ entry by entry during the game (**Points**) and at the end.
 
 An entry about a group, with `only_complete`: `true`, counts only if the group is complete.
 
-With `if` (conditions that don't look at a box, as in the effects' `if`) the entry counts only if the conditions hold
+With `if` (conditions that don't look at a box, as in the effects' `if`, page **Effects, actions and powers**) the entry counts only if the conditions hold
 at the end of the game; otherwise it doesn't show. For example goals rolled at the start: each one is an entry with
 `"if": [{"type": "marked", "zones": ["goal_2"], "min": 1}]`.
 
@@ -1561,7 +1590,7 @@ more in them wins, in order. If they are equal there too, they share the place.
 > with **Copy for the AI** (creator program, **Rules** tab): you need it to understand what it wrote.
 
 For board games on a shared sheet: everyone plays on the same sheet and the pieces stand on the boxes, one per box.
-Pieces move along the links between boxes (the sheet's `links`). Usually players take turns, without dice:
+Pieces move along the links between boxes (the sheet's `links`, page **The game file and the sheet**). Usually players take turns, without dice:
 
 ```json
 {
