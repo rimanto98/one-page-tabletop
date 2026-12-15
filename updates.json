@@ -1,23 +1,36 @@
 {
-	"version": "2026.12.15-1957",
+	"version": "2026.12.15-2209",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1957/One-Page-Tabletop.exe",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2209/One-Page-Tabletop.exe",
 			"bytes": 116344040,
-			"sha256": "e1a5b18c2d241558a8009555a424d62a8d10a9997b5bc521b66bd786bd2128e4"
+			"sha256": "d0f86044738bece51549546d59e5aad3b226cfdc5eab431bce847a53c484ac8f"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1957/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2209/One-Page-Tabletop.apk",
 			"bytes": 32874989,
-			"sha256": "aff8a6a84b42d5017d472b95421465830d9f0a0721ddbf560f17f4a4446e91b6"
+			"sha256": "ae4b252c52df91715b018d854f6ad37df5bc54d9a07a7eae860ea619421d1b03"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1957/One-Page-Tabletop-Creator.exe",
-			"bytes": 116859592,
-			"sha256": "fdd8e6d06106b3e93ada029dc5e9922d4825e98d97c7384faaa11fb37e5f170b"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2209/One-Page-Tabletop-Creator.exe",
+			"bytes": 116865720,
+			"sha256": "c9b2e8041487710bd9220c976414d9ace82e753bc260715df54e081f4cdcb0b8"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.15-2209",
+			"it": [
+				"Sito: **Crea un gioco** comincia dai tre modi per creare (da solo, con un'IA in una chat, un'IA che fa tutto) e dice passo per passo che cosa fai tu e che cosa fa l'IA.",
+				"Manuale: riletto tutto, con spiegazioni più chiare su come si scelgono, si tolgono e si chiamano le caselle e su dove va ogni voce delle regole.",
+				"Programma per creare: i comandi per l'IA funzionano uguali nel Prompt dei comandi, in PowerShell e in Bash."
+			],
+			"en": [
+				"Website: **Create a game** starts from the three ways to create (on your own, with an AI in a chat, an AI that does it all) and says step by step what you do and what the AI does.",
+				"Manual: all reread, with clearer explanations on how to select, remove and name boxes and where each entry of the rules goes.",
+				"Creator program: the commands for the AI work the same in the Command Prompt, PowerShell and Bash."
+			]
+		},
 		{
 			"version": "2026.12.15-1957",
 			"it": [

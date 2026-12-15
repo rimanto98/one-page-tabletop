@@ -3,13 +3,15 @@
 Questo manuale spiega come trasformare un gioco **roll & write** da una pagina (dadi o carte, matita, un foglio) in
 un gioco per **One Page Tabletop**. Ogni regola ha un esempio da copiare, e ogni pagina si legge anche da sola.
 
-Se vuoi far scrivere le regole a un'IA, vai alla pagina **Scrivere le regole con un'IA**.
+Se vuoi farti aiutare da un'IA, parti da una di queste due pagine: **Scrivere le regole con un'IA**, se con l'IA parli in
+una chat, oppure **Un'IA che crea il gioco da sola**, se l'IA lavora sul tuo computer, come Claude Code.
 
 ## Cosa ti serve
 
 
 - **Il foglio del gioco**, già pronto: un'immagine (PNG, JPG o WebP) o un PDF. Può essere disegnato al computer,
-  scansionato o fotografato.
+  scansionato o fotografato. Di un PDF il programma usa la prima pagina: se il foglio è in un'altra, salva quella pagina
+  come immagine.
 - **Le regole del gioco**: le scrivi in un file di testo, il `game.json`, seguendo questo manuale.
 - **Se vuoi**: il regolamento da leggere durante la partita, una pagina di aiuto per i giocatori, la musica, un'icona e
   la partita guidata **Impara a giocare**.
@@ -28,17 +30,22 @@ Nella prima schermata ci sono il pulsante **Nuovo gioco** e l'elenco **I tuoi gi
 compaiono cinque schede: **Caselle**, **Regole**, **Controlla**, **Prova** e **Condividi**. Ogni passo qui sotto, dal 2
 al 6, si fa nella scheda con lo stesso nome.
 
-1. **Nuovo gioco**: scegli l'immagine o il PDF del foglio e dai un nome al gioco.
+1. **Nuovo gioco** (nella prima schermata): scegli l'immagine o il PDF del foglio e dai un nome al gioco.
 2. **Caselle**: segna le caselle del foglio e dividile in gruppi.
-   - **Trova** cerca le caselle e le divide in gruppi. Controlla il risultato e togli quelle di troppo.
+   - **Trova** cerca le caselle e le divide in gruppi. Controlla il risultato.
+   - **Scegli** serve a scegliere delle caselle: toccale, o trascina per circondarle. I pulsanti **Elimina**, **Gruppo…** e
+     **Ripeti** valgono per le caselle scelte.
+   - **Elimina** toglie le caselle scelte, per esempio quelle trovate per sbaglio.
    - **Bacchetta** aggiunge una casella che manca: tocca dentro la casella, e il programma ne trova il bordo.
    - **Rettangolo** serve se la casella non ha un bordo: trascina sul foglio per disegnarla.
-   - **Gruppo…** dà un nome alle caselle che hai scelto, per esempio una riga, una colonna o un tracciato.
+   - **Gruppo…** dà un nome alle caselle scelte, per esempio una riga, una colonna o un tracciato. Nelle regole il nome si
+     scrive in minuscolo, con i trattini bassi al posto degli spazi: il gruppo **Colonna rossa** diventa **colonna_rossa**.
+     Scegli nomi senza accenti.
    - **Ripeti** copia in fila le caselle che hai scelto: tocca dove va la prima copia, poi dove va l'ultima.
 3. **Regole**: scrivi le regole, cioè la sezione `rules` del `game.json`. Puoi farlo in due modi.
    - **Con un'IA**: segui i passi della pagina **Scrivere le regole con un'IA**.
-   - **Da solo**: apri il `game.json` con un editor di testo e segui questo manuale. Quando torni al programma, le
-     regole nuove ci sono già. Se usi il programma nel browser, scrivi le regole in un editor di testo e poi incollale
+   - **Da solo**: nella scheda **Regole** tocca **Apri il game.json**, che si apre con il tuo editor di testo, e segui
+     questo manuale. Salva il file e torna al programma: le regole nuove ci sono già. Se usi il programma nel browser, scrivi le regole in un editor di testo e poi incollale
      con **Incolla le regole…**.
 4. **Controlla**: leggi gli errori da correggere e le regole riscritte in frasi. Se le frasi dicono una cosa diversa dal
    regolamento, correggi le regole.
@@ -60,16 +67,19 @@ nelle regole.
 - **segno**: quello che compare su una casella segnata (croce, cerchio, pieno, tratto, oppure un numero o un simbolo
   scritto).
 - **round**: si lanciano i dadi (o si girano le carte), ognuno fa le sue mosse e conferma con **Confermo**.
+- **chi lancia**: il giocatore che lancia i dadi (o gira le carte) del round. Cambia a ogni round, a giro.
 - **mossa**: segnare una casella a mano. Un round dà un certo numero di mosse.
 - **effetto**: qualcosa che succede da solo quando capita un evento (es. una colonna completa segna una stella).
 - **potere**: un segno da spendere più avanti per una mossa speciale.
+- **di base**: ciò che vale se una voce non la scrivi. Per esempio **di base 2** vuol dire: senza quella voce, vale 2.
 
 ## Cosa leggere
 
 
 Dipende da chi scrive le regole:
 
-- **Le scrive un'IA**: leggi questa pagina e **Scrivere le regole con un'IA**. Il resto del manuale lo riceve l'IA; a te
+- **Fa tutto un'IA che lavora sul tuo computer**: ti basta la pagina **Un'IA che crea il gioco da sola**.
+- **Le scrive un'IA in una chat**: leggi questa pagina e **Scrivere le regole con un'IA**. Il resto del manuale lo riceve l'IA; a te
   serve solo se vuoi capire che cosa ha scritto.
 - **Le scrivi tu**: leggi questa pagina e le cinque dopo: **Il file del gioco e il foglio**, **Il round**, **Quando si
   segna una casella**, **Effetti, azioni e poteri** e **I punti**. Bastano per un gioco con dadi o carte e caselle da
@@ -83,7 +93,7 @@ preparare la partita guidata: non è obbligatoria, ma aiuta molto chi gioca per 
 
 Il `game.json` è scritto in JSON, un modo semplice di scrivere dati. Bastano quattro cose:
 
-- `{ }` racchiude un elenco di **voci**: ognuna è un nome tra virgolette, i due punti e il valore, es.
+- `{ }` racchiude delle **voci**: ognuna è un nome tra virgolette, i due punti e il valore, es.
   `"dice": 2`. Le voci sono separate da virgole.
 - `[ ]` racchiude un **elenco** di valori, separati da virgole, es. `["grid_c1", "grid_c2"]`.
 - I testi vanno tra virgolette doppie (`"penalty"`); i numeri e `true`/`false` (sì/no) senza.
@@ -198,7 +208,7 @@ music/01_theme.ogg
 ```
 
 - `format_version`: la versione del formato, oggi sempre `1`.
-- `id`: l'identità del gioco. Si decide una volta e **non si cambia più**, nemmeno rinominando il gioco: i migliori
+- `id`: l'identità del gioco. La sceglie il programma quando crei il gioco e **non si cambia più**, nemmeno rinominando il gioco: i migliori
   punteggi e la partita salvata sono legati a lui, e un `.optgame` con lo stesso `id` sostituisce il gioco che c'è
   già. Solo lettere minuscole, numeri e trattini bassi, con un pezzo a caso perché sia unico (es. `my_game_4821`).
 - `name`: il nome del gioco nella libreria.
@@ -255,7 +265,8 @@ Nei `groups` ogni gruppo può avere:
 - `mark`: il segno delle sue caselle;
 - `label`: il nome per i giocatori, usato nelle frasi (**Da fare**, **Cosa è successo**) al posto dell'`id`;
 - `printed`: `true` se le sue caselle sono già piene sul foglio stampato (una forma disegnata, caselle già annerite):
-  contano come segnate dall'inizio, ma non ci si disegna sopra (il loro segno, `printed`, non si vede).
+  contano come segnate dall'inizio, ma non ci si disegna sopra (il loro segno, `printed`, non si vede);
+- `hidden`: `true` se gli altri giocatori non devono vedere quali caselle sono segnate (pagina **Il round**, **Segreti**).
 
 **L'ordine delle caselle di un gruppo** conta (la prima libera, la prossima, da sinistra a destra): in una fila dritta
 le caselle vanno nell'ordine in cui stanno sul foglio, nel verso dato dalle prime caselle del file (di solito da
@@ -313,7 +324,12 @@ In `rules`, `players` dice quanti possono giocare (di base da 1 a 10):
 > Tutti i passi sono nella pagina **Scrivere le regole con un'IA**.
 
 La voce `round` delle regole dice come si svolge ogni round: quanti dadi, quante mosse, chi segna, quando finisce la
-partita. Ogni voce è facoltativa: quelle che mancano hanno il valore di base.
+partita. Ogni voce è facoltativa: quelle che mancano hanno il valore di base. Dove il valore di base non è scritto, la voce
+è spenta (`false`, `0` o un elenco vuoto).
+
+Le voci spiegate da qui fino a **Percorsi** si scrivono tutte dentro `round`, anche quando l'esempio mostra solo loro. Il
+corso della partita (`flow`), in fondo alla pagina, è invece un altro modo di descrivere il gioco: si scrive in `rules` al
+posto di `round`, quando i turni hanno più fasi.
 
 ```json
 {
@@ -375,7 +391,7 @@ Con `dice_set` ogni dado ha il suo aspetto e le sue regole; il numero dei dadi �
 
 - `label`: il nome del dado nelle frasi; `color`: il colore (`""` = quello scelto da chi gioca).
 - `faces`: le scritte delle facce, una per faccia (`[]` = quelle del round).
-- `wild`: le facce jolly, che valgono qualsiasi valore.
+- `wild`: i numeri delle facce jolly, che valgono qualsiasi valore (`[6]` = il 6 è un jolly).
 - `roller_only`: `true` = lo usa solo chi lancia.
 - `pieces`: i pezzi di percorso delle sue facce (sotto, **Percorsi**).
 
@@ -509,8 +525,8 @@ pagina **Effetti, azioni e poteri**, sezione **Contatori**.
   vincono tutti insieme, `"lost"` perdono tutti); con `score`: `false` chi perde fa 0 punti (con `"won"`, tutti gli
   altri). Chi vince è primo in classifica.
 
-Le azioni: quelle degli effetti (`mark`, `mark_next`, `close`, `add`, `set`, pagina **Effetti, azioni e poteri**) e
-queste:
+Le azioni: quelle degli effetti (pagina **Effetti, azioni e poteri**), tranne `extra_move` e `bonus` che valgono solo nel
+round normale, e queste:
 
 - `if`: se valgono le condizioni `if` fa le azioni `then`, altrimenti quelle di `else` (facoltativo).
 - `repeat`: fa le azioni `do` per `times` volte (un numero o un valore), oppure finché valgono le condizioni `while`,
@@ -536,7 +552,7 @@ caselle segnate; la partita finisce e chi ci arriva perde.
 
 ### I dadi
 
-I dadi del gioco stanno in `dice`, a gruppi con un nome: ogni gruppo ha `count` dadi a sei facce, `label` (il nome per
+I dadi del gioco stanno in `dice`, dentro `flow`, a gruppi con un nome: ogni gruppo ha `count` dadi a sei facce, `label` (il nome per
 chi gioca, di base il nome del gruppo) e `color` (facoltativo, il colore dei dadi; oppure `colors`, un colore per dado,
 es. `["#f4efe3", "#f4efe3", "#2b2b2b"]` per due dadi chiari e uno scuro). Dadi con compiti diversi (uno dà la
 colonna, l'altro la riga) vanno in gruppi diversi.
@@ -558,11 +574,13 @@ colonna, l'altro la riga) vanno in gruppi diversi.
 
 - `roll`: chi gioca tocca **Tira i dadi** e si tirano i dadi del gruppo `dice` (con più gruppi il pulsante dice quale).
   Con `count` (un numero o un valore) si tirano tanti dadi invece di quelli del gruppo; con `auto`: `true` si tirano da
-  soli. Tutti insieme si tira una volta per tutti, quando tutti ci sono arrivati: tocca **Tira i dadi** chiunque.
+  soli. Se si gioca tutti insieme (`players` `"together"`) i dadi sono gli stessi per tutti: si tirano quando tutti sono
+  arrivati al tiro, e **Tira i dadi** lo può toccare chiunque.
   Con `button` il pulsante ha quella scritta (es. **Tira per il seme**). Con `place` (un numero o un valore, da `1`) si
   ritira solo quel dado del gruppo, già tirato; gli altri restano.
 - `reroll`: chi gioca tocca i dadi da tenere e con **Ritira (N)** ritira gli altri, fino a `times` volte (di base 1);
-  **Basta così** smette prima. I dadi con una faccia di `lock`, uscita, restano fermi e non si ritirano più. Le azioni
+  **Basta così** smette prima. `lock` è l'elenco delle facce che restano ferme: un dado che ne mostra una non si
+  ritira più. Le azioni
   di `do` si fanno a ogni ritiro (per esempio pagarlo). Con `max` si ritira solo se i dadi da ritirare sono al massimo
   tanti (es. `1`: un dado solo). Solo con `players` `"turns"`. Con `lock_places` (posti da 1) restano fermi solo i
   dadi di quei posti; con `lock_first`: `true` solo le facce di `lock` uscite prima del primo ritiro. `unlock` lascia
@@ -849,7 +867,7 @@ tutte coperte (non quali sono segnate) e il contatore come **?**.
   non c'è nessun altro e la condizione non vale.
 - `secret`: `true` su `choose`, `touch`, `assign` o `play` tiene segreta la sua riga della cronologia: gli altri leggono
   solo **Anna ha scelto.** fino al round dopo.
-- **Qui, a turno** chi guarda lo schermo è chi ha il turno (quando cambia, la pagina **Passa a X** copre tutto finché
+- Nelle partite **Qui, a turno**, chi guarda lo schermo è chi ha il turno (quando cambia, la pagina **Passa a X** copre tutto finché
   non tocca **Sono X**); online ognuno vede i propri segreti (lo stato della partita
   arriva a tutti: le parti nascoste le copre l'app).
 
@@ -936,13 +954,13 @@ in `tiles`, accanto a `flow` (valgono solo con il `flow`); arrivano dalle voci d
   sinistra, in alto a sinistra); `columns` e `rows` dicono quante caselle ha.
 - `list`: le tessere. `zone` è la casella del foglio con il disegno della tessera (per gli esagoni la casella va
   disegnata a esagono, con lo stesso verso del tavolo); `label` il nome per chi gioca.
-- `sides`: un'etichetta per lato, nell'ordine dei lati: due tessere vicine si possono toccare solo se i lati che si
-  toccano hanno la stessa etichetta. Con `segments` (da 1 a 4, di base 1) ogni lato è diviso in pezzi e si scrive come
-  un elenco di etichette, in senso orario (es. `segments`: 2 e un lato `["grass", "road"]`): serve quando un disegno
+- `sides`: che cosa c'è su ogni lato, con una parola a tua scelta (es. `road`), nell'ordine dei lati: due tessere vicine si
+  possono toccare solo se i lati che si toccano hanno la stessa parola. Con `segments` (da 1 a 4, di base 1) ogni lato è diviso in pezzi e si scrive come
+  un elenco di parole, in senso orario (es. `segments`: 2 e un lato `["grass", "road"]`): serve quando un disegno
   passa da una tessera all'altra su un angolo.
 - `parts`: le parti del disegno che continuano sulle tessere vicine (es. una strada), come elenchi dei punti dei lati:
   il lato 0 è il punto 0, il lato 1 il punto 1… (con `segments` ogni lato ha più punti: lato × `segments` + pezzo).
-  Una parte può essere `{"spots": [...], "tags": ["well"]}`: `tags` sono segni della parte (es. un oggetto disegnato
+  Una parte può essere `{"spots": [...], "tags": ["well"]}`: `tags` sono etichette della parte (es. un oggetto disegnato
   sopra). Le parti che si toccano tra tessere vicine formano una regione; una regione è chiusa quando nessuna sua parte
   arriva a un lato senza tessera accanto.
 - Una voce di una tabella con `tile` (la `zone` di una tessera) è quella tessera; il nome, se manca `label`, è quello
@@ -953,15 +971,15 @@ in `tiles`, accanto a `flow` (valgono solo con il `flow`); arrivano dalle voci d
   velata; toccandola ancora gira al modo successivo in cui ci sta; il pulsante (`button`, di base **Metti qui**) la
   mette e fa le azioni `do` della sua voce. Con `skip` un pulsante la toglie dalla mano senza metterla e fa `skip_do`.
   Con le mani vuote l'azione si salta.
-- `apart` (in `lay`): segni di `tags` che non vanno mai nella stessa regione: la tessera non si può mettere dove una sua
-  parte con il segno si unirebbe a una regione che ha già più parti con quel segno della sua. Unire due regioni che
-  l'hanno ciascuna, con una tessera senza segno, va bene.
+- `apart` (in `lay`): etichette di `tags` che non vanno mai nella stessa regione. Una tessera con quell'etichetta non si
+  può mettere dove la sua parte si unirebbe a una regione che ce l'ha già. Una tessera senza l'etichetta può invece unire
+  due regioni che ce l'hanno.
 - `{"action": "lift", "into": "spare"}` aspetta che chi gioca tocchi una tessera del tavolo da riprendere: va nella mano
   `into`. Non si possono riprendere l'ultima tessera messa e quelle che dividerebbero il tavolo in due. Con `skip` un
   pulsante lascia stare.
 - Il valore `{"regions": "tiles"}` sono le tessere della regione più grande; `{"regions": "count"}` quante regioni ci
   sono (con `except_largest`: `true` senza la più grande). `closed`: `true` guarda solo le regioni chiuse, `false` solo
-  quelle aperte; `tag` solo quelle con almeno `at_least` parti (di base 1) con quel segno.
+  quelle aperte; `tag` solo quelle con almeno `at_least` parti (di base 1) con quell'etichetta.
 - Il valore `{"cards": "hand"}` è quante carte (o tessere) ci sono nella mano.
 
 Nell'esempio il tavolo è di 7 × 7 quadretti; a ogni turno si pescano due tessere dal sacchetto e si mettono, anche
@@ -1024,14 +1042,14 @@ non insieme a `tiles`).
   contatori li nominano come quelle del foglio, per nome o per `group` (senza, il gruppo ha il nome del posto). I posti
   dello stesso gruppo sono in fila, ognuno collegato al successivo (per la condizione `distance`).
 - `cards` di un posto: le carte che ci stanno all'inizio, dalla prima in alto: un elenco di `id`, o `{"tag": "job"}`
-  per tutte quelle con quel segno. `shuffle`: `true` = mescolate.
+  per tutte quelle con quell'etichetta. `shuffle`: `true` = mescolate.
 - L'aspetto di un posto: `down`: `true` = carte coperte (si vede il dorso e quante sono); `fan`: di quante carte si vede
   almeno il bordo, di base una; `total`: `true` = con più carte si legge la somma dei valori; `hide_empty`: `true` = il
   posto vuoto non si disegna; `hidden`: `true` = non si vede mai (la scatola delle carte fuori dal gioco, `at` non serve).
 - `suits`: i semi. `label` è il nome, `color` il colore, `symbol` il disegno: `spade`, `heart`, `club`, `diamond`,
   `star`, `circle`, `square` o `triangle`.
 - `list`: le carte (al massimo 300). `id` e `label` sono i nomi; `value` il valore nei conti; `text` ciò che c'è scritto
-  (di base il valore); `suit` il seme; `tags` dei segni a piacere; `zone` la casella del foglio con il suo disegno, se
+  (di base il valore); `suit` il seme; `tags` delle etichette a piacere; `zone` la casella del foglio con il suo disegno, se
   ne ha uno; `tuck` quante carte si porta sotto quando `deal` la distribuisce (nessuna, se nel mazzo non ce ne sono
   abbastanza).
 
@@ -1216,7 +1234,8 @@ vuole in più un doppio. In partita le caselle che si possono segnare con i dadi
 - `row_or_column`: un dado ha il numero della riga o della colonna della casella nella griglia del gruppo (righe e
   colonne contate dall'1, dall'alto e da sinistra). Facoltativi `dice` (quali dadi) e `anywhere` (`true`: se nella
   riga e nella colonna del dado non c'è una casella libera, il dado vale per tutte le caselle libere del gruppo).
-- `nearest`: se nessuna casella libera ha il valore di un dado, vale il valore più vicino con più caselle libere.
+- `nearest`: si aggiunge a `dice`. Se il numero di un dado non ha più caselle libere (es. la sua colonna è piena), il dado
+  vale per il numero più vicino che ne ha; tra due ugualmente vicini, per quello con più caselle libere.
 
 ```json
 [
@@ -1532,7 +1551,8 @@ segnerebbe a matita.
 - `public` (facoltativo): `true` = sul foglio di ognuno si vede anche il valore degli altri, ognuno nel colore di chi
   lo ha (con `seats`, nelle caselle del suo posto).
 - `scope` (facoltativo, solo con `flow`): `"player"` (di base, uno per giocatore) o `"shared"` (uno solo per tutto il
-  tavolo, per esempio una riserva comune).
+  tavolo, per esempio una riserva comune). C'è anche `"zone"`, uno per casella, che non chiede il `flow`: è spiegato sotto,
+  in **Contatori per casella**.
 - `reset` (facoltativo, solo con `flow`): `"turn"` o `"round"`, il contatore torna a `start` all'inizio di ogni turno
   o di ogni round (valori che durano un turno), senza far scattare `counter_changed`.
 
@@ -1552,9 +1572,9 @@ solo quando il valore ci arriva (prima non c'era, ora sì).
 Nell'esempio ogni stella segnata dà 2 **Monete**; completando la sequenza le **Vite** tornano 5; quando le monete
 arrivano a 9 si segna la prossima casella della sequenza.
 
-I contatori valgono anche nelle condizioni (`counter`, `compare`) e nei punti (voce `counter`). Le risorse fatte con
-una fila di caselle (condizione `cost`) restano: un contatore con `show` è la stessa cosa, tenuta dall'app invece che
-da chi gioca.
+I contatori valgono anche nelle condizioni (`counter`, `compare`) e nei punti (voce `counter`). Le risorse si
+possono tenere in due modi: con una fila di caselle da segnare e barrare (condizione `cost`) o con un contatore. Scegli il
+primo se sul foglio c'è quella fila, il secondo se basta un numero.
 
 ### Contatori per casella
 
@@ -1922,7 +1942,7 @@ In partita chi ha il turno tocca una sua pedina, poi la casella dove va.
 ## Pedine sul foglio di ognuno (`tokens`)
 
 Nei giochi con il corso della partita (`flow`, pagina **Il round**) ognuno può avere delle pedine sul suo foglio: si
-mettono, si spostano sui collegamenti (`links`, pagina **Il file del gioco e il foglio**) e portano dei segni (per esempio **ferma**). Si
+mettono, si spostano sui collegamenti (`links`, pagina **Il file del gioco e il foglio**) e possono avere delle etichette (per esempio **ferma**). Si
 salvano e si annullano con i segni del foglio.
 
 ```json
@@ -1964,12 +1984,12 @@ sopra un masso, e segna le caselle che attraversa. Poi il dado del pendio: si ve
 ferma prima e conta un urto. Con un cuneo, **Blocca un masso** tiene fermo per il turno un masso vicino.
 
 Ogni tipo di pedina (la chiave è il suo nome): `label`, `color`, `shape` (`circle`, di base, o `square`, un cubetto),
-`size` (la grandezza rispetto alla casella, di base 0.13) e `dim` (segni che la fanno vedere più chiara). Con
+`size` (la grandezza rispetto alla casella, di base 0.13) e `dim` (etichette che la fanno vedere più chiara). Con
 `"color": "player"` la pedina ha il colore di chi la ha; con `"public": true` sul foglio di ognuno si vedono anche
 quelle degli altri (un tabellone comune dove ognuno muove la sua pedina).
 
-Le condizioni sulle caselle (in `touch`, nei bersagli di `assign` e in `playable`), con `with` e `without` (segni che
-la pedina deve avere o non avere):
+Le condizioni sulle caselle (in `touch`, nei bersagli di `assign` e in `playable`), con `with` e `without` (etichette
+che la pedina deve avere o non avere):
 
 - `token`: sulla casella c'è una pedina (del tipo `kind`, se c'è).
 - `distance`: i passi sui collegamenti dalla pedina più vicina del tipo `token` (o dalle caselle di `zones` o `groups`)
@@ -1991,11 +2011,11 @@ Le azioni (anche negli effetti), per le pedine del tipo `kind`; `"touched"` è l
   un nastro che porta avanti ogni pedina di una casella,
   `{"action": "move_token", "kind": "crate", "map": {"belt_1": "belt_2", "belt_2": "belt_3"}}`.
 - `remove_token`: toglie le pedine del tipo (con `with` e `without`; con `zone`, solo quelle su quella casella).
-- `tag_token`: `add` dà un segno, `remove` lo toglie, alle pedine del tipo (solo quella su `zone`, se c'è).
+- `tag_token`: `add` dà un'etichetta, `remove` la toglie, alle pedine del tipo (solo quella su `zone`, se c'è).
 - `move_tokens`: ogni pedina del tipo, nell'ordine in cui è stata messa, va dove porta la freccia della sua casella
   per `value` (le frecce stanno in `arrows` del foglio, pagina **Il file del gioco e il foglio**); con `chain` continua finché la casella
   dove arriva ha la freccia per lo stesso valore nella stessa direzione. Si ferma davanti a un'altra pedina; quelle con
-  un segno di `still` restano ferme. Se trova la pedina di tipo `hit` si ferma prima e prende il segno `hit_tag`. Con
+  un'etichetta di `still` restano ferme. Se trova la pedina di tipo `hit` si ferma prima e prende l'etichetta `hit_tag`. Con
   `plan` non si muove niente: sul foglio si vedono in rosso le strade che faranno (finché non si muovono davvero).
 
 Il valore `tokens` conta le pedine del tipo (con `with` e `without`); con `near` solo quelle a non più di `within`
@@ -2109,9 +2129,10 @@ compaiono cinque schede:
 
 
 1. **Nel programma, prima schermata**: tocca **Nuovo gioco**, scegli il foglio e dai un nome al gioco.
-2. **Nel programma, scheda Caselle**: tocca **Trova**. Togli le caselle di troppo, aggiungi quelle che mancano e dai a ogni
-   gruppo (una riga, una colonna, un tracciato) un nome chiaro con **Gruppo…**: l'IA userà quei nomi. Se la tua IA può
-   vedere le immagini, puoi far sistemare a lei le caselle e i gruppi.
+2. **Nel programma, scheda Caselle**: tocca **Trova**. Per togliere le caselle di troppo toccale con **Scegli**, poi tocca
+   **Elimina**; quelle che mancano aggiungile con **Bacchetta** o **Rettangolo**. Poi scegli le caselle che vanno insieme (una
+   riga, una colonna, un tracciato) e dai loro un nome chiaro con **Gruppo…**: l'IA userà quei nomi. Se la tua IA può vedere
+   le immagini, puoi far sistemare a lei le caselle e i gruppi, e passare subito al passo 3.
 3. **Nel programma, scheda Regole**: tocca **Copia per l'IA**. Il testo copiato contiene il manuale, le caselle e i gruppi
    del tuo foglio. Se la tua IA può vedere le immagini, tocca anche **Salva il foglio numerato…**.
 4. **Nella chat**: incolla il testo e, se l'hai salvato, allega il foglio numerato. Poi allega o incolla il regolamento. Se
@@ -2242,42 +2263,67 @@ partita arrivi alla fine.
 # Un'IA che crea il gioco da sola
 
 
-Se hai un'IA che lavora sul tuo computer Windows, cioè che legge i file e avvia i programmi come Claude Code, può creare
-tutto il gioco al posto tuo. Scarica il programma per creare, trova le caselle, scrive le regole, fa giocare delle partite
-al computer e corregge gli errori. A te servono solo il foglio e il regolamento.
+Un'IA che lavora sul tuo computer può creare tutto il gioco al posto tuo, dal foglio al file `.optgame`. Tu le mandi un
+messaggio e rispondi alle sue domande: **non devi scaricare il programma per creare né scrivere comandi**, lo fa lei.
 
-Con un'IA che usi solo in una chat segui invece la pagina **Scrivere le regole con un'IA**.
+Serve un computer Windows e un'IA che sa leggere i tuoi file e avviare programmi, come Claude Code. Un'IA con cui parli
+solo in una chat non può farlo: con quella segui la pagina **Scrivere le regole con un'IA**.
 
-Copia questo messaggio, aggiungi in fondo la cartella in cui hai messo il foglio e il regolamento, e mandalo all'IA:
+## Che cosa fai tu
 
-> Crea un gioco per One Page Tabletop e fai tutto tu, fino al file .optgame. Le istruzioni e il programma sono qui:
+1. Metti in una cartella il foglio e il regolamento del gioco (immagini o PDF).
+2. Apri l'IA sul tuo computer e incolla il messaggio qui sotto. In fondo scrivi dov'è la cartella, per esempio
+   `C:\Giochi\Il mio gioco`.
+3. Se l'IA chiede il permesso di scaricare o avviare il programma, daglielo. Se ti chiede come funziona una regola,
+   rispondi.
+4. Quando ha finito, nella stessa cartella trovi il file `.optgame`: aggiungilo all'app con **Importa** e gioca. Se una
+   regola non è giusta, scrivilo all'IA e falla correggere.
+
+Il messaggio da copiare:
+
+> Crea un gioco per One Page Tabletop e fai tutto tu, fino al file .optgame: scarichi e usi tu il programma, io non avvio niente. Le istruzioni per te sono qui:
 > https://rimanto98.github.io/one-page-tabletop/crea/commands.html
-> Chiedimi solo le regole che non sono chiare. Il foglio e il regolamento sono in:
+> Chiedimi solo le regole che non sono chiare. Il foglio e il regolamento sono in questa cartella:
 
-Quando l'IA ha finito, accanto al foglio trovi il file `.optgame`: aggiungilo all'app con **Importa** e gioca. Se una regola
-non è giusta, scrivilo all'IA e falla correggere.
+Hai già il programma per creare sul computer? Trovi un messaggio già pronto anche nella sua prima schermata, nel riquadro
+**Fai creare il gioco a un'IA**: tocca **Copia il messaggio**.
 
-Se hai già il programma per creare, il messaggio è anche nella sua prima schermata: riquadro **Fai creare il gioco a
-un'IA**, pulsante **Copia il messaggio**.
+## Istruzioni per l'IA
 
-Il resto di questa pagina contiene le istruzioni per l'IA: tu puoi fermarti qui.
+Da qui in poi la pagina è scritta per l'IA. Se stai creando un gioco e non sei un'IA, puoi fermarti: questi comandi non
+li devi scrivere tu.
 
-## Cominciare
+### Il programma
 
-Il programma per creare è un file solo, da scaricare se sul computer non c'è già. Lavora senza finestra con `--headless`
-e, dopo `--`, un comando:
+Il programma per creare è un file solo. Se sul computer non c'è, scaricalo:
 
 ```
-curl -L -o One-Page-Tabletop-Creator.exe https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop-Creator.exe
+curl.exe -L -o One-Page-Tabletop-Creator.exe https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop-Creator.exe
+```
+
+Poi chiedigli le istruzioni. Dal Prompt dei comandi e da PowerShell:
+
+```
+.\One-Page-Tabletop-Creator.exe --headless -- help
+```
+
+Da Bash:
+
+```
 ./One-Page-Tabletop-Creator.exe --headless -- help
 ```
 
-`help` scrive questa pagina con il comando esatto per questo computer. Non aprire mai il programma senza `--headless`: si
-aprirebbe la finestra per le persone. Non chiedere a chi crea di usare il programma al posto tuo.
+`help` riscrive questa pagina con il comando completo per questo computer: quello va bene in tutti e tre i terminali e da
+qualsiasi cartella. Se il comando comincia con le virgolette (il percorso ha degli spazi), in PowerShell scrivi `&` e uno
+spazio prima.
 
-## I comandi
+Usa sempre `--headless`: senza, si apre la finestra per le persone. Non chiedere a chi crea di usare il programma al
+posto tuo.
 
-`<game>` è la cartella del gioco (la dice `new`) o il suo nome.
+### I comandi
+
+`<program>` avvia il programma: il comando completo lo scrive `help`. `<game>` è la cartella del gioco (la dice `new`) o
+il suo nome.
 
 - `<program> new "<name>" "<sheet>" [page]`: un gioco nuovo dall'immagine o dal PDF del foglio (`page`: quale pagina del
   PDF), con le caselle trovate da sole.
@@ -2295,7 +2341,7 @@ aprirebbe la finestra per le persone. Non chiedere a chi crea di usare il progra
 Da PowerShell aggiungi `| Out-String` in fondo, altrimenti non si aspetta la risposta. Un comando riuscito esce con 0;
 altrimenti esce con 1 e scrive i problemi nelle righe che cominciano con `ERRORE`.
 
-## Come lavorare
+### Come lavorare
 
 1. Leggi il regolamento e guarda il foglio. Se una regola non è chiara, chiedila prima di cominciare.
 2. Crea il gioco con `new`, poi guarda l'immagine numerata: il numero di una casella è il suo posto nell'elenco del

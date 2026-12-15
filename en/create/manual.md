@@ -3,13 +3,15 @@
 This manual explains how to turn a one-page **roll & write** game (dice or cards, a pencil, a sheet) into a game for
 **One Page Tabletop**. Every rule has an example to copy, and every page can also be read on its own.
 
-If you want an AI to write the rules, go to the page **Writing the rules with an AI**.
+If you want an AI to help you, start from one of these two pages: **Writing the rules with an AI**, if you talk to the AI in
+a chat, or **An AI that creates the game on its own**, if the AI works on your computer, like Claude Code.
 
 ## What you need
 
 
 - **The game sheet**, already made: an image (PNG, JPG or WebP) or a PDF. It can be drawn on a computer, scanned or
-  photographed.
+  photographed. Of a PDF the program uses the first page: if the
+  sheet is on another one, save that page as an image.
 - **The game's rules**: you write them in a text file, the `game.json`, following this manual.
 - **If you like**: the rulebook to read during the game, a help page for the players, music, an icon and the guided
   game **Learn to play**.
@@ -28,17 +30,22 @@ The first screen has the **New game** button and the list **Your games**. When y
 top: **Boxes**, **Rules**, **Check**, **Try** and **Share**. Each step below, from 2 to 6, is done in the tab with the
 same name.
 
-1. **New game**: choose the image or PDF of the sheet and give the game a name.
+1. **New game** (on the first screen): choose the image or PDF of the sheet and give the game a name.
 2. **Boxes**: mark the sheet's boxes and divide them into groups.
-   - **Find** looks for the boxes and divides them into groups. Check the result and remove the extra ones.
+   - **Find** looks for the boxes and divides them into groups. Check the result.
+   - **Select** lets you select boxes: tap them, or drag to circle them. The buttons **Delete**, **Group…** and **Repeat**
+     work on the selected boxes.
+   - **Delete** removes the selected boxes, for example the ones found by mistake.
    - **Wand** adds a missing box: tap inside the box, and the program finds its border.
    - **Rectangle** is for a box without a border: drag on the sheet to draw it.
-   - **Group…** names the boxes you selected, for example a row, a column or a track.
+   - **Group…** names the selected boxes, for example a row, a column or a track. In the rules the name is written in
+     lowercase, with underscores instead of spaces: the group **Red column** becomes **red_column**.
+     Choose names without accents.
    - **Repeat** copies the boxes you selected in a row: tap where the first copy goes, then where the last one goes.
 3. **Rules**: write the rules, that is the `rules` section of the `game.json`. There are two ways.
    - **With an AI**: follow the steps on the page **Writing the rules with an AI**.
-   - **On your own**: open the `game.json` in a text editor and follow this manual. When you go back to the program, the
-     new rules are already there. If you use the program in the browser, write the rules in a text editor and then paste
+   - **On your own**: in the **Rules** tab tap **Open the game.json**, which opens in your text editor, and follow this
+     manual. Save the file and go back to the program: the new rules are already there. If you use the program in the browser, write the rules in a text editor and then paste
      them with **Paste the rules…**.
 4. **Check**: read the errors to fix and the rules rewritten as sentences. If the sentences say something different from
    the rulebook, correct the rules.
@@ -58,16 +65,19 @@ rules.
   groups.
 - **mark**: what appears on a marked box (cross, circle, fill, line, or a written number or symbol).
 - **round**: the dice are rolled (or cards turned), everyone makes their moves and confirms with **Confirm**.
+- **the roller**: the player who rolls the dice (or turns the cards) of the round. It changes every round, in turn.
 - **move**: marking a box by hand. A round gives a number of moves.
 - **effect**: something that happens by itself when an event occurs (e.g. a full column marks a star).
 - **power**: a mark to spend later for a special move.
+- **default**: what counts when you don't write an entry. For example **2 by default** means: without that entry, it is 2.
 
 ## What to read
 
 
 It depends on who writes the rules:
 
-- **An AI writes them**: read this page and **Writing the rules with an AI**. The AI gets the rest of the manual; you only
+- **An AI that works on your computer does everything**: the page **An AI that creates the game on its own** is enough.
+- **An AI in a chat writes them**: read this page and **Writing the rules with an AI**. The AI gets the rest of the manual; you only
   need it if you want to understand what the AI wrote.
 - **You write them**: read this page and the next five: **The game file and the sheet**, **The round**, **When a box can
   be marked**, **Effects, actions and powers** and **Points**. They are enough for a game with dice or cards and boxes to
@@ -81,7 +91,7 @@ prepare the guided game: it is not required, but it helps first-time players a l
 
 The `game.json` is written in JSON, a simple way of writing data. Four things are enough:
 
-- `{ }` holds a list of **entries**: each is a name in quotes, a colon and the value, e.g. `"dice": 2`. Entries are
+- `{ }` holds **entries**: each is a name in quotes, a colon and the value, e.g. `"dice": 2`. Entries are
   separated by commas.
 - `[ ]` holds a **list** of values, separated by commas, e.g. `["grid_c1", "grid_c2"]`.
 - Texts go in double quotes (`"penalty"`); numbers and `true`/`false` (yes/no) without.
@@ -195,7 +205,7 @@ music/01_theme.ogg
 ```
 
 - `format_version`: the format version, today always `1`.
-- `id`: the game's identity. It is chosen once and **never changes**, not even when the game is renamed: the best
+- `id`: the game's identity. The program chooses it when you create the game and it **never changes**, not even when the game is renamed: the best
   scores and the saved game belong to it, and an `.optgame` with the same `id` replaces the game already there. Only
   lowercase letters, digits and underscores, with a random part so that it is unique (e.g. `my_game_4821`).
 - `name`: the game's name in the library.
@@ -252,7 +262,8 @@ In `groups` each group can have:
 - `mark`: the mark of its boxes;
 - `label`: the name players see, used in sentences (**To do**, **What happened**) instead of the `id`;
 - `printed`: `true` if its boxes are already filled on the printed sheet (a drawn shape, boxes already blacked out):
-  they count as marked from the start, but nothing is drawn on them (their mark, `printed`, can't be seen).
+  they count as marked from the start, but nothing is drawn on them (their mark, `printed`, can't be seen);
+- `hidden`: `true` if the other players must not see which boxes are marked (page **The round**, **Secrets**).
 
 **The order of a group's boxes** matters (the first free one, the next one, left to right): in a straight row the
 boxes follow their order on the sheet, in the direction given by the first boxes of the file (usually left to right or
@@ -309,7 +320,12 @@ In `rules`, `players` says how many can play (by default from 1 to 10):
 > All the steps are on the page **Writing the rules with an AI**.
 
 The `round` entry of the rules says how each round goes: how many dice, how many moves, who marks, when the game ends.
-Every entry is optional: missing ones take their default value.
+Every entry is optional: missing ones take their default value. Where no default is written, the entry is off (`false`, `0`
+or an empty list).
+
+The entries explained from here to **Paths** all go inside `round`, even when the example shows only them. The course of the
+game (`flow`), at the bottom of the page, is another way of describing the game: it goes in `rules` instead of `round`, when
+turns have several phases.
 
 ```json
 {
@@ -371,7 +387,7 @@ With `dice_set` each die has its own look and rules; the number of dice is the n
 
 - `label`: the die's name in sentences; `color`: its colour (`""` = the one chosen by the player).
 - `faces`: the faces' labels, one per face (`[]` = the round's ones).
-- `wild`: the wild faces, which are worth any value.
+- `wild`: the numbers of the wild faces, which are worth any value (`[6]` = the 6 is wild).
 - `roller_only`: `true` = only whoever rolls uses it.
 - `pieces`: the path pieces of its faces (below, **Paths**).
 
@@ -506,8 +522,8 @@ actions and powers**, section **Counters**.
   the ending counts for everybody (`"won"` everybody wins together, `"lost"` everybody loses); with `score`: `false`
   whoever loses scores 0 points (with `"won"`, all the others). Whoever wins is first in the ranking.
 
-The actions: the effect ones (`mark`, `mark_next`, `close`, `add`, `set`, page **Effects, actions and powers**) and
-these:
+The actions: the effect ones (page **Effects, actions and powers**), except `extra_move` and `bonus` which only work in the
+normal round, and these:
 
 - `if`: if the conditions `if` hold, does the actions `then`, otherwise those of `else` (optional).
 - `repeat`: does the actions `do` `times` times (a number or a value), or while the conditions `while` hold, or,
@@ -533,7 +549,7 @@ marked boxes; the game ends and whoever gets there loses.
 
 ### Dice
 
-The game's dice go in `dice`, in groups with a name: each group has `count` six-sided dice, `label` (the name players
+The game's dice go in `dice`, inside `flow`, in groups with a name: each group has `count` six-sided dice, `label` (the name players
 see, by default the group's name) and `color` (optional, the dice color; or `colors`, one color per die, e.g.
 `["#f4efe3", "#f4efe3", "#2b2b2b"]` for two light dice and a dark one). Dice with different jobs (one gives the
 column, the other the row) go in different groups.
@@ -555,12 +571,13 @@ column, the other the row) go in different groups.
 
 - `roll`: the player taps **Roll the dice** and the dice of group `dice` are rolled (with several groups the button
   says which). With `count` (a number or a value) that many dice are rolled instead of the group's; with `auto`: `true`
-  they roll by themselves. Playing together, the dice are rolled once for everyone, when everyone has got there:
-  anyone taps **Roll the dice**. With `button` the button has that text (e.g. **Roll for the seed**).
+  they roll by themselves. If everyone plays together (`players` `"together"`) the dice are the same for all: they are
+  rolled when everyone has reached the roll, and anyone can tap **Roll the dice**. With `button` the button has that text (e.g. **Roll for the seed**).
   With `place` (a number or a value, from `1`) only that die of the group, already rolled, is rolled again; the others
   stay.
 - `reroll`: the player taps the dice to keep and with **Reroll (N)** rerolls the others, up to `times` times (default
-  1); **That's enough** stops earlier. Dice showing a face of `lock` stay put and are never rerolled. The actions in
+  1); **That's enough** stops earlier. `lock` is the list of faces that stay put: a die showing one of them is
+  never rerolled. The actions in
   `do` run on every reroll (for example to pay for it). With `max` the reroll is only allowed when the dice to reroll
   are at most that many (e.g. `1`: a single die). Only with `players` `"turns"`. With `lock_places` (places from 1)
   only the dice in those places stay put; with `lock_first`: `true` only the `lock` faces rolled before the first
@@ -849,7 +866,7 @@ group's boxes covered (not which ones are marked) and the counter as **?**.
   the others). Playing alone there is nobody else and the condition doesn't hold.
 - `secret`: `true` on `choose`, `touch`, `assign` or `play` keeps its history line secret: the others only read
   **Anna has chosen.** until the next round.
-- **Here, taking turns** whoever looks at the screen is the player whose turn it is (when it changes, the **Pass to
+- In **Here, taking turns** games, whoever looks at the screen is the player whose turn it is (when it changes, the **Pass to
   X** page covers everything until they tap **I'm X**); online everybody sees their own
   secrets (the game state reaches everybody: the app covers the hidden parts).
 
@@ -936,13 +953,13 @@ with the `lay` action.
   and `rows` say how many cells it has.
 - `list`: the tiles. `zone` is the sheet zone with the tile's drawing (for hexagons the zone must be drawn as a
   hexagon, the same way up as the table); `label` the name for the players.
-- `sides`: one label per side, in the order of the sides: two neighbouring tiles may touch only if the touching sides
-  have the same label. With `segments` (1 to 4, 1 by default) each side is split into pieces and written as a list of
-  labels, clockwise (e.g. `segments`: 2 and a side `["grass", "road"]`): useful when a drawing goes from one tile to
+- `sides`: what is on each side, with a word of your choice (e.g. `road`), in the order of the sides: two neighbouring tiles
+  may touch only if the touching sides have the same word. With `segments` (1 to 4, 1 by default) each side is split into pieces and written as a list of
+  words, clockwise (e.g. `segments`: 2 and a side `["grass", "road"]`): useful when a drawing goes from one tile to
   the next across a corner.
 - `parts`: the parts of the drawing that go on into the neighbouring tiles (e.g. a road), as lists of points of the
   sides: side 0 is point 0, side 1 point 1… (with `segments` each side has more points: side × `segments` + piece). A
-  part can be `{"spots": [...], "tags": ["well"]}`: `tags` are marks of the part (e.g. an object drawn on it). Parts
+  part can be `{"spots": [...], "tags": ["well"]}`: `tags` are labels of the part (e.g. an object drawn on it). Parts
   touching across neighbouring tiles make a region; a region is closed when none of its parts reaches a side with no
   tile next to it.
 - A table entry with `tile` (the `zone` of a tile) is that tile; its name, if `label` is missing, is the tile's.
@@ -952,15 +969,14 @@ with the `lay` action.
   to the next way it fits; the button (`button`, **Place here** by default) lays it and does the `do` actions of its
   entry. With `skip` a button removes it from the hand without laying it and does `skip_do`. With empty hands the
   action is skipped.
-- `apart` (in `lay`): marks of `tags` that never go in the same region: the tile can't be laid where one of its parts
-  with the mark would join a region that already has more parts with that mark than its own. Joining two regions that
-  each have one, with a tile without the mark, is fine.
+- `apart` (in `lay`): labels of `tags` that never go in the same region. A tile with that label can't be laid where its part
+  would join a region that already has it. A tile without the label can instead join two regions that have it.
 - `{"action": "lift", "into": "spare"}` waits for the player to tap a tile on the table to take back: it goes into the
   `into` hand. The last tile laid and the tiles that would split the table in two can't be taken back. With `skip` a
   button leaves things as they are.
 - The value `{"regions": "tiles"}` is the number of tiles of the largest region; `{"regions": "count"}` how many
   regions there are (with `except_largest`: `true` without the largest). `closed`: `true` only looks at closed
-  regions, `false` only at open ones; `tag` only at those with at least `at_least` parts (1 by default) with that mark.
+  regions, `false` only at open ones; `tag` only at those with at least `at_least` parts (1 by default) with that label.
 - The value `{"cards": "hand"}` is how many cards (or tiles) are in the hand.
 
 In the example the table is 7 × 7 squares; every turn two tiles are drawn from the bag and laid, the one set aside
@@ -1023,14 +1039,14 @@ card deck) with value and suit. Cards go in `cards`, next to `flow` (they only w
   the sheet, by name or by `group` (without one, the group has the place's name). Places of the same group are in a row,
   each linked to the next (for the `distance` condition).
 - `cards` of a place: the cards there at the start, from the top one: a list of `id`s, or `{"tag": "job"}` for all the
-  ones with that mark. `shuffle`: `true` = shuffled.
+  ones with that label. `shuffle`: `true` = shuffled.
 - How a place looks: `down`: `true` = face down (you see the back and how many there are); `fan`: how many cards show
   at least their edge, one by default; `total`: `true` = with several cards the sum of the values is written; `hide_empty`:
   `true` = the empty place isn't drawn; `hidden`: `true` = never seen (the box of cards out of play, `at` isn't needed).
 - `suits`: the suits. `label` is the name, `color` the color, `symbol` the drawing: `spade`, `heart`, `club`,
   `diamond`, `star`, `circle`, `square` or `triangle`.
 - `list`: the cards (at most 300). `id` and `label` are the names; `value` the value used in sums; `text` what's written
-  on it (by default the value); `suit` the suit; `tags` any marks you like; `zone` the box of the sheet with its picture,
+  on it (by default the value); `suit` the suit; `tags` any labels you like; `zone` the box of the sheet with its picture,
   if it has one; `tuck` how many cards it brings underneath when `deal` deals it (none, if the deck doesn't have enough).
 
 Card actions happen by themselves:
@@ -1213,7 +1229,8 @@ double. During the game the boxes that can be marked with the current dice light
 - `row_or_column`: a die shows the number of the box's row or column in the group's grid (rows and columns counted
   from 1, from the top and from the left). Optional `dice` (which dice) and `anywhere` (`true`: if there is no free box
   in the die's row and column, the die is good for all the group's free boxes).
-- `nearest`: if no free box has the value of a die, the nearest value with more free boxes counts.
+- `nearest`: goes together with `dice`. If a die's number has no free boxes left (e.g. its column is full), the die counts as
+  the nearest number that has some; between two equally near, as the one with more free boxes.
 
 ```json
 [
@@ -1530,7 +1547,8 @@ pencil.
 - `public` (optional): `true` = everyone's sheet also shows the others' values, each in its owner's color (with
   `seats`, in the boxes of their seat).
 - `scope` (optional, only with `flow`): `"player"` (default, one per player) or `"shared"` (a single one for the whole
-  table, for example a common supply).
+  table, for example a common supply). There is also `"zone"`, one per box, which does not need the `flow`: it is explained
+  below, in **Counters per box**.
 - `reset` (optional, only with `flow`): `"turn"` or `"round"`, the counter goes back to `start` at the beginning of
   every turn or round (values that last one turn), without firing `counter_changed`.
 
@@ -1550,8 +1568,9 @@ there (it wasn't before, it is now).
 In the example each marked star gives 2 **Coins**; completing the sequence sets the **Lives** back to 5; when the coins
 reach 9 the next box of the sequence is marked.
 
-Counters also work in conditions (`counter`, `compare`) and in points (entry `counter`). Resources made with a row of
-boxes (condition `cost`) stay: a counter with `show` is the same thing, kept by the app instead of the player.
+Counters also work in conditions (`counter`, `compare`) and in points (entry `counter`). Resources can be
+kept in two ways: with a row of boxes to mark and cross out (condition `cost`) or with a counter. Choose the first if the
+sheet has that row, the second if a number is enough.
 
 ### Counters per box
 
@@ -2104,9 +2123,10 @@ top:
 
 
 1. **In the program, first screen**: tap **New game**, choose the sheet and give the game a name.
-2. **In the program, Boxes tab**: tap **Find**. Remove the extra boxes, add the missing ones and give each group (a row, a
-   column, a track) a clear name with **Group…**: the AI will use those names. If your AI can see images, you can have it
-   fix the boxes and the groups.
+2. **In the program, Boxes tab**: tap **Find**. To remove the extra boxes tap them with **Select**, then tap **Delete**; add the
+   missing ones with **Wand** or **Rectangle**. Then select the boxes that go together (a row, a column, a track) and give them
+   a clear name with **Group…**: the AI will use those names. If your AI can see images, you can have it fix the boxes and the
+   groups, and go straight to step 3.
 3. **In the program, Rules tab**: tap **Copy for the AI**. The copied text contains the manual and your sheet's boxes and
    groups. If your AI can see images, also tap **Save the numbered sheet…**.
 4. **In the chat**: paste the text and, if you saved it, attach the numbered sheet. Then attach or paste the rulebook. If you
@@ -2236,42 +2256,64 @@ reaches its end.
 # An AI that creates the game on its own
 
 
-If you have an AI that works on your Windows computer, that is one that reads files and starts programs like Claude Code,
-it can create the whole game for you. It downloads the creator program, finds the boxes, writes the rules, lets the
-computer play some games and fixes the errors. All you need is the sheet and the rulebook.
+An AI that works on your computer can create the whole game for you, from the sheet to the `.optgame` file. You send it a
+message and answer its questions: **you don't have to download the creator program or type commands**, the AI does it.
 
-With an AI you only use in a chat, follow the page **Writing the rules with an AI** instead.
+You need a Windows computer and an AI that can read your files and run programs, such as Claude Code. An AI you only talk
+to in a chat can't do it: with that one, follow the page **Writing the rules with an AI**.
 
-Copy this message, add the folder where you put the sheet and the rulebook at the end, and send it to the AI:
+## What you do
 
-> Create a game for One Page Tabletop and do it all yourself, up to the .optgame file. The instructions and the program
-> are here: https://rimanto98.github.io/one-page-tabletop/en/create/commands.html
-> Ask me only about the rules that are unclear. The sheet and the rulebook are in:
+1. Put the game's sheet and rulebook (images or PDFs) in a folder.
+2. Open the AI on your computer and paste the message below. At the end, write where the folder is, for example
+   `C:\Games\My game`.
+3. If the AI asks for permission to download or run the program, allow it. If it asks how a rule works, answer.
+4. When it has finished, you find the `.optgame` file in the same folder: add it to the app with **Import** and play. If
+   a rule is not right, tell the AI and have it fixed.
 
-When the AI has finished, you find the `.optgame` file next to the sheet: add it to the app with **Import** and play. If a
-rule is not right, tell the AI and have it fixed.
+The message to copy:
 
-If you already have the creator program, the message is also on its first screen: box **Let an AI create the game**, button
-**Copy the message**.
+> Create a game for One Page Tabletop and do it all yourself, up to the .optgame file: you download and use the program, I don't run anything. The instructions for you are here:
+> https://rimanto98.github.io/one-page-tabletop/en/create/commands.html
+> Ask me only about the rules that are unclear. The sheet and the rulebook are in this folder:
 
-The rest of this page contains the instructions for the AI: you can stop here.
+Do you already have the creator program on your computer? There is a ready-made message on its first screen too, in the
+box **Let an AI create the game**: tap **Copy the message**.
 
-## Getting started
+## Instructions for the AI
 
-The creator program is a single file, to download if it is not on the computer yet. It works without a window with
-`--headless` and, after `--`, a command:
+From here on, the page is written for the AI. If you are creating a game and you are not an AI, you can stop: you don't
+have to type these commands.
+
+### The program
+
+The creator program is a single file. If it is not on the computer, download it:
 
 ```
-curl -L -o One-Page-Tabletop-Creator.exe https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop-Creator.exe
+curl.exe -L -o One-Page-Tabletop-Creator.exe https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop-Creator.exe
+```
+
+Then ask it for the instructions. From the Command Prompt and from PowerShell:
+
+```
+.\One-Page-Tabletop-Creator.exe --headless -- help
+```
+
+From Bash:
+
+```
 ./One-Page-Tabletop-Creator.exe --headless -- help
 ```
 
-`help` writes this page with the exact command for this computer. Never open the program without `--headless`: it would
-open the window made for people. Don't ask the creator to use the program in your place.
+`help` writes this page again with the complete command for this computer: that one works in all three terminals and from
+any folder. If the command starts with quotes (the path has spaces), in PowerShell write `&` and a space before it.
 
-## The commands
+Always use `--headless`: without it, the window for people opens. Don't ask the creator to use the program in your place.
 
-`<game>` is the game's folder (`new` tells you) or its name.
+### The commands
+
+`<program>` starts the program: `help` writes the complete command. `<game>` is the game's folder (`new` tells you) or its
+name.
 
 - `<program> new "<name>" "<sheet>" [page]`: a new game from the image or PDF of the sheet (`page`: which page of the
   PDF), with the boxes found by itself.
@@ -2288,7 +2330,7 @@ open the window made for people. Don't ask the creator to use the program in you
 
 From PowerShell add `| Out-String` at the end, otherwise it doesn't wait for the answer. A successful command exits with 0; otherwise it exits with 1 and writes the problems in the lines starting with `ERROR`.
 
-## How to work
+### How to work
 
 1. Read the rulebook and look at the sheet. If a rule is unclear, ask about it before starting.
 2. Create the game with `new`, then look at the numbered image: a box's number is its place in the group's list. The
