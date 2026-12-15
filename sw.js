@@ -1,9 +1,9 @@
-// Service worker del sito di One Page Tabletop (scritto da tools/site_builder.gd: 20261215T215457 cambia a ogni pubblicazione).
+// Service worker del sito di One Page Tabletop (scritto da tools/site_builder.gd: 20261215T222651 cambia a ogni pubblicazione).
 // - Pagine: prima dalla rete (così si vede sempre l'ultima versione), senza rete dalla memoria.
 // - Tutto il resto (motore, gioco, immagini): dalla memoria di questa versione, altrimenti dalla rete, una volta sola.
 //   Stile e script hanno nell'indirizzo la pubblicazione (?v=…): una pagina nuova non trova mai quelli vecchi.
 // - Una versione nuova svuota la memoria di quelle vecchie: motore e gioco restano sempre della stessa versione.
-const CACHE = 'opt-20261215T215457';
+const CACHE = 'opt-20261215T222651';
 
 self.addEventListener('install', () => self.skipWaiting());
 

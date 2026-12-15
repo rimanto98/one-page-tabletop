@@ -2330,7 +2330,7 @@ name.
 - `<program> pack <game> <file>`: the `.optgame` file to share.
 - `<program> zones <game>`: looks for the sheet's boxes again and adds the missing ones.
 
-From PowerShell add `| Out-String` at the end, otherwise it doesn't wait for the answer. A successful command exits with 0; otherwise it exits with 1 and writes the problems in the lines starting with `ERROR`.
+From PowerShell add `| Out-String` at the end, otherwise it doesn't wait for the answer. Write files with their full path. A successful command exits with 0; otherwise it exits with 1 and writes the problems in the lines starting with `ERROR`.
 
 ### How to work
 

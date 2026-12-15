@@ -1,23 +1,34 @@
 {
-	"version": "2026.12.15-2253",
+	"version": "2026.12.15-2325",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2253/One-Page-Tabletop.exe",
-			"bytes": 116344344,
-			"sha256": "9ec412b3a56f095f0cbe35438c49c905fa695a88e92bb63c68ebdc171ea2b3f6"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2325/One-Page-Tabletop.exe",
+			"bytes": 116344744,
+			"sha256": "2d1707da7beed20768a7277e6abc73ba7b1f369148b384bffc48d4fa1e234869"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2253/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2325/One-Page-Tabletop.apk",
 			"bytes": 32874989,
-			"sha256": "ed38cc58aa9be0d239052b00d966b2f624ffe161ae3ac2f40d2be3b3565ba793"
+			"sha256": "2a931641be677abc63f595bcd2bd284fb30423f98d4039f8214f8fff115021e7"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2253/One-Page-Tabletop-Creator.exe",
-			"bytes": 116866456,
-			"sha256": "a6d68f35861d5cdfde3c3f22aeb8178463f8a82e723a8b3a0c605e61659f6196"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2325/One-Page-Tabletop-Creator.exe",
+			"bytes": 116870104,
+			"sha256": "9ce81bbb93fa9414ae04810660b8bc5bf1a7064ec178efcd1e28ad8cd1e85b6d"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.15-2325",
+			"it": [
+				"Programma per creare: **Controlla** segnala le voci delle regole che non esistono, prima ignorate senza avviso.",
+				"Programma per creare: i comandi per le IA trovano anche i file scritti con il solo nome."
+			],
+			"en": [
+				"Creator program: **Check** points out rule entries that don't exist; before, they were ignored without a warning.",
+				"Creator program: the commands for AIs also find files written by name only."
+			]
+		},
 		{
 			"version": "2026.12.15-2253",
 			"it": [

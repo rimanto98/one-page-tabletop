@@ -2340,7 +2340,7 @@ il suo nome.
 - `<program> pack <game> <file>`: il file `.optgame` da condividere.
 - `<program> zones <game>`: cerca di nuovo le caselle del foglio e aggiunge quelle che mancano.
 
-Da PowerShell aggiungi `| Out-String` in fondo, altrimenti non si aspetta la risposta. Un comando riuscito esce con 0;
+Da PowerShell aggiungi `| Out-String` in fondo, altrimenti non si aspetta la risposta. Scrivi i file con il percorso intero. Un comando riuscito esce con 0;
 altrimenti esce con 1 e scrive i problemi nelle righe che cominciano con `ERRORE`.
 
 ### Come lavorare
