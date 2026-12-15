@@ -585,6 +585,8 @@ si segna una stella.
   scelta per **Impara a giocare** (passo `choose` con `choice`); di base è il numero del pulsante, da `1`.
 - `again`: `true` = dopo una scelta si torna ai pulsanti, finché si sceglie un pulsante con `done`: `true` (un mercato:
   si compra più volte, poi **Esci**). Senza, si sceglie una volta e si va avanti.
+- `hide`: `true` = i pulsanti spenti non si vedono (un menu lungo di cui servono poche voci). Senza, restano in vista
+  spenti.
 - Se nessun pulsante è acceso la scelta si salta. Nella cronologia resta il pulsante scelto.
 
 Nei testi (`text`, `log`, `label`) `{counter:coins}` diventa il valore del contatore `coins` e `{dice:white}` i dadi
@@ -722,7 +724,13 @@ anche così restano dadi con numeri diversi, va scelto.
   meno; il dado resta tra 1 e 6), con `if` e `do` per pagare.
 - `unused` (facoltativo): le azioni per ogni dado non usato. `skip` (facoltativo): la scritta del pulsante per smettere
   prima.
-- L'azione finisce quando i dadi da usare sono finiti o nessuno va più bene da nessuna parte.
+- L'azione finisce quando i dadi da usare sono finiti o nessuno va più bene da nessuna parte. Con `"until_skip": true`
+  aspetta comunque il pulsante `skip` (per esempio perché un pulsante `anytime` può dare un altro dado).
+- `{"action": "return_die", "dice": "white"}`, tra le azioni di un dado usato, lo rimette tra quelli da usare; con
+  `value` torna con quel valore (tra 1 e 6). In un pulsante che prende più dadi `which` dice quale, da `1`
+  nell'ordine in cui sono stati toccati; anche il valore `{"die": "white", "which": 2}` legge il secondo.
+- `{"action": "add_die", "dice": "white"}` aggiunge un dado al gruppo fino al prossimo tiro: tirato, o con il `value`
+  dato. Come `return_die`, vale solo a turno (`players` `"turns"`).
 
 Nell'esempio si usano due dadi su tre: un dado segna la prossima casella della colonna della griglia con il suo numero,
 oppure, se fa 1 o 2, dà tante monete quanto vale; pagando una moneta il dado scelto vale uno in più; ogni dado non
@@ -746,6 +754,8 @@ risposta (un tiro, una scelta, un tocco, un dado da usare): per oggetti o poteri
 
 - Ogni pulsante ha `label`, `if` (si vede solo se vale) e `do`: le azioni, che si fanno subito; finite, si torna a ciò
   che si stava facendo. Anche le azioni che aspettano chi gioca (per esempio un `touch`).
+- `during` (facoltativo): le azioni durante le quali il pulsante si vede, per nome (per esempio `["assign"]`: solo
+  mentre si sceglie un dado da usare, non a metà di un tocco). Senza, si vede sempre.
 - Mentre si fanno le sue azioni, gli altri pulsanti `anytime` non si vedono.
 
 Nell'esempio a ogni turno **Lavora** dà una moneta; con due monete **Compra una stella** è in vista e segna la
@@ -939,6 +949,99 @@ in `tiles`, accanto a `flow` (valgono solo con il `flow`); arrivano dalle voci d
 Nell'esempio il tavolo è di 7 × 7 quadretti; a ogni turno si pescano due tessere dal sacchetto e si mettono, anche
 quella messa da parte; il pozzo fa riprendere una tessera dal tavolo e due pozzi non vanno mai sulla stessa strada.
 Ogni tessera della strada chiusa più lunga vale un punto, ogni strada aperta e ogni scarto ne tolgono uno.
+
+### Carte sul tavolo
+
+Mazzi, file di carte e pile di scarti stanno su un tavolo che l'app disegna da sola. Come con le tessere, si gioca sul
+tavolo: il foglio serve solo a dare le immagini delle carte che ne hanno una, e le altre (come quelle di un mazzo da
+gioco) le disegna l'app con valore e seme. Le carte stanno in `cards`, accanto a `flow` (valgono solo con il `flow`, e
+non insieme a `tiles`).
+
+```json
+{
+  "cards": {
+    "table": {"columns": 8, "rows": 3, "places": [
+      {"id": "stock", "at": [0.1, 0.1, 1.5, 2.2], "label": "Mazzo", "cards": {"tag": "job"}, "shuffle": true, "down": true},
+      {"id": "row_1", "group": "row", "at": [1.8, 0.1, 1.5, 2.8], "label": "Lavori", "fan": 2, "total": true, "hide_empty": true},
+      {"id": "row_2", "group": "row", "at": [3.4, 0.1, 1.5, 2.8], "fan": 2, "total": true, "hide_empty": true},
+      {"id": "finished", "at": [6.4, 0.1, 1.5, 2.2], "label": "Finiti"}
+    ]},
+    "suits": {
+      "sun": {"label": "Sole", "symbol": "star", "color": "#b5651d"},
+      "moon": {"label": "Luna", "symbol": "circle", "color": "#2f4b7c"}
+    },
+    "list": [
+      {"id": "fence", "label": "Staccionata", "value": 2, "suit": "sun", "tags": ["job"]},
+      {"id": "roof", "label": "Tetto", "value": 4, "suit": "sun", "tags": ["job"]},
+      {"id": "lamp", "label": "Lampada", "value": 3, "suit": "moon", "tags": ["job"]},
+      {"id": "barn", "label": "Fienile", "value": 1, "text": "F", "suit": "moon", "tags": ["job", "big"], "tuck": 1}
+    ]
+  },
+  "flow": {
+    "players": "turns",
+    "rounds": 8,
+    "dice": {"white": {"count": 3, "label": "Dadi"}},
+    "turn": [
+      {"action": "deal", "from": "stock", "to": {"groups": ["row"], "if": [{"type": "card", "empty": true}]}},
+      {"action": "roll", "dice": "white"},
+      {"action": "assign", "dice": "white", "skip": "Basta così", "to": [
+        {"groups": ["row"], "mark": false, "conditions": [{"type": "card", "empty": false}], "do": [
+          {"action": "if", "if": [{"type": "compare", "value": {"die": "white", "plus": {"stack": "touched", "times": -1}}, "min": 0}],
+            "then": [{"action": "move_cards", "from": "touched", "to": "finished"}],
+            "else": [{"action": "move_cards", "from": "touched", "to": "stock", "put": "back"}]}
+        ]},
+        {"label": "Un dado via: +1 a un altro", "dice": 2, "do": [
+          {"action": "return_die", "dice": "white", "which": 2, "value": {"die": "white", "plus": 1}}
+        ]}
+      ]}
+    ]
+  },
+  "scoring": [{"type": "value", "value": {"stack": "finished", "read": "count"}, "label": "Lavori finiti"}]
+}
+```
+
+- `table`: il tavolo, di `columns` × `rows` caselle (al massimo 40 × 40), serve a dire dove stanno i posti.
+- `places`: i posti delle carte. `id` è il nome; `at` dove sta (`[x, y, larghezza, altezza]` in caselle del tavolo,
+  anche con la virgola); `label` la scritta quando è vuoto. I posti sono le caselle del gioco: condizioni, tocchi e
+  contatori li nominano come quelle del foglio, per nome o per `group` (senza, il gruppo ha il nome del posto). I posti
+  dello stesso gruppo sono in fila, ognuno collegato al successivo (per la condizione `distance`).
+- `cards` di un posto: le carte che ci stanno all'inizio, dalla prima in alto: un elenco di `id`, o `{"tag": "job"}`
+  per tutte quelle con quel segno. `shuffle`: `true` = mescolate.
+- L'aspetto di un posto: `down`: `true` = carte coperte (si vede il dorso e quante sono); `fan`: di quante carte si vede
+  almeno il bordo, di base una; `total`: `true` = con più carte si legge la somma dei valori; `hide_empty`: `true` = il
+  posto vuoto non si disegna; `hidden`: `true` = non si vede mai (la scatola delle carte fuori dal gioco, `at` non serve).
+- `suits`: i semi. `label` è il nome, `color` il colore, `symbol` il disegno: `spade`, `heart`, `club`, `diamond`,
+  `star`, `circle`, `square` o `triangle`.
+- `list`: le carte (al massimo 300). `id` e `label` sono i nomi; `value` il valore nei conti; `text` ciò che c'è scritto
+  (di base il valore); `suit` il seme; `tags` dei segni a piacere; `zone` la casella del foglio con il suo disegno, se
+  ne ha uno; `tuck` quante carte si porta sotto quando `deal` la distribuisce (nessuna, se nel mazzo non ce ne sono
+  abbastanza).
+
+Le azioni delle carte si fanno da sole:
+
+- `{"action": "deal", "from": "stock", "to": {"groups": ["row"]}}`: una carta in ogni posto vuoto della scelta, in ordine.
+- `{"action": "move_cards", "from": {"groups": ["row"]}, "to": "finished"}`: sposta le carte, tutte o quante ne dice `count`; con
+  `card`, `tag` o `suit` solo quelle così. `take` dice da che parte si prendono e `put` dove si mettono: `front`
+  (davanti, di base) o `back` (in fondo).
+- `{"action": "swap_cards", "places": {"groups": ["row"]}}`: scambia le carte dei primi due posti della scelta; con
+  `"what": "front"` solo quelle davanti.
+- `{"action": "line_up", "places": {"groups": ["row"]}}`: toglie i buchi spostando le pile verso il primo posto; con `order` le
+  riordina per valore, `high` dal più alto o `low` dal più basso (`keep`, di base, lascia l'ordine).
+- `{"action": "shuffle_cards", "place": "stock"}`: mescola un posto.
+
+Posti e scelte si scrivono come per i contatori (pagina **Effetti, azioni e poteri**, **Posti e scelte di caselle**):
+`"touched"` è il posto appena toccato.
+
+- La condizione `{"type": "card"}` guarda la carta davanti al posto: quello che si sta per toccare, o `place`. `card`
+  (uno o più `id`), `suit` (uno o più semi) e `tag` dicono com'è; `"empty": true` che il posto è vuoto, `false` che
+  non lo è.
+- Il valore `{"stack": {"groups": ["row"]}}` legge le pile. `read`: `sum` (la somma dei valori, di base), `count` (quante carte),
+  `front` (il valore della carta davanti), `lowest` e `highest` (la somma più bassa e più alta tra le pile), `piles`
+  (quante pile hanno carte).
+
+Nell'esempio ogni turno riempie i due posti dei lavori e tira tre dadi: un dado grande almeno quanto la pila la finisce,
+uno più piccolo la rimanda in fondo al mazzo. Il fienile si porta sotto un'altra carta, quindi la sua pila vale la somma
+delle due. Con due dadi se ne butta uno e l'altro torna da usare, più alto di uno.
 
 ### Un gioco intero
 
@@ -1389,8 +1492,8 @@ un esagono della mappa, quante volte si è passati da un incrocio, una casella g
   `stamp` (ricopia la casella della legenda di `stamps` per quel valore, com'è disegnata sul foglio) o `text` (scrive
   la voce di `texts` per quel valore, o il numero; con `"look": ["text"]` e senza `texts` si scrive ogni numero
   diverso da quello di partenza, anche 0 e sotto zero). `color`: un colore, o uno per valore, al posto di quello del
-  giocatore. `area` (`[x, y, larghezza, altezza]` in parti della casella, da 0 a 1): scritte, stelle e punti solo in
-  quella parte.
+  giocatore. `area` (`[x, y, larghezza, altezza]` in parti della casella, da 0 a 1): i segni `text`, `cross`, `circle`,
+  `star` e `dot` solo in quella parte.
 
 Le azioni `add` e `set` dicono quale casella con `zone` (un posto, sotto) o `zones` (una scelta di caselle, sotto);
 senza, la casella appena toccata. Con più caselle `amount` può essere un elenco: la prima casella prende il valore
@@ -1781,7 +1884,8 @@ la pedina deve avere o non avere):
 
 - `token`: sulla casella c'è una pedina (del tipo `kind`, se c'è).
 - `distance`: i passi sui collegamenti dalla pedina più vicina del tipo `token` (o dalle caselle di `zones` o `groups`)
-  sono almeno `at_least` e/o al massimo `at_most` (numeri o valori). Senza pedine `at_least` vale sempre.
+  sono almeno `at_least` e/o al massimo `at_most` (numeri o valori). Con `"zones": "touched"` si contano dalla casella
+  appena toccata, anche senza pedine (per esempio il secondo di due posti vicini). Senza pedine `at_least` vale sempre.
 - `reach`: la pedina `token` arriva qui in `steps` passi (un valore), con `line` in linea dritta; entra solo nelle
   caselle dei gruppi di `through` (`groups`) e mai dove c'è una pedina dei tipi `free_of`. Con `up_to` arriva in
   al massimo `steps` passi; con `stop` (`zones` o `groups`) non va oltre quelle caselle (ci si ferma, come in un
@@ -1855,7 +1959,8 @@ Ogni passo:
 - `zone`: con `"mark"`, la casella da toccare; `value`: il numero da scrivere (o il numero della scelta) se ce n'è più
   d'uno.
 - `choice`: con `"choose"`, il pulsante da premere; `throws`: gli esiti dei tiri che la scelta fa, in ordine
-  (`[[5, 2], [3]]`).
+  (`[[5, 2], [3]]`). `throws` va anche con `"mark"` e `"confirm"`, se fanno partire un tiro (per esempio i dadi che si
+  tirano da soli al turno dopo).
 - `player`: il giocatore che fa la mossa o di cui si guarda il foglio (di base 0, il primo).
 - `show`: caselle o gruppi da far vedere sul foglio.
 - `at`: dove punta il fumetto fuori dal foglio: `dice` (i dadi), `confirm` (il pulsante di conferma), `score` (i

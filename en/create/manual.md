@@ -583,6 +583,8 @@ marked.
   play** (a `choose` step with `choice`); by default it's the button's number, from `1`.
 - `again`: `true` = after a choice the buttons come back, until a button with `done`: `true` is chosen (a market: buy
   several times, then **Leave**). Without it, one choice and the game goes on.
+- `hide`: `true` = buttons that are off aren't shown (a long menu where only a few entries matter). Without it, they stay
+  in view, off.
 - If no button is on, the choice is skipped. The history keeps the chosen button.
 
 In texts (`text`, `log`, `label`) `{counter:coins}` becomes the value of the counter `coins` and `{dice:white}` the
@@ -719,7 +721,13 @@ with different numbers are still left, the player picks one.
 - `change` (optional): buttons that change the chosen die before using it (`amount`: how much to add, even less than
   zero; the die stays between 1 and 6), with `if` and `do` to pay.
 - `unused` (optional): the actions for each unused die. `skip` (optional): the text of the button to stop early.
-- The action ends when the dice to use run out or none fits anywhere any more.
+- The action ends when the dice to use run out or none fits anywhere any more. With `"until_skip": true` it waits for the
+  `skip` button anyway (for instance because an `anytime` button can give another die).
+- `{"action": "return_die", "dice": "white"}`, among the actions of a used die, puts it back with the dice to use; with
+  `value` it comes back with that value (between 1 and 6). In a button that takes several dice `which` says which one,
+  from `1` in the order they were tapped; the value `{"die": "white", "which": 2}` reads the second one too.
+- `{"action": "add_die", "dice": "white"}` adds a die to the group until the next roll: rolled, or with the given
+  `value`. Like `return_die`, it only works in turns (`players` `"turns"`).
 
 In the example two dice out of three are used: a die marks the next box of the grid column with its number or, if it
 shows 1 or 2, gives as many coins as it shows; paying a coin the chosen die counts one more; each unused die costs a
@@ -743,6 +751,8 @@ answers (a roll, a choice, a tap, a die to use): for items or powers to use when
 
 - Each button has `label`, `if` (it is shown only if it holds) and `do`: the actions, done at once; when they are over
   the game goes back to what was going on. Actions that wait for the player (for example a `touch`) work too.
+- `during` (optional): the actions during which the button is shown, by name (for instance `["assign"]`: only while
+  choosing a die to use, not halfway through a tap). Without it, it's always shown.
 - While its actions are being done, the other `anytime` buttons are not shown.
 
 In the example each turn **Work** gives a coin; with two coins **Buy a star** is in view and marks the next star,
@@ -937,6 +947,98 @@ with the `lay` action.
 In the example the table is 7 × 7 squares; every turn two tiles are drawn from the bag and laid, the one set aside
 too; the well lets you take back a tile from the table, and two wells never go on the same road. Each tile of the
 longest closed road is worth a point, each open road and each wasted tile cost one.
+
+### Cards on the table
+
+Decks, rows of cards and discard piles sit on a table the app draws by itself. As with tiles, you play on the table:
+the sheet only gives the pictures of the cards that have one, and the app draws the others (like those of a playing
+card deck) with value and suit. Cards go in `cards`, next to `flow` (they only work with `flow`, and not together with
+`tiles`).
+
+```json
+{
+  "cards": {
+    "table": {"columns": 8, "rows": 3, "places": [
+      {"id": "stock", "at": [0.1, 0.1, 1.5, 2.2], "label": "Deck", "cards": {"tag": "job"}, "shuffle": true, "down": true},
+      {"id": "row_1", "group": "row", "at": [1.8, 0.1, 1.5, 2.8], "label": "Jobs", "fan": 2, "total": true, "hide_empty": true},
+      {"id": "row_2", "group": "row", "at": [3.4, 0.1, 1.5, 2.8], "fan": 2, "total": true, "hide_empty": true},
+      {"id": "finished", "at": [6.4, 0.1, 1.5, 2.2], "label": "Finished"}
+    ]},
+    "suits": {
+      "sun": {"label": "Sun", "symbol": "star", "color": "#b5651d"},
+      "moon": {"label": "Moon", "symbol": "circle", "color": "#2f4b7c"}
+    },
+    "list": [
+      {"id": "fence", "label": "Fence", "value": 2, "suit": "sun", "tags": ["job"]},
+      {"id": "roof", "label": "Roof", "value": 4, "suit": "sun", "tags": ["job"]},
+      {"id": "lamp", "label": "Lamp", "value": 3, "suit": "moon", "tags": ["job"]},
+      {"id": "barn", "label": "Barn", "value": 1, "text": "B", "suit": "moon", "tags": ["job", "big"], "tuck": 1}
+    ]
+  },
+  "flow": {
+    "players": "turns",
+    "rounds": 8,
+    "dice": {"white": {"count": 3, "label": "Dadi"}},
+    "turn": [
+      {"action": "deal", "from": "stock", "to": {"groups": ["row"], "if": [{"type": "card", "empty": true}]}},
+      {"action": "roll", "dice": "white"},
+      {"action": "assign", "dice": "white", "skip": "That's enough", "to": [
+        {"groups": ["row"], "mark": false, "conditions": [{"type": "card", "empty": false}], "do": [
+          {"action": "if", "if": [{"type": "compare", "value": {"die": "white", "plus": {"stack": "touched", "times": -1}}, "min": 0}],
+            "then": [{"action": "move_cards", "from": "touched", "to": "finished"}],
+            "else": [{"action": "move_cards", "from": "touched", "to": "stock", "put": "back"}]}
+        ]},
+        {"label": "Throw a die: +1 to another", "dice": 2, "do": [
+          {"action": "return_die", "dice": "white", "which": 2, "value": {"die": "white", "plus": 1}}
+        ]}
+      ]}
+    ]
+  },
+  "scoring": [{"type": "value", "value": {"stack": "finished", "read": "count"}, "label": "Finished jobs"}]
+}
+```
+
+- `table`: the table, `columns` × `rows` cells (at most 40 × 40), used to say where the places are.
+- `places`: where cards go. `id` is the name; `at` where it is (`[x, y, width, height]` in table cells, decimals too);
+  `label` the text when it's empty. Places are the game's boxes: conditions, taps and counters name them like those of
+  the sheet, by name or by `group` (without one, the group has the place's name). Places of the same group are in a row,
+  each linked to the next (for the `distance` condition).
+- `cards` of a place: the cards there at the start, from the top one: a list of `id`s, or `{"tag": "job"}` for all the
+  ones with that mark. `shuffle`: `true` = shuffled.
+- How a place looks: `down`: `true` = face down (you see the back and how many there are); `fan`: how many cards show
+  at least their edge, one by default; `total`: `true` = with several cards the sum of the values is written; `hide_empty`:
+  `true` = the empty place isn't drawn; `hidden`: `true` = never seen (the box of cards out of play, `at` isn't needed).
+- `suits`: the suits. `label` is the name, `color` the color, `symbol` the drawing: `spade`, `heart`, `club`,
+  `diamond`, `star`, `circle`, `square` or `triangle`.
+- `list`: the cards (at most 300). `id` and `label` are the names; `value` the value used in sums; `text` what's written
+  on it (by default the value); `suit` the suit; `tags` any marks you like; `zone` the box of the sheet with its picture,
+  if it has one; `tuck` how many cards it brings underneath when `deal` deals it (none, if the deck doesn't have enough).
+
+Card actions happen by themselves:
+
+- `{"action": "deal", "from": "stock", "to": {"groups": ["row"]}}`: one card in each empty place of the selection, in order.
+- `{"action": "move_cards", "from": {"groups": ["row"]}, "to": "finished"}`: moves the cards, all or as many as `count` says; with
+  `card`, `tag` or `suit` only the ones like that. `take` says which end they come from and `put` where they go: `front`
+  (on top, the default) or `back` (at the bottom).
+- `{"action": "swap_cards", "places": {"groups": ["row"]}}`: swaps the cards of the first two places of the selection; with
+  `"what": "front"` only the ones on top.
+- `{"action": "line_up", "places": {"groups": ["row"]}}`: closes the gaps by moving the piles towards the first place; `order`
+  sorts them by value, `high` from the highest or `low` from the lowest (`keep`, the default, leaves the order).
+- `{"action": "shuffle_cards", "place": "stock"}`: shuffles a place.
+
+Spots and selections are written as for counters (page **Effects, actions and powers**, **Spots and box selections**):
+`"touched"` is the place just tapped.
+
+- The condition `{"type": "card"}` looks at the top card of the place: the one about to be tapped, or `place`. `card`
+  (one or more `id`s), `suit` (one or more suits) and `tag` say what it is; `"empty": true` that the place is empty,
+  `false` that it isn't.
+- The value `{"stack": {"groups": ["row"]}}` reads the piles. `read`: `sum` (the sum of the values, the default), `count` (how
+  many cards), `front` (the value of the top card), `lowest` and `highest` (the lowest and highest sum among the piles),
+  `piles` (how many piles have cards).
+
+In the example every turn fills the two job places and rolls three dice: a die at least as big as the pile finishes it,
+a smaller one sends it back to the bottom of the deck. The barn brings another card underneath, so its pile is worth the
+sum of the two. With two dice you throw one away and the other is ready again, one higher.
 
 ### A whole game
 
@@ -1383,8 +1485,9 @@ gives the value of some boxes already printed on the sheet (e.g. `{"cell_c3": 2}
   second for 2…): `cross`, `circle`, `fill`, `strike`, `dot`, `star`, `outline` (the box's outline), `stamp` (copies the
   legend box of `stamps` for that value, as it is drawn on the sheet) or `text` (writes the entry of `texts` for that
   value, or the number; with `"look": ["text"]` and no `texts` every number different from the starting one is
-  written, 0 and below zero too). `color`: one color, or one per value, instead of the player's. `area` (`[x, y, width,
-  height]` in parts of the box, from 0 to 1): texts, stars and dots only in that part.
+  written, 0 and below zero too). `color`: one color, or one per value, instead of the player's. `area`
+  (`[x, y, width, height]` in parts of the box, from 0 to 1): the marks `text`, `cross`,
+  `circle`, `star` and `dot` only in that part.
 
 The actions `add` and `set` say which box with `zone` (a spot, below) or `zones` (a selection of boxes, below);
 without them, the box just tapped. With several boxes `amount` can be a list: the first box takes the value number
@@ -1773,7 +1876,8 @@ piece must have or not have):
 
 - `token`: there is a piece on the box (of kind `kind`, if given).
 - `distance`: the steps along the links from the nearest piece of kind `token` (or from the boxes of `zones` or
-  `groups`) are at least `at_least` and/or at most `at_most` (numbers or values). With no pieces, `at_least` always
+  `groups`) are at least `at_least` and/or at most `at_most` (numbers or values). With `"zones": "touched"` they are counted
+  from the box just tapped, without any pieces too (for instance the second of two adjacent places). With no pieces, `at_least` always
   holds.
 - `reach`: the piece `token` gets here in `steps` steps (a value), with `line` in a straight line; it only enters the
   boxes of the groups of `through` (`groups`) and never where there is a piece of the kinds `free_of`. With `up_to`
@@ -1848,7 +1952,8 @@ Each step:
 - `zone`: with `"mark"`, the box to tap; `value`: the number to write (or the number of the choice) if there is more
   than one.
 - `choice`: with `"choose"`, the button to press; `throws`: the results of the rolls the choice makes, in order
-  (`[[5, 2], [3]]`).
+  (`[[5, 2], [3]]`). `throws` also goes with `"mark"` and `"confirm"`, if they start a roll (for instance the dice that
+  roll by themselves on the next turn).
 - `player`: the player who makes the move or whose sheet is shown (default 0, the first).
 - `show`: boxes or groups to show on the sheet.
 - `at`: where the bubble points outside the sheet: `dice` (the dice), `confirm` (the confirm button), `score` (the

@@ -9,7 +9,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../img/icon-192.png">
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
-<link rel="stylesheet" href="../../site.css?v=20261215T123346">
+<link rel="stylesheet" href="../../site.css?v=20261215T134013">
 <link rel="alternate" hreflang="it" href="../../crea/tutorial.html">
 </head>
 <body data-copy="Copy" data-copied="Copied">
@@ -50,7 +50,7 @@
 }</code></pre>
 <ul><li><code>players</code>: how many play, all on the same device (by default the game's minimum).</li><li><code>seed</code>: the random seed, for everything the steps don't write.</li><li><code>sheet</code>: with more sheets, the <code>name</code> of the one played on (by default the first).</li><li><code>steps</code>: the steps, in order.</li></ul>
 <p>Each step:</p>
-<ul><li><code>text</code>: the bubble's sentence. Buttons and names quoted go in bold, between <code>**</code>.</li><li><code>do</code>: what the player must do: <code>&quot;&quot;</code> or nothing (just to read), <code>&quot;roll&quot;</code> (roll), <code>&quot;mark&quot;</code> (mark), <code>&quot;confirm&quot;</code> (confirm), <code>&quot;choose&quot;</code> (press a choice button, in the course of the game).</li><li><code>dice</code>: with <code>&quot;roll&quot;</code>, the dice values (otherwise from the seed).</li><li><code>zone</code>: with <code>&quot;mark&quot;</code>, the box to tap; <code>value</code>: the number to write (or the number of the choice) if there is more than one.</li><li><code>choice</code>: with <code>&quot;choose&quot;</code>, the button to press; <code>throws</code>: the results of the rolls the choice makes, in order (<code>[[5, 2], [3]]</code>).</li><li><code>player</code>: the player who makes the move or whose sheet is shown (default 0, the first).</li><li><code>show</code>: boxes or groups to show on the sheet.</li><li><code>at</code>: where the bubble points outside the sheet: <code>dice</code> (the dice), <code>confirm</code> (the confirm button), <code>score</code> (the points), <code>menu</code> (the menu), <code>players</code> (the players), <code>choices</code> (the choice buttons).</li></ul>
+<ul><li><code>text</code>: the bubble's sentence. Buttons and names quoted go in bold, between <code>**</code>.</li><li><code>do</code>: what the player must do: <code>&quot;&quot;</code> or nothing (just to read), <code>&quot;roll&quot;</code> (roll), <code>&quot;mark&quot;</code> (mark), <code>&quot;confirm&quot;</code> (confirm), <code>&quot;choose&quot;</code> (press a choice button, in the course of the game).</li><li><code>dice</code>: with <code>&quot;roll&quot;</code>, the dice values (otherwise from the seed).</li><li><code>zone</code>: with <code>&quot;mark&quot;</code>, the box to tap; <code>value</code>: the number to write (or the number of the choice) if there is more than one.</li><li><code>choice</code>: with <code>&quot;choose&quot;</code>, the button to press; <code>throws</code>: the results of the rolls the choice makes, in order (<code>[[5, 2], [3]]</code>). <code>throws</code> also goes with <code>&quot;mark&quot;</code> and <code>&quot;confirm&quot;</code>, if they start a roll (for instance the dice that roll by themselves on the next turn).</li><li><code>player</code>: the player who makes the move or whose sheet is shown (default 0, the first).</li><li><code>show</code>: boxes or groups to show on the sheet.</li><li><code>at</code>: where the bubble points outside the sheet: <code>dice</code> (the dice), <code>confirm</code> (the confirm button), <code>score</code> (the points), <code>menu</code> (the menu), <code>players</code> (the players), <code>choices</code> (the choice buttons).</li></ul>
 <p><b>Check</b> plays the steps one by one and lists those that don't work (a box that cannot be marked with those dice, a choice that isn't there). A good tutorial is short (10 to 30 steps), shows every part of the sheet at least once and ends by saying how to win.</p>
 <p>The tutorial's texts, like the group names, stay in the language you write them in.</p>
 			<nav class="pager" aria-label="Manual pages"><a class="key previous" href="pieces.html" rel="prev" title="Previous page"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Pieces</span></a><a class="key next" href="ai.html" rel="next" title="Next page"><span>Writing the rules with an AI</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
@@ -59,7 +59,7 @@
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../../licenze.txt">Licences</a></footer>
 </main>
-<script src="../../site.js?v=20261215T123346"></script>
+<script src="../../site.js?v=20261215T134013"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
