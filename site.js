@@ -1,5 +1,5 @@
-// Pagina del sito di One Page Tabletop (una per lingua): **Aggiungi alla schermata Home** (l'app nel browser
-// installata come un'app), lo scaricamento adatto al dispositivo messo in evidenza, il cambio di lingua ricordato;
+// Pagina del sito di One Page Tabletop (una per lingua): **Aggiungi alla Home** o, sul computer, **Installa dal
+// browser** (l'app nel browser installata come un'app), lo scaricamento adatto al dispositivo messo in evidenza, il cambio di lingua ricordato;
 // nelle pagine **Crea un gioco** l'elenco delle pagine aperto sugli schermi larghi e i pulsanti per copiare; la ricerca
 // nelle domande frequenti.
 (function () {
@@ -26,11 +26,17 @@
 		}
 	}));
 
-	// **Aggiungi alla schermata Home**: il pulsante del browser, oppure la spiegazione per farlo a mano.
+	// L'icona dell'app: la richiesta del browser, oppure la spiegazione per farlo a mano su questo dispositivo. La
+	// richiesta non c'è se l'app è già installata, e può arrivare un momento dopo la pagina: il tocco la aspetta.
 	function installHelp() {
 		const button = document.getElementById('install');
 		const ios = /iphone|ipad|ipod/i.test(agent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+		const pc = !ios && !/android|mobile/i.test(agent);
+		const safari = /safari/i.test(agent) && !/chrome|chromium|edg/i.test(agent);
+		const manual = ios ? 'ios' : (!pc ? 'other' : (/firefox/i.test(agent) ? 'firefox' : (safari ? 'mac' : 'pc')));
 		let prompt = null;
+		let waiting = 0;
+		card.classList.toggle('pc', pc);
 
 		function help(kind) {
 			card.querySelectorAll('.help').forEach((box) => box.classList.toggle('shown', box.dataset.help === kind));
@@ -44,13 +50,26 @@
 		window.addEventListener('beforeinstallprompt', (event) => {
 			event.preventDefault();
 			prompt = event;
+			if (waiting) {
+				ask();
+			}
 		});
 		window.addEventListener('appinstalled', () => help('done'));
 		button.addEventListener('click', () => {
-			if (prompt === null) {
-				help(ios ? 'ios' : 'other');
-				return;
+			if (prompt !== null) {
+				ask();
+			} else if (!waiting) {
+				waiting = setTimeout(() => {
+					waiting = 0;
+					help(manual);
+				}, 'onbeforeinstallprompt' in window ? 1200 : 0);
 			}
+		});
+
+		function ask() {
+			clearTimeout(waiting);
+			waiting = 0;
+			help('');
 			prompt.prompt();
 			prompt.userChoice.then((choice) => {
 				if (choice.outcome === 'accepted') {
@@ -58,7 +77,7 @@
 				}
 			});
 			prompt = null;
-		});
+		}
 	}
 
 	// Crea un gioco: sugli schermi larghi l'elenco delle pagine sta sempre aperto accanto alla pagina.

@@ -296,6 +296,10 @@ details[open] summary svg { transform: rotate(90deg); }
 .faq-page details:target summary { color: var(--primary); font-weight: 600; }
 
 /* Spiegazioni per aggiungere l'app alla schermata Home (site.js ne mostra una). */
+/* La scheda dell'icona parla del telefono o del computer di chi guarda (classe pc, da site.js). */
+.for-pc, #install-card.pc .for-phone { display: none; }
+#install-card.pc .for-pc { display: inline; }
+.chip .for-phone, #install .for-phone, #install-card.pc :is(.chip, #install) .for-pc { display: flex; }
 .help { display: none; padding: var(--m); border-radius: var(--radius); background: var(--paper-deep); }
 .help svg { width: 18px; height: 18px; vertical-align: -3px; }
 .help.shown { display: block; }

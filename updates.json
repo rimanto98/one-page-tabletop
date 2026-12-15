@@ -1,23 +1,36 @@
 {
-	"version": "2026.12.15-1921",
+	"version": "2026.12.15-1957",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1921/One-Page-Tabletop.exe",
-			"bytes": 116342088,
-			"sha256": "b2d88d20cd855568471458a39e99c69cf3c963d893ebfa2b0e66f8b04686e636"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1957/One-Page-Tabletop.exe",
+			"bytes": 116344040,
+			"sha256": "e1a5b18c2d241558a8009555a424d62a8d10a9997b5bc521b66bd786bd2128e4"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1921/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1957/One-Page-Tabletop.apk",
 			"bytes": 32874989,
-			"sha256": "37f55c5b636164fd09528c6eaf5c64b51a0b2a34e43de2d99662c9e74bf7f2f4"
+			"sha256": "aff8a6a84b42d5017d472b95421465830d9f0a0721ddbf560f17f4a4446e91b6"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1921/One-Page-Tabletop-Creator.exe",
-			"bytes": 116854856,
-			"sha256": "4959f2557aee839a87740d2605ca6c05c7bf3b0e6cc73529ca9fe5b8e99abc4d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1957/One-Page-Tabletop-Creator.exe",
+			"bytes": 116859592,
+			"sha256": "fdd8e6d06106b3e93ada029dc5e9922d4825e98d97c7384faaa11fb37e5f170b"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.15-1957",
+			"it": [
+				"App: entrando con un codice, se il gioco ti manca l'app dice quanto pesa e chiede prima di riceverlo (**Ricevi ed entra**).",
+				"App e programma per creare: spiegazioni più chiare.",
+				"Sito: le domande, la pagina **Crea un gioco** e il manuale sono riscritti per essere più chiari; sul computer l'icona dell'app si aggiunge con **Installa dal browser**."
+			],
+			"en": [
+				"App: when you join with a code and you don't have the game, the app tells you how big it is and asks before getting it (**Get it and join**).",
+				"App and creator program: clearer explanations.",
+				"Website: the questions, the **Create a game** page and the manual are rewritten to be clearer; on a computer the app's icon is added with **Install from the browser**."
+			]
+		},
 		{
 			"version": "2026.12.15-1921",
 			"it": [

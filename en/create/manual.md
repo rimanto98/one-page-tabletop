@@ -1,49 +1,54 @@
 # Create your game
 
 This manual explains how to turn a one-page **roll & write** game (dice or cards, a pencil, a sheet) into a game for
-**One Page Tabletop**. It is written for creators and also for an AI helping them: every entry has an example you
-can copy. Every page can also be read on its own: if you only want to know how to have an AI write the rules, go to
-the page **Writing the rules with an AI**.
+**One Page Tabletop**. Every rule has an example to copy, and every page can also be read on its own.
+
+If you want an AI to write the rules, go to the page **Writing the rules with an AI**.
 
 ## What you need
 
 
-- **The game sheet**: an image (PNG, JPG or WebP) or a PDF, printed and photographed, scanned or drawn on a computer.
-  You always start from a sheet that exists.
-- **The rules**, which you know: they are written in a text file, the `game.json`, following this manual.
-- Optional: the rulebook to leaf through, a player aid, music, an icon and **Learn to play**.
+- **The game sheet**, already made: an image (PNG, JPG or WebP) or a PDF. It can be drawn on a computer, scanned or
+  photographed.
+- **The game's rules**: you write them in a text file, the `game.json`, following this manual.
+- **If you like**: the rulebook to read during the game, a help page for the players, music, an icon and the guided
+  game **Learn to play**.
 
-The rules are **data**, never a program: the game uses the mechanics the app already knows (dice, cards, boxes,
-numbers to write, shapes, paths, pieces…). If your game needs something missing, it is added to the app for everyone,
-not to a single game.
+You write the rules by combining the ones the app knows: dice, cards, boxes, numbers to write, shapes, paths, pieces and
+many more. If your game has a rule that is not in the manual, use the one that is closest to it.
 
 ## How it works
 
 
-You work with the **creator program** (One Page Tabletop Creator), separate from the app you play with. You open it from
-the website, on the page **Create a game**: **Open in the browser**, with nothing to install, or **Download for Windows**.
+You create the game with the **creator program**, One Page Tabletop Creator, which is separate from the app you play
+with. You open it from the website, on the page **Create a game**: **Open in the browser**, with nothing to install, or
+**Download for Windows**.
 
-The first screen has **New game** and the list **Your games**. When you open a game there are five tabs at the top, one
-for each step from 2 to 6: the buttons named in a step are in its tab.
+The first screen has the **New game** button and the list **Your games**. When you open a game, five tabs appear at the
+top: **Boxes**, **Rules**, **Check**, **Try** and **Share**. Each step below, from 2 to 6, is done in the tab with the
+same name.
 
 1. **New game**: choose the image or PDF of the sheet and give the game a name.
-2. **Boxes**: **Find** marks them by itself, already in groups; remove the extra ones. Add the missing ones
-   with the **Wand**, tapping inside the box (it finds the edge by itself; where it cannot,
-   drag to draw a **Rectangle**). Then select the boxes of a group (a row, a column, a track) and name them with
-   **Group…**. **Repeat** copies the selected boxes in a row: tap where the first copy goes, then the last one.
-3. **Rules**: write the `rules` section of the `game.json`, on your own or with an AI (all the steps: page
-   **Writing the rules with an AI**). **Copy for the AI** prepares the
-   text to paste (the boxes and groups of your sheet, the current rules and the manual, except the parts for certain
-   games, which the AI asks for when needed); paste the AI's answer with
-   **Paste the rules…**. On a computer you can also open the `game.json` in a text editor: the program reads it again
-   when you come back.
-4. **Check**: lists the errors and sums up the rules in sentences, so you can see whether the game understood what you
-   meant.
-5. **Try**: play a real game, alone or taking turns; **Let the computer play** checks that the game ends.
-6. **Share**: name, version, rulebook, player aid, music and icon, then **Create the .optgame file**. Whoever receives
-   it opens it with **Import** (on a computer also with a double-click) and plays. Publish it wherever you like: a
-   Discord server, itch.io, your own site. The app does not import a game with errors: it shows the errors, the same
-   as **Check**, so whoever received it can send them to you.
+2. **Boxes**: mark the sheet's boxes and divide them into groups.
+   - **Find** looks for the boxes and divides them into groups. Check the result and remove the extra ones.
+   - **Wand** adds a missing box: tap inside the box, and the program finds its border.
+   - **Rectangle** is for a box without a border: drag on the sheet to draw it.
+   - **Group…** names the boxes you selected, for example a row, a column or a track.
+   - **Repeat** copies the boxes you selected in a row: tap where the first copy goes, then where the last one goes.
+3. **Rules**: write the rules, that is the `rules` section of the `game.json`. There are two ways.
+   - **With an AI**: follow the steps on the page **Writing the rules with an AI**.
+   - **On your own**: open the `game.json` in a text editor and follow this manual. When you go back to the program, the
+     new rules are already there. If you use the program in the browser, write the rules in a text editor and then paste
+     them with **Paste the rules…**.
+4. **Check**: read the errors to fix and the rules rewritten as sentences. If the sentences say something different from
+   the rulebook, correct the rules.
+5. **Try**: play a real game, solo or taking turns. **Let the computer play** checks that the game reaches its end.
+6. **Share**: check the name and the version, add a rulebook, a player aid, music and an icon if you like, then tap
+   **Create the .optgame file**. Send the file to whoever you like, or publish it on a Discord server, on itch.io or on
+   your own site. Whoever receives it adds it to the app with **Import**.
+
+Before sending the file, see that the **Check** tab shows no errors: the app does not import a game with errors in its
+rules.
 
 ## Words used in this manual
 
@@ -60,14 +65,17 @@ for each step from 2 to 6: the buttons named in a step are in its tab.
 ## What to read
 
 
-You don't need to read everything. **If you write the rules with an AI**, this page and **Writing the rules with an
-AI** are enough: the AI gets the rest with **Copy for the AI** (it asks for the parts for certain games when needed), and you only need them to understand what it
-wrote.
+It depends on who writes the rules:
 
-If you write them on your own, for a game with dice (or cards) and boxes to mark this page and the next five are
-enough: **The game file and the sheet**, **The round**, **When a box can be marked**, **Effects, actions and powers**
-and **Points**. The page **Pieces** is only for board games, the course of the game (`flow`, on the page **The
-round**) for games very different from a roll & write. **Learn to play** is optional but recommended.
+- **An AI writes them**: read this page and **Writing the rules with an AI**. The AI gets the rest of the manual; you only
+  need it if you want to understand what the AI wrote.
+- **You write them**: read this page and the next five: **The game file and the sheet**, **The round**, **When a box can
+  be marked**, **Effects, actions and powers** and **Points**. They are enough for a game with dice or cards and boxes to
+  mark.
+
+Other parts are only for certain games: the page **Pieces** for those with pieces on a board, the course of the game
+(`flow`, on the page **The round**) for those whose turns have several phases. The page **Learn to play** explains how to
+prepare the guided game: it is not required, but it helps first-time players a lot.
 
 ## Reading JSON
 
@@ -145,9 +153,9 @@ A game is a folder holding the sheet image and the `game.json`. When shared it b
 folder in an archive): it contains only images, texts, music and data, never programs.
 
 You don't have to write all of it by hand: the creator program prepares the folder and the `game.json` for you. The
-boxes you mark in the **Boxes** tab become the `sheet` entry, the name and files of the **Share** tab the other
-entries; by hand (or with an AI) you only write `rules`, the rules. This page helps you understand the file and touch
-it up, if you want.
+boxes you mark in the **Boxes** tab go into the `sheet` entry; the name and the files you choose in the **Share** tab go
+into the other entries. All that is left for you (or an AI) to write is the `rules` entry, that is the rules. Read this
+page if you want to understand how the file is made or change it by hand.
 
 ## The folder
 
@@ -295,9 +303,9 @@ In `rules`, `players` says how many can play (by default from 1 to 10):
 > This page explains the `round` entry and the course of the game (`flow`). A game's rules go in the `rules` section of the
 > `game.json`, the file the creator program prepares for you (page **The game file and the sheet**).
 >
-> **Is an AI writing the rules?** You don't have to give it this page: it is already in the text you copy with **Copy for the AI**.
-> The part on the course of the game is copied separately, if the AI asks for
-> it, with **Copy a part of the manual…**.
+> **Is an AI writing the rules?** This page is already in the text you copy with **Copy for the AI**, except
+> the part on the course of the game. If the AI asks for that too, copy it with **Copy a part of the manual…** (**Rules** tab of
+> the creator program).
 > All the steps are on the page **Writing the rules with an AI**.
 
 The `round` entry of the rules says how each round goes: how many dice, how many moves, who marks, when the game ends.
@@ -1162,7 +1170,8 @@ round is marked.
 > This page explains the `playable` entry. A game's rules go in the `rules` section of the
 > `game.json`, the file the creator program prepares for you (page **The game file and the sheet**).
 >
-> **Is an AI writing the rules?** You don't have to give it this page: it is already in the text you copy with **Copy for the AI**.
+> **Is an AI writing the rules?** This page is already in the text you copy with **Copy for the AI**: you don't
+> have to give it separately.
 > All the steps are on the page **Writing the rules with an AI**.
 
 The `playable` entry says when a box can be marked by hand. Conditions are written per group (`groups`, for all its
@@ -1413,9 +1422,9 @@ group names in those sentences are the groups' `label`: they are worth writing.
 > This page explains the `effects`, `counters`, `actions` and `powers` entries. A game's rules go in the `rules` section of the
 > `game.json`, the file the creator program prepares for you (page **The game file and the sheet**).
 >
-> **Is an AI writing the rules?** You don't have to give it this page: it is already in the text you copy with **Copy for the AI**.
-> The part on counters is copied separately, if the AI asks for it, with **Copy a
-> part of the manual…**.
+> **Is an AI writing the rules?** This page is already in the text you copy with **Copy for the AI**, except
+> the part on the counters. If the AI asks for that too, copy it with **Copy a part of the manual…** (**Rules** tab of
+> the creator program).
 > All the steps are on the page **Writing the rules with an AI**.
 
 ## Chain effects
@@ -1683,7 +1692,8 @@ During the game the available powers are buttons next to the actions.
 > This page explains the `scoring` and `tiebreak` entries. A game's rules go in the `rules` section of the
 > `game.json`, the file the creator program prepares for you (page **The game file and the sheet**).
 >
-> **Is an AI writing the rules?** You don't have to give it this page: it is already in the text you copy with **Copy for the AI**.
+> **Is an AI writing the rules?** This page is already in the text you copy with **Copy for the AI**: you don't
+> have to give it separately.
 > All the steps are on the page **Writing the rules with an AI**.
 
 The `scoring` entry is the list of score entries: a player's points are their sum. Each entry has a `type`, a `label`
@@ -1859,8 +1869,8 @@ more in them wins, in order. If they are equal there too, they share the place.
 > This page explains the `pieces` and `tokens` entries. A game's rules go in the `rules` section of the
 > `game.json`, the file the creator program prepares for you (page **The game file and the sheet**).
 >
-> **Is an AI writing the rules?** This page is not in the text of **Copy for the AI**: if the AI asks for it, copy it with **Copy a part
-> of the manual…** (**Rules** tab of the program).
+> **Is an AI writing the rules?** If the game has pieces, the AI will ask you for this page: copy it with **Copy a
+> part of the manual…** (**Rules** tab of the creator program) and paste it into the chat.
 > All the steps are on the page **Writing the rules with an AI**.
 
 For board games on a shared sheet: everyone plays on the same sheet and the pieces stand on the boxes, one per box.
@@ -1993,16 +2003,18 @@ steps (1 by default) from a piece of that kind, with `zones` or `groups` only th
 # Learn to play
 
 
-**Learn to play** is a guided game, step by step, opened from the game's card. Each step is a speech bubble with a
-sentence; the step ends when the player does what it says (roll, mark the box shown, confirm, choose) or, if it is just
-to read, when they tap **Next**. Until the end only the step's move is allowed, and the dice are those written in the
-steps: the game always goes the same way, so the sentences stay true. The last step is to read: with **Done** you go
-back to the game's menu. The guided game is not saved and does not enter the best scores.
+**Learn to play** is a guided game that teaches the game one step at a time. Players open it in the app, with the button
+under **Play** on the game's card.
 
-Players find it in the app, under **Play** on the game's card. It is written in the `tutorial` entry of the
-`game.json`, the game file (page **The game file and the sheet**), after the rules: the steps use the sheet's boxes. An
-AI can write it too: ask it for the `tutorial` and give it this page with **Copy a part of the manual…** (creator
-program, **Rules** tab).
+Each step is a speech bubble with a sentence. If the step asks for a move (roll, mark a box, confirm, choose), the game
+goes on when the player makes it; if it is just to read, it goes on with **Next**. During the guided game only the step's
+move is allowed, and the dice always show the numbers you wrote: this way the sentences always match what is on the
+screen. The last step is to read, and **Done** goes back to the game's menu. The guided game is not saved and does not
+count in the best scores.
+
+You write the steps in the `tutorial` entry of the `game.json`, the game file (page **The game file and the sheet**).
+Write them after the rules, because they use the sheet's boxes. An AI can write them too: copy this page with **Copy a
+part of the manual…** (creator program, **Rules** tab), paste it into the chat and ask it to write the `tutorial`.
 
 ```json
 {
@@ -2052,63 +2064,65 @@ The tutorial's texts, like the group names, stay in the language you write them 
 
 # Writing the rules with an AI
 
-An AI (an assistant like Claude) can write the rules for you. This page is for an AI you talk to in a **chat**: you copy a
-text from the creator program to the chat, and the answer from the chat to the program. If your AI works right on your
-computer, like Claude Code, it does everything itself: page **An AI that creates the game on its own**.
+An AI (an assistant like Claude) can write the game's rules for you. This page works for any AI you talk to in a
+**chat**: you copy a text from the creator program and paste it into the chat, then you copy the answer and paste it into
+the program.
+
+If instead you have an AI that works directly on your computer, like Claude Code, it can create the whole game: the steps
+are on the page **An AI that creates the game on its own**.
 
 ## What you need and where to find it
 
 
-- **The creator program**, One Page Tabletop Creator. It is not the app you play with: it is a separate program, free. You
-  open it from the website, page **Create a game**: **Open in the browser**, or **Download for Windows**. All the buttons
-  named on this page are in there.
+- **The creator program**, One Page Tabletop Creator: it is free and separate from the app you play with. You open it from
+  the website, on the page **Create a game**: **Open in the browser** or **Download for Windows**. All the buttons named on
+  this page are in the program.
 - **The game sheet**: an image or a PDF on your computer.
 - **The game's rules**: the rulebook, a PDF too, or an explanation in your own words.
 - **The chat of an AI**, open in another window or another browser tab.
 
-You **don't** have to look for the manual or give it to the AI: the program puts it in the text you copy by itself.
+You don't have to look for the manual for the AI: it is already in the text you copy from the program.
 
 ## Where things are in the program
 
 
-The first screen has **New game** and, below it, **Your games**. When you open a game you find five tabs at the top, one
-for each step:
+The first screen has the **New game** button and the list **Your games**. When you open a game, five tabs appear at the
+top:
 
-- **Boxes**: your sheet, with the boxes to mark. Here are **Find**, which looks for them by itself, and **Group…**, which
-  names the chosen ones.
-- **Rules**: the exchange with the AI. From top to bottom:
+- **Boxes**: your sheet, with the boxes to mark. **Find** looks for the boxes; **Group…** names the ones you selected.
+- **Rules**: the buttons to exchange texts with the AI. From top to bottom:
   - **Copy for the AI**: copies the text to paste into the chat;
-  - **Copy a part of the manual…**: an extra piece, if the AI asks for it;
-  - **Save the numbered sheet…**: the image of the sheet with numbered boxes, for an AI that can see images;
-  - **Paste the rules…**: the AI's answer comes back here.
-- **Check**: the errors, the warnings and **The rules in sentences**. **Copy for the AI** is here too: it copies the errors
-  along with the rest, to have them fixed.
+  - **Copy a part of the manual…**: for when the AI asks you for a part of the manual it doesn't have;
+  - **Save the numbered sheet…**: saves an image of the sheet with numbered boxes, for an AI that can see images;
+  - **Paste the rules…**: this is where you paste the AI's answer.
+- **Check**: the errors, the warnings and **The rules in sentences**. The **Copy for the AI** button in this tab copies the
+  errors too, so the AI can fix them.
 - **Try**: **Play a game** and **Let the computer play**.
-- **Share**: **Create the .optgame file**, the finished game to send to the others.
+- **Share**: **Create the .optgame file**, that is the finished game to send to the others.
 
 ## The steps, one by one
 
 
-1. **In the program, first screen**: tap **New game**, choose the sheet and name the game.
+1. **In the program, first screen**: tap **New game**, choose the sheet and give the game a name.
 2. **In the program, Boxes tab**: tap **Find**. Remove the extra boxes, add the missing ones and give each group (a row, a
-   column, a track) a clear name with **Group…**: the AI will use those names. If your AI can see images you can leave the
-   groups and the missing boxes to it.
-3. **In the program, Rules tab**: tap **Copy for the AI**. The text is copied: it holds your sheet's boxes and groups and
-   the manual. If your AI can see images tap **Save the numbered sheet…** too and remember where you save it.
-4. **In the chat**: paste the text and, if you saved it, attach the numbered sheet. Then describe the game: paste or attach
-   the rulebook, or write how many play, what happens in a round, how each part of the sheet is marked, what happens by
-   itself, how points are scored, when it ends. There is an example below.
-5. **In the chat**: the AI answers with the rules in JSON (the `rules` section) and a list in sentences. Read the list: if a
-   rule is wrong, tell it. Then copy the whole answer.
-6. **In the program, Rules tab**: tap **Paste the rules…**. A window opens with the answer inside (if it is empty, paste
-   it); tap **Use these rules**. The program saves them and goes to **Check** by itself.
-7. **In the program, Check tab**: if there are errors, or **The rules in sentences** say something different from the
-   rulebook, tap **Copy for the AI** in this tab, paste the text into the chat and write what is wrong. Then repeat steps 5
-   and 6, until everything is right.
-8. **In the program, Try tab**: play a game. If something is wrong describe it to the AI in the chat; if all is well, in the
-   **Share** tab tap **Create the .optgame file**.
+   column, a track) a clear name with **Group…**: the AI will use those names. If your AI can see images, you can have it
+   fix the boxes and the groups.
+3. **In the program, Rules tab**: tap **Copy for the AI**. The copied text contains the manual and your sheet's boxes and
+   groups. If your AI can see images, also tap **Save the numbered sheet…**.
+4. **In the chat**: paste the text and, if you saved it, attach the numbered sheet. Then attach or paste the rulebook. If you
+   don't have one, explain the game in your own words: how many play, what happens in a round, how each part of the sheet is
+   marked, what rewards there are, how points are scored and when the game ends. There is an example below.
+5. **In the chat**: the AI answers with the rules in the program's format (the `rules` section) and with a list in
+   sentences. Read the list: if a rule is wrong, tell the AI. When everything is right, copy the whole answer.
+6. **In the program, Rules tab**: tap **Paste the rules…**. A window opens with the answer you copied; if it is empty, paste
+   it yourself. Tap **Use these rules**: the program saves them and opens the **Check** tab.
+7. **In the program, Check tab**: read the errors and **The rules in sentences**. If there are errors, or a sentence differs
+   from the rulebook, tap **Copy for the AI** in this tab, paste the text into the chat and explain what is wrong. Then
+   repeat steps 5 and 6.
+8. **In the program, Try tab**: play a game. If something doesn't work as it should, explain it to the AI in the chat and
+   repeat steps 5 and 6. When the game is right, open the **Share** tab and tap **Create the .optgame file**.
 
-An example of how to describe the game in the chat (step 4):
+An example of how to explain the game in the chat (step 4):
 
 > Here is my game. It plays 1 to 4. Each round whoever rolls throws two dice and everyone uses the same dice. The grid
 > has six columns, groups `grid_c1` to `grid_c6`: with one die you mark the first free box of the column with that
@@ -2118,17 +2132,22 @@ An example of how to describe the game in the chat (step 4):
 ## If something goes wrong
 
 
-- **The AI asks for a part of the manual.** The copied text has only the parts almost every game needs, and at the end it
-  lists the others (the course of the game, the counters, the pieces, **Learn to play**). In the program, **Rules** tab,
-  tap **Copy a part of the manual…**, choose the one it asked for and paste it into the chat.
-- **The chat says the text is too long, or cuts it.** You need an AI that accepts longer texts, or attach the text as a
-  file.
-- **The boxes or the groups are wrong.** Fix them in the **Boxes** tab, or give the AI the numbered sheet: its answer also
-  holds the corrections, and **Paste the rules…** makes them. If they look wrong on the sheet, **↶** undoes them.
-- **Paste the rules… says it finds nothing.** Copy the AI's whole answer again: the rules are the block that starts with
-  `{`.
-- **Copy the manual**, on the website, is something else: it copies only the manual, without your sheet's boxes. Use it to
-  ask the AI questions before you start.
+- **The AI asks for a part of the manual.** That's normal: the copied text contains the parts almost every game needs and
+  lists the others (the course of the game, the counters, the pieces, **Learn to play**). In the program, **Rules** tab, tap
+  **Copy a part of the manual…**, choose the one the AI asked for and paste it into the chat.
+- **The chat says the text is too long, or cuts part of it.** Paste the text into a file and attach the file to the chat, or
+  use an AI that accepts longer texts.
+- **The boxes or the groups are wrong.** Fix them yourself in the **Boxes** tab, or give the AI the numbered sheet and ask it
+  to fix them: the corrections arrive together with the rules, and **Paste the rules…** applies them. To undo them, tap
+  **↶** in the **Boxes** tab.
+- **Paste the rules… doesn't find the rules in the answer.** Copy the AI's whole answer again: the rules are the block of
+  text that starts with `{`.
+- **You want to ask the AI questions before you start.** On the website, on the page **Create a game**, tap **Copy the
+  manual** and paste it into the chat. That text is only the manual: to have the rules written use **Copy for the AI**,
+  which also contains your sheet's boxes.
+
+The three parts below (**The text for the AI**, **Correcting the boxes**, **Common mistakes**) are instructions for the AI, which
+already gets them with **Copy for the AI**. For you, the page continues from **Checking the work**.
 
 ## The text for the AI
 
@@ -2203,31 +2222,39 @@ they are made don't send them again: the next answer only needs `rules` and the 
 ## Checking the work
 
 
-In the creator program, the **Check** tab says three things: the **errors** (wrong entries the app discards), the **warnings** (things that are
-possible but suspicious, e.g. a group that is never marked) and the **summary** of the rules in sentences. Read the
-summary as if you were a player: if it says something different from the rulebook, the `game.json` needs fixing. Then, in
-the **Try** tab, **Play a game** plays a real one and **Let the computer play** checks that it ends.
+In the creator program, the **Check** tab shows three things:
+
+- the **errors**: badly written parts of the rules, to fix before sharing the game;
+- the **warnings**: parts that work but might be a mistake, for example a group that is never marked;
+- **The rules in sentences**: read them as if you were a player. If a sentence differs from the rulebook, that rule needs
+  fixing.
+
+Then open the **Try** tab: with **Play a game** you play a real one, with **Let the computer play** you check that the game
+reaches its end.
 
 
 # An AI that creates the game on its own
 
 
-Give an AI the sheet and the rules, and it makes the whole game: it finds the boxes, writes the rules, checks them, lets
-the computer play games and fixes things until everything is right. It even downloads the creator program and uses it on
-its own. You need an AI that works on your Windows computer (it reads files and runs programs, like Claude Code); a chat
-in the browser cannot: for that there is the page **Writing the rules with an AI**.
+If you have an AI that works on your Windows computer, that is one that reads files and starts programs like Claude Code,
+it can create the whole game for you. It downloads the creator program, finds the boxes, writes the rules, lets the
+computer play some games and fixes the errors. All you need is the sheet and the rulebook.
 
-The message to send it, ending with where your files are:
+With an AI you only use in a chat, follow the page **Writing the rules with an AI** instead.
+
+Copy this message, add the folder where you put the sheet and the rulebook at the end, and send it to the AI:
 
 > Create a game for One Page Tabletop and do it all yourself, up to the .optgame file. The instructions and the program
 > are here: https://rimanto98.github.io/one-page-tabletop/en/create/commands.html
 > Ask me only about the rules that are unclear. The sheet and the rulebook are in:
 
-At the end you find the `.optgame` file next to the sheet: open it with the app and play. If a rule is wrong, tell the AI.
-If you already have the program, the message is ready on its first screen too: box **Let an AI create the game**,
-button **Copy the message**.
+When the AI has finished, you find the `.optgame` file next to the sheet: add it to the app with **Import** and play. If a
+rule is not right, tell the AI and have it fixed.
 
-The rest of this page is for the AI.
+If you already have the creator program, the message is also on its first screen: box **Let an AI create the game**, button
+**Copy the message**.
+
+The rest of this page contains the instructions for the AI: you can stop here.
 
 ## Getting started
 
