@@ -2088,23 +2088,38 @@ summary as if you were a player: if it says something different from the ruleboo
 # An AI that creates the game on its own
 
 
-If you use an AI that works on your computer (it reads files and runs programs, like Claude Code), it can create the
-whole game on its own: it finds the boxes, writes the rules, checks them, lets the computer play games and fixes things
-until everything is right. You need the downloaded creator program (on the website, page **Create a game**: **Download
-for Windows**); the browser version has no commands.
+Give an AI the sheet and the rules, and it makes the whole game: it finds the boxes, writes the rules, checks them, lets
+the computer play games and fixes things until everything is right. It even downloads the creator program and uses it on
+its own. You need an AI that works on your Windows computer (it reads files and runs programs, like Claude Code); a chat
+in the browser cannot: for that there is the page **Writing the rules with an AI**.
 
-1. Open the program and, in **Let an AI create the game**, tap **Copy the message**.
-2. Paste it to the AI and write where the sheet and the rulebook are, and where you want the `.optgame` file.
-3. At the end open the program again: the game is in **Your games**. Try it in **Try** before sharing it: if a rule is
-   wrong, tell the AI.
+The message to send it, ending with where your files are:
+
+> Create a game for One Page Tabletop and do it all yourself, up to the .optgame file. The instructions and the program
+> are here: https://rimanto98.github.io/one-page-tabletop/en/create/commands.html
+> Ask me only about the rules that are unclear. The sheet and the rulebook are in:
+
+At the end you find the `.optgame` file next to the sheet: open it with the app and play. If a rule is wrong, tell the AI.
+If you already have the program, the message is ready there too: **Let an AI create the game**, **Copy the message**.
 
 The rest of this page is for the AI.
 
+## Getting started
+
+The creator program is a single file, to download if it is not on the computer yet. It works without a window with
+`--headless` and, after `--`, a command:
+
+```
+curl -L -o One-Page-Tabletop-Creator.exe https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop-Creator.exe
+./One-Page-Tabletop-Creator.exe --headless -- help
+```
+
+`help` writes this page with the exact command for this computer. Never open the program without `--headless`: it would
+open the window made for people. Don't ask the creator to use the program in your place.
+
 ## The commands
 
-The program works without a window when a command follows `--`: how to launch it on your computer is in the message copied
-from the program. `<game>` is the game's folder (`new` tells you) or its
-name.
+`<game>` is the game's folder (`new` tells you) or its name.
 
 - `<program> new "<name>" "<sheet>" [page]`: a new game from the image or PDF of the sheet (`page`: which page of the
   PDF), with the boxes found by itself.
@@ -2132,5 +2147,6 @@ From PowerShell add `| Out-String` at the end, otherwise it doesn't wait for the
 4. Read the manual with `manual` and write `rules`. Give the groups a `label`.
 5. Fix things until `check` has no errors and the rules in sentences say what the rulebook says.
 6. Read two or three games with `play` and work out the points by hand: it proves that the rules do what they should.
-7. Write **Learn to play** (`tutorial`), add the rulebook with `rulebook` and finish with `pack`.
+7. Write **Learn to play** (`tutorial`), add the rulebook with `rulebook` and finish with `pack`: the file goes next
+   to the sheet, unless the creator said where.
 8. Tell the creator how you translated each rule and what the manual does not allow.

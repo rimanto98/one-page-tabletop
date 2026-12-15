@@ -339,6 +339,8 @@ details p { margin-top: var(--s); padding-left: 28px; }
 .manual-page pre { position: relative; margin-bottom: 0; padding: var(--m) var(--l); overflow-x: auto;
 	border-radius: var(--radius); background: var(--paper-deep); }
 .manual-page pre code { padding: 0; background: none; font-size: 14px; line-height: 1.5; overflow-wrap: normal; }
+/* Un messaggio da copiare: va a capo, sotto il pulsante **Copia**. */
+.manual-page pre.message { margin-top: var(--m); padding-top: 52px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .manual-page blockquote { margin: var(--m) 0 0; padding: var(--m) var(--l); border-left: 4px solid var(--paper-line);
 	border-radius: 0 var(--radius) var(--radius) 0; background: rgba(255, 255, 255, 0.35); }
 .manual-page .steps { margin-top: var(--l); }

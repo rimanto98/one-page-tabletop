@@ -2096,23 +2096,38 @@ partita vera, e **Fai giocare il computer** controlla che la partita finisca.
 # Un'IA che crea il gioco da sola
 
 
-Se usi un'IA che lavora sul tuo computer (legge i file e lancia i programmi, come Claude Code), può creare il gioco
-intero da sola: trova le caselle, scrive le regole, le controlla, fa giocare partite al computer e corregge finché tutto
-torna. Serve il programma per creare scaricato (sul sito, pagina **Crea un gioco**: **Scarica per Windows**); nel
-browser i comandi non ci sono.
+Dai a un'IA il foglio e le regole, e il gioco lo fa tutto lei: trova le caselle, scrive le regole, le controlla, fa
+giocare partite al computer e corregge finché tutto torna. Anche il programma per creare se lo scarica e lo usa da sola.
+Serve un'IA che lavora sul tuo computer Windows (legge i file e lancia i programmi, come Claude Code); una chat nel
+browser non può: per quella c'è la pagina **Scrivere le regole con un'IA**.
 
-1. Apri il programma e, in **Fai creare il gioco a un'IA**, tocca **Copia il messaggio**.
-2. Incollalo all'IA e scrivi dove sono il foglio e il regolamento, e dove vuoi il file `.optgame`.
-3. Alla fine riapri il programma: il gioco è tra **I tuoi giochi**. Provalo in **Prova** prima di condividerlo: se una
-   regola non torna, dillo all'IA.
+Il messaggio da mandarle, con in fondo dove sono i tuoi file:
+
+> Crea un gioco per One Page Tabletop e fai tutto tu, fino al file .optgame. Le istruzioni e il programma sono qui:
+> https://rimanto98.github.io/one-page-tabletop/crea/commands.html
+> Chiedimi solo le regole che non sono chiare. Il foglio e il regolamento sono in:
+
+Alla fine trovi il file `.optgame` accanto al foglio: aprilo con l'app e gioca. Se una regola non torna, dillo all'IA. Se il
+programma ce l'hai già, il messaggio pronto è anche lì: **Fai creare il gioco a un'IA**, **Copia il messaggio**.
 
 Il resto di questa pagina è per l'IA.
 
+## Cominciare
+
+Il programma per creare è un file solo, da scaricare se sul computer non c'è già. Lavora senza finestra con `--headless`
+e, dopo `--`, un comando:
+
+```
+curl -L -o One-Page-Tabletop-Creator.exe https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop-Creator.exe
+./One-Page-Tabletop-Creator.exe --headless -- help
+```
+
+`help` scrive questa pagina con il comando esatto per questo computer. Non aprire mai il programma senza `--headless`: si
+aprirebbe la finestra per le persone. Non chiedere a chi crea di usare il programma al posto tuo.
+
 ## I comandi
 
-Il programma lavora senza finestra quando dopo `--` c'è un comando: come si lancia sul tuo computer lo dice il messaggio
-copiato dal programma. `<game>` è la cartella del gioco (la dice `new`) o
-il suo nome.
+`<game>` è la cartella del gioco (la dice `new`) o il suo nome.
 
 - `<program> new "<name>" "<sheet>" [page]`: un gioco nuovo dall'immagine o dal PDF del foglio (`page`: quale pagina del
   PDF), con le caselle trovate da sole.
@@ -2127,7 +2142,8 @@ il suo nome.
 - `<program> pack <game> <file>`: il file `.optgame` da condividere.
 - `<program> zones <game>`: cerca di nuovo le caselle del foglio e aggiunge quelle che mancano.
 
-Da PowerShell aggiungi `| Out-String` in fondo, altrimenti non si aspetta la risposta. Un comando riuscito esce con 0; altrimenti esce con 1 e scrive i problemi nelle righe che cominciano con `ERRORE`.
+Da PowerShell aggiungi `| Out-String` in fondo, altrimenti non si aspetta la risposta. Un comando riuscito esce con 0;
+altrimenti esce con 1 e scrive i problemi nelle righe che cominciano con `ERRORE`.
 
 ## Come lavorare
 
@@ -2140,5 +2156,6 @@ Da PowerShell aggiungi `| Out-String` in fondo, altrimenti non si aspetta la ris
 4. Leggi il manuale con `manual` e scrivi `rules`. Dai un `label` ai gruppi.
 5. Correggi finché `check` non ha errori e le regole in frasi dicono quello che dice il regolamento.
 6. Leggi due o tre partite con `play` e ricalcola i punti a mano: è la prova che le regole fanno ciò che devono.
-7. Scrivi **Impara a giocare** (`tutorial`), aggiungi il regolamento con `rulebook` e chiudi con `pack`.
+7. Scrivi **Impara a giocare** (`tutorial`), aggiungi il regolamento con `rulebook` e chiudi con `pack`: il file va accanto
+   al foglio, se chi crea non ha detto dove.
 8. Racconta a chi crea come hai tradotto ogni regola e cosa il manuale non permette di fare.

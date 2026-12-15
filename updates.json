@@ -1,23 +1,32 @@
 {
-	"version": "2026.12.15-1746",
+	"version": "2026.12.15-1803",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1746/One-Page-Tabletop.exe",
-			"bytes": 116335632,
-			"sha256": "acaa30b7ee4858069577bd8369939d029e13a87f525241a47890e0210b4baeee"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1803/One-Page-Tabletop.exe",
+			"bytes": 116335280,
+			"sha256": "1f173ea06cbc5df56349a4845b117c9664743c55fa58f553c459e5ff267d2652"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1746/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1803/One-Page-Tabletop.apk",
 			"bytes": 32874824,
-			"sha256": "fa1b48a24afa1baeed4b8e5aa02248b0c553d38c882ddc2d47ab1c18caa379c0"
+			"sha256": "5a031cc4c9e44102a52e33f2a64f9559aae546ec9b600df14b69a568519763db"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1746/One-Page-Tabletop-Creator.exe",
-			"bytes": 116831800,
-			"sha256": "265b92e9aa9e11cbde5a5f921efb183f2c125db309e994817bc0555c3751109d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1803/One-Page-Tabletop-Creator.exe",
+			"bytes": 116832968,
+			"sha256": "745cabd49b49eef28ec25fc4e8717a8b1cf0439c47dbf7d36e4696b74abe1e51"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.15-1803",
+			"it": [
+				"Programma per creare: il messaggio di **Fai creare il gioco a un'IA** è più corto, basta aggiungere dove sono il foglio e il regolamento. Sul sito ce n'è uno con cui l'IA si scarica anche il programma da sola."
+			],
+			"en": [
+				"Creator program: the message of **Let an AI create the game** is shorter, just add where the sheet and the rulebook are. On the website there is one that lets the AI download the program by itself too."
+			]
+		},
 		{
 			"version": "2026.12.15-1746",
 			"it": [
