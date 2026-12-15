@@ -24,8 +24,8 @@ Si lavora con il **programma per creare** (One Page Tabletop Creator), una sched
 pagina **Crea un gioco**: **Apri nel browser**, senza installare niente, o **Scarica per Windows**.
 
 1. **Nuovo gioco**: scegli l'immagine o il PDF del foglio e dai un nome al gioco.
-2. **Caselle**: con la **Bacchetta** tocca dentro ogni casella che si segna (ne trova il bordo da sola; dove non ci
-   riesce, il **Rettangolo** si disegna trascinando). Poi scegli le caselle di un gruppo (una riga, una colonna, un
+2. **Caselle**: **Trova** le segna da sola, già in gruppi; togli quelle di troppo. Quelle che mancano si
+   aggiungono con la **Bacchetta**, toccando dentro la casella (ne trova il bordo da sola; dove non ci riesce, il **Rettangolo** si disegna trascinando). Poi scegli le caselle di un gruppo (una riga, una colonna, un
    tracciato) e dai loro un nome con **Gruppo…**. **Ripeti** copia le caselle scelte in fila: tocca dove va la prima
    copia, poi l'ultima.
 3. **Regole**: scrivi la sezione `rules` del `game.json`, da solo o con un'IA. **Copia per l'IA** prepara il testo da
@@ -1982,8 +1982,11 @@ deve fare. (**Copia il manuale**, sul sito, copia solo il manuale, senza le case
 
 Prima di chiamare l'IA serve il gioco nel programma per creare (sul sito, pagina **Crea un gioco**: **Apri nel
 browser** o **Scarica per Windows**): **Nuovo gioco** con l'immagine o il PDF del foglio, poi nella scheda **Caselle**
-segna le caselle e con **Gruppo…** dai un nome a ogni gruppo (una riga, una colonna, un tracciato). L'IA scrive le
-regole usando proprio quei nomi, quindi sceglili chiari. Il testo di **Copia per l'IA** ha solo le parti del
+**Trova** le segna da sola: togli quelle di troppo, aggiungi quelle che mancano e con **Gruppo…** dai un nome
+a ogni gruppo (una riga, una colonna, un tracciato). L'IA scrive le regole usando proprio quei nomi, quindi sceglili
+chiari. Se la tua IA vede le immagini puoi lasciare a lei anche i gruppi e le caselle che mancano: nella scheda
+**Regole** salva il **foglio numerato** e allegalo nella chat. Se invece lavora sul tuo computer può fare tutto lei:
+pagina **Un'IA che crea il gioco da sola**. Il testo di **Copia per l'IA** ha solo le parti del
 manuale che servono a quasi tutti i giochi: se l'IA chiede una parte che manca (es. il corso della partita o le
 pedine), la copi con **Copia una parte del manuale…**, nella stessa scheda. È comunque lungo: se una chat lo taglia o
 dice che è troppo lungo, serve un'IA che accetti testi più lunghi.
@@ -1993,7 +1996,8 @@ dice che è troppo lungo, serve un'IA che accetti testi più lunghi.
 
 1. Nella scheda **Regole** tocca **Copia per l'IA** e incolla il testo nella chat dell'IA (le caselle e
    i gruppi del tuo foglio e il manuale). Se l'IA chiede una parte del manuale che non ha, copiala con **Copia una
-   parte del manuale…** e incollala nella chat.
+   parte del manuale…** e incollala nella chat. Se vede le immagini, allega anche il **foglio numerato** (**Salva il
+   foglio numerato…**): può sistemare caselle e gruppi.
 2. Racconta il gioco: incolla il regolamento (anche copiato dal PDF) o scrivilo con parole tue: quanti giocano, cosa si
    fa in un round, come si segna ogni parte del foglio (con il nome del suo gruppo), cosa succede da solo, come si
    fanno i punti, quando finisce la partita.
@@ -2018,8 +2022,10 @@ descrivono. Segui queste regole:
    scritto come nel manuale. Non inventare voci nuove: l'app le rifiuta. Se una regola del gioco non si può scrivere
    con il manuale, dillo chiaramente e proponi la cosa più vicina che si può fare.
 2. **Usa le caselle e i gruppi del foglio.** Ti vengono dati gli `id` delle caselle e i nomi dei gruppi: usa solo
-   quelli. Se per una regola serve un gruppo che non c'è (es. una riga che è divisa in due gruppi), dillo: si cambiano
-   le caselle, non le regole.
+   quelli. Se per una regola serve un gruppo che non c'è (es. una riga che è divisa in due gruppi) o manca una casella,
+   si cambiano le caselle, non le regole: se vedi il foglio correggile tu (**Correggere le caselle**), altrimenti
+   dillo. I gruppi con un nome provvisorio (`gruppo_1`, `gruppo_2`…) li ha trovati il programma da solo: dai loro il
+   nome giusto.
 3. **Una regola alla volta.** Prima il round (dadi, mosse, fine della partita), poi quando si segna ogni gruppo
    (`playable`), poi gli effetti, poi i punti, poi i poteri.
 4. **Fai domande** quando il regolamento non è chiaro, invece di decidere da solo.
@@ -2029,6 +2035,43 @@ descrivono. Segui queste regole:
    usano.
 7. **Dopo Controlla**: chi crea ti rimanda gli errori, gli avvisi e il riassunto delle regole in frasi. Correggi
    finché il riassunto dice quello che dice il regolamento.
+
+## Correggere le caselle
+
+Con l'immagine del **foglio numerato** davanti (contorno nel colore del gruppo, numero = posto nell'elenco del gruppo)
+puoi cambiare le caselle con la voce `sheet_edits`, accanto a `rules` nella stessa risposta. Si fanno prima le caselle,
+poi si leggono le regole: le regole usano già i nomi nuovi.
+
+```json
+{
+  "sheet_edits": {
+    "remove": ["gruppo_4", "gruppo_2_9"],
+    "groups": {
+      "round": ["gruppo_1"],
+      "grid_c1": ["gruppo_2_1", "gruppo_2_4", "gruppo_2_7"]
+    },
+    "add": [
+      {"group": "penalty", "box": [10, 88, 30, 4], "columns": 5, "cell": [5, 4]},
+      {"group": "score", "shape": "ellipse", "box": [82.5, 40, 6, 5]}
+    ]
+  },
+  "sheet": {"groups": {"round": {"label": "Round"}, "penalty": {"label": "Penalità"}}}
+}
+```
+
+- `remove`: le caselle da togliere, per `id`; l'`id` di un gruppo le toglie tutte.
+- `groups`: per ogni gruppo le sue caselle, nell'ordine in cui si segnano; l'`id` di un gruppo vuol dire tutte le sue.
+  Il nome è in lettere minuscole, numeri e trattini bassi; quello per chi gioca è il `label`, in `sheet`. Una casella
+  trovata dal programma prende l'`id` del suo gruppo nuovo: `grid_c1_1`, `grid_c1_2`, `grid_c1_3`.
+- `add`: caselle nuove nel gruppo `group`. `box` è [sinistra, alto, larghezza, altezza] in percentuale del foglio (0–100);
+  con `columns` e `rows` è la griglia intera, e `cell` ([larghezza, altezza]) serve se tra le caselle c'è spazio.
+  `shape` è `rect` (di partenza) o `ellipse`. Se lì c'è un bordo stampato la casella prende quello: basta arrivarci
+  vicino.
+- `sheet`: con più fogli, il nome di quello da correggere (di partenza il primo); per correggerne più d'uno
+  `sheet_edits` è un elenco.
+
+Se una correzione non va non se ne fa nessuna, e chi crea ti rimanda il motivo: riscrivi `sheet_edits` intero. Quando
+sono fatte non rimandarle: nella risposta dopo bastano `rules` e le correzioni nuove.
 
 ## Errori frequenti
 
@@ -2048,3 +2091,54 @@ descrivono. Segui queste regole:
 sospette, es. un gruppo che non si segna mai) e il **riassunto** delle regole in frasi. Leggi il riassunto come se
 fossi chi gioca: se dice una cosa diversa dal regolamento, il `game.json` va corretto. Poi **Prova** fa giocare una
 partita vera, e **Fai giocare il computer** controlla che la partita finisca.
+
+
+# Un'IA che crea il gioco da sola
+
+
+Se usi un'IA che lavora sul tuo computer (legge i file e lancia i programmi, come Claude Code), può creare il gioco
+intero da sola: trova le caselle, scrive le regole, le controlla, fa giocare partite al computer e corregge finché tutto
+torna. Serve il programma per creare scaricato (sul sito, pagina **Crea un gioco**: **Scarica per Windows**); nel
+browser i comandi non ci sono.
+
+1. Apri il programma e, in **Fai creare il gioco a un'IA**, tocca **Copia il messaggio**.
+2. Incollalo all'IA e scrivi dove sono il foglio e il regolamento, e dove vuoi il file `.optgame`.
+3. Alla fine riapri il programma: il gioco è tra **I tuoi giochi**. Provalo in **Prova** prima di condividerlo: se una
+   regola non torna, dillo all'IA.
+
+Il resto di questa pagina è per l'IA.
+
+## I comandi
+
+Il programma lavora senza finestra quando dopo `--` c'è un comando: come si lancia sul tuo computer lo dice il messaggio
+copiato dal programma. `<game>` è la cartella del gioco (la dice `new`) o
+il suo nome.
+
+- `<program> new "<name>" "<sheet>" [page]`: un gioco nuovo dall'immagine o dal PDF del foglio (`page`: quale pagina del
+  PDF), con le caselle trovate da sole.
+- `<program> sheet <game>`: le caselle per gruppo e l'immagine del foglio con le caselle numerate, da guardare.
+- `<program> manual`: il manuale intero del formato delle regole.
+- `<program> apply <game> <file>`: scrive nel gioco un file JSON con `rules`, `tutorial`, i nomi dei gruppi (`sheet` con
+  `groups`) e le correzioni alle caselle (`sheet_edits`), tutti facoltativi; poi controlla.
+- `<program> check <game>`: errori, avvisi, regole in frasi e una partita del computer per ogni numero di giocatori.
+- `<program> play <game> [players] [seed]`: una partita del computer raccontata mossa per mossa, con i punti voce per
+  voce. Lo stesso `seed` rifà la stessa partita.
+- `<program> rulebook <game> <file>`: il regolamento (PDF o immagine) da sfogliare durante la partita.
+- `<program> pack <game> <file>`: il file `.optgame` da condividere.
+- `<program> zones <game>`: cerca di nuovo le caselle del foglio e aggiunge quelle che mancano.
+
+Da PowerShell aggiungi `| Out-String` in fondo, altrimenti non si aspetta la risposta. Un comando riuscito esce con 0; altrimenti esce con 1 e scrive i problemi nelle righe che cominciano con `ERRORE`.
+
+## Come lavorare
+
+1. Leggi il regolamento e guarda il foglio. Se una regola non è chiara, chiedila prima di cominciare.
+2. Crea il gioco con `new`, poi guarda l'immagine numerata: il numero di una casella è il suo posto nell'elenco del
+   gruppo. La ricerca trova le caselle chiuse da un bordo e ripetute: mancano quelle isolate o senza bordo, e qualche
+   disegno può sembrare una casella.
+3. Sistema le caselle con `sheet_edits` (pagina **Scrivere le regole con un'IA**, **Correggere le caselle**): togli
+   quelle di troppo, aggiungi quelle che mancano, fai i gruppi che servono alle regole. Poi riguarda l'immagine.
+4. Leggi il manuale con `manual` e scrivi `rules`. Dai un `label` ai gruppi.
+5. Correggi finché `check` non ha errori e le regole in frasi dicono quello che dice il regolamento.
+6. Leggi due o tre partite con `play` e ricalcola i punti a mano: è la prova che le regole fanno ciò che devono.
+7. Scrivi **Impara a giocare** (`tutorial`), aggiungi il regolamento con `rulebook` e chiudi con `pack`.
+8. Racconta a chi crea come hai tradotto ogni regola e cosa il manuale non permette di fare.

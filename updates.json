@@ -1,23 +1,36 @@
 {
-	"version": "2026.12.15-1702",
+	"version": "2026.12.15-1746",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1702/One-Page-Tabletop.exe",
-			"bytes": 116327936,
-			"sha256": "5de69d1816478aaf109dfab2533fd70c5076dcaa9cab4e598ba8a9f9b48ca839"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1746/One-Page-Tabletop.exe",
+			"bytes": 116335632,
+			"sha256": "acaa30b7ee4858069577bd8369939d029e13a87f525241a47890e0210b4baeee"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1702/One-Page-Tabletop.apk",
-			"bytes": 32858440,
-			"sha256": "b0e23bee69f94661fb7cdb6b05325ca55d9572e1d9f96b7395e4893491ada1da"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1746/One-Page-Tabletop.apk",
+			"bytes": 32874824,
+			"sha256": "fa1b48a24afa1baeed4b8e5aa02248b0c553d38c882ddc2d47ab1c18caa379c0"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1702/One-Page-Tabletop-Creator.exe",
-			"bytes": 116783424,
-			"sha256": "94099eb6500c5675bed885615add61c1ab9c3f7d2d0e634a5207d79ee72028f4"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1746/One-Page-Tabletop-Creator.exe",
+			"bytes": 116831800,
+			"sha256": "265b92e9aa9e11cbde5a5f921efb183f2c125db309e994817bc0555c3751109d"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.15-1746",
+			"it": [
+				"Programma per creare: **Trova** segna da sola le caselle del foglio, già in gruppi.",
+				"Programma per creare: con il **foglio numerato** un'IA che vede le immagini sistema anche caselle e gruppi, non solo le regole.",
+				"Programma per creare: **Fai creare il gioco a un'IA** copia il messaggio per un'IA che lavora sul computer, che crea, controlla e prova il gioco da sola."
+			],
+			"en": [
+				"Creator program: **Find** marks the sheet's boxes by itself, already in groups.",
+				"Creator program: with the **numbered sheet** an AI that can see images also fixes boxes and groups, not only the rules.",
+				"Creator program: **Let an AI create the game** copies the message for an AI that works on the computer, which creates, checks and tries the game on its own."
+			]
+		},
 		{
 			"version": "2026.12.15-1702",
 			"it": [

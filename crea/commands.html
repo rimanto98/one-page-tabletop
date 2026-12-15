@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a1c13">
+<meta name="description" content="Porta in One Page Tabletop il tuo gioco carta e matita da una pagina: il manuale per chi crea, passo per passo.">
+<title>Un'IA che crea il gioco da sola – One Page Tabletop</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../site.css?v=20261215T164830">
+<link rel="alternate" hreflang="en" href="../en/create/commands.html">
+</head>
+<body data-copy="Copia" data-copied="Copiato">
+<main class="page">
+	<nav class="topbar">
+		<a class="brand" href="../"><img src="../img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
+		<div class="topbar-actions">
+			<a class="topbar-link faq-link" href="../#faq" aria-label="Domande frequenti">FAQ</a>
+			<a class="topbar-link" href="../crea/" aria-label="Crea un gioco"><span class="long">Crea un gioco</span><span class="short">Crea</span></a>
+			<a class="key small topbar-download" href="../#scarica" aria-label="Scarica l'app"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M4.5 15.5v2.5A2 2 0 0 0 6.5 20h11a2 2 0 0 0 2-2v-2.5"/></svg><span class="long">Scarica</span></a>
+			<div class="languages"><span lang="it" aria-current="true">it</span><a class="language" href="../en/create/commands.html" hreflang="en" lang="en" data-lang="en" aria-label="English">en</a></div>
+		</div>
+	</nav>
+
+	<div class="manual">
+		<details class="card manual-nav" id="manual-nav">
+			<summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Pagine del manuale</span></summary>
+			<ol class="nav-list"><li><a href="index.html">Crea un gioco</a></li><li class="nav-group">Il manuale<ol><li><a href="start.html">Crea il tuo gioco</a></li><li><a href="package.html">Il file del gioco e il foglio</a></li><li><a href="round.html">Il round: dadi, carte e fine della partita</a></li><li><a href="conditions.html">Quando si segna una casella</a></li><li><a href="effects.html">Effetti, azioni e poteri</a></li><li><a href="scoring.html">I punti</a></li><li><a href="pieces.html">Pedine</a></li><li><a href="tutorial.html">Impara a giocare</a></li><li><a href="ai.html">Scrivere le regole con un'IA</a></li><li><a href="commands.html" aria-current="page">Un'IA che crea il gioco da sola</a><ol><li><a href="#i-comandi">I comandi</a></li><li><a href="#come-lavorare">Come lavorare</a></li></ol></li></ol></li></ol>
+		</details>
+		<article class="card manual-page">
+<h1 id="un-ia-che-crea-il-gioco-da-sola">Un'IA che crea il gioco da sola</h1>
+<p>Se usi un'IA che lavora sul tuo computer (legge i file e lancia i programmi, come Claude Code), può creare il gioco intero da sola: trova le caselle, scrive le regole, le controlla, fa giocare partite al computer e corregge finché tutto torna. Serve il programma per creare scaricato (sul sito, pagina <b>Crea un gioco</b>: <b>Scarica per Windows</b>); nel browser i comandi non ci sono.</p>
+<ol><li>Apri il programma e, in <b>Fai creare il gioco a un'IA</b>, tocca <b>Copia il messaggio</b>.</li><li>Incollalo all'IA e scrivi dove sono il foglio e il regolamento, e dove vuoi il file <code>.optgame</code>.</li><li>Alla fine riapri il programma: il gioco è tra <b>I tuoi giochi</b>. Provalo in <b>Prova</b> prima di condividerlo: se una regola non torna, dillo all'IA.</li></ol>
+<p>Il resto di questa pagina è per l'IA.</p>
+<h2 id="i-comandi">I comandi</h2>
+<p>Il programma lavora senza finestra quando dopo <code>--</code> c'è un comando: come si lancia sul tuo computer lo dice il messaggio copiato dal programma. <code>&lt;game&gt;</code> è la cartella del gioco (la dice <code>new</code>) o il suo nome.</p>
+<ul><li><code>&lt;program&gt; new &quot;&lt;name&gt;&quot; &quot;&lt;sheet&gt;&quot; [page]</code>: un gioco nuovo dall'immagine o dal PDF del foglio (<code>page</code>: quale pagina del PDF), con le caselle trovate da sole.</li><li><code>&lt;program&gt; sheet &lt;game&gt;</code>: le caselle per gruppo e l'immagine del foglio con le caselle numerate, da guardare.</li><li><code>&lt;program&gt; manual</code>: il manuale intero del formato delle regole.</li><li><code>&lt;program&gt; apply &lt;game&gt; &lt;file&gt;</code>: scrive nel gioco un file JSON con <code>rules</code>, <code>tutorial</code>, i nomi dei gruppi (<code>sheet</code> con <code>groups</code>) e le correzioni alle caselle (<code>sheet_edits</code>), tutti facoltativi; poi controlla.</li><li><code>&lt;program&gt; check &lt;game&gt;</code>: errori, avvisi, regole in frasi e una partita del computer per ogni numero di giocatori.</li><li><code>&lt;program&gt; play &lt;game&gt; [players] [seed]</code>: una partita del computer raccontata mossa per mossa, con i punti voce per voce. Lo stesso <code>seed</code> rifà la stessa partita.</li><li><code>&lt;program&gt; rulebook &lt;game&gt; &lt;file&gt;</code>: il regolamento (PDF o immagine) da sfogliare durante la partita.</li><li><code>&lt;program&gt; pack &lt;game&gt; &lt;file&gt;</code>: il file <code>.optgame</code> da condividere.</li><li><code>&lt;program&gt; zones &lt;game&gt;</code>: cerca di nuovo le caselle del foglio e aggiunge quelle che mancano.</li></ul>
+<p>Da PowerShell aggiungi <code>| Out-String</code> in fondo, altrimenti non si aspetta la risposta. Un comando riuscito esce con 0; altrimenti esce con 1 e scrive i problemi nelle righe che cominciano con <code>ERRORE</code>.</p>
+<h2 id="come-lavorare">Come lavorare</h2>
+<ol><li>Leggi il regolamento e guarda il foglio. Se una regola non è chiara, chiedila prima di cominciare.</li><li>Crea il gioco con <code>new</code>, poi guarda l'immagine numerata: il numero di una casella è il suo posto nell'elenco del gruppo. La ricerca trova le caselle chiuse da un bordo e ripetute: mancano quelle isolate o senza bordo, e qualche disegno può sembrare una casella.</li><li>Sistema le caselle con <code>sheet_edits</code> (pagina <b>Scrivere le regole con un'IA</b>, <b>Correggere le caselle</b>): togli quelle di troppo, aggiungi quelle che mancano, fai i gruppi che servono alle regole. Poi riguarda l'immagine.</li><li>Leggi il manuale con <code>manual</code> e scrivi <code>rules</code>. Dai un <code>label</code> ai gruppi.</li><li>Correggi finché <code>check</code> non ha errori e le regole in frasi dicono quello che dice il regolamento.</li><li>Leggi due o tre partite con <code>play</code> e ricalcola i punti a mano: è la prova che le regole fanno ciò che devono.</li><li>Scrivi <b>Impara a giocare</b> (<code>tutorial</code>), aggiungi il regolamento con <code>rulebook</code> e chiudi con <code>pack</code>.</li><li>Racconta a chi crea come hai tradotto ogni regola e cosa il manuale non permette di fare.</li></ol>
+			<nav class="pager" aria-label="Pagine del manuale"><a class="key previous" href="ai.html" rel="prev" title="Pagina prima"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Scrivere le regole con un'IA</span></a></nav>
+		</article>
+	</div>
+
+	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licenze</a></footer>
+</main>
+<script src="../site.js?v=20261215T164830"></script>
+<script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>

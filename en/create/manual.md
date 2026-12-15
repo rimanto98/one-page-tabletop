@@ -24,7 +24,8 @@ You work with the **creator program** (One Page Tabletop Creator), one tab per s
 the page **Create a game**: **Open in the browser**, with nothing to install, or **Download for Windows**.
 
 1. **New game**: choose the image or PDF of the sheet and give the game a name.
-2. **Boxes**: with the **Wand** tap inside every box that gets marked (it finds the edge by itself; where it cannot,
+2. **Boxes**: **Find** marks them by itself, already in groups; remove the extra ones. Add the missing ones
+   with the **Wand**, tapping inside the box (it finds the edge by itself; where it cannot,
    drag to draw a **Rectangle**). Then select the boxes of a group (a row, a column, a track) and name them with
    **Group…**. **Repeat** copies the selected boxes in a row: tap where the first copy goes, then the last one.
 3. **Rules**: write the `rules` section of the `game.json`, on your own or with an AI. **Copy for the AI** prepares the
@@ -1974,9 +1975,12 @@ the AI** button puts everything together in one text to paste; below is the part
 the manual**, on the website, copies only the manual, without your sheet's boxes.)
 
 Before calling the AI you need the game in the creator program (on the website, page **Create a game**: **Open in the
-browser** or **Download for Windows**): **New game** with the image or PDF of the sheet, then in the **Boxes** tab mark
-the boxes and with **Group…** give each group a name (a row, a column, a track). The AI writes the rules using exactly
-those names, so choose clear ones. The **Copy for the AI** text has only the parts of
+browser** or **Download for Windows**): **New game** with the image or PDF of the sheet, then in the **Boxes** tab
+**Find** marks them by itself: remove the extra ones, add the missing ones and with **Group…** give each group
+a name (a row, a column, a track). The AI writes the rules using exactly those names, so choose clear ones. If your AI
+can see images you can leave the groups and the missing boxes to it too: in the **Rules** tab save the **numbered
+sheet** and attach it in the chat. If it works on your computer it can do everything: page **An AI that creates the game
+on its own**. The **Copy for the AI** text has only the parts of
 the manual that almost every game needs: if the AI asks for a missing part (e.g. the course of the game or the
 pieces), copy it with **Copy a part of the manual…**, in the same tab. It is still long: if a chat cuts it or says
 it is too long, you need an AI that accepts longer texts.
@@ -1986,7 +1990,8 @@ it is too long, you need an AI that accepts longer texts.
 
 1. In the **Rules** tab tap **Copy for the AI** and paste the text into the AI's chat (your sheet's
    boxes and groups and the manual). If the AI asks for a part of the manual it doesn't have, copy it with **Copy a
-   part of the manual…** and paste it into the chat.
+   part of the manual…** and paste it into the chat. If it can see images, attach the **numbered sheet** too (**Save the
+   numbered sheet…**): it can fix boxes and groups.
 2. Describe the game: paste the rulebook (even copied from the PDF) or write it in your own words: how many play, what
    happens in a round, how each part of the sheet is marked (with its group's name), what happens by itself, how points
    are scored, when the game ends.
@@ -2011,7 +2016,9 @@ describe. Follow these rules:
    manual. Don't invent new entries: the app rejects them. If a rule of the game cannot be written with the manual,
    say so clearly and suggest the closest thing that can be done.
 2. **Use the sheet's boxes and groups.** You are given the boxes' `id` and the groups' names: use only those. If a
-   rule needs a group that does not exist (e.g. a row split into two groups), say so: the boxes change, not the rules.
+   rule needs a group that does not exist (e.g. a row split into two groups) or a box is missing, the boxes change, not
+   the rules: if you can see the sheet correct them yourself (**Correcting the boxes**), otherwise say so. Groups with a
+   provisional name (`gruppo_1`, `gruppo_2`…, or with **group** in an English program) were found by the program: give them the right name.
 3. **One rule at a time.** First the round (dice, moves, end of the game), then when each group is marked
    (`playable`), then the effects, then the points, then the powers.
 4. **Ask questions** when the rulebook is unclear, instead of deciding on your own.
@@ -2020,6 +2027,43 @@ describe. Follow these rules:
 6. **Give a `label` to the groups** players see named (in the sheet's `groups` section): the app's sentences use them.
 7. **After Check**: the creator sends you back the errors, the warnings and the summary of the rules in sentences.
    Fix things until the summary says what the rulebook says.
+
+## Correcting the boxes
+
+With the **numbered sheet** image in front of you (outline in the group's color, number = place in the group's list) you
+can change the boxes with the `sheet_edits` entry, next to `rules` in the same answer. The boxes are changed first, then
+the rules are read: the rules already use the new names.
+
+```json
+{
+  "sheet_edits": {
+    "remove": ["gruppo_4", "gruppo_2_9"],
+    "groups": {
+      "round": ["gruppo_1"],
+      "grid_c1": ["gruppo_2_1", "gruppo_2_4", "gruppo_2_7"]
+    },
+    "add": [
+      {"group": "penalty", "box": [10, 88, 30, 4], "columns": 5, "cell": [5, 4]},
+      {"group": "score", "shape": "ellipse", "box": [82.5, 40, 6, 5]}
+    ]
+  },
+  "sheet": {"groups": {"round": {"label": "Round"}, "penalty": {"label": "Penalties"}}}
+}
+```
+
+- `remove`: the boxes to remove, by `id`; the `id` of a group removes all of them.
+- `groups`: for each group its boxes, in the order they are marked; the `id` of a group means all of its boxes. The name
+  is in lowercase letters, numbers and underscores; the one players see is the `label`, in `sheet`. A box found by the
+  program takes the `id` of its new group: `grid_c1_1`, `grid_c1_2`, `grid_c1_3`.
+- `add`: new boxes in the group `group`. `box` is [left, top, width, height] in percent of the sheet (0–100); with
+  `columns` and `rows` it is the whole grid, and `cell` ([width, height]) is needed if there is space between the boxes.
+  `shape` is `rect` (the default) or `ellipse`. If there is a printed border the box takes that one: getting close is
+  enough.
+- `sheet`: with more than one sheet, the name of the one to correct (the first by default); to correct more than one,
+  `sheet_edits` is a list.
+
+If one correction is wrong none is made, and the creator sends you the reason: write the whole `sheet_edits` again. Once
+they are made don't send them again: the next answer only needs `rules` and the new corrections.
 
 ## Common mistakes
 
@@ -2039,3 +2083,54 @@ describe. Follow these rules:
 possible but suspicious, e.g. a group that is never marked) and the **summary** of the rules in sentences. Read the
 summary as if you were a player: if it says something different from the rulebook, the `game.json` needs fixing. Then
 **Try** plays a real game, and **Let the computer play** checks that the game ends.
+
+
+# An AI that creates the game on its own
+
+
+If you use an AI that works on your computer (it reads files and runs programs, like Claude Code), it can create the
+whole game on its own: it finds the boxes, writes the rules, checks them, lets the computer play games and fixes things
+until everything is right. You need the downloaded creator program (on the website, page **Create a game**: **Download
+for Windows**); the browser version has no commands.
+
+1. Open the program and, in **Let an AI create the game**, tap **Copy the message**.
+2. Paste it to the AI and write where the sheet and the rulebook are, and where you want the `.optgame` file.
+3. At the end open the program again: the game is in **Your games**. Try it in **Try** before sharing it: if a rule is
+   wrong, tell the AI.
+
+The rest of this page is for the AI.
+
+## The commands
+
+The program works without a window when a command follows `--`: how to launch it on your computer is in the message copied
+from the program. `<game>` is the game's folder (`new` tells you) or its
+name.
+
+- `<program> new "<name>" "<sheet>" [page]`: a new game from the image or PDF of the sheet (`page`: which page of the
+  PDF), with the boxes found by itself.
+- `<program> sheet <game>`: the boxes by group and the image of the sheet with numbered boxes, to look at.
+- `<program> manual`: the whole manual of the rules' format.
+- `<program> apply <game> <file>`: writes into the game a JSON file with `rules`, `tutorial`, the groups' names (`sheet`
+  with `groups`) and the corrections to the boxes (`sheet_edits`), all optional; then checks.
+- `<program> check <game>`: errors, warnings, rules in sentences and one computer game for each number of players.
+- `<program> play <game> [players] [seed]`: a computer game told move by move, with the points entry by entry. The same
+  `seed` replays the same game.
+- `<program> rulebook <game> <file>`: the rulebook (PDF or image) to leaf through during the game.
+- `<program> pack <game> <file>`: the `.optgame` file to share.
+- `<program> zones <game>`: looks for the sheet's boxes again and adds the missing ones.
+
+From PowerShell add `| Out-String` at the end, otherwise it doesn't wait for the answer. A successful command exits with 0; otherwise it exits with 1 and writes the problems in the lines starting with `ERROR`.
+
+## How to work
+
+1. Read the rulebook and look at the sheet. If a rule is unclear, ask about it before starting.
+2. Create the game with `new`, then look at the numbered image: a box's number is its place in the group's list. The
+   search finds boxes closed by a border and repeated: isolated or borderless ones are missing, and some drawing may
+   look like a box.
+3. Fix the boxes with `sheet_edits` (page **Writing the rules with an AI**, **Correcting the boxes**): remove the extra
+   ones, add the missing ones, make the groups the rules need. Then look at the image again.
+4. Read the manual with `manual` and write `rules`. Give the groups a `label`.
+5. Fix things until `check` has no errors and the rules in sentences say what the rulebook says.
+6. Read two or three games with `play` and work out the points by hand: it proves that the rules do what they should.
+7. Write **Learn to play** (`tutorial`), add the rulebook with `rulebook` and finish with `pack`.
+8. Tell the creator how you translated each rule and what the manual does not allow.
