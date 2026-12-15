@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261215T211147">
+<link rel="stylesheet" href="../site.css?v=20261215T215457">
 <link rel="alternate" hreflang="en" href="../en/create/start.html">
 </head>
 <body data-copy="Copia" data-copied="Copiato">
@@ -32,7 +32,7 @@
 		<article class="card manual-page">
 <h1 id="crea-il-tuo-gioco">Crea il tuo gioco</h1>
 <p>Questo manuale spiega come trasformare un gioco <b>roll &amp; write</b> da una pagina (dadi o carte, matita, un foglio) in un gioco per <b>One Page Tabletop</b>. Ogni regola ha un esempio da copiare, e ogni pagina si legge anche da sola.</p>
-<p>Se vuoi farti aiutare da un'IA, parti da una di queste due pagine: <b><a href="ai.html">Scrivere le regole con un'IA</a></b>, se con l'IA parli in una chat, oppure <b><a href="commands.html">Un'IA che crea il gioco da sola</a></b>, se l'IA lavora sul tuo computer, come Claude Code.</p>
+<p>Se vuoi farti aiutare da un'IA, parti da una di queste due pagine: <b><a href="ai.html">Scrivere le regole con un'IA</a></b>, se con l'IA parli in una chat, oppure <b><a href="commands.html">Un'IA che crea il gioco da sola</a></b>, se l'IA apre i tuoi file e avvia i programmi, come Claude Code.</p>
 <h2 id="cosa-ti-serve">Cosa ti serve</h2>
 <ul><li><b>Il foglio del gioco</b>, già pronto: un'immagine (PNG, JPG o WebP) o un PDF. Può essere disegnato al computer, scansionato o fotografato. Di un PDF il programma usa la prima pagina: se il foglio è in un'altra, salva quella pagina come immagine.</li><li><b>Le regole del gioco</b>: le scrivi in un file di testo, il <code>game.json</code>, seguendo questo manuale.</li><li><b>Se vuoi</b>: il regolamento da leggere durante la partita, una pagina di aiuto per i giocatori, la musica, un'icona e la partita guidata <b><a href="tutorial.html">Impara a giocare</a></b>.</li></ul>
 <p>Le regole si scrivono combinando quelle che l'app conosce: dadi, carte, caselle, numeri da scrivere, forme, percorsi, pedine e molte altre. Se il tuo gioco ha una regola che nel manuale non c'è, usa quella che le somiglia di più.</p>
@@ -45,7 +45,7 @@
 <ul><li><b>casella</b> (<code>zone</code> nel file): un punto del foglio che si tocca per segnarlo. Ha un <code>id</code> unico (es. <code>grid_c1_r1</code>).</li><li><b>gruppo</b> (<code>group</code>): l'insieme di caselle con lo stesso nome (es. una colonna <code>grid_c1</code>). Le regole parlano quasi sempre dei gruppi.</li><li><b>segno</b>: quello che compare su una casella segnata (croce, cerchio, pieno, tratto, oppure un numero o un simbolo scritto).</li><li><b>round</b>: si lanciano i dadi (o si girano le carte), ognuno fa le sue mosse e conferma con <b>Confermo</b>.</li><li><b>chi lancia</b>: il giocatore che lancia i dadi (o gira le carte) del round. Cambia a ogni round, a giro.</li><li><b>mossa</b>: segnare una casella a mano. Un round dà un certo numero di mosse.</li><li><b>effetto</b>: qualcosa che succede da solo quando capita un evento (es. una colonna completa segna una stella).</li><li><b>potere</b>: un segno da spendere più avanti per una mossa speciale.</li><li><b>di base</b>: ciò che vale se una voce non la scrivi. Per esempio <b>di base 2</b> vuol dire: senza quella voce, vale 2.</li></ul>
 <h2 id="cosa-leggere">Cosa leggere</h2>
 <p>Dipende da chi scrive le regole:</p>
-<ul><li><b>Fa tutto un'IA che lavora sul tuo computer</b>: ti basta la pagina <b><a href="commands.html">Un'IA che crea il gioco da sola</a></b>.</li><li><b>Le scrive un'IA in una chat</b>: leggi questa pagina e <b><a href="ai.html">Scrivere le regole con un'IA</a></b>. Il resto del manuale lo riceve l'IA; a te serve solo se vuoi capire che cosa ha scritto.</li><li><b>Le scrivi tu</b>: leggi questa pagina e le cinque dopo: <b><a href="package.html">Il file del gioco e il foglio</a></b>, <b><a href="round.html">Il round</a></b>, <b><a href="conditions.html">Quando si segna una casella</a></b>, <b><a href="effects.html">Effetti, azioni e poteri</a></b> e <b><a href="scoring.html">I punti</a></b>. Bastano per un gioco con dadi o carte e caselle da segnare.</li></ul>
+<ul><li><b>Fa tutto un'IA che apre i file e avvia i programmi</b>: ti basta la pagina <b><a href="commands.html">Un'IA che crea il gioco da sola</a></b>.</li><li><b>Le scrive un'IA in una chat</b>: leggi questa pagina e <b><a href="ai.html">Scrivere le regole con un'IA</a></b>. Il resto del manuale lo riceve l'IA; a te serve solo se vuoi capire che cosa ha scritto.</li><li><b>Le scrivi tu</b>: leggi questa pagina e le cinque dopo: <b><a href="package.html">Il file del gioco e il foglio</a></b>, <b><a href="round.html">Il round</a></b>, <b><a href="conditions.html">Quando si segna una casella</a></b>, <b><a href="effects.html">Effetti, azioni e poteri</a></b> e <b><a href="scoring.html">I punti</a></b>. Bastano per un gioco con dadi o carte e caselle da segnare.</li></ul>
 <p>Altre parti servono solo a certi giochi: la pagina <b><a href="pieces.html">Pedine</a></b> a quelli con le pedine su un tabellone, il corso della partita (<code>flow</code>, nella pagina <b><a href="round.html">Il round</a></b>) a quelli con turni a più fasi. La pagina <b><a href="tutorial.html">Impara a giocare</a></b> spiega come preparare la partita guidata: non è obbligatoria, ma aiuta molto chi gioca per la prima volta.</p>
 <h2 id="leggere-il-json">Leggere il JSON</h2>
 <p>Il <code>game.json</code> è scritto in JSON, un modo semplice di scrivere dati. Bastano quattro cose:</p>
@@ -90,7 +90,7 @@
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licenze</a></footer>
 </main>
-<script src="../site.js?v=20261215T211147"></script>
+<script src="../site.js?v=20261215T215457"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

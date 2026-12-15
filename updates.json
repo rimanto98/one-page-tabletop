@@ -1,23 +1,32 @@
 {
-	"version": "2026.12.15-2209",
+	"version": "2026.12.15-2253",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2209/One-Page-Tabletop.exe",
-			"bytes": 116344040,
-			"sha256": "d0f86044738bece51549546d59e5aad3b226cfdc5eab431bce847a53c484ac8f"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2253/One-Page-Tabletop.exe",
+			"bytes": 116344344,
+			"sha256": "9ec412b3a56f095f0cbe35438c49c905fa695a88e92bb63c68ebdc171ea2b3f6"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2209/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2253/One-Page-Tabletop.apk",
 			"bytes": 32874989,
-			"sha256": "ae4b252c52df91715b018d854f6ad37df5bc54d9a07a7eae860ea619421d1b03"
+			"sha256": "ed38cc58aa9be0d239052b00d966b2f624ffe161ae3ac2f40d2be3b3565ba793"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2209/One-Page-Tabletop-Creator.exe",
-			"bytes": 116865720,
-			"sha256": "c9b2e8041487710bd9220c976414d9ace82e753bc260715df54e081f4cdcb0b8"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2253/One-Page-Tabletop-Creator.exe",
+			"bytes": 116866456,
+			"sha256": "a6d68f35861d5cdfde3c3f22aeb8178463f8a82e723a8b3a0c605e61659f6196"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.15-2253",
+			"it": [
+				"Sito, manuale e programma per creare: è più chiaro quando un'IA può creare il gioco da sola e quando invece si usa in una chat."
+			],
+			"en": [
+				"Website, manual and creator program: it is clearer when an AI can create the game on its own and when you use it in a chat instead."
+			]
+		},
 		{
 			"version": "2026.12.15-2209",
 			"it": [

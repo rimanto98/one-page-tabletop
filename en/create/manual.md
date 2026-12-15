@@ -4,7 +4,7 @@ This manual explains how to turn a one-page **roll & write** game (dice or cards
 **One Page Tabletop**. Every rule has an example to copy, and every page can also be read on its own.
 
 If you want an AI to help you, start from one of these two pages: **Writing the rules with an AI**, if you talk to the AI in
-a chat, or **An AI that creates the game on its own**, if the AI works on your computer, like Claude Code.
+a chat, or **An AI that creates the game on its own**, if the AI opens your files and runs programs, like Claude Code.
 
 ## What you need
 
@@ -76,7 +76,7 @@ rules.
 
 It depends on who writes the rules:
 
-- **An AI that works on your computer does everything**: the page **An AI that creates the game on its own** is enough.
+- **An AI that opens files and runs programs does everything**: the page **An AI that creates the game on its own** is enough.
 - **An AI in a chat writes them**: read this page and **Writing the rules with an AI**. The AI gets the rest of the manual; you only
   need it if you want to understand what the AI wrote.
 - **You write them**: read this page and the next five: **The game file and the sheet**, **The round**, **When a box can
@@ -2087,7 +2087,7 @@ An AI (an assistant like Claude) can write the game's rules for you. This page w
 **chat**: you copy a text from the creator program and paste it into the chat, then you copy the answer and paste it into
 the program.
 
-If instead you have an AI that works directly on your computer, like Claude Code, it can create the whole game: the steps
+If instead you have an AI that opens your files and runs programs, like Claude Code, it can create the whole game: the steps
 are on the page **An AI that creates the game on its own**.
 
 ## What you need and where to find it
@@ -2259,8 +2259,9 @@ reaches its end.
 An AI that works on your computer can create the whole game for you, from the sheet to the `.optgame` file. You send it a
 message and answer its questions: **you don't have to download the creator program or type commands**, the AI does it.
 
-You need a Windows computer and an AI that can read your files and run programs, such as Claude Code. An AI you only talk
-to in a chat can't do it: with that one, follow the page **Writing the rules with an AI**.
+You need a Windows computer and an AI that can read your files and run programs, such as Claude Code. A chat window is not
+enough, not even if the AI is installed on your computer (for example Ollama's chat): with a chat, follow the page
+**Writing the rules with an AI**.
 
 ## What you do
 
@@ -2275,6 +2276,7 @@ The message to copy:
 
 > Create a game for One Page Tabletop and do it all yourself, up to the .optgame file: you download and use the program, I don't run anything. The instructions for you are here:
 > https://rimanto98.github.io/one-page-tabletop/en/create/commands.html
+> If you can't read the files on this computer and run programs, tell me right away and stop.
 > Ask me only about the rules that are unclear. The sheet and the rulebook are in this folder:
 
 Do you already have the creator program on your computer? There is a ready-made message on its first screen too, in the

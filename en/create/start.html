@@ -9,7 +9,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../img/icon-192.png">
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
-<link rel="stylesheet" href="../../site.css?v=20261215T211147">
+<link rel="stylesheet" href="../../site.css?v=20261215T215457">
 <link rel="alternate" hreflang="it" href="../../crea/start.html">
 </head>
 <body data-copy="Copy" data-copied="Copied">
@@ -32,7 +32,7 @@
 		<article class="card manual-page">
 <h1 id="create-your-game">Create your game</h1>
 <p>This manual explains how to turn a one-page <b>roll &amp; write</b> game (dice or cards, a pencil, a sheet) into a game for <b>One Page Tabletop</b>. Every rule has an example to copy, and every page can also be read on its own.</p>
-<p>If you want an AI to help you, start from one of these two pages: <b><a href="ai.html">Writing the rules with an AI</a></b>, if you talk to the AI in a chat, or <b><a href="commands.html">An AI that creates the game on its own</a></b>, if the AI works on your computer, like Claude Code.</p>
+<p>If you want an AI to help you, start from one of these two pages: <b><a href="ai.html">Writing the rules with an AI</a></b>, if you talk to the AI in a chat, or <b><a href="commands.html">An AI that creates the game on its own</a></b>, if the AI opens your files and runs programs, like Claude Code.</p>
 <h2 id="what-you-need">What you need</h2>
 <ul><li><b>The game sheet</b>, already made: an image (PNG, JPG or WebP) or a PDF. It can be drawn on a computer, scanned or photographed. Of a PDF the program uses the first page: if the sheet is on another one, save that page as an image.</li><li><b>The game's rules</b>: you write them in a text file, the <code>game.json</code>, following this manual.</li><li><b>If you like</b>: the rulebook to read during the game, a help page for the players, music, an icon and the guided game <b><a href="tutorial.html">Learn to play</a></b>.</li></ul>
 <p>You write the rules by combining the ones the app knows: dice, cards, boxes, numbers to write, shapes, paths, pieces and many more. If your game has a rule that is not in the manual, use the one that is closest to it.</p>
@@ -45,7 +45,7 @@
 <ul><li><b>box</b> (<code>zone</code> in the file): a spot on the sheet that you tap to mark it. It has a unique <code>id</code> (e.g. <code>grid_c1_r1</code>).</li><li><b>group</b> (<code>group</code>): the boxes sharing the same name (e.g. a column <code>grid_c1</code>). The rules almost always talk about groups.</li><li><b>mark</b>: what appears on a marked box (cross, circle, fill, line, or a written number or symbol).</li><li><b>round</b>: the dice are rolled (or cards turned), everyone makes their moves and confirms with <b>Confirm</b>.</li><li><b>the roller</b>: the player who rolls the dice (or turns the cards) of the round. It changes every round, in turn.</li><li><b>move</b>: marking a box by hand. A round gives a number of moves.</li><li><b>effect</b>: something that happens by itself when an event occurs (e.g. a full column marks a star).</li><li><b>power</b>: a mark to spend later for a special move.</li><li><b>default</b>: what counts when you don't write an entry. For example <b>2 by default</b> means: without that entry, it is 2.</li></ul>
 <h2 id="what-to-read">What to read</h2>
 <p>It depends on who writes the rules:</p>
-<ul><li><b>An AI that works on your computer does everything</b>: the page <b><a href="commands.html">An AI that creates the game on its own</a></b> is enough.</li><li><b>An AI in a chat writes them</b>: read this page and <b><a href="ai.html">Writing the rules with an AI</a></b>. The AI gets the rest of the manual; you only need it if you want to understand what the AI wrote.</li><li><b>You write them</b>: read this page and the next five: <b><a href="package.html">The game file and the sheet</a></b>, <b><a href="round.html">The round</a></b>, <b><a href="conditions.html">When a box can be marked</a></b>, <b><a href="effects.html">Effects, actions and powers</a></b> and <b><a href="scoring.html">Points</a></b>. They are enough for a game with dice or cards and boxes to mark.</li></ul>
+<ul><li><b>An AI that opens files and runs programs does everything</b>: the page <b><a href="commands.html">An AI that creates the game on its own</a></b> is enough.</li><li><b>An AI in a chat writes them</b>: read this page and <b><a href="ai.html">Writing the rules with an AI</a></b>. The AI gets the rest of the manual; you only need it if you want to understand what the AI wrote.</li><li><b>You write them</b>: read this page and the next five: <b><a href="package.html">The game file and the sheet</a></b>, <b><a href="round.html">The round</a></b>, <b><a href="conditions.html">When a box can be marked</a></b>, <b><a href="effects.html">Effects, actions and powers</a></b> and <b><a href="scoring.html">Points</a></b>. They are enough for a game with dice or cards and boxes to mark.</li></ul>
 <p>Other parts are only for certain games: the page <b><a href="pieces.html">Pieces</a></b> for those with pieces on a board, the course of the game (<code>flow</code>, on the page <b><a href="round.html">The round</a></b>) for those whose turns have several phases. The page <b><a href="tutorial.html">Learn to play</a></b> explains how to prepare the guided game: it is not required, but it helps first-time players a lot.</p>
 <h2 id="reading-json">Reading JSON</h2>
 <p>The <code>game.json</code> is written in JSON, a simple way of writing data. Four things are enough:</p>
@@ -90,7 +90,7 @@
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../../licenze.txt">Licences</a></footer>
 </main>
-<script src="../../site.js?v=20261215T211147"></script>
+<script src="../../site.js?v=20261215T215457"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

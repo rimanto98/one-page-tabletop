@@ -4,7 +4,7 @@ Questo manuale spiega come trasformare un gioco **roll & write** da una pagina (
 un gioco per **One Page Tabletop**. Ogni regola ha un esempio da copiare, e ogni pagina si legge anche da sola.
 
 Se vuoi farti aiutare da un'IA, parti da una di queste due pagine: **Scrivere le regole con un'IA**, se con l'IA parli in
-una chat, oppure **Un'IA che crea il gioco da sola**, se l'IA lavora sul tuo computer, come Claude Code.
+una chat, oppure **Un'IA che crea il gioco da sola**, se l'IA apre i tuoi file e avvia i programmi, come Claude Code.
 
 ## Cosa ti serve
 
@@ -78,7 +78,7 @@ nelle regole.
 
 Dipende da chi scrive le regole:
 
-- **Fa tutto un'IA che lavora sul tuo computer**: ti basta la pagina **Un'IA che crea il gioco da sola**.
+- **Fa tutto un'IA che apre i file e avvia i programmi**: ti basta la pagina **Un'IA che crea il gioco da sola**.
 - **Le scrive un'IA in una chat**: leggi questa pagina e **Scrivere le regole con un'IA**. Il resto del manuale lo riceve l'IA; a te
   serve solo se vuoi capire che cosa ha scritto.
 - **Le scrivi tu**: leggi questa pagina e le cinque dopo: **Il file del gioco e il foglio**, **Il round**, **Quando si
@@ -2091,7 +2091,7 @@ Un'IA (un assistente come Claude) può scrivere le regole del gioco al posto tuo
 cui parli in una **chat**: copi un testo dal programma per creare e lo incolli nella chat, poi copi la risposta e la
 incolli nel programma.
 
-Se invece hai un'IA che lavora direttamente sul tuo computer, come Claude Code, può creare tutto il gioco: i passi sono
+Se invece hai un'IA che apre i tuoi file e avvia i programmi, come Claude Code, può creare tutto il gioco: i passi sono
 nella pagina **Un'IA che crea il gioco da sola**.
 
 ## Cosa ti serve e dove si trova
@@ -2266,8 +2266,9 @@ partita arrivi alla fine.
 Un'IA che lavora sul tuo computer può creare tutto il gioco al posto tuo, dal foglio al file `.optgame`. Tu le mandi un
 messaggio e rispondi alle sue domande: **non devi scaricare il programma per creare né scrivere comandi**, lo fa lei.
 
-Serve un computer Windows e un'IA che sa leggere i tuoi file e avviare programmi, come Claude Code. Un'IA con cui parli
-solo in una chat non può farlo: con quella segui la pagina **Scrivere le regole con un'IA**.
+Serve un computer Windows e un'IA che sa leggere i tuoi file e avviare programmi, come Claude Code. Una finestra di chat
+non basta, nemmeno se l'IA è installata sul tuo computer (per esempio la chat di Ollama): con una chat segui la pagina
+**Scrivere le regole con un'IA**.
 
 ## Che cosa fai tu
 
@@ -2283,6 +2284,7 @@ Il messaggio da copiare:
 
 > Crea un gioco per One Page Tabletop e fai tutto tu, fino al file .optgame: scarichi e usi tu il programma, io non avvio niente. Le istruzioni per te sono qui:
 > https://rimanto98.github.io/one-page-tabletop/crea/commands.html
+> Se non puoi leggere i file di questo computer e avviare programmi, dimmelo subito e fermati.
 > Chiedimi solo le regole che non sono chiare. Il foglio e il regolamento sono in questa cartella:
 
 Hai già il programma per creare sul computer? Trovi un messaggio già pronto anche nella sua prima schermata, nel riquadro
