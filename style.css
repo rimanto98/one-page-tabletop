@@ -76,7 +76,7 @@ b { font-weight: 600; }
 .language:hover { text-decoration: underline; }
 .language svg { width: 22px; height: 22px; flex: none; }
 .language .short { display: none; }
-@media (max-width: 440px) {
+@media (max-width: 540px) {
 	.language .long, .language svg { display: none; }
 	.language .short { display: inline; }
 	.topbar-actions { gap: var(--s); }
@@ -153,7 +153,7 @@ b { font-weight: 600; }
 .option-actions { margin-top: auto; padding-top: var(--s); display: grid; gap: var(--m); }
 .option-actions .key { width: 100%; }
 .downloads { grid-template-columns: 1fr 1fr; }
-.downloads .key { flex-direction: column; gap: 2px; min-height: 76px; }
+.downloads .key { grid-auto-flow: row; justify-items: center; gap: 2px; min-height: 76px; }
 .downloads .key.mine { background: var(--chosen); border-bottom-color: var(--primary); }
 
 /* Pulsanti: dadi avorio (Button) e panno verde (PrimaryButton), con il bordo che si abbassa premendo. */
@@ -179,6 +179,9 @@ b { font-weight: 600; }
 .key:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .key svg { width: 22px; height: 22px; flex: none; }
 .key small { color: var(--ink-muted); font-size: 13px; font-weight: 400; }
+/* Il peso del file poggia sulla stessa riga del testo, con l'icona al centro. */
+.key:has(small) { display: inline-grid; grid-auto-flow: column; align-items: baseline; align-content: center; }
+.key:has(small) svg { align-self: center; }
 .key.primary {
 	min-height: 52px;
 	padding: 10px 22px 7px;
