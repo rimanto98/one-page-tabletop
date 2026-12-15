@@ -1,23 +1,32 @@
 {
-	"version": "2026.12.15-1657",
+	"version": "2026.12.15-1702",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1657/One-Page-Tabletop.exe",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1702/One-Page-Tabletop.exe",
 			"bytes": 116327936,
-			"sha256": "7bb44ab86260ce75033392ff161780279be2f953576d713d12cb16227f27a08c"
+			"sha256": "5de69d1816478aaf109dfab2533fd70c5076dcaa9cab4e598ba8a9f9b48ca839"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1657/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1702/One-Page-Tabletop.apk",
 			"bytes": 32858440,
-			"sha256": "0c67ef3abb6d3e84ee15f95b13d14d18d1ef077511f90a3a0e4c560bc37ed31c"
+			"sha256": "b0e23bee69f94661fb7cdb6b05325ca55d9572e1d9f96b7395e4893491ada1da"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1657/One-Page-Tabletop-Creator.exe",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1702/One-Page-Tabletop-Creator.exe",
 			"bytes": 116783424,
-			"sha256": "f5814ca7fe8a645a9fa7abf054efc09ff46be9c42d8a067954dc6df41e0e5811"
+			"sha256": "94099eb6500c5675bed885615add61c1ab9c3f7d2d0e634a5207d79ee72028f4"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.15-1702",
+			"it": [
+				"Su Android l'aggiornamento si installa direttamente dall'app."
+			],
+			"en": [
+				"On Android the update installs straight from the app."
+			]
+		},
 		{
 			"version": "2026.12.15-1657",
 			"it": [
