@@ -10,10 +10,10 @@
 		installHelp();
 	}
 
-	// Lo scaricamento per questo dispositivo, bordato di verde.
+	// Lo scaricamento per questo dispositivo, verde e per primo.
 	const mine = /android/i.test(agent) ? 'dl-android' : (/windows/i.test(agent) ? 'dl-windows' : '');
 	if (mine && document.getElementById(mine)) {
-		document.getElementById(mine).classList.add('mine');
+		document.getElementById(mine).classList.add('primary', 'mine');
 	}
 
 	// Chi sceglie una lingua la ritrova: la pagina italiana non lo manda più su quella del browser.

@@ -84,27 +84,40 @@ b { font-weight: 600; }
 .languages a:hover { color: var(--text); }
 .languages a:focus-visible, .topbar-link:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 8px; }
 .short { display: none; }
-@media (max-width: 540px) {
+@media (max-width: 700px) {
 	.topbar .long { display: none; }
 	.short { display: inline; }
+}
+@media (max-width: 540px) {
 	.topbar-actions { gap: var(--m); }
 	.brand { gap: var(--s); font-size: 18px; line-height: 1.15; }
 	.brand img { width: 34px; height: 34px; }
 }
 /* Il nome su una riga; sui telefoni più stretti va a capo, altrimenti la pagina scorrerebbe di lato. */
 .brand { white-space: nowrap; }
-@media (max-width: 440px) {
+@media (max-width: 460px) {
 	.brand { white-space: normal; font-size: 17px; }
 	.topbar-actions { gap: var(--s); }
 	.languages > * { padding-left: 9px; padding-right: 9px; }
 }
 
+/* **Scarica** in alto: sui telefoni resta l'icona; su quelli stretti cede il posto la voce FAQ, che è in fondo alla pagina. */
+.topbar .key.topbar-download { min-height: 40px; padding: 6px 14px 4px; }
+.topbar .key.topbar-download:active { padding-top: 8px; }
+@media (max-width: 540px) {
+	.topbar .key.topbar-download { padding-left: 10px; padding-right: 10px; }
+	.topbar .faq-link { display: none; }
+}
+
 /* I telefoni più stretti: tutto un po' più raccolto. */
-@media (max-width: 345px) {
+@media (max-width: 375px) {
 	.brand { font-size: 15px; }
 	.brand img { width: 30px; height: 30px; }
-	.topbar-actions { gap: 2px; }
+	.topbar-actions { gap: var(--xs); }
+	.topbar { gap: var(--s); }
+	.topbar .key.topbar-download { padding-left: 8px; padding-right: 8px; }
 	.languages > * { padding-left: 7px; padding-right: 7px; }
+	.card .downloads .key { padding-left: var(--m); padding-right: var(--m); font-size: 17px; }
 }
 
 /* --- Presentazione --- */
@@ -116,8 +129,8 @@ b { font-weight: 600; }
 .hero-art { width: 100%; max-width: 210px; justify-self: center; }
 /* Sul telefono i due pulsanti stanno sulla stessa riga. */
 @media (max-width: 540px) {
-	.hero-actions { flex-wrap: nowrap; }
-	.hero-actions .key { flex: 1; min-height: 52px; padding-left: var(--s); padding-right: var(--s); white-space: nowrap; }
+	.hero-actions { flex-wrap: nowrap; gap: var(--s); }
+	.hero-actions .key, .hero-actions .key.primary { flex: 1; min-height: 52px; padding-left: var(--s); padding-right: var(--s); white-space: nowrap; }
 }
 @media (max-width: 345px) { .hero-actions { flex-wrap: wrap; } }
 @media (min-width: 620px) {
@@ -168,17 +181,34 @@ b { font-weight: 600; }
 .online { display: grid; gap: var(--l); margin-top: var(--m); }
 .online .steps { gap: var(--m) var(--xl); }
 
-/* Tre modi di iniziare, tutti della stessa misura: il pulsante sempre in fondo. */
+/* Senza scaricare: nel browser o con l'icona, della stessa misura: il pulsante sempre in fondo. */
 .options { display: grid; gap: var(--m); }
-@media (min-width: 900px) {
-	.options { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 700px) {
+	.options { grid-template-columns: 1fr 1fr; }
 }
 .option { display: flex; flex-direction: column; gap: var(--m); }
 .option-actions { margin-top: auto; padding-top: var(--s); display: grid; gap: var(--m); }
 .option-actions .key { width: 100%; min-height: 52px; }
-.downloads { grid-template-columns: 1fr 1fr; }
-.downloads .key { grid-auto-flow: row; justify-items: center; gap: 0; min-height: 52px; padding-top: 6px; padding-bottom: 3px; }
-.downloads .key.mine { background: var(--chosen); border-bottom-color: var(--primary); }
+
+/* Scaricare l'app: i vantaggi a sinistra, i pulsanti grandi a destra (sul telefono per primi, i vantaggi sotto). */
+.download { display: grid; gap: var(--xl); align-items: center; }
+.download > .downloads { order: -1; }
+@media (min-width: 820px) {
+	.download { grid-template-columns: 1.5fr 1fr; gap: var(--xxl); }
+	.download > .downloads { order: 0; }
+}
+.download-lead { margin-bottom: var(--l); font-size: 18px; }
+.gains { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--m) var(--xl); }
+@media (min-width: 620px) { .gains { grid-template-columns: 1fr 1fr; } }
+.gains li { display: flex; gap: var(--s); align-items: flex-start; }
+.gains svg { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--primary); }
+.gains b { display: block; color: var(--ink); }
+.downloads { display: grid; gap: var(--m); }
+.downloads .key, .downloads .key.primary { grid-template-columns: auto 1fr auto; min-height: 60px; padding-left: 18px;
+	padding-right: 18px; font-size: 18px; }
+.downloads .mine { order: -1; }
+.download-others { font-size: 15px; }
+.download-others a { color: var(--primary); font-weight: 500; }
 
 /* Pulsanti: dadi avorio (Button) e panno verde (PrimaryButton), con il bordo che si abbassa premendo. */
 .key {
@@ -215,6 +245,7 @@ b { font-weight: 600; }
 	font-size: 18px;
 	font-weight: 600;
 }
+.key.primary small { color: rgba(255, 255, 255, 0.9); }
 .key.primary:hover { background: var(--primary-hover); }
 .key.primary:active { background: var(--primary-pressed); }
 .key.small { min-height: 44px; padding: 7px 16px 4px; font-size: 17px; }

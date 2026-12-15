@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261215T114802">
+<link rel="stylesheet" href="../site.css?v=20261215T123346">
 <link rel="alternate" hreflang="it" href="../">
 <link rel="alternate" hreflang="en" href="../en/">
 <script>
@@ -26,8 +26,9 @@ if (document.documentElement.lang === 'it' && !localStorage.getItem('opt-lang')
 	<nav class="topbar">
 		<a class="brand" href="../en/"><img src="../img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
 		<div class="topbar-actions">
-			<a class="topbar-link" href="../en/#faq" aria-label="Frequently asked questions">FAQ</a>
+			<a class="topbar-link faq-link" href="../en/#faq" aria-label="Frequently asked questions">FAQ</a>
 			<a class="topbar-link" href="../en/create/" aria-label="Create a game"><span class="long">Create a game</span><span class="short">Create</span></a>
+			<a class="key small topbar-download" href="../en/#scarica" aria-label="Download the app"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M4.5 15.5v2.5A2 2 0 0 0 6.5 20h11a2 2 0 0 0 2-2v-2.5"/></svg><span class="long">Download</span></a>
 			<div class="languages"><span lang="en" aria-current="true">en</span><a class="language" href="../" hreflang="it" lang="it" data-lang="it" aria-label="Italiano">it</a></div>
 		</div>
 	</nav>
@@ -38,7 +39,7 @@ if (document.documentElement.lang === 'it' && !localStorage.getItem('opt-lang')
 			<p class="lead">Roll the dice, mark the boxes with a tap and the points add themselves up. Play on your own, taking turns on the same screen or online, everyone from their own home: on a phone, tablet, computer or right in the browser. Free.</p>
 			<div class="hero-actions">
 				<a class="key primary" href="../gioca/" data-goatcounter-click="gioca-browser" data-goatcounter-title="Gioca nel browser"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg><span>Play now</span></a>
-				<a class="key" href="#inizia"><span>How to start</span></a>
+				<a class="key" href="#scarica"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M4.5 15.5v2.5A2 2 0 0 0 6.5 20h11a2 2 0 0 0 2-2v-2.5"/></svg><span>Download app</span></a>
 			</div>
 		</div>
 		<svg class="hero-art" viewBox="0 0 420 360" role="img" aria-label="A game sheet with marked boxes, two dice and a pencil">
@@ -111,9 +112,29 @@ if (document.documentElement.lang === 'it' && !localStorage.getItem('opt-lang')
 		</div>
 	</section>
 
+	<section class="section" id="scarica">
+		<h2 class="section-title">Download the app</h2>
+		<div class="card download">
+			<div>
+				<p class="download-lead">For Windows and Android, free. It's the best way to play if you come back often:</p>
+				<ul class="gains">
+					<li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p><b>Starts right away</b> It's all on your device already: no loading, even without internet.</p></li>
+					<li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p><b>Nothing gets lost</b> Your games, saved games and scores stay even if you clear the browser's data.</p></li>
+					<li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p><b>Handy for online games</b> Create a game without a page to keep open: on Windows you can even switch to another window.</p></li>
+					<li><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p><b>New games with a double-click</b> On Windows, open a game's file and it's in the app.</p></li>
+				</ul>
+			</div>
+			<div class="downloads">
+				<a class="key" id="dl-windows" data-goatcounter-click="scarica-windows" data-goatcounter-title="Scarica per Windows" href="https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop.exe"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M4.5 15.5v2.5A2 2 0 0 0 6.5 20h11a2 2 0 0 0 2-2v-2.5"/></svg><span>Download for Windows</span><small>111 MB</small></a>
+				<a class="key" id="dl-android" data-goatcounter-click="scarica-android" data-goatcounter-title="Scarica per Android" href="https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop.apk"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M4.5 15.5v2.5A2 2 0 0 0 6.5 20h11a2 2 0 0 0 2-2v-2.5"/></svg><span>Download for Android</span><small>31 MB</small></a>
+				<p class="download-others">On an iPhone, iPad, Mac or Linux? <a href="#inizia">Play in the browser</a>, with an icon on your Home screen too.</p>
+			</div>
+		</div>
+	</section>
+
 	<section class="section" id="inizia">
-		<h2 class="section-title">How to start</h2>
-		<p class="section-lead">It's always the same app, you choose where to open it: the three versions also play together.</p>
+		<h2 class="section-title">Or play without downloading</h2>
+		<p class="section-lead">It's the same app, and you can play with people who downloaded it.</p>
 		<div class="options">
 			<div class="card option">
 				<div class="feature"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke-width="1.4"/></svg></span><h3>In the browser</h3><p>It opens right away. Perfect for trying it or for quickly joining someone else's game.</p></div>
@@ -126,13 +147,6 @@ if (document.documentElement.lang === 'it' && !localStorage.getItem('opt-lang')
 				<div class="help" data-help="other">Open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>. Chrome and Safari surely have it.</div>
 				<div class="help ok" data-help="done">Done: find it among your apps.</div>
 				<div class="option-actions"><button class="key" id="install" type="button" data-goatcounter-click="aggiungi-home" data-goatcounter-title="Aggiungi alla schermata Home"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Add to Home</span></button></div>
-			</div>
-			<div class="card option">
-				<div class="feature"><span class="chip"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M4.5 15.5v2.5A2 2 0 0 0 6.5 20h11a2 2 0 0 0 2-2v-2.5"/></svg></span><h3>The app to install</h3><p>Always ready on Windows and Android. Ideal if you often create online games.</p></div>
-				<div class="option-actions downloads">
-					<a class="key" id="dl-windows" data-goatcounter-click="scarica-windows" data-goatcounter-title="Scarica per Windows" href="https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop.exe"><span>Windows</span><small>111 MB</small></a>
-					<a class="key" id="dl-android" data-goatcounter-click="scarica-android" data-goatcounter-title="Scarica per Android" href="https://github.com/rimanto98/one-page-tabletop/releases/latest/download/One-Page-Tabletop.apk"><span>Android</span><small>31 MB</small></a>
-				</div>
 			</div>
 		</div>
 	</section>
@@ -147,7 +161,7 @@ if (document.documentElement.lang === 'it' && !localStorage.getItem('opt-lang')
 				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>What kinds of games are there?</span></summary>
 					<p>Rows of boxes to complete, numbers to write, shapes to fit together, paths to connect, maps to explore, pieces to move, tiles to lay, adventures and battles. Some take ten minutes, others a whole evening; some are solo only, others are for a group.</p></details>
 				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>How much does it cost?</span></summary>
-					<p>It's free, for everyone. Just open it: you play without signing up, and the name you choose is only there so the others know who you are at the table.</p></details>
+					<p>It's free, for everyone. Just open it: you play without signing up, and the name you choose is only there so the others know who you are at the table.</p><p>The site counts how many times pages are opened and buttons are tapped, without cookies and without knowing who you are.</p></details>
 				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Which devices does it work on?</span></summary>
 					<p>On Android phones and tablets, iPhone and iPad, Windows, Mac and Linux computers. On Windows and Android you can install the app; on all the others you play in the browser, even with an icon on your Home screen.</p><p>It's the same app everywhere: someone on a phone can play online with someone on a computer.</p></details>
 				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Do I need the internet?</span></summary>
@@ -197,9 +211,9 @@ if (document.documentElement.lang === 'it' && !localStorage.getItem('opt-lang')
 		</div>
 	</section>
 
-	<footer class="footer">Version 0.1.0 · 15/12/2026 · <a href="../licenze.txt">Licences</a> · Visits counted without cookies by <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a></footer>
+	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licences</a></footer>
 </main>
-<script src="../site.js?v=20261215T114802"></script>
+<script src="../site.js?v=20261215T123346"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
