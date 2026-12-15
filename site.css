@@ -93,13 +93,18 @@ b { font-weight: 600; }
 }
 /* Il nome su una riga; sui telefoni più stretti va a capo, altrimenti la pagina scorrerebbe di lato. */
 .brand { white-space: nowrap; }
-@media (max-width: 390px) { .brand { white-space: normal; } }
+@media (max-width: 440px) {
+	.brand { white-space: normal; font-size: 17px; }
+	.topbar-actions { gap: var(--s); }
+	.languages > * { padding-left: 9px; padding-right: 9px; }
+}
 
 /* I telefoni più stretti: tutto un po' più raccolto. */
 @media (max-width: 345px) {
-	.brand { font-size: 16px; }
-	.topbar-actions { gap: var(--xs); }
-	.languages > * { padding-left: 8px; padding-right: 8px; }
+	.brand { font-size: 15px; }
+	.brand img { width: 30px; height: 30px; }
+	.topbar-actions { gap: 2px; }
+	.languages > * { padding-left: 7px; padding-right: 7px; }
 }
 
 /* --- Presentazione --- */
@@ -223,13 +228,14 @@ summary::-webkit-details-marker { display: none; }
 summary svg { width: 20px; height: 20px; flex: none; transition: transform 0.15s; }
 details[open] summary svg { transform: rotate(90deg); }
 details p { margin-top: var(--s); padding-left: 28px; }
-.faq { display: grid; column-gap: var(--xxl); padding-top: var(--xs); padding-bottom: var(--xs); }
-@media (min-width: 820px) {
-	.faq { grid-template-columns: 1fr 1fr; }
-	.faq details:nth-last-child(2) { border-bottom: 0; }
-}
-.faq details { padding: var(--m) 0; border-bottom: 1px solid rgba(103, 82, 60, 0.25); }
+.faq { display: grid; gap: var(--l) var(--xxl); padding-top: var(--l); padding-bottom: var(--m); align-items: start; }
+.faq > div { display: grid; gap: var(--l); min-width: 0; }
+@media (min-width: 820px) { .faq { grid-template-columns: 1fr 1fr; } }
+/* Ogni gruppo di domande con il suo titolo, come una sezione del regolamento. */
+.faq h3 { color: var(--primary); font-size: 18px; }
+.faq details { padding: 10px 0; border-bottom: 1px solid rgba(103, 82, 60, 0.25); }
 .faq details:last-child { border-bottom: 0; }
+.faq details a { color: var(--primary); font-weight: 500; }
 
 /* Spiegazioni per aggiungere l'app alla schermata Home (site.js ne mostra una). */
 .help { display: none; padding: var(--m); border-radius: var(--radius); background: var(--paper-deep); }
