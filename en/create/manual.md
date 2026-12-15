@@ -862,6 +862,82 @@ entries of a table, usually a pile. Hands go in `hands`, next to `tables`.
 In the example, everybody together: at the start each player draws two cards from the shared chest; every turn they
 play a card (a coin or a star) and pass the others to the next player.
 
+### Tiles
+
+Tiles are laid next to each other on a table that the app draws by itself: a grid of square or hexagonal cells. Each
+tile is a drawing cut from the sheet (one of its zones): with tiles the game is played on the table, and the sheet only
+gives the pictures of the tiles. The sides of two neighbouring tiles must match. Tiles go in `tiles`, next to `flow`
+(they only work with the `flow`); they come from the entries of a pile (`tables`) into a hand (`hands`) and are laid
+with the `lay` action.
+
+```json
+{
+  "counters": {"waste": {"label": "Wasted"}},
+  "tiles": {
+    "table": {"grid": "square", "columns": 7, "rows": 7},
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Straight", "sides": ["road", "grass", "road", "grass"], "parts": [[0, 2]]},
+      {"zone": "grid_c2_r1", "label": "Bend", "sides": ["road", "road", "grass", "grass"], "parts": [[0, 1]]},
+      {"zone": "grid_c3_r1", "label": "Well", "sides": ["road", "grass", "grass", "grass"], "parts": [{"spots": [0], "tags": ["well"]}]}
+    ]
+  },
+  "tables": {"bag": {"label": "Bag", "draw": true, "rows": [
+    {"tile": "grid_c1_r1", "copies": 4},
+    {"tile": "grid_c2_r1", "copies": 4},
+    {"tile": "grid_c3_r1", "copies": 2, "do": [{"action": "lift", "into": "spare", "skip": "Leave it"}]}
+  ]}},
+  "hands": {"hand": {"label": "Hand", "from": "bag", "max": 2}, "spare": {"label": "Aside", "from": "bag"}},
+  "flow": {"players": "turns", "rounds": 5, "turn": [
+    {"action": "table", "table": "bag", "into": "hand"},
+    {"action": "table", "table": "bag", "into": "hand"},
+    {"action": "repeat", "while": [{"type": "compare", "value": {"cards": "hand"}, "min": 1}], "do": [
+      {"action": "lay", "hands": ["hand", "spare"], "apart": ["well"], "skip": "Discard", "skip_do": [{"action": "add", "counter": "waste", "amount": 1}]}
+    ]}
+  ]},
+  "scoring": [
+    {"type": "value", "value": {"regions": "tiles", "closed": true}, "label": "Longest closed road"},
+    {"type": "value", "value": {"regions": "count", "closed": false, "times": -1}, "label": "Open roads"},
+    {"type": "counter", "counter": "waste", "points": -1, "label": "Wasted"}
+  ]
+}
+```
+
+- `table`: the table. `grid` is `square` (sides in order: top, right, bottom, left) or `hex` (hexagons with a flat
+  side on top; sides clockwise from the top: top, top right, bottom right, bottom, bottom left, top left); `columns`
+  and `rows` say how many cells it has.
+- `list`: the tiles. `zone` is the sheet zone with the tile's drawing (for hexagons the zone must be drawn as a
+  hexagon, the same way up as the table); `label` the name for the players.
+- `sides`: one label per side, in the order of the sides: two neighbouring tiles may touch only if the touching sides
+  have the same label. With `segments` (1 to 4, 1 by default) each side is split into pieces and written as a list of
+  labels, clockwise (e.g. `segments`: 2 and a side `["grass", "road"]`): useful when a drawing goes from one tile to
+  the next across a corner.
+- `parts`: the parts of the drawing that go on into the neighbouring tiles (e.g. a road), as lists of points of the
+  sides: side 0 is point 0, side 1 point 1… (with `segments` each side has more points: side × `segments` + piece). A
+  part can be `{"spots": [...], "tags": ["well"]}`: `tags` are marks of the part (e.g. an object drawn on it). Parts
+  touching across neighbouring tiles make a region; a region is closed when none of its parts reaches a side with no
+  tile next to it.
+- A table entry with `tile` (the `zone` of a tile) is that tile; its name, if `label` is missing, is the tile's.
+- `{"action": "lay", "hands": ["hand"]}` waits for the player to lay a tile from those hands: they tap the tile's
+  button (with only one it is already chosen), then a cell glowing yellow. The first tile goes in the middle cell; the
+  others next to a tile already laid, where all touching sides match. The tile shows faded; tapping it again turns it
+  to the next way it fits; the button (`button`, **Place here** by default) lays it and does the `do` actions of its
+  entry. With `skip` a button removes it from the hand without laying it and does `skip_do`. With empty hands the
+  action is skipped.
+- `apart` (in `lay`): marks of `tags` that never go in the same region: the tile can't be laid where one of its parts
+  with the mark would join a region that already has more parts with that mark than its own. Joining two regions that
+  each have one, with a tile without the mark, is fine.
+- `{"action": "lift", "into": "spare"}` waits for the player to tap a tile on the table to take back: it goes into the
+  `into` hand. The last tile laid and the tiles that would split the table in two can't be taken back. With `skip` a
+  button leaves things as they are.
+- The value `{"regions": "tiles"}` is the number of tiles of the largest region; `{"regions": "count"}` how many
+  regions there are (with `except_largest`: `true` without the largest). `closed`: `true` only looks at closed
+  regions, `false` only at open ones; `tag` only at those with at least `at_least` parts (1 by default) with that mark.
+- The value `{"cards": "hand"}` is how many cards (or tiles) are in the hand.
+
+In the example the table is 7 × 7 squares; every turn two tiles are drawn from the bag and laid, the one set aside
+too; the well lets you take back a tile from the table, and two wells never go on the same road. Each tile of the
+longest closed road is worth a point, each open road and each wasted tile cost one.
+
 ### A whole game
 
 Alone, on the examples' test sheet (page **Create your game**): roll as long as you dare. Each turn two dice are rolled and their sum goes into the pot; a

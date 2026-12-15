@@ -863,6 +863,83 @@ le voci di una tabella, di solito un mucchio. Le mani stanno in `hands`, accanto
 Nell'esempio, tutti insieme: all'inizio ognuno pesca due carte dallo scrigno comune; a ogni turno gioca una carta (una
 moneta o una stella) e passa le altre a chi segue.
 
+### Tessere
+
+Le tessere si mettono una accanto all'altra su un tavolo che l'app disegna da sola: una griglia di caselle quadrate o
+esagonali. Ogni tessera è un disegno ritagliato dal foglio (una sua casella): con le tessere si gioca sul tavolo e il
+foglio serve solo a dare l'immagine delle tessere. I lati di due tessere vicine devono combaciare. Le tessere stanno
+in `tiles`, accanto a `flow` (valgono solo con il `flow`); arrivano dalle voci di un mucchio (`tables`) in una mano
+(`hands`) e si mettono con l'azione `lay`.
+
+```json
+{
+  "counters": {"waste": {"label": "Scarti"}},
+  "tiles": {
+    "table": {"grid": "square", "columns": 7, "rows": 7},
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Dritta", "sides": ["road", "grass", "road", "grass"], "parts": [[0, 2]]},
+      {"zone": "grid_c2_r1", "label": "Curva", "sides": ["road", "road", "grass", "grass"], "parts": [[0, 1]]},
+      {"zone": "grid_c3_r1", "label": "Pozzo", "sides": ["road", "grass", "grass", "grass"], "parts": [{"spots": [0], "tags": ["well"]}]}
+    ]
+  },
+  "tables": {"bag": {"label": "Sacchetto", "draw": true, "rows": [
+    {"tile": "grid_c1_r1", "copies": 4},
+    {"tile": "grid_c2_r1", "copies": 4},
+    {"tile": "grid_c3_r1", "copies": 2, "do": [{"action": "lift", "into": "spare", "skip": "Lascia così"}]}
+  ]}},
+  "hands": {"hand": {"label": "Mano", "from": "bag", "max": 2}, "spare": {"label": "Da parte", "from": "bag"}},
+  "flow": {"players": "turns", "rounds": 5, "turn": [
+    {"action": "table", "table": "bag", "into": "hand"},
+    {"action": "table", "table": "bag", "into": "hand"},
+    {"action": "repeat", "while": [{"type": "compare", "value": {"cards": "hand"}, "min": 1}], "do": [
+      {"action": "lay", "hands": ["hand", "spare"], "apart": ["well"], "skip": "Scarta", "skip_do": [{"action": "add", "counter": "waste", "amount": 1}]}
+    ]}
+  ]},
+  "scoring": [
+    {"type": "value", "value": {"regions": "tiles", "closed": true}, "label": "Strada chiusa più lunga"},
+    {"type": "value", "value": {"regions": "count", "closed": false, "times": -1}, "label": "Strade aperte"},
+    {"type": "counter", "counter": "waste", "points": -1, "label": "Scarti"}
+  ]
+}
+```
+
+- `table`: il tavolo. `grid` è `square` (lati in ordine: sopra, destra, sotto, sinistra) o `hex` (esagoni con il lato
+  piatto in alto; lati in senso orario da sopra: sopra, in alto a destra, in basso a destra, sotto, in basso a
+  sinistra, in alto a sinistra); `columns` e `rows` dicono quante caselle ha.
+- `list`: le tessere. `zone` è la casella del foglio con il disegno della tessera (per gli esagoni la casella va
+  disegnata a esagono, con lo stesso verso del tavolo); `label` il nome per chi gioca.
+- `sides`: un'etichetta per lato, nell'ordine dei lati: due tessere vicine si possono toccare solo se i lati che si
+  toccano hanno la stessa etichetta. Con `segments` (da 1 a 4, di base 1) ogni lato è diviso in pezzi e si scrive come
+  un elenco di etichette, in senso orario (es. `segments`: 2 e un lato `["grass", "road"]`): serve quando un disegno
+  passa da una tessera all'altra su un angolo.
+- `parts`: le parti del disegno che continuano sulle tessere vicine (es. una strada), come elenchi dei punti dei lati:
+  il lato 0 è il punto 0, il lato 1 il punto 1… (con `segments` ogni lato ha più punti: lato × `segments` + pezzo).
+  Una parte può essere `{"spots": [...], "tags": ["well"]}`: `tags` sono segni della parte (es. un oggetto disegnato
+  sopra). Le parti che si toccano tra tessere vicine formano una regione; una regione è chiusa quando nessuna sua parte
+  arriva a un lato senza tessera accanto.
+- Una voce di una tabella con `tile` (la `zone` di una tessera) è quella tessera; il nome, se manca `label`, è quello
+  della tessera.
+- `{"action": "lay", "hands": ["hand"]}` aspetta che chi gioca metta una tessera di quelle mani: tocca il pulsante della
+  tessera (con una sola è già scelta), poi una casella che respira in giallo. La prima tessera va nella casella al
+  centro; le altre accanto a una tessera già messa, dove tutti i lati che si toccano combaciano. La tessera compare
+  velata; toccandola ancora gira al modo successivo in cui ci sta; il pulsante (`button`, di base **Metti qui**) la
+  mette e fa le azioni `do` della sua voce. Con `skip` un pulsante la toglie dalla mano senza metterla e fa `skip_do`.
+  Con le mani vuote l'azione si salta.
+- `apart` (in `lay`): segni di `tags` che non vanno mai nella stessa regione: la tessera non si può mettere dove una sua
+  parte con il segno si unirebbe a una regione che ha già più parti con quel segno della sua. Unire due regioni che
+  l'hanno ciascuna, con una tessera senza segno, va bene.
+- `{"action": "lift", "into": "spare"}` aspetta che chi gioca tocchi una tessera del tavolo da riprendere: va nella mano
+  `into`. Non si possono riprendere l'ultima tessera messa e quelle che dividerebbero il tavolo in due. Con `skip` un
+  pulsante lascia stare.
+- Il valore `{"regions": "tiles"}` sono le tessere della regione più grande; `{"regions": "count"}` quante regioni ci
+  sono (con `except_largest`: `true` senza la più grande). `closed`: `true` guarda solo le regioni chiuse, `false` solo
+  quelle aperte; `tag` solo quelle con almeno `at_least` parti (di base 1) con quel segno.
+- Il valore `{"cards": "hand"}` è quante carte (o tessere) ci sono nella mano.
+
+Nell'esempio il tavolo è di 7 × 7 quadretti; a ogni turno si pescano due tessere dal sacchetto e si mettono, anche
+quella messa da parte; il pozzo fa riprendere una tessera dal tavolo e due pozzi non vanno mai sulla stessa strada.
+Ogni tessera della strada chiusa più lunga vale un punto, ogni strada aperta e ogni scarto ne tolgono uno.
+
 ### Un gioco intero
 
 Da soli, sul foglio di prova degli esempi (pagina **Crea il tuo gioco**): si tira finché si osa. Ogni turno si tirano due dadi e la somma va nel bottino; con un
