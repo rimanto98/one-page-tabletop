@@ -36,7 +36,8 @@ pagina **Crea un gioco**: **Apri nel browser**, senza installare niente, o **Sca
 4. **Controlla**: dice gli errori e riassume le regole in frasi, così vedi se il gioco ha capito quello che volevi.
 5. **Prova**: gioca una partita vera, da solo o a turno; **Fai giocare il computer** controlla che la partita finisca.
 6. **Condividi**: nome, versione, regolamento, aiuto, musica e icona, poi **Crea il file .optgame**. Chi lo riceve lo
-   apre con **Importa** e gioca. Un gioco con errori l'app non lo importa: mostra gli errori, gli stessi di
+   apre con **Importa** (sul computer anche con un doppio clic) e gioca. Lo pubblichi dove vuoi: un server Discord,
+   itch.io, il tuo sito. Un gioco con errori l'app non lo importa: mostra gli errori, gli stessi di
    **Controlla**, perché chi l'ha ricevuto te li possa mandare.
 
 ## Le parole del manuale

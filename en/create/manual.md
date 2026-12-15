@@ -36,7 +36,8 @@ the page **Create a game**: **Open in the browser**, with nothing to install, or
    meant.
 5. **Try**: play a real game, alone or taking turns; **Let the computer play** checks that the game ends.
 6. **Share**: name, version, rulebook, player aid, music and icon, then **Create the .optgame file**. Whoever receives
-   it opens it with **Import** and plays. The app does not import a game with errors: it shows the errors, the same
+   it opens it with **Import** (on a computer also with a double-click) and plays. Publish it wherever you like: a
+   Discord server, itch.io, your own site. The app does not import a game with errors: it shows the errors, the same
    as **Check**, so whoever received it can send them to you.
 
 ## Words used in this manual
