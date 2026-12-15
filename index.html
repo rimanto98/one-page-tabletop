@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="site.css?v=20261215T170518">
+<link rel="stylesheet" href="site.css?v=20261215T182303">
 <link rel="alternate" hreflang="it" href="">
 <link rel="alternate" hreflang="en" href="en/">
 <script>
@@ -26,7 +26,7 @@ if (document.documentElement.lang === 'it' && !localStorage.getItem('opt-lang')
 	<nav class="topbar">
 		<a class="brand" href="./"><img src="img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
 		<div class="topbar-actions">
-			<a class="topbar-link faq-link" href="./#faq" aria-label="Domande frequenti">FAQ</a>
+			<a class="topbar-link faq-link" href="faq/" aria-label="Domande frequenti">FAQ</a>
 			<a class="topbar-link" href="crea/" aria-label="Crea un gioco"><span class="long">Crea un gioco</span><span class="short">Crea</span></a>
 			<a class="key small topbar-download" href="./#scarica" aria-label="Scarica l'app"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M4.5 15.5v2.5A2 2 0 0 0 6.5 20h11a2 2 0 0 0 2-2v-2.5"/></svg><span class="long">Scarica</span></a>
 			<div class="languages"><span lang="it" aria-current="true">it</span><a class="language" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English">en</a></div>
@@ -153,67 +153,22 @@ if (document.documentElement.lang === 'it' && !localStorage.getItem('opt-lang')
 
 	<section class="section" id="faq">
 		<h2 class="section-title">Domande frequenti</h2>
-		<div class="card faq">
-			<div>
-				<section><h3>L'app</h3>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Che cos'è One Page Tabletop?</span></summary>
-					<p>È un'app per giocare sullo schermo ai giochi di dadi e matita: quelli in cui ogni giocatore ha il suo foglio, tira i dadi (o gira delle carte) e decide quali caselle segnare.</p><p>Ogni gioco usa il suo foglio vero, quello che useresti sul tavolo. L'app ci mette il resto: i dadi, la matita, le regole, i punti e, se volete, il collegamento tra voi quando siete lontani.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Che tipi di giochi ci sono?</span></summary>
-					<p>File di caselle da completare, numeri da scrivere, forme da incastrare, percorsi da collegare, mappe da esplorare, pedine da muovere, tessere da affiancare, mazzi di carte da battere, avventure e battaglie. Alcuni durano dieci minuti, altri una serata; alcuni si giocano solo da soli, altri in tanti.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Quanto costa?</span></summary>
-					<p>È gratis, per tutti. Basta aprirla: si gioca senza registrarsi, e il nome che scegli serve solo agli altri per riconoscerti al tavolo.</p><p>Il sito conta quante volte si aprono le pagine e si toccano i pulsanti, senza cookie e senza sapere chi sei.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Su quali dispositivi funziona?</span></summary>
-					<p>Su telefoni e tablet Android, iPhone e iPad, computer Windows, Mac e Linux. Su Windows e Android puoi installare l'app; su tutti gli altri si gioca nel browser, anche con l'icona nella schermata Home.</p><p>È la stessa app ovunque: chi è sul telefono può giocare online con chi è al computer.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Serve internet?</span></summary>
-					<p>Solo per giocare online. Da solo o a turno sullo stesso schermo giochi ovunque, anche in aereo, dopo averla aperta una volta.</p></details>
-				</section>
-				<section><h3>Giocare</h3>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Come si svolge una partita?</span></summary>
-					<p>Scegli un gioco, tocca <b>Gioca</b> e decidi come giocare. Poi ogni round è così: si lanciano i dadi, le caselle che puoi segnare si illuminano, tocchi quella che vuoi e premi <b>Confermo</b>.</p><p>La riga <b>Da fare</b> dice sempre qual è il prossimo passo. Se una casella ne fa segnare altre o dà un premio, succede da solo; alla fine vedi i punti voce per voce e la classifica.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Devo conoscere già le regole?</span></summary>
-					<p>No. Molti giochi hanno <b>Impara a giocare</b>: una partita guidata, con un fumetto per ogni passo. Durante la partita l'app fa segnare solo le caselle permesse e, se tocchi quella sbagliata, ti dice perché. Quando il gioco ha un regolamento, lo sfogli dal menu <b>≡</b>.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>E se sbaglio a toccare?</span></summary>
-					<p>Tocca <b>Annulla</b>: torna tutto com'era, anche ciò che si era segnato da solo. Puoi farlo finché non premi <b>Confermo</b>; un lancio di dadi invece resta, come sul tavolo.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>In quanti si può giocare?</span></summary>
-					<p>Da uno a dieci, secondo il gioco. Sullo stesso dispositivo si sceglie <b>Qui, a turno</b>: ognuno ha il suo foglio e ve lo passate. Online ognuno gioca dal suo.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Posso fermarmi e riprendere dopo?</span></summary>
-					<p>Sì: dal menu <b>≡</b> scegli <b>Salva ed esci</b>, e la volta dopo trovi <b>Riprendi la partita</b>. Sul telefono la partita si salva anche da sola quando lasci l'app.</p><p>Partite e migliori punteggi restano sul tuo dispositivo. Nel browser restano in quel browser: usa sempre lo stesso, in una finestra normale, e ricorda che cancellando i dati del sito si cancellano anche loro.</p></details>
-				</section>
+		<div class="card">
+			<div class="faq faq-main">
+<details id="q-what"><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Che cos'è One Page Tabletop?</span></summary><div class="answer"><p>È un'app per giocare sullo schermo ai giochi di dadi e matita: quelli in cui ogni giocatore ha il suo foglio, tira i dadi (o gira delle carte) e decide quali caselle segnare.</p><p>Ogni gioco usa il suo foglio vero, quello che useresti sul tavolo. L'app ci mette il resto: i dadi, la matita, le regole, i punti e, se volete, il collegamento tra voi quando siete lontani.</p></div></details>
+<details id="q-cost"><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Quanto costa?</span></summary><div class="answer"><p>È gratis, per tutti. Basta aprirla: si gioca senza registrarsi, e il nome che scegli serve solo agli altri per riconoscerti al tavolo.</p><p>Il sito conta quante volte si aprono le pagine e si toccano i pulsanti, senza cookie e senza sapere chi sei.</p></div></details>
+<details id="q-devices"><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Su quali dispositivi funziona?</span></summary><div class="answer"><p>Su telefoni e tablet Android, iPhone e iPad, computer Windows, Mac e Linux. Su Windows e Android puoi installare l'app; su tutti gli altri si gioca nel browser, anche con l'icona nella schermata Home.</p><p>È la stessa app ovunque: chi è sul telefono può giocare online con chi è al computer.</p></div></details>
+<details id="q-players"><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>In quanti si può giocare?</span></summary><div class="answer"><p>Da uno a dieci, secondo il gioco. Sullo stesso dispositivo si sceglie <b>Qui, a turno</b>: ognuno ha il suo foglio e ve lo passate. Online ognuno gioca dal suo.</p></div></details>
+<details id="q-games"><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Dove trovo i giochi?</span></summary><div class="answer"><p>Un gioco è un file che finisce con <b>.optgame</b>. Te lo manda chi l'ha preparato: in chat, su Discord o da un sito. Dentro ci sono il foglio e le regole, quindi si gioca subito.</p><p>Quando entri nella partita online di qualcun altro, il gioco ti arriva da solo.</p></div></details>
+<details id="q-make"><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Posso portarci un gioco mio?</span></summary><div class="answer"><p>Sì. Parti dall'immagine del foglio, segni le caselle, scrivi le regole seguendo il manuale (anche con l'aiuto di un'IA), lo provi e ottieni il file da condividere. Trovi tutto in <a href="crea/">Crea un gioco</a>.</p></div></details>
 			</div>
-			<div>
-				<section><h3>Giocare online</h3>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Come funziona una partita online?</span></summary>
-					<p>Uno di voi crea la partita e riceve un codice breve, da mandare agli altri. Chi lo scrive in <b>Entra con un codice</b> si siede al tavolo; quando ci siete tutti, chi ha creato la partita tocca <b>Inizia la partita</b>.</p><p>I vostri dispositivi si collegano direttamente tra loro. Alla partita entra solo chi ha il codice e, se vuoi, puoi aggiungere una password.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Posso creare una partita online dal browser?</span></summary>
-					<p>Sì: tieni la pagina aperta e lo schermo acceso finché giocate. Se crei spesso partite, l'app da installare è la più comoda.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Che succede se a qualcuno cade la connessione?</span></summary>
-					<p>La partita lo aspetta, oppure continua senza di lui finché non torna. Per rientrare basta lo stesso codice con lo stesso nome: il foglio è come l'aveva lasciato. Se si scollega chi ha creato la partita, e siete almeno in tre, un altro giocatore prende il suo posto e si va avanti.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Non riusciamo a collegarci: che cosa possiamo provare?</span></summary>
-					<p>Alcune reti, come quelle di uffici, scuole e a volte i dati del telefono, bloccano i collegamenti diretti. L'app controlla e dice di chi è probabilmente la rete che blocca. Di solito basta passare al Wi-Fi di casa, o far creare la partita a un altro di voi.</p></details>
-				</section>
-				<section><h3>I giochi</h3>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Dove trovo i giochi?</span></summary>
-					<p>Un gioco è un file che finisce con <b>.optgame</b>. Te lo manda chi l'ha preparato: in chat, su Discord o da un sito. Dentro ci sono il foglio e le regole, quindi si gioca subito.</p><p>Quando entri nella partita online di qualcun altro, il gioco ti arriva da solo.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Come aggiungo un gioco?</span></summary>
-					<p>Nella scheda <b>Gioca</b> tocca <b>Importa</b> e scegli il file, o anche più file insieme. Al computer puoi trascinarlo sulla finestra; con l'app per Windows basta un doppio clic sul file.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Posso portarci un gioco mio?</span></summary>
-					<p>Sì. Parti dall'immagine del foglio, segni le caselle, scrivi le regole seguendo il manuale (anche con l'aiuto di un'IA), lo provi e ottieni il file da condividere. Trovi tutto in <a href="crea/">Crea un gioco</a>.</p></details>
-				</section>
-				<section><h3>Installare e aggiornare</h3>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Browser, icona o app: quale scelgo?</span></summary>
-					<p>Per provare, il browser: si apre subito. Se giochi spesso su iPhone, iPad o Mac, aggiungi l'icona alla schermata Home o al Dock. Su Windows e Android l'app installata è la più comoda, soprattutto per creare partite online.</p><p>La primissima apertura nel browser può chiedere un po' di pazienza, perché prepara il tavolo e i dadi; dalla volta dopo è più veloce.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Perché installando l'app mi chiede una conferma?</span></summary>
-					<p>Succede con le app scaricate da un sito: basta confermare.</p><p><b>Windows</b>: tocca <b>Ulteriori informazioni</b> e poi <b>Esegui comunque</b>.</p><p><b>Android</b>: consenti l'installazione quando te lo chiede e, se compare Play Protect, scegli <b>Installa comunque</b>.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Come si aggiorna?</span></summary>
-					<p>Nel browser e con l'icona sulla Home hai sempre l'ultima versione. Nell'app di Windows o Android apri **Impostazioni**, **Aggiornamenti**: se c'è una versione nuova dice cosa cambia e la installa con un tocco (su Android il telefono chiede conferma). Giochi, partite e punteggi restano al loro posto.</p></details>
-				</section>
-			</div>
+			<a class="key" href="faq/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.6a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.4"/><circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/></svg><span>Tutte le domande</span></a>
 		</div>
 	</section>
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="licenze.txt">Licenze</a></footer>
 </main>
-<script src="site.js?v=20261215T170518"></script>
+<script src="site.js?v=20261215T182303"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

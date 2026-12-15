@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261215T170518">
+<link rel="stylesheet" href="../site.css?v=20261215T182303">
 <link rel="alternate" hreflang="it" href="../">
 <link rel="alternate" hreflang="en" href="../en/">
 <script>
@@ -26,7 +26,7 @@ if (document.documentElement.lang === 'it' && !localStorage.getItem('opt-lang')
 	<nav class="topbar">
 		<a class="brand" href="../en/"><img src="../img/icon-192.png" alt="" width="40" height="40"><span>One Page Tabletop</span></a>
 		<div class="topbar-actions">
-			<a class="topbar-link faq-link" href="../en/#faq" aria-label="Frequently asked questions">FAQ</a>
+			<a class="topbar-link faq-link" href="../en/faq/" aria-label="Frequently asked questions">FAQ</a>
 			<a class="topbar-link" href="../en/create/" aria-label="Create a game"><span class="long">Create a game</span><span class="short">Create</span></a>
 			<a class="key small topbar-download" href="../en/#scarica" aria-label="Download the app"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M4.5 15.5v2.5A2 2 0 0 0 6.5 20h11a2 2 0 0 0 2-2v-2.5"/></svg><span class="long">Download</span></a>
 			<div class="languages"><span lang="en" aria-current="true">en</span><a class="language" href="../" hreflang="it" lang="it" data-lang="it" aria-label="Italiano">it</a></div>
@@ -153,67 +153,22 @@ if (document.documentElement.lang === 'it' && !localStorage.getItem('opt-lang')
 
 	<section class="section" id="faq">
 		<h2 class="section-title">Frequently asked questions</h2>
-		<div class="card faq">
-			<div>
-				<section><h3>The app</h3>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>What is One Page Tabletop?</span></summary>
-					<p>It's an app for playing dice and pencil games on a screen: the ones where every player has a sheet, rolls dice (or flips cards) and decides which boxes to mark.</p><p>Each game uses its real sheet, the one you would use at the table. The app brings everything else: the dice, the pencil, the rules, the points and, if you like, the connection between you when you're apart.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>What kinds of games are there?</span></summary>
-					<p>Rows of boxes to complete, numbers to write, shapes to fit together, paths to connect, maps to explore, pieces to move, tiles to lay, decks of cards to beat, adventures and battles. Some take ten minutes, others a whole evening; some are solo only, others are for a group.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>How much does it cost?</span></summary>
-					<p>It's free, for everyone. Just open it: you play without signing up, and the name you choose is only there so the others know who you are at the table.</p><p>The site counts how many times pages are opened and buttons are tapped, without cookies and without knowing who you are.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Which devices does it work on?</span></summary>
-					<p>On Android phones and tablets, iPhone and iPad, Windows, Mac and Linux computers. On Windows and Android you can install the app; on all the others you play in the browser, even with an icon on your Home screen.</p><p>It's the same app everywhere: someone on a phone can play online with someone on a computer.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Do I need the internet?</span></summary>
-					<p>Only to play online. Solo or taking turns on the same screen you can play anywhere, even on a plane, once you've opened it the first time.</p></details>
-				</section>
-				<section><h3>Playing</h3>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>How does a game play out?</span></summary>
-					<p>Choose a game, tap <b>Play</b> and decide how to play. Then every round goes like this: the dice are rolled, the boxes you can mark light up, you tap the one you want and press <b>Confirm</b>.</p><p>The <b>To do</b> line always tells you the next step. If a box marks others or gives a reward, it happens by itself; at the end you see the points item by item and the ranking.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Do I need to know the rules already?</span></summary>
-					<p>No. Many games have <b>Learn to play</b>: a guided game, with a speech bubble for every step. While you play, the app only lets you mark the boxes you're allowed to and, if you tap the wrong one, it tells you why. When a game has a rulebook, you can leaf through it from the <b>≡</b> menu.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>What if I tap the wrong thing?</span></summary>
-					<p>Tap <b>Undo</b>: everything goes back to how it was, including what got marked automatically. You can do it until you press <b>Confirm</b>; a dice roll stays, just like at the table.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>How many can play?</span></summary>
-					<p>From one to ten, depending on the game. On the same device choose <b>Here, taking turns</b>: everyone has their own sheet and you pass it around. Online, everyone plays from their own.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Can I stop and carry on later?</span></summary>
-					<p>Yes: from the <b>≡</b> menu choose <b>Save and exit</b>, and next time you'll find <b>Resume the game</b>. On a phone the game also saves itself when you leave the app.</p><p>Games and best scores stay on your device. In the browser they stay in that browser: always use the same one, in a normal window, and remember that clearing the site's data clears them too.</p></details>
-				</section>
+		<div class="card">
+			<div class="faq faq-main">
+<details id="q-what"><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>What is One Page Tabletop?</span></summary><div class="answer"><p>It's an app for playing dice and pencil games on a screen: the ones where every player has a sheet, rolls dice (or flips cards) and decides which boxes to mark.</p><p>Each game uses its real sheet, the one you would use at the table. The app brings everything else: the dice, the pencil, the rules, the points and, if you like, the connection between you when you're apart.</p></div></details>
+<details id="q-cost"><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>How much does it cost?</span></summary><div class="answer"><p>It's free, for everyone. Just open it: you play without signing up, and the name you choose is only there so the others know who you are at the table.</p><p>The site counts how many times pages are opened and buttons are tapped, without cookies and without knowing who you are.</p></div></details>
+<details id="q-devices"><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Which devices does it work on?</span></summary><div class="answer"><p>On Android phones and tablets, iPhone and iPad, Windows, Mac and Linux computers. On Windows and Android you can install the app; on all the others you play in the browser, even with an icon on your Home screen.</p><p>It's the same app everywhere: someone on a phone can play online with someone on a computer.</p></div></details>
+<details id="q-players"><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>How many can play?</span></summary><div class="answer"><p>From one to ten, depending on the game. On the same device choose <b>Here, taking turns</b>: everyone has their own sheet and you pass it around. Online, everyone plays from their own.</p></div></details>
+<details id="q-games"><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Where do I find games?</span></summary><div class="answer"><p>A game is a file that ends in <b>.optgame</b>. You get it from whoever made it: in a chat, on Discord or from a website. The sheet and the rules are inside, so you can play right away.</p><p>When you join someone else's online game, the game reaches you by itself.</p></div></details>
+<details id="q-make"><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Can I bring in a game of my own?</span></summary><div class="answer"><p>Yes. Start from a picture of the sheet, mark the boxes, write the rules following the manual (even with the help of an AI), try it out and get the file to share. It's all in <a href="../en/create/">Create a game</a>.</p></div></details>
 			</div>
-			<div>
-				<section><h3>Playing online</h3>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>How does an online game work?</span></summary>
-					<p>One of you creates the game and gets a short code to send to the others. Whoever types it in <b>Join with a code</b> takes a seat at the table; when everyone is there, whoever created the game taps <b>Start the game</b>.</p><p>Your devices connect directly to each other. Only people with the code can join and, if you like, you can add a password.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Can I create an online game from the browser?</span></summary>
-					<p>Yes: keep the page open and the screen on while you play. If you often create games, the app to install is the most convenient.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>What happens if someone loses the connection?</span></summary>
-					<p>The game waits for them, or carries on without them until they return. To get back in, use the same code and the same name: the sheet is just as they left it. If whoever created the game drops out, and there are at least three of you, another player takes over and the game goes on.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>We can't connect: what can we try?</span></summary>
-					<p>Some networks, such as those in offices and schools and sometimes mobile data, block direct connections. The app checks and tells you whose network is probably blocking. Switching to home Wi-Fi, or having someone else create the game, is usually enough.</p></details>
-				</section>
-				<section><h3>Games</h3>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Where do I find games?</span></summary>
-					<p>A game is a file that ends in <b>.optgame</b>. You get it from whoever made it: in a chat, on Discord or from a website. The sheet and the rules are inside, so you can play right away.</p><p>When you join someone else's online game, the game reaches you by itself.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>How do I add a game?</span></summary>
-					<p>In the <b>Play</b> tab tap <b>Import</b> and choose the file, or several files at once. On a computer you can drag it onto the window; with the Windows app a double-click on the file is enough.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Can I bring in a game of my own?</span></summary>
-					<p>Yes. Start from a picture of the sheet, mark the boxes, write the rules following the manual (even with the help of an AI), try it out and get the file to share. It's all in <a href="../en/create/">Create a game</a>.</p></details>
-				</section>
-				<section><h3>Installing and updating</h3>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Browser, icon or app: which one should I choose?</span></summary>
-					<p>To try it, the browser: it opens right away. If you often play on an iPhone, iPad or Mac, add the icon to your Home screen or Dock. On Windows and Android the installed app is the most convenient, especially for creating online games.</p><p>The very first time, the browser may need a little patience while it sets up the table and the dice; after that it's faster.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>Why does installing the app ask for confirmation?</span></summary>
-					<p>It happens with apps downloaded from a website: just confirm.</p><p><b>Windows</b>: tap <b>More info</b> and then <b>Run anyway</b>.</p><p><b>Android</b>: allow the installation when asked and, if Play Protect shows up, choose <b>Install anyway</b>.</p></details>
-				<details><summary><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg><span>How do I update it?</span></summary>
-					<p>In the browser and with the Home screen icon you always have the latest version. In the Windows or Android app open **Settings**, **Updates**: if there is a new version it tells you what changes and installs it with one tap (on Android the phone asks you to confirm). Your games, saved games and scores stay where they are.</p></details>
-				</section>
-			</div>
+			<a class="key" href="../en/faq/"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.6a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.4"/><circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/></svg><span>All the questions</span></a>
 		</div>
 	</section>
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licences</a></footer>
 </main>
-<script src="../site.js?v=20261215T170518"></script>
+<script src="../site.js?v=20261215T182303"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

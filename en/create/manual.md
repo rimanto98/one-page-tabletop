@@ -20,15 +20,19 @@ not to a single game.
 ## How it works
 
 
-You work with the **creator program** (One Page Tabletop Creator), one tab per step. You open it from the website, on
-the page **Create a game**: **Open in the browser**, with nothing to install, or **Download for Windows**.
+You work with the **creator program** (One Page Tabletop Creator), separate from the app you play with. You open it from
+the website, on the page **Create a game**: **Open in the browser**, with nothing to install, or **Download for Windows**.
+
+The first screen has **New game** and the list **Your games**. When you open a game there are five tabs at the top, one
+for each step from 2 to 6: the buttons named in a step are in its tab.
 
 1. **New game**: choose the image or PDF of the sheet and give the game a name.
 2. **Boxes**: **Find** marks them by itself, already in groups; remove the extra ones. Add the missing ones
    with the **Wand**, tapping inside the box (it finds the edge by itself; where it cannot,
    drag to draw a **Rectangle**). Then select the boxes of a group (a row, a column, a track) and name them with
    **Group…**. **Repeat** copies the selected boxes in a row: tap where the first copy goes, then the last one.
-3. **Rules**: write the `rules` section of the `game.json`, on your own or with an AI. **Copy for the AI** prepares the
+3. **Rules**: write the `rules` section of the `game.json`, on your own or with an AI (all the steps: page
+   **Writing the rules with an AI**). **Copy for the AI** prepares the
    text to paste (the boxes and groups of your sheet, the current rules and the manual, except the parts for certain
    games, which the AI asks for when needed); paste the AI's answer with
    **Paste the rules…**. On a computer you can also open the `game.json` in a text editor: the program reads it again
@@ -288,10 +292,13 @@ In `rules`, `players` says how many can play (by default from 1 to 10):
 
 # The round: dice, cards and the end of the game
 
-> A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
-> (page **The game file and the sheet**). This page explains the `round` entry (and the course of the game, `flow`). If an AI writes the rules, it gets this page
-> with **Copy for the AI** (creator program, **Rules** tab; the course of the game only if it asks for it or the
-> rules already use it): you need it to understand what it wrote.
+> This page explains the `round` entry and the course of the game (`flow`). A game's rules go in the `rules` section of the
+> `game.json`, the file the creator program prepares for you (page **The game file and the sheet**).
+>
+> **Is an AI writing the rules?** You don't have to give it this page: it is already in the text you copy with **Copy for the AI**.
+> The part on the course of the game is copied separately, if the AI asks for
+> it, with **Copy a part of the manual…**.
+> All the steps are on the page **Writing the rules with an AI**.
 
 The `round` entry of the rules says how each round goes: how many dice, how many moves, who marks, when the game ends.
 Every entry is optional: missing ones take their default value.
@@ -498,7 +505,7 @@ these:
 - `repeat`: does the actions `do` `times` times (a number or a value), or while the conditions `while` hold, or,
   without either, until a `stop` ends it.
 - `stop`: leaves the `repeat` it is in; outside a `repeat` it ends the turn.
-- `run`: does the actions of the part `part`.
+- `run`: does the actions of the part `part`; with `card` those of a card (**Cards that turn over**).
 - `end`: the game ends, with `result` and `text` as in the endings.
 
 Every action can have `log`: the history line (**What happened**) when it happens. In the conditions of `if`, `while`
@@ -542,6 +549,8 @@ column, the other the row) go in different groups.
   says which). With `count` (a number or a value) that many dice are rolled instead of the group's; with `auto`: `true`
   they roll by themselves. Playing together, the dice are rolled once for everyone, when everyone has got there:
   anyone taps **Roll the dice**. With `button` the button has that text (e.g. **Roll for the seed**).
+  With `place` (a number or a value, from `1`) only that die of the group, already rolled, is rolled again; the others
+  stay.
 - `reroll`: the player taps the dice to keep and with **Reroll (N)** rerolls the others, up to `times` times (default
   1); **That's enough** stops earlier. Dice showing a face of `lock` stay put and are never rerolled. The actions in
   `do` run on every reroll (for example to pay for it). With `max` the reroll is only allowed when the dice to reroll
@@ -722,6 +731,7 @@ with different numbers are still left, the player picks one.
 - `change` (optional): buttons that change the chosen die before using it (`amount`: how much to add, even less than
   zero; the die stays between 1 and 6), with `if` and `do` to pay.
 - `unused` (optional): the actions for each unused die. `skip` (optional): the text of the button to stop early.
+  With `hide`: `true` buttons that are off aren't shown.
 - The action ends when the dice to use run out or none fits anywhere any more. With `"until_skip": true` it waits for the
   `skip` button anyway (for instance because an `anytime` button can give another die).
 - `{"action": "return_die", "dice": "white"}`, among the actions of a used die, puts it back with the dice to use; with
@@ -1041,6 +1051,69 @@ In the example every turn fills the two job places and rolls three dice: a die a
 a smaller one sends it back to the bottom of the deck. The barn brings another card underneath, so its pile is worth the
 sum of the two. With two dice you throw one away and the other is ready again, one higher.
 
+### Cards that turn over
+
+A card with two sides, or one to turn upside down, has its `faces`: each face only says what changes, the rest is the
+card's. A card can also carry the actions it makes happen, instead of writing them all in the turn. This works for the
+cards of the paragraph above, **Cards on the table**.
+
+```json
+{
+  "cards": {
+    "table": {"columns": 7, "rows": 3, "places": [
+      {"id": "street_1", "group": "street", "at": [0.1, 0.1, 2.1, 2.8], "cards": ["gate"]},
+      {"id": "street_2", "group": "street", "at": [2.4, 0.1, 2.1, 2.8], "cards": ["well"]},
+      {"id": "street_3", "group": "street", "at": [4.7, 0.1, 2.1, 2.8], "cards": ["tower"]}
+    ]},
+    "list": [
+      {"id": "gate", "faces": {
+        "day": {"label": "Gate", "value": 5, "do": {"visit": [{"action": "add", "counter": "coins", "amount": 1}]}},
+        "night": {"label": "Gate by night", "value": 9, "do": {"visit": [{"action": "add", "counter": "coins", "amount": 3}]}}
+      }},
+      {"id": "well", "faces": {
+        "day": {"label": "Well", "value": 6, "do": {"visit": [{"action": "add", "counter": "coins", "amount": 2}]}},
+        "night": {"label": "Well by night", "value": 8}
+      }},
+      {"id": "tower", "label": "Tower", "value": 10, "do": {"visit": [{"action": "add", "counter": "coins", "amount": 4}]}}
+    ]
+  },
+  "counters": {"coins": {"label": "Coins"}},
+  "flow": {
+    "players": "turns",
+    "rounds": 6,
+    "dice": {"white": {"count": 2, "label": "Dice"}},
+    "turn": [
+      {"action": "roll", "dice": "white"},
+      {"action": "assign", "dice": "white", "count": 1, "hide": true, "skip": "That's fine", "to": [
+        {"label": "Reroll this die", "do": [{"action": "roll", "dice": "white", "place": {"die": "white", "read": "place"}, "auto": true}]}
+      ]},
+      {"action": "touch", "groups": ["street"], "mark": false, "text": "Which place do you visit?", "do": [
+        {"action": "if", "if": [{"type": "compare", "value": {"dice": "white", "read": "sum", "plus": {"stack": "touched", "times": -1}}, "min": 0}],
+          "then": [{"action": "run", "card": "touched", "part": "visit"}]},
+        {"action": "turn_cards", "places": "touched"}
+      ]}
+    ]
+  },
+  "scoring": [{"type": "counter", "counter": "coins", "points": 1}]
+}
+```
+
+- `faces` (at most 6): the faces, each with any name you like (here `day` and `night`). Each can have its own `label`,
+  `value`, `text`, `suit`, `tags`, `zone` (its picture on the sheet) and `do`. At the start the first one shows.
+- `{"action": "turn_cards", "places": "touched"}`: turns the cards to the next face (after the last one, the first
+  again); with `"face": "night"` to that very face, and cards without it stay as they are. With `"what": "front"` it
+  only turns the top card. Turning shows something new, so the move can't be undone.
+- The condition `{"type": "card", "face": "night"}` holds if the top card shows that face. `card` recognizes the card
+  whichever way it is turned.
+- `do`, in the card or in a face: the actions it carries, each with a name (here `visit`), with the same actions as
+  `turn`. `{"action": "run", "card": "touched", "part": "visit"}` starts them with the top card of that place; if the
+  card doesn't have that name, nothing happens.
+- In texts `{card:street_1}` becomes the name of the top card of the place `street_1`.
+
+In the example two dice are rolled, one can be rerolled, then a place is visited: if the sum reaches its value the card
+gives its coins. After the visit the card turns over: by night the gate pays more but asks for a higher roll, the well
+gives nothing and the tower, which has a single face, stays as it is.
+
 ### A whole game
 
 Alone, on the examples' test sheet (page **Create your game**): roll as long as you dare. Each turn two dice are rolled and their sum goes into the pot; a
@@ -1086,9 +1159,11 @@ round is marked.
 
 # When a box can be marked
 
-> A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
-> (page **The game file and the sheet**). This page explains the `playable` entry. If an AI writes the rules, it gets this page
-> with **Copy for the AI** (creator program, **Rules** tab): you need it to understand what it wrote.
+> This page explains the `playable` entry. A game's rules go in the `rules` section of the
+> `game.json`, the file the creator program prepares for you (page **The game file and the sheet**).
+>
+> **Is an AI writing the rules?** You don't have to give it this page: it is already in the text you copy with **Copy for the AI**.
+> All the steps are on the page **Writing the rules with an AI**.
 
 The `playable` entry says when a box can be marked by hand. Conditions are written per group (`groups`, for all its
 boxes) or per box (`zones`); they all apply together, the group's and the box's. A box without conditions can always be
@@ -1335,10 +1410,13 @@ group names in those sentences are the groups' `label`: they are worth writing.
 
 # Effects, actions and powers
 
-> A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
-> (page **The game file and the sheet**). This page explains the `effects`, `counters`, `actions` and `powers` entries. If an AI writes the rules, it gets this page
-> with **Copy for the AI** (creator program, **Rules** tab; the counters only if it asks for them or the rules
-> already use them): you need it to understand what it wrote.
+> This page explains the `effects`, `counters`, `actions` and `powers` entries. A game's rules go in the `rules` section of the
+> `game.json`, the file the creator program prepares for you (page **The game file and the sheet**).
+>
+> **Is an AI writing the rules?** You don't have to give it this page: it is already in the text you copy with **Copy for the AI**.
+> The part on counters is copied separately, if the AI asks for it, with **Copy a
+> part of the manual…**.
+> All the steps are on the page **Writing the rules with an AI**.
 
 ## Chain effects
 
@@ -1434,7 +1512,8 @@ pencil.
     `look` is the mark: `cross` (default), `circle`, `fill`, `strike`, `dot`, `star` or `cube` (a coloured cube, as
     on a track: it goes well with `color` and `position`); or a list, one mark per box of the row (the same box can
     come back: with `"zones": ["target_a", "target_a"]` and `"look": ["circle", "cross"]` at 1 the box is circled, at 2
-    it is circled and crossed out).
+    it is circled and crossed out). With `die` a drawn die keeps the value, as on a table: up to 6 in the first box of
+    `zones`, from 7 to 12 in the second, and so on (only with `count` `"value"`, not with `seats`).
   - With `zone` (one box): the value written inside (`look`: `number`); with `when`: `"end"` only once the game is over.
   - With `seats` instead of `zones`: one row per seat at the table (all the same length), each player sees their value
     in their own row (e.g. the character cards on a shared board). `from` (with `position`): the value of the first
@@ -1601,9 +1680,11 @@ During the game the available powers are buttons next to the actions.
 
 # Points
 
-> A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
-> (page **The game file and the sheet**). This page explains the `scoring` and `tiebreak` entries. If an AI writes the rules, it gets this page
-> with **Copy for the AI** (creator program, **Rules** tab): you need it to understand what it wrote.
+> This page explains the `scoring` and `tiebreak` entries. A game's rules go in the `rules` section of the
+> `game.json`, the file the creator program prepares for you (page **The game file and the sheet**).
+>
+> **Is an AI writing the rules?** You don't have to give it this page: it is already in the text you copy with **Copy for the AI**.
+> All the steps are on the page **Writing the rules with an AI**.
 
 The `scoring` entry is the list of score entries: a player's points are their sum. Each entry has a `type`, a `label`
 (the entry's name in the score box, usually the letter printed on the sheet) and the data of its type. Points are shown
@@ -1775,10 +1856,12 @@ more in them wins, in order. If they are equal there too, they share the place.
 # Pieces
 
 
-> A game's rules go in the `rules` section of the `game.json`, the game file the creator program prepares for you
-> (page **The game file and the sheet**). This page explains the `pieces` and `tokens` entries. If an AI writes the rules, it gets this page
-> when it asks for it, with **Copy a part of the manual…** (creator program, **Rules** tab; once the rules have
-> pieces, with **Copy for the AI**): you need it to understand what it wrote.
+> This page explains the `pieces` and `tokens` entries. A game's rules go in the `rules` section of the
+> `game.json`, the file the creator program prepares for you (page **The game file and the sheet**).
+>
+> **Is an AI writing the rules?** This page is not in the text of **Copy for the AI**: if the AI asks for it, copy it with **Copy a part
+> of the manual…** (**Rules** tab of the program).
+> All the steps are on the page **Writing the rules with an AI**.
 
 For board games on a shared sheet: everyone plays on the same sheet and the pieces stand on the boxes, one per box.
 Pieces move along the links between boxes (the sheet's `links`, page **The game file and the sheet**). Usually players take turns, without dice:
@@ -1969,42 +2052,83 @@ The tutorial's texts, like the group names, stay in the language you write them 
 
 # Writing the rules with an AI
 
-An AI (an assistant like Claude) can write the rules for you: you give it this manual, your sheet's boxes and the
-game's rules in words, and it writes the `game.json`. In the creator program, in the **Rules** tab, the **Copy for
-the AI** button puts everything together in one text to paste; below is the part that tells the AI what to do. (**Copy
-the manual**, on the website, copies only the manual, without your sheet's boxes.)
+An AI (an assistant like Claude) can write the rules for you. This page is for an AI you talk to in a **chat**: you copy a
+text from the creator program to the chat, and the answer from the chat to the program. If your AI works right on your
+computer, like Claude Code, it does everything itself: page **An AI that creates the game on its own**.
 
-Before calling the AI you need the game in the creator program (on the website, page **Create a game**: **Open in the
-browser** or **Download for Windows**): **New game** with the image or PDF of the sheet, then in the **Boxes** tab
-**Find** marks them by itself: remove the extra ones, add the missing ones and with **Group…** give each group
-a name (a row, a column, a track). The AI writes the rules using exactly those names, so choose clear ones. If your AI
-can see images you can leave the groups and the missing boxes to it too: in the **Rules** tab save the **numbered
-sheet** and attach it in the chat. If it works on your computer it can do everything: page **An AI that creates the game
-on its own**. The **Copy for the AI** text has only the parts of
-the manual that almost every game needs: if the AI asks for a missing part (e.g. the course of the game or the
-pieces), copy it with **Copy a part of the manual…**, in the same tab. It is still long: if a chat cuts it or says
-it is too long, you need an AI that accepts longer texts.
-
-## What to tell the AI
+## What you need and where to find it
 
 
-1. In the **Rules** tab tap **Copy for the AI** and paste the text into the AI's chat (your sheet's
-   boxes and groups and the manual). If the AI asks for a part of the manual it doesn't have, copy it with **Copy a
-   part of the manual…** and paste it into the chat. If it can see images, attach the **numbered sheet** too (**Save the
-   numbered sheet…**): it can fix boxes and groups.
-2. Describe the game: paste the rulebook (even copied from the PDF) or write it in your own words: how many play, what
-   happens in a round, how each part of the sheet is marked (with its group's name), what happens by itself, how points
-   are scored, when the game ends.
-3. Ask for the `rules` section and read the list in sentences the AI writes after it: if a rule is wrong, tell it.
-4. Paste the answer in the **Rules** tab with **Paste the rules…** (or copy the rules into the `game.json`), then in
-   the **Check** tab tap **Copy for the AI** again and paste the text into the chat, until everything is right.
+- **The creator program**, One Page Tabletop Creator. It is not the app you play with: it is a separate program, free. You
+  open it from the website, page **Create a game**: **Open in the browser**, or **Download for Windows**. All the buttons
+  named on this page are in there.
+- **The game sheet**: an image or a PDF on your computer.
+- **The game's rules**: the rulebook, a PDF too, or an explanation in your own words.
+- **The chat of an AI**, open in another window or another browser tab.
 
-An example message:
+You **don't** have to look for the manual or give it to the AI: the program puts it in the text you copy by itself.
+
+## Where things are in the program
+
+
+The first screen has **New game** and, below it, **Your games**. When you open a game you find five tabs at the top, one
+for each step:
+
+- **Boxes**: your sheet, with the boxes to mark. Here are **Find**, which looks for them by itself, and **Group…**, which
+  names the chosen ones.
+- **Rules**: the exchange with the AI. From top to bottom:
+  - **Copy for the AI**: copies the text to paste into the chat;
+  - **Copy a part of the manual…**: an extra piece, if the AI asks for it;
+  - **Save the numbered sheet…**: the image of the sheet with numbered boxes, for an AI that can see images;
+  - **Paste the rules…**: the AI's answer comes back here.
+- **Check**: the errors, the warnings and **The rules in sentences**. **Copy for the AI** is here too: it copies the errors
+  along with the rest, to have them fixed.
+- **Try**: **Play a game** and **Let the computer play**.
+- **Share**: **Create the .optgame file**, the finished game to send to the others.
+
+## The steps, one by one
+
+
+1. **In the program, first screen**: tap **New game**, choose the sheet and name the game.
+2. **In the program, Boxes tab**: tap **Find**. Remove the extra boxes, add the missing ones and give each group (a row, a
+   column, a track) a clear name with **Group…**: the AI will use those names. If your AI can see images you can leave the
+   groups and the missing boxes to it.
+3. **In the program, Rules tab**: tap **Copy for the AI**. The text is copied: it holds your sheet's boxes and groups and
+   the manual. If your AI can see images tap **Save the numbered sheet…** too and remember where you save it.
+4. **In the chat**: paste the text and, if you saved it, attach the numbered sheet. Then describe the game: paste or attach
+   the rulebook, or write how many play, what happens in a round, how each part of the sheet is marked, what happens by
+   itself, how points are scored, when it ends. There is an example below.
+5. **In the chat**: the AI answers with the rules in JSON (the `rules` section) and a list in sentences. Read the list: if a
+   rule is wrong, tell it. Then copy the whole answer.
+6. **In the program, Rules tab**: tap **Paste the rules…**. A window opens with the answer inside (if it is empty, paste
+   it); tap **Use these rules**. The program saves them and goes to **Check** by itself.
+7. **In the program, Check tab**: if there are errors, or **The rules in sentences** say something different from the
+   rulebook, tap **Copy for the AI** in this tab, paste the text into the chat and write what is wrong. Then repeat steps 5
+   and 6, until everything is right.
+8. **In the program, Try tab**: play a game. If something is wrong describe it to the AI in the chat; if all is well, in the
+   **Share** tab tap **Create the .optgame file**.
+
+An example of how to describe the game in the chat (step 4):
 
 > Here is my game. It plays 1 to 4. Each round whoever rolls throws two dice and everyone uses the same dice. The grid
 > has six columns, groups `grid_c1` to `grid_c6`: with one die you mark the first free box of the column with that
 > number. Whoever marks nothing takes a penalty (group `penalty`). A full column is worth 3 points, each penalty −3.
 > The game ends after 16 rounds or with five penalties. Write me the `rules` section.
+
+## If something goes wrong
+
+
+- **The AI asks for a part of the manual.** The copied text has only the parts almost every game needs, and at the end it
+  lists the others (the course of the game, the counters, the pieces, **Learn to play**). In the program, **Rules** tab,
+  tap **Copy a part of the manual…**, choose the one it asked for and paste it into the chat.
+- **The chat says the text is too long, or cuts it.** You need an AI that accepts longer texts, or attach the text as a
+  file.
+- **The boxes or the groups are wrong.** Fix them in the **Boxes** tab, or give the AI the numbered sheet: its answer also
+  holds the corrections, and **Paste the rules…** makes them. If they look wrong on the sheet, **↶** undoes them.
+- **Paste the rules… says it finds nothing.** Copy the AI's whole answer again: the rules are the block that starts with
+  `{`.
+- **Copy the manual**, on the website, is something else: it copies only the manual, without your sheet's boxes. Use it to
+  ask the AI questions before you start.
 
 ## The text for the AI
 
@@ -2079,10 +2203,10 @@ they are made don't send them again: the next answer only needs `rules` and the 
 ## Checking the work
 
 
-**Check** says three things: the **errors** (wrong entries the app discards), the **warnings** (things that are
+In the creator program, the **Check** tab says three things: the **errors** (wrong entries the app discards), the **warnings** (things that are
 possible but suspicious, e.g. a group that is never marked) and the **summary** of the rules in sentences. Read the
-summary as if you were a player: if it says something different from the rulebook, the `game.json` needs fixing. Then
-**Try** plays a real game, and **Let the computer play** checks that the game ends.
+summary as if you were a player: if it says something different from the rulebook, the `game.json` needs fixing. Then, in
+the **Try** tab, **Play a game** plays a real one and **Let the computer play** checks that it ends.
 
 
 # An AI that creates the game on its own
@@ -2100,7 +2224,8 @@ The message to send it, ending with where your files are:
 > Ask me only about the rules that are unclear. The sheet and the rulebook are in:
 
 At the end you find the `.optgame` file next to the sheet: open it with the app and play. If a rule is wrong, tell the AI.
-If you already have the program, the message is ready there too: **Let an AI create the game**, **Copy the message**.
+If you already have the program, the message is ready on its first screen too: box **Let an AI create the game**,
+button **Copy the message**.
 
 The rest of this page is for the AI.
 

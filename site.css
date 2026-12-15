@@ -258,15 +258,42 @@ summary {
 summary::-webkit-details-marker { display: none; }
 summary svg { width: 20px; height: 20px; flex: none; transition: transform 0.15s; }
 details[open] summary svg { transform: rotate(90deg); }
-details p { margin-top: var(--s); padding-left: 28px; }
-.faq { display: grid; gap: var(--l) var(--xxl); padding-top: var(--l); padding-bottom: var(--m); align-items: start; }
-.faq > div { display: grid; gap: var(--l); min-width: 0; }
-@media (min-width: 820px) { .faq { grid-template-columns: 1fr 1fr; } }
-/* Ogni gruppo di domande con il suo titolo, come una sezione del regolamento. */
-.faq h3 { color: var(--primary); font-size: 18px; }
+.answer { margin-top: var(--s); padding-left: 28px; }
+.answer p + p { margin-top: var(--s); }
 .faq details { padding: 10px 0; border-bottom: 1px solid rgba(103, 82, 60, 0.25); }
-.faq details:last-child { border-bottom: 0; }
 .faq details a { color: var(--primary); font-weight: 500; }
+/* Nella pagina principale: le domande principali su due colonne, poi il pulsante per tutte. */
+.faq-main { margin-bottom: var(--l); }
+@media (min-width: 820px) { .faq-main { columns: 2; column-gap: var(--xxl); } .faq-main details { break-inside: avoid; } }
+
+/* --- Pagina delle domande frequenti: ricerca e argomenti accanto (sopra, in fila, sui telefoni) --- */
+.page-title { margin-top: var(--l); font-size: clamp(28px, 5vw, 38px); }
+.faq-nav { padding: var(--l); }
+.faq-nav ul { list-style: none; margin: var(--xs) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s); }
+.faq-nav .nav-group { margin-top: var(--m); }
+.faq-nav li a { display: block; padding: 8px var(--m); border-radius: 999px; background: rgba(103, 82, 60, 0.13);
+	color: var(--ink); text-decoration: none; line-height: 1.3; }
+.faq-nav li a:hover { background: rgba(103, 82, 60, 0.22); }
+.search { display: flex; align-items: center; gap: var(--s); min-height: 48px; padding: 0 var(--m);
+	border: 2px solid var(--paper-line); border-radius: var(--radius); background: var(--die); color: var(--ink-muted); }
+.search:focus-within { border-color: var(--ink); }
+.search svg { width: 22px; height: 22px; flex: none; }
+.search input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: var(--ink);
+	font: inherit; -webkit-appearance: none; appearance: none; }
+.search input::placeholder { color: var(--ink-muted); opacity: 1; }
+.search[hidden] { display: none; }
+@media (min-width: 900px) {
+	.faq-nav { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; }
+	.faq-nav ul { flex-direction: column; gap: 0; }
+	.faq-nav li a { padding: 6px var(--s); border-radius: 8px; background: none; }
+	.faq-nav li a:hover { background: rgba(103, 82, 60, 0.1); }
+}
+.faq-page { display: flex; flex-direction: column; gap: var(--xxl); }
+.manual-page.faq-page > * { margin-top: 0; }
+.manual-page.faq-page h2 { margin-top: 0; margin-bottom: var(--xs); color: var(--primary); }
+.faq-page summary { min-height: 32px; }
+/* La domanda a cui porta un collegamento si riconosce. */
+.faq-page details:target summary { color: var(--primary); font-weight: 600; }
 
 /* Spiegazioni per aggiungere l'app alla schermata Home (site.js ne mostra una). */
 .help { display: none; padding: var(--m); border-radius: var(--radius); background: var(--paper-deep); }
@@ -302,7 +329,7 @@ details p { margin-top: var(--s); padding-left: 28px; }
 /* --- Crea un gioco: l'elenco delle pagine accanto (sopra, chiuso, sui telefoni) e la pagina su un foglio --- */
 .manual { display: grid; gap: var(--l); margin-top: var(--l); }
 .manual-nav { padding: var(--l); }
-.manual-nav summary { min-height: 32px; }
+.manual-nav > summary { min-height: 32px; }
 .manual-nav ol { list-style: none; margin: 0; padding: 0; }
 .manual-nav > ol { margin-top: var(--s); }
 .manual-nav a { display: block; padding: 6px var(--s); border-radius: 8px; color: var(--ink); text-decoration: none;
@@ -310,7 +337,21 @@ details p { margin-top: var(--s); padding-left: 28px; }
 .manual-nav a:hover { background: rgba(103, 82, 60, 0.1); }
 .manual-nav a[aria-current="page"] { background: var(--chosen); font-weight: 600; }
 .manual-nav ol ol a { font-size: 15px; color: var(--ink-muted); }
-.manual-nav li li li a { padding-left: var(--xl); }
+/* Una pagina con più sezioni (e una sezione con più parti) si apre sul posto con la sua freccia: toccando il nome si va
+   alla pagina. Le voci senza freccia stanno in riga con le altre. */
+.manual-nav { --arrow: 28px; }
+@media (max-width: 899px) { .manual-nav { --arrow: 40px; } .manual-nav a { padding-top: 9px; padding-bottom: 9px; } }
+.manual-nav li summary { align-items: flex-start; gap: 0; font-weight: inherit; }
+.manual-nav li summary svg { width: var(--arrow); height: 34px; padding: 7px calc((var(--arrow) - 20px) / 2);
+	border-radius: 8px; color: var(--ink-muted); transform: none; }
+@media (max-width: 899px) { .manual-nav li summary svg { height: 40px; padding: 10px; } }
+.manual-nav li summary svg path { transition: transform 0.15s; transform-origin: 12px 12px; }
+.manual-nav li details[open] > summary svg path { transform: rotate(90deg); }
+.manual-nav li summary:hover svg { background: rgba(103, 82, 60, 0.1); }
+.manual-nav li summary a { flex: 1; min-width: 0; }
+.manual-nav li details > ol { margin-left: 14px; border-left: 2px solid rgba(103, 82, 60, 0.2); }
+.manual-nav .nav-leaf { padding-left: var(--arrow); }
+.manual-nav li details > ol:not(:has(details)) > .nav-leaf { padding-left: calc(var(--arrow) - 16px); }
 .nav-group { margin-top: var(--m); padding: 0 var(--s); color: var(--ink-muted); font-size: 14px; font-weight: 600;
 	text-transform: uppercase; letter-spacing: 0.04em; }
 .nav-group > ol { margin: var(--xs) calc(-1 * var(--s)) 0; text-transform: none; letter-spacing: 0; font-size: 17px;
@@ -318,7 +359,7 @@ details p { margin-top: var(--s); padding-left: 28px; }
 @media (min-width: 900px) {
 	.manual { grid-template-columns: 270px minmax(0, 1fr); align-items: start; }
 	.manual-nav { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; }
-	.manual-nav summary { display: none; }
+	.manual-nav > summary { display: none; }
 	.manual-nav > ol { margin-top: 0; }
 }
 
@@ -343,6 +384,7 @@ details p { margin-top: var(--s); padding-left: 28px; }
 .manual-page pre.message { margin-top: var(--m); padding-top: 52px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .manual-page blockquote { margin: var(--m) 0 0; padding: var(--m) var(--l); border-left: 4px solid var(--paper-line);
 	border-radius: 0 var(--radius) var(--radius) 0; background: rgba(255, 255, 255, 0.35); }
+.manual-page blockquote p + p { margin-top: var(--s); }
 .manual-page .steps { margin-top: var(--l); }
 .intro-actions { display: flex; flex-wrap: wrap; gap: var(--m); padding-top: var(--s); }
 /* Il pulsante **Copia** degli esempi, piccolo, in alto a destra (site.js mette l'esempio in .code-block). */

@@ -1,23 +1,36 @@
 {
-	"version": "2026.12.15-1803",
+	"version": "2026.12.15-1921",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1803/One-Page-Tabletop.exe",
-			"bytes": 116335280,
-			"sha256": "1f173ea06cbc5df56349a4845b117c9664743c55fa58f553c459e5ff267d2652"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1921/One-Page-Tabletop.exe",
+			"bytes": 116342088,
+			"sha256": "b2d88d20cd855568471458a39e99c69cf3c963d893ebfa2b0e66f8b04686e636"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1803/One-Page-Tabletop.apk",
-			"bytes": 32874824,
-			"sha256": "5a031cc4c9e44102a52e33f2a64f9559aae546ec9b600df14b69a568519763db"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1921/One-Page-Tabletop.apk",
+			"bytes": 32874989,
+			"sha256": "37f55c5b636164fd09528c6eaf5c64b51a0b2a34e43de2d99662c9e74bf7f2f4"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1803/One-Page-Tabletop-Creator.exe",
-			"bytes": 116832968,
-			"sha256": "745cabd49b49eef28ec25fc4e8717a8b1cf0439c47dbf7d36e4696b74abe1e51"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1921/One-Page-Tabletop-Creator.exe",
+			"bytes": 116854856,
+			"sha256": "4959f2557aee839a87740d2605ca6c05c7bf3b0e6cc73529ca9fe5b8e99abc4d"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.15-1921",
+			"it": [
+				"App: giochi con carte che si girano, si capovolgono e dicono da sole cosa succede, e tracce tenute con i dadi sul tavolo.",
+				"Programma per creare: nel manuale il paragrafo nuovo **Carte che si girano**, e si può ritirare un dado solo.",
+				"Sito: la pagina **Scrivere le regole con un'IA** dice passo per passo dove si trova ogni cosa, e le domande frequenti hanno una pagina loro con la ricerca."
+			],
+			"en": [
+				"App: games with cards that turn over or upside down and say by themselves what happens, and tracks kept with dice on the table.",
+				"Creator program: the manual has the new paragraph **Cards that turn over**, and a single die can be rerolled.",
+				"Website: the page **Writing the rules with an AI** says step by step where everything is, and the frequently asked questions have their own page with a search."
+			]
+		},
 		{
 			"version": "2026.12.15-1803",
 			"it": [
