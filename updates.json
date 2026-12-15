@@ -1,0 +1,33 @@
+{
+	"version": "2026.12.15-1657",
+	"files": {
+		"windows": {
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1657/One-Page-Tabletop.exe",
+			"bytes": 116327936,
+			"sha256": "7bb44ab86260ce75033392ff161780279be2f953576d713d12cb16227f27a08c"
+		},
+		"android": {
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1657/One-Page-Tabletop.apk",
+			"bytes": 32858440,
+			"sha256": "0c67ef3abb6d3e84ee15f95b13d14d18d1ef077511f90a3a0e4c560bc37ed31c"
+		},
+		"creator": {
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-1657/One-Page-Tabletop-Creator.exe",
+			"bytes": 116783424,
+			"sha256": "f5814ca7fe8a645a9fa7abf054efc09ff46be9c42d8a067954dc6df41e0e5811"
+		}
+	},
+	"news": [
+		{
+			"version": "2026.12.15-1657",
+			"it": [
+				"L'app si aggiorna da sola: in **Impostazioni**, **Aggiornamenti** dice se c'è una versione nuova, cosa cambia, e la installa con un tocco.",
+				"I menu chiusi dal loro pulsante si riaprono subito, anche con un tocco svelto."
+			],
+			"en": [
+				"The app updates itself: in **Settings**, **Updates** tells you if there is a new version, what changes, and installs it with one tap.",
+				"Menus closed with their own button reopen right away, even with a quick tap."
+			]
+		}
+	]
+}
