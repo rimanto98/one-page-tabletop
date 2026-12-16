@@ -1,23 +1,38 @@
 {
-	"version": "2026.12.16-0107",
+	"version": "2026.12.16-0147",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0107/One-Page-Tabletop.exe",
-			"bytes": 116351352,
-			"sha256": "b1de1ae61e48dd15c4479e421382624222c0d9a4f37651b225bd39ce55d6301b"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0147/One-Page-Tabletop.exe",
+			"bytes": 116357368,
+			"sha256": "07f4078a3bcf339e710980146a3ee485f50105321f0cf4aff5fd32be4f95c9c3"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0107/One-Page-Tabletop.apk",
-			"bytes": 32875307,
-			"sha256": "b7888a3673be6e612cb4d2c3f65b7abcf15b44c07d5ebc710e3d8f06176af296"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0147/One-Page-Tabletop.apk",
+			"bytes": 32891858,
+			"sha256": "7af51ff570e77f49517ee1a680f33d48a22280c13792e6c23b61e32c819413e0"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0107/One-Page-Tabletop-Creator.exe",
-			"bytes": 116876712,
-			"sha256": "85884da1688661d4d818beb53b5f4de9f6c5bafb74dd507a684c4d4d96b76f3e"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0147/One-Page-Tabletop-Creator.exe",
+			"bytes": 116882728,
+			"sha256": "5abcc3d0a9025cf0f336c9bfe51eab3d6752daceed6502f28dc6503070ba7312"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.16-0147",
+			"it": [
+				"Dadi rifatti: ogni finitura è un materiale riconoscibile, con i disegni dentro il dado, e i dadi piccoli sono nitidi come quelli grandi.",
+				"Suoni dei dadi più morbidi, soprattutto il metallo.",
+				"Con il mouse, la manina compare su tutto ciò che si può toccare e **Punti** si accende come il menu.",
+				"Nel browser la sezione **Aggiornamenti** ora funziona."
+			],
+			"en": [
+				"New dice: each finish is a material you can recognize, with patterns inside the die, and the small dice are as sharp as the big ones.",
+				"Softer dice sounds, especially metal.",
+				"With a mouse, the hand pointer appears on everything you can click, and **Points** lights up like the menu.",
+				"In the browser, the **Updates** section now works."
+			]
+		},
 		{
 			"version": "2026.12.16-0107",
 			"it": [
