@@ -1,23 +1,38 @@
 {
-	"version": "2026.12.15-2325",
+	"version": "2026.12.16-0107",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2325/One-Page-Tabletop.exe",
-			"bytes": 116344744,
-			"sha256": "2d1707da7beed20768a7277e6abc73ba7b1f369148b384bffc48d4fa1e234869"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0107/One-Page-Tabletop.exe",
+			"bytes": 116351352,
+			"sha256": "b1de1ae61e48dd15c4479e421382624222c0d9a4f37651b225bd39ce55d6301b"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2325/One-Page-Tabletop.apk",
-			"bytes": 32874989,
-			"sha256": "2a931641be677abc63f595bcd2bd284fb30423f98d4039f8214f8fff115021e7"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0107/One-Page-Tabletop.apk",
+			"bytes": 32875307,
+			"sha256": "b7888a3673be6e612cb4d2c3f65b7abcf15b44c07d5ebc710e3d8f06176af296"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.15-2325/One-Page-Tabletop-Creator.exe",
-			"bytes": 116870104,
-			"sha256": "9ce81bbb93fa9414ae04810660b8bc5bf1a7064ec178efcd1e28ad8cd1e85b6d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0107/One-Page-Tabletop-Creator.exe",
+			"bytes": 116876712,
+			"sha256": "85884da1688661d4d818beb53b5f4de9f6c5bafb74dd507a684c4d4d96b76f3e"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.16-0107",
+			"it": [
+				"In partita i dadi hanno una riga loro e sono più grandi; menu, round e **Punti** stanno in alto, più discreti.",
+				"Colori dei giocatori nuovi, in tono con il tavolo e più facili da distinguere, anche per chi è daltonico.",
+				"In tre o più sul telefono i nomi dei giocatori si leggono interi.",
+				"Con il foglio ingrandito, un'icona in basso a destra lo mostra di nuovo intero."
+			],
+			"en": [
+				"During a game the dice have their own row and are bigger; menu, round and **Points** sit at the top, less prominent.",
+				"New player colors that match the table and are easier to tell apart, also for color-blind players.",
+				"With three or more players on a phone, names are shown in full.",
+				"When the sheet is zoomed in, an icon at the bottom right shows it whole again."
+			]
+		},
 		{
 			"version": "2026.12.15-2325",
 			"it": [
