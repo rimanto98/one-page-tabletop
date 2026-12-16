@@ -1,23 +1,32 @@
 {
-	"version": "2026.12.16-0147",
+	"version": "2026.12.16-0218",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0147/One-Page-Tabletop.exe",
-			"bytes": 116357368,
-			"sha256": "07f4078a3bcf339e710980146a3ee485f50105321f0cf4aff5fd32be4f95c9c3"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0218/One-Page-Tabletop.exe",
+			"bytes": 116356472,
+			"sha256": "2f492d35d85a4e10b783fcdeeb6b3a081839f6aafb9d8ac9ea6d267749990d08"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0147/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0218/One-Page-Tabletop.apk",
 			"bytes": 32891858,
-			"sha256": "7af51ff570e77f49517ee1a680f33d48a22280c13792e6c23b61e32c819413e0"
+			"sha256": "51910ac18e192c2cbbc1b3283d07e76153097ac80ba395a870cd39aeea82fe85"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0147/One-Page-Tabletop-Creator.exe",
-			"bytes": 116882728,
-			"sha256": "5abcc3d0a9025cf0f336c9bfe51eab3d6752daceed6502f28dc6503070ba7312"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0218/One-Page-Tabletop-Creator.exe",
+			"bytes": 116881832,
+			"sha256": "fbac4cb2517601473d26bc167b7fe0e07d3414c08f9b755b09006fc276f7479d"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.16-0218",
+			"it": [
+				"Nel browser il gioco si apre sempre con l'ultima versione: la sezione **Aggiornamenti** resta solo nelle app per Windows e Android."
+			],
+			"en": [
+				"In the browser the game always opens in its latest version: the **Updates** section is now only in the Windows and Android apps."
+			]
+		},
 		{
 			"version": "2026.12.16-0147",
 			"it": [
