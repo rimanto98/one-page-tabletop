@@ -1595,7 +1595,7 @@ gives the value of some boxes already printed on the sheet (e.g. `{"cell_c3": 2}
   value, or the number; with `"look": ["text"]` and no `texts` every number different from the starting one is
   written, 0 and below zero too). `color`: one color, or one per value, instead of the player's. `area`
   (`[x, y, width, height]` in parts of the box, from 0 to 1): the marks `text`, `cross`,
-  `circle`, `star` and `dot` only in that part.
+  `circle`, `star`, `outline` and `dot` only in that part (with `outline`, the border of that part: e.g. the row that counts now).
 
 The actions `add` and `set` say which box with `zone` (a spot, below) or `zones` (a selection of boxes, below);
 without them, the box just tapped. With several boxes `amount` can be a list: the first box takes the value number

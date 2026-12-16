@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261216T013959">
+<link rel="stylesheet" href="../site.css?v=20261216T022654">
 <link rel="alternate" hreflang="en" href="../en/create/effects.html">
 </head>
 <body data-copy="Copia" data-copied="Copiato">
@@ -75,7 +75,7 @@
       &quot;show&quot;: {&quot;look&quot;: [&quot;stamp&quot;, &quot;stamp&quot;, &quot;text&quot;], &quot;stamps&quot;: [&quot;legend_a&quot;, &quot;legend_b&quot;, &quot;&quot;], &quot;texts&quot;: [&quot;&quot;, &quot;&quot;, &quot;X&quot;]}}
   }
 }</code></pre>
-<ul><li><code>show</code> (facoltativo): come si vede nelle caselle il cui valore è almeno 1 e diverso da quello di partenza (le caselle stampate restano come sono). <code>look</code> è un segno per tutti i valori o un elenco, un segno per valore (il primo per 1, il secondo per 2…): <code>cross</code>, <code>circle</code>, <code>fill</code>, <code>strike</code>, <code>dot</code>, <code>star</code>, <code>outline</code> (il contorno della casella), <code>stamp</code> (ricopia la casella della legenda di <code>stamps</code> per quel valore, com'è disegnata sul foglio) o <code>text</code> (scrive la voce di <code>texts</code> per quel valore, o il numero; con <code>&quot;look&quot;: [&quot;text&quot;]</code> e senza <code>texts</code> si scrive ogni numero diverso da quello di partenza, anche 0 e sotto zero). <code>color</code>: un colore, o uno per valore, al posto di quello del giocatore. <code>area</code> (<code>[x, y, larghezza, altezza]</code> in parti della casella, da 0 a 1): i segni <code>text</code>, <code>cross</code>, <code>circle</code>, <code>star</code> e <code>dot</code> solo in quella parte.</li></ul>
+<ul><li><code>show</code> (facoltativo): come si vede nelle caselle il cui valore è almeno 1 e diverso da quello di partenza (le caselle stampate restano come sono). <code>look</code> è un segno per tutti i valori o un elenco, un segno per valore (il primo per 1, il secondo per 2…): <code>cross</code>, <code>circle</code>, <code>fill</code>, <code>strike</code>, <code>dot</code>, <code>star</code>, <code>outline</code> (il contorno della casella), <code>stamp</code> (ricopia la casella della legenda di <code>stamps</code> per quel valore, com'è disegnata sul foglio) o <code>text</code> (scrive la voce di <code>texts</code> per quel valore, o il numero; con <code>&quot;look&quot;: [&quot;text&quot;]</code> e senza <code>texts</code> si scrive ogni numero diverso da quello di partenza, anche 0 e sotto zero). <code>color</code>: un colore, o uno per valore, al posto di quello del giocatore. <code>area</code> (<code>[x, y, larghezza, altezza]</code> in parti della casella, da 0 a 1): i segni <code>text</code>, <code>cross</code>, <code>circle</code>, <code>star</code>, <code>outline</code> e <code>dot</code> solo in quella parte (con <code>outline</code>, il bordo di quella parte: es. la riga che vale adesso).</li></ul>
 <p>Le azioni <code>add</code> e <code>set</code> dicono quale casella con <code>zone</code> (un posto, sotto) o <code>zones</code> (una scelta di caselle, sotto); senza, la casella appena toccata. Con più caselle <code>amount</code> può essere un elenco: la prima casella prende il valore numero <code>from</code> dell'elenco (di base 0, anche un valore come un dado), le altre i seguenti, ricominciando dall'inizio quando l'elenco finisce. Nelle condizioni e nei valori <code>counter</code> guarda la casella che si sta controllando (in <code>touch</code>, <code>playable</code>, nei bersagli di <code>assign</code>), oppure quella di <code>zone</code>. Il valore <code>written</code> conta le caselle con un valore diverso da quello di partenza (es. un punto per ogni casella disegnata).</p>
 <pre><code class="language-json">[
   {&quot;action&quot;: &quot;set&quot;, &quot;counter&quot;: &quot;soil&quot;, &quot;zones&quot;: {&quot;around&quot;: {&quot;token&quot;: &quot;scout&quot;}}, &quot;amount&quot;: [1, 2, 1, 3, 1, 2], &quot;from&quot;: {&quot;die&quot;: &quot;map&quot;}},
@@ -119,7 +119,7 @@
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licenze</a></footer>
 </main>
-<script src="../site.js?v=20261216T013959"></script>
+<script src="../site.js?v=20261216T022654"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
