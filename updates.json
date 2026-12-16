@@ -1,23 +1,36 @@
 {
-	"version": "2026.12.16-0325",
+	"version": "2026.12.16-1343",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0325/One-Page-Tabletop.exe",
-			"bytes": 116359192,
-			"sha256": "b25d1c405d6692a22294f736294f8e9ec39a0793fe8b837b762636df4c1be3ea"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-1343/One-Page-Tabletop.exe",
+			"bytes": 116603416,
+			"sha256": "95625ed1fc0231e4716503f020f6fc96e5c6f935052c421c4da618de98b7a9b9"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0325/One-Page-Tabletop.apk",
-			"bytes": 32892023,
-			"sha256": "b6aefddb712b40f3ccb0e6c8f77ae2da9164cf7e4c7e7d537628413ad53336a6"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-1343/One-Page-Tabletop.apk",
+			"bytes": 33142249,
+			"sha256": "114537c9506fd0c29e1dd57f292e7bef4b71a1128a31a77055b6d0148563252a"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0325/One-Page-Tabletop-Creator.exe",
-			"bytes": 116884744,
-			"sha256": "9a8d2659010b3caf3c74a97a049a1f8dd105f7e926f1ff67d8aeea1154e2bc3d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-1343/One-Page-Tabletop-Creator.exe",
+			"bytes": 117128952,
+			"sha256": "b7af335d990478edaebadb95b3bc04f0d98e4bd30d2f77fc6e1d751e29c06a1b"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.16-1343",
+			"it": [
+				"Dadi più belli: numeri e puntini sono incavati, e la luce cambia mentre il dado gira.",
+				"Nuova finitura **Vetro**, trasparente, al posto del glitter; anche le altre hanno disegni più calmi.",
+				"Nel browser i dadi sono pronti prima."
+			],
+			"en": [
+				"Better-looking dice: numbers and pips are carved in, and the light changes as the die turns.",
+				"New see-through **Glass** finish instead of glitter; the other finishes are calmer too.",
+				"In the browser, the dice are ready sooner."
+			]
+		},
 		{
 			"version": "2026.12.16-0325",
 			"it": [
@@ -145,19 +158,6 @@
 			],
 			"en": [
 				"Creator program: the message of **Let an AI create the game** is shorter, just add where the sheet and the rulebook are. On the website there is one that lets the AI download the program by itself too."
-			]
-		},
-		{
-			"version": "2026.12.15-1746",
-			"it": [
-				"Programma per creare: **Trova** segna da sola le caselle del foglio, già in gruppi.",
-				"Programma per creare: con il **foglio numerato** un'IA che vede le immagini sistema anche caselle e gruppi, non solo le regole.",
-				"Programma per creare: **Fai creare il gioco a un'IA** copia il messaggio per un'IA che lavora sul computer, che crea, controlla e prova il gioco da sola."
-			],
-			"en": [
-				"Creator program: **Find** marks the sheet's boxes by itself, already in groups.",
-				"Creator program: with the **numbered sheet** an AI that can see images also fixes boxes and groups, not only the rules.",
-				"Creator program: **Let an AI create the game** copies the message for an AI that works on the computer, which creates, checks and tries the game on its own."
 			]
 		}
 	]
