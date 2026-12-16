@@ -1,23 +1,32 @@
 {
-	"version": "2026.12.16-0218",
+	"version": "2026.12.16-0238",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0218/One-Page-Tabletop.exe",
-			"bytes": 116356472,
-			"sha256": "2f492d35d85a4e10b783fcdeeb6b3a081839f6aafb9d8ac9ea6d267749990d08"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0238/One-Page-Tabletop.exe",
+			"bytes": 116357208,
+			"sha256": "03f8df277360418fd637b80c533d2dc8631ced085f93439211091810977ddade"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0218/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0238/One-Page-Tabletop.apk",
 			"bytes": 32891858,
-			"sha256": "51910ac18e192c2cbbc1b3283d07e76153097ac80ba395a870cd39aeea82fe85"
+			"sha256": "a41973330c9e61fa70ebec24db278e6811ccd50e1296494e94ada4d5ecd657bd"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0218/One-Page-Tabletop-Creator.exe",
-			"bytes": 116881832,
-			"sha256": "fbac4cb2517601473d26bc167b7fe0e07d3414c08f9b755b09006fc276f7479d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-0238/One-Page-Tabletop-Creator.exe",
+			"bytes": 116882568,
+			"sha256": "2bc9b38051be6e590595a61a381253595dccf885f25730afffbdc30980226b0c"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.16-0238",
+			"it": [
+				"Cambiando lingua la musica continua, e tornando da una partita quella del menu riprende da dove era."
+			],
+			"en": [
+				"Music keeps playing when you change the language, and the menu music picks up where it left off when you come back from a game."
+			]
+		},
 		{
 			"version": "2026.12.16-0218",
 			"it": [
@@ -145,17 +154,6 @@
 			],
 			"en": [
 				"On Android the update installs straight from the app."
-			]
-		},
-		{
-			"version": "2026.12.15-1657",
-			"it": [
-				"L'app si aggiorna da sola: in **Impostazioni**, **Aggiornamenti** dice se c'è una versione nuova, cosa cambia, e la installa con un tocco.",
-				"I menu chiusi dal loro pulsante si riaprono subito, anche con un tocco svelto."
-			],
-			"en": [
-				"The app updates itself: in **Settings**, **Updates** tells you if there is a new version, what changes, and installs it with one tap.",
-				"Menus closed with their own button reopen right away, even with a quick tap."
 			]
 		}
 	]
