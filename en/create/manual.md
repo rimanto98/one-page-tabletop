@@ -723,7 +723,7 @@ with different numbers are still left, the player picks one.
 ```json
 {
   "flow": {
-    "dice": {"white": {"count": 3, "label": "Dadi"}},
+    "dice": {"white": {"count": 3, "label": "Dice"}},
     "turn": [
       {"action": "roll", "dice": "white"},
       {
@@ -861,7 +861,7 @@ group's boxes covered (not which ones are marked) and the counter as **?**.
 - The `reveal` action reveals a hidden group (`group`) or counter (`counter`) to everybody; with a hand (`hand`) the
   history says the cards each player is holding. At the end of the game everything can be seen.
 - `player` (in the `counter`, `compare`, `marked`, `any`, `not`, `group_complete`, `group_open`, `min_marked`
-  conditions, and in the `counter` and `marked` values) looks at someone else's sheet: `next` the next player,
+  conditions, and in the `counter`, `marked` and `stack` values) looks at someone else's sheet: `next` the next player,
   `previous` the previous one; only in conditions also `any_other` (at least one of the others) and `all_others` (all
   the others). Playing alone there is nobody else and the condition doesn't hold.
 - `secret`: `true` on `choose`, `touch`, `assign` or `play` keeps its history line secret: the others only read
@@ -987,8 +987,8 @@ longest closed road is worth a point, each open road and each wasted tile cost o
 
 Decks, rows of cards and discard piles sit on a table the app draws by itself. As with tiles, you play on the table:
 the sheet only gives the pictures of the cards that have one, and the app draws the others (like those of a playing
-card deck) with value and suit. Cards go in `cards`, next to `flow` (they only work with `flow`, and not together with
-`tiles`).
+card deck) with value and suit. Cards go in `cards`, next to `flow` (they only work with `flow`). They go together with
+tiles only on a table with `at` (**Tiles with lines**).
 
 ```json
 {
@@ -1013,7 +1013,7 @@ card deck) with value and suit. Cards go in `cards`, next to `flow` (they only w
   "flow": {
     "players": "turns",
     "rounds": 8,
-    "dice": {"white": {"count": 3, "label": "Dadi"}},
+    "dice": {"white": {"count": 3, "label": "Dice"}},
     "turn": [
       {"action": "deal", "from": "stock", "to": {"groups": ["row"], "if": [{"type": "card", "empty": true}]}},
       {"action": "roll", "dice": "white"},
@@ -1041,8 +1041,8 @@ card deck) with value and suit. Cards go in `cards`, next to `flow` (they only w
 - `cards` of a place: the cards there at the start, from the top one: a list of `id`s, or `{"tag": "job"}` for all the
   ones with that label. `shuffle`: `true` = shuffled.
 - How a place looks: `down`: `true` = face down (you see the back and how many there are); `fan`: how many cards show
-  at least their edge, one by default; `total`: `true` = with several cards the sum of the values is written; `hide_empty`:
-  `true` = the empty place isn't drawn; `hidden`: `true` = never seen (the box of cards out of play, `at` isn't needed).
+  at least their edge, one by default; `total`: `true` = with several cards the sum of the values is written; `counted`:
+  `true` = it shows how many cards there are; `private`: `true` = the others only see the backs; `hide_empty`: `true` = the empty place isn't drawn; `hidden`: `true` = never seen (the box of cards out of play, `at` isn't needed).
 - `suits`: the suits. `label` is the name, `color` the color, `symbol` the drawing: `spade`, `heart`, `club`,
   `diamond`, `star`, `circle`, `square` or `triangle`.
 - `list`: the cards (at most 300). `id` and `label` are the names; `value` the value used in sums; `text` what's written
@@ -1069,7 +1069,8 @@ Spots and selections are written as for counters (page **Effects, actions and po
   `false` that it isn't.
 - The value `{"stack": {"groups": ["row"]}}` reads the piles. `read`: `sum` (the sum of the values, the default), `count` (how
   many cards), `front` (the value of the top card), `lowest` and `highest` (the lowest and highest sum among the piles),
-  `piles` (how many piles have cards).
+  `piles` (how many piles have cards), `best` (the highest value of a single card). With `tag` or `suit` only cards like that
+  count; with `player` (`next` or `previous`) it looks at the piles of the following or the previous player.
 
 In the example every turn fills the two job places and rolls three dice: a die at least as big as the pile finishes it,
 a smaller one sends it back to the bottom of the deck. The barn brings another card underneath, so its pile is worth the
@@ -1137,6 +1138,119 @@ cards of the paragraph above, **Cards on the table**.
 In the example two dice are rolled, one can be rerolled, then a place is visited: if the sum reaches its value the card
 gives its coins. After the visit the card turns over: by night the gate pays more but asks for a higher roll, the well
 gives nothing and the tower, which has a single face, stays as it is.
+
+### Tiles with lines
+
+Roads, channels, pipes, tracks: tiles with a line going from one side to another, laid one after the other until they reach
+some stops. They go in `tiles` like the others (above, **Tiles**), but instead of `sides` they have `tracks` or `stop`,
+they don't pass through a hand and they can replace a tile already laid. The engine knows where each line goes and finds
+the most valuable routes by itself.
+
+```json
+{
+  "counters": {
+    "flag": {"label": "Flags", "scope": "zone", "shared": true, "show": {"look": "star", "color": "#2f4b7c", "area": [0.3, 0.3, 0.4, 0.4]}},
+    "water": {"label": "Water"},
+    "flowing": {"scope": "shared"},
+    "lead": {"scope": "shared", "start": -1}
+  },
+  "cards": {
+    "table": {"columns": 8, "rows": 5, "places": [
+      {"id": "shop", "at": [6.2, 0.2, 1.6, 2.2], "label": "Pumps", "cards": ["big", "medium", "small"], "counted": true, "shared": true},
+      {"id": "mine", "at": [6.2, 2.6, 1.6, 2.2], "label": "Yours", "private": true, "total": true}
+    ]},
+    "list": [
+      {"id": "small", "label": "Small pump", "value": 2, "tags": ["pump"]},
+      {"id": "medium", "label": "Medium pump", "value": 2, "tags": ["pump"]},
+      {"id": "big", "label": "Big pump", "value": 3, "tags": ["pump"]}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 6, "rows": 5, "at": [0, 0, 6, 5], "colors": ["#e3ecd2", "#cfdcb8"]},
+    "shared": true,
+    "nets": ["flag"],
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Straight channel", "tracks": [[0, 2]], "copies": 8},
+      {"zone": "grid_c2_r1", "label": "Bent channel", "tracks": [[0, 1]], "copies": 8},
+      {"zone": "grid_c3_r1", "label": "Fountain", "stop": {"sides": [0, 2], "points": 10, "slots": 1}, "copies": 6, "tags": ["well"]},
+      {"zone": "grid_c4_r1", "label": "Big fountain", "stop": {"sides": [0, 1, 2], "points": 30, "slots": 2}, "copies": 2, "over": ["grid_c3_r1"], "tags": ["well"]}
+    ]
+  },
+  "flow": {"players": "turns", "rounds": 8, "next": {"counter": "lead"}, "turn": [
+    {"action": "if", "if": [{"type": "compare", "value": {"written": "flag"}, "max": 0}], "then": [
+      {"action": "lay", "tiles": ["grid_c3_r1"], "button": "Start here", "do": [{"action": "set", "counter": "flag", "amount": 1}]}
+    ]},
+    {"action": "lay", "tiles": ["grid_c1_r1", "grid_c2_r1", "grid_c3_r1", "grid_c4_r1"], "net": "flag", "within": 3, "skip": "No channel", "do": [
+      {"action": "lay", "tiles": ["grid_c1_r1", "grid_c2_r1", "grid_c3_r1"], "net": "flag", "after": true, "skip": "No more channels"}
+    ]},
+    {"action": "touch", "groups": ["table"], "mark": false, "skip": "No flag", "conditions": [
+      {"type": "tile", "tag": "well"}, {"type": "counter", "counter": "flag", "max": 0}, {"type": "linked", "net": "flag", "free": 1}
+    ], "do": [{"action": "set", "counter": "flag", "amount": 1}]},
+    {"action": "move_cards", "from": "shop", "to": "mine", "count": 1},
+    {"action": "routes", "net": "flag", "runs": {"cards": "mine"}, "counter": "flowing"},
+    {"action": "add", "counter": "water", "amount": {"counter": "flowing"}},
+    {"action": "set", "counter": "lead", "amount": -1},
+    {"action": "if", "if": [{"type": "counter", "counter": "flowing", "min": 60}, {"type": "compare", "value": {"stack": "mine", "read": "best", "tag": "pump"}, "min": 3}], "then": [{"action": "set", "counter": "lead", "amount": {"seat": true}}]}
+  ]},
+  "scoring": [{"type": "counter", "counter": "water", "points": 1, "label": "Water"}]
+}
+```
+
+The tiles:
+
+- `tracks`: the lines, each with the two sides it joins (numbered as in `sides`, with the tile upright): `[[0, 2]]` goes
+  from top to bottom, `[[0, 2], [1, 3]]` are two lines that cross without touching.
+- `stop` (instead of `tracks`): a stop in the middle of the tile, with a line to each side in `sides`. `points` is what it's
+  worth to those passing through; `slots` how many markers fit there (0 by default); with `end`: `false` a route passes
+  through but can't start or finish there.
+- `copies`: how many there are in all; without it, they never run out.
+- `over`: the tile only goes in place of one of these (their `zone`). The lines that were there must stay, and the removed
+  tile is available again.
+- `on`: the conditions on the cell where it can go (e.g. `[{"type": "counter", "counter": "soil", "min": 1}]`).
+- `tags`: any labels you like, for the `tile` condition.
+
+A line can't run off the table, and two lines meeting on a side join up. Two neighbouring tiles don't have to match.
+
+The nets: `nets` lists some counters per box (page **Effects, actions and powers**, **Counters per box**). A cell with the
+counter at 1 or more has a marker of that net; the net is everything you can reach from there by following the lines. You
+can't go past a stop whose places (`slots`) are all taken by markers of other nets: you can only arrive there.
+
+The table:
+
+- `at` (in the `table` of `tiles`): `[x, y, width, height]`, where the grid is when there are cards too. Only with `at` can
+  tiles and cards (`cards`) be together, on a single table.
+- `colors`: two colors for the cells, alternating like on a checkerboard.
+- `shared`: `true` = the same thing for all players, only when taking turns. It works for the tiles (in `tiles`), for a card
+  place and for a counter per box. Without it, everyone has their own table.
+- `private` (of a card place): the others only see the backs. `counted`: shows how many cards there are.
+
+The actions:
+
+- `{"action": "lay", "tiles": ["grid_c1_r1"]}` waits for the player to lay one of those tiles, with a button for each one
+  that has a place; you try it out and turn it like the others. `net`: it must carry on a line of that net or, when
+  replacing another tile, be part of it. `within` (a value): a stop can be replaced only if the net gets there counting at most
+  that many stops, the starting one included. `conditions`: more conditions on the cell. `after`: `true` = only at the end of
+  the tile just laid. `do`: the actions afterwards, with `"touched"` = the tile's cell. `button`, `skip` and `skip_do` are
+  those of the tiles; if none has a place the action is skipped.
+- `{"action": "routes", "net": "flag", "runs": [2, 3], "counter": "flowing"}` finds the routes that are worth the most
+  together and writes the total in the counter; they stay drawn on the table until the end of the turn. `runs` says how many stops
+  each route can touch at most (6 routes at most) or, with `{"cards": "mine"}`, one route for each card in those places,
+  as long as its value. A route goes from one stop to another, passes through at least one marker of the net and counts
+  each stop once; two routes can meet at a stop, but never use the same line.
+
+The conditions look at the cell being checked, or at the one of `zone`:
+
+- `{"type": "tile"}`: there is a tile; with `tiles` one of those, with `tag` one with that label, with `"empty": true`
+  none.
+- `{"type": "linked", "net": "flag"}`: the net reaches the tile; with `within` in at most that many stops, with `free` if at
+  least that many places have no marker.
+
+The turn order: `next` (in the `flow`, only when taking turns) is a value, the seat at the table of who plays next (0 the
+first); below zero, it's the following player's turn.
+
+In the example everybody builds channels on the same table. On the first turn you lay a fountain with your flag; then, every turn, you
+extend the line by up to two tiles, or enlarge a fountain, you can put a flag on a fountain you have reached, and you take a
+pump. Each pump carries water along one route, and whoever carries at least 60 with the big pump plays another turn right away.
 
 ### A whole game
 
@@ -1553,7 +1667,8 @@ pencil.
   every turn or round (values that last one turn), without firing `counter_changed`.
 
 Counters change with two effect actions: `add` adds `amount` to the counter `counter` (a negative number takes away),
-`set` sets it to `amount`. `amount` is a number or a value (page **When a box can be marked**, **Values and counters**). When a counter
+`set` sets it to `amount`. With `player` (`next` or `previous`, only with `flow`) it changes the counter of the following
+or the previous player. `amount` is a number or a value (page **When a box can be marked**, **Values and counters**). When a counter
 changes, the event `counter_changed` fires, with `counter`; with `at_least` and `at_most` only when the value gets
 there (it wasn't before, it is now).
 
@@ -1577,7 +1692,8 @@ sheet has that row, the second if a number is enough.
 With `"scope": "zone"` the counter has a value for every box of the sheet, not per player: the terrain drawn in a hex
 of the map, how many times a crossing was passed, a box already visited. The starting value is `start`; `start_zones`
 gives the value of some boxes already printed on the sheet (e.g. `{"cell_c3": 2}`). They don't go with `reset`, `public` and
-`hidden`.
+`hidden`. With `shared`: `true` (only with `flow`, taking turns) the values are the same for all players, like on a
+shared map.
 
 ```json
 {

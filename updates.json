@@ -1,23 +1,40 @@
 {
-	"version": "2026.12.16-1343",
+	"version": "2026.12.17-0059",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-1343/One-Page-Tabletop.exe",
-			"bytes": 116603416,
-			"sha256": "95625ed1fc0231e4716503f020f6fc96e5c6f935052c421c4da618de98b7a9b9"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0059/One-Page-Tabletop.exe",
+			"bytes": 116635880,
+			"sha256": "d4e0a15b3c7a76620ace2ff75d3e59ea4424aa126b46db4d682ee9065bdbfece"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-1343/One-Page-Tabletop.apk",
-			"bytes": 33142249,
-			"sha256": "114537c9506fd0c29e1dd57f292e7bef4b71a1128a31a77055b6d0148563252a"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0059/One-Page-Tabletop.apk",
+			"bytes": 33159299,
+			"sha256": "0cf174b7f2f955c4a71317781d33c89c9d261f86e12ae75d0c3bb5150369d298"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.16-1343/One-Page-Tabletop-Creator.exe",
-			"bytes": 117128952,
-			"sha256": "b7af335d990478edaebadb95b3bc04f0d98e4bd30d2f77fc6e1d751e29c06a1b"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0059/One-Page-Tabletop-Creator.exe",
+			"bytes": 117182328,
+			"sha256": "03e8b3478f061f76c923fd69ddeebd1d783c9005c3545b75b34f905e3d4b1cca"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.17-0059",
+			"it": [
+				"Ora si possono giocare i giochi in cui tutti costruiscono strade, canali o binari sulla stessa mappa: i percorsi migliori li trova l'app e li disegna sul tavolo.",
+				"In questi giochi tessere e carte stanno insieme su un tavolo solo, e le carte in mano le vede solo chi le ha.",
+				"Mentre provi una tessera, i segni della casella non la coprono più.",
+				"Per chi crea: nel manuale la nuova sezione **Tessere con le linee** (pagina **Il round**), con un gioco intero di esempio.",
+				"Per chi crea: **Controlla** racconta meglio le regole lunghe e i valori come il numero di giocatori."
+			],
+			"en": [
+				"You can now play games where everyone builds roads, channels or tracks on the same map: the app finds the best routes and draws them on the table.",
+				"In these games tiles and cards share a single table, and only you can see the cards in your hand.",
+				"While you try out a tile, the marks of its cell no longer cover it.",
+				"For creators: the manual has a new section, **Tiles with lines** (page **The round**), with a whole example game.",
+				"For creators: **Check** explains long rules and values such as the number of players better."
+			]
+		},
 		{
 			"version": "2026.12.16-1343",
 			"it": [
@@ -149,15 +166,6 @@
 				"App: games with cards that turn over or upside down and say by themselves what happens, and tracks kept with dice on the table.",
 				"Creator program: the manual has the new paragraph **Cards that turn over**, and a single die can be rerolled.",
 				"Website: the page **Writing the rules with an AI** says step by step where everything is, and the frequently asked questions have their own page with a search."
-			]
-		},
-		{
-			"version": "2026.12.15-1803",
-			"it": [
-				"Programma per creare: il messaggio di **Fai creare il gioco a un'IA** è più corto, basta aggiungere dove sono il foglio e il regolamento. Sul sito ce n'è uno con cui l'IA si scarica anche il programma da sola."
-			],
-			"en": [
-				"Creator program: the message of **Let an AI create the game** is shorter, just add where the sheet and the rulebook are. On the website there is one that lets the AI download the program by itself too."
 			]
 		}
 	]

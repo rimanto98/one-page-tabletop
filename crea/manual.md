@@ -862,7 +862,7 @@ tutte coperte (non quali sono segnate) e il contatore come **?**.
 - L'azione `reveal` svela a tutti un gruppo (`group`) o un contatore (`counter`) nascosto; con una mano (`hand`) la
   cronologia dice le carte che ha in mano ognuno. A fine partita si vede tutto.
 - `player` (nelle condizioni `counter`, `compare`, `marked`, `any`, `not`, `group_complete`, `group_open`,
-  `min_marked`, e nei valori `counter` e `marked`) guarda il foglio di un altro: `next` chi segue, `previous` chi
+  `min_marked`, e nei valori `counter`, `marked` e `stack`) guarda il foglio di un altro: `next` chi segue, `previous` chi
   precede; solo nelle condizioni anche `any_other` (almeno uno degli altri) e `all_others` (tutti gli altri). Da soli
   non c'è nessun altro e la condizione non vale.
 - `secret`: `true` su `choose`, `touch`, `assign` o `play` tiene segreta la sua riga della cronologia: gli altri leggono
@@ -990,8 +990,8 @@ Ogni tessera della strada chiusa più lunga vale un punto, ogni strada aperta e 
 
 Mazzi, file di carte e pile di scarti stanno su un tavolo che l'app disegna da sola. Come con le tessere, si gioca sul
 tavolo: il foglio serve solo a dare le immagini delle carte che ne hanno una, e le altre (come quelle di un mazzo da
-gioco) le disegna l'app con valore e seme. Le carte stanno in `cards`, accanto a `flow` (valgono solo con il `flow`, e
-non insieme a `tiles`).
+gioco) le disegna l'app con valore e seme. Le carte stanno in `cards`, accanto a `flow` (valgono solo con il `flow`).
+Con le tessere stanno insieme solo su un tavolo con `at` (**Tessere con le linee**).
 
 ```json
 {
@@ -1044,7 +1044,8 @@ non insieme a `tiles`).
 - `cards` di un posto: le carte che ci stanno all'inizio, dalla prima in alto: un elenco di `id`, o `{"tag": "job"}`
   per tutte quelle con quell'etichetta. `shuffle`: `true` = mescolate.
 - L'aspetto di un posto: `down`: `true` = carte coperte (si vede il dorso e quante sono); `fan`: di quante carte si vede
-  almeno il bordo, di base una; `total`: `true` = con più carte si legge la somma dei valori; `hide_empty`: `true` = il
+  almeno il bordo, di base una; `total`: `true` = con più carte si legge la somma dei valori; `counted`: `true` = si legge
+  quante carte ci sono; `private`: `true` = gli altri ne vedono solo il dorso; `hide_empty`: `true` = il
   posto vuoto non si disegna; `hidden`: `true` = non si vede mai (la scatola delle carte fuori dal gioco, `at` non serve).
 - `suits`: i semi. `label` è il nome, `color` il colore, `symbol` il disegno: `spade`, `heart`, `club`, `diamond`,
   `star`, `circle`, `square` o `triangle`.
@@ -1073,7 +1074,8 @@ Posti e scelte si scrivono come per i contatori (pagina **Effetti, azioni e pote
   non lo è.
 - Il valore `{"stack": {"groups": ["row"]}}` legge le pile. `read`: `sum` (la somma dei valori, di base), `count` (quante carte),
   `front` (il valore della carta davanti), `lowest` e `highest` (la somma più bassa e più alta tra le pile), `piles`
-  (quante pile hanno carte).
+  (quante pile hanno carte), `best` (il valore più alto di una carta sola). Con `tag` o `suit` conta solo le carte così;
+  con `player` (`next` o `previous`) guarda le pile di chi segue o di chi precede.
 
 Nell'esempio ogni turno riempie i due posti dei lavori e tira tre dadi: un dado grande almeno quanto la pila la finisce,
 uno più piccolo la rimanda in fondo al mazzo. Il fienile si porta sotto un'altra carta, quindi la sua pila vale la somma
@@ -1141,6 +1143,122 @@ carte del paragrafo prima, **Carte sul tavolo**.
 Nell'esempio si tirano due dadi, se ne può ritirare uno, poi si visita un posto: se la somma arriva al suo valore la
 carta dà le sue monete. Dopo la visita la carta si gira: di notte il cancello rende di più ma chiede un tiro più alto, il
 pozzo non dà niente e la torre, che ha una faccia sola, resta com'è.
+
+### Tessere con le linee
+
+Strade, canali, tubi, binari: tessere su cui una linea va da un lato all'altro e che si allungano una dopo l'altra fino a
+delle fermate. Si scrivono in `tiles` come le altre (sopra, **Tessere**), ma al posto di `sides` hanno `tracks` o `stop`,
+non passano da una mano e possono prendere il posto di una tessera già messa. Il motore sa dove arriva ogni linea e
+trova da solo i percorsi che valgono di più.
+
+```json
+{
+  "counters": {
+    "flag": {"label": "Bandierine", "scope": "zone", "shared": true, "show": {"look": "star", "color": "#2f4b7c", "area": [0.3, 0.3, 0.4, 0.4]}},
+    "water": {"label": "Acqua"},
+    "flowing": {"scope": "shared"},
+    "lead": {"scope": "shared", "start": -1}
+  },
+  "cards": {
+    "table": {"columns": 8, "rows": 5, "places": [
+      {"id": "shop", "at": [6.2, 0.2, 1.6, 2.2], "label": "Pompe", "cards": ["big", "medium", "small"], "counted": true, "shared": true},
+      {"id": "mine", "at": [6.2, 2.6, 1.6, 2.2], "label": "Tue", "private": true, "total": true}
+    ]},
+    "list": [
+      {"id": "small", "label": "Pompa piccola", "value": 2, "tags": ["pump"]},
+      {"id": "medium", "label": "Pompa media", "value": 2, "tags": ["pump"]},
+      {"id": "big", "label": "Pompa grande", "value": 3, "tags": ["pump"]}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 6, "rows": 5, "at": [0, 0, 6, 5], "colors": ["#e3ecd2", "#cfdcb8"]},
+    "shared": true,
+    "nets": ["flag"],
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Canale dritto", "tracks": [[0, 2]], "copies": 8},
+      {"zone": "grid_c2_r1", "label": "Canale curvo", "tracks": [[0, 1]], "copies": 8},
+      {"zone": "grid_c3_r1", "label": "Fontana", "stop": {"sides": [0, 2], "points": 10, "slots": 1}, "copies": 6, "tags": ["well"]},
+      {"zone": "grid_c4_r1", "label": "Fontana grande", "stop": {"sides": [0, 1, 2], "points": 30, "slots": 2}, "copies": 2, "over": ["grid_c3_r1"], "tags": ["well"]}
+    ]
+  },
+  "flow": {"players": "turns", "rounds": 8, "next": {"counter": "lead"}, "turn": [
+    {"action": "if", "if": [{"type": "compare", "value": {"written": "flag"}, "max": 0}], "then": [
+      {"action": "lay", "tiles": ["grid_c3_r1"], "button": "Comincia qui", "do": [{"action": "set", "counter": "flag", "amount": 1}]}
+    ]},
+    {"action": "lay", "tiles": ["grid_c1_r1", "grid_c2_r1", "grid_c3_r1", "grid_c4_r1"], "net": "flag", "within": 3, "skip": "Niente canale", "do": [
+      {"action": "lay", "tiles": ["grid_c1_r1", "grid_c2_r1", "grid_c3_r1"], "net": "flag", "after": true, "skip": "Basta canali"}
+    ]},
+    {"action": "touch", "groups": ["table"], "mark": false, "skip": "Niente bandierina", "conditions": [
+      {"type": "tile", "tag": "well"}, {"type": "counter", "counter": "flag", "max": 0}, {"type": "linked", "net": "flag", "free": 1}
+    ], "do": [{"action": "set", "counter": "flag", "amount": 1}]},
+    {"action": "move_cards", "from": "shop", "to": "mine", "count": 1},
+    {"action": "routes", "net": "flag", "runs": {"cards": "mine"}, "counter": "flowing"},
+    {"action": "add", "counter": "water", "amount": {"counter": "flowing"}},
+    {"action": "set", "counter": "lead", "amount": -1},
+    {"action": "if", "if": [{"type": "counter", "counter": "flowing", "min": 60}, {"type": "compare", "value": {"stack": "mine", "read": "best", "tag": "pump"}, "min": 3}], "then": [{"action": "set", "counter": "lead", "amount": {"seat": true}}]}
+  ]},
+  "scoring": [{"type": "counter", "counter": "water", "points": 1, "label": "Acqua"}]
+}
+```
+
+Le tessere:
+
+- `tracks`: le linee, ognuna con i due lati che unisce (numerati come in `sides`, con la tessera dritta): `[[0, 2]]` va da
+  sopra a sotto, `[[0, 2], [1, 3]]` sono due linee che si incrociano senza toccarsi.
+- `stop` (al posto di `tracks`): una fermata in mezzo alla tessera, con una linea verso ogni lato di `sides`. `points` è
+  quanto vale per chi ci passa; `slots` quanti segnalini ci stanno (di base 0); con `end`: `false` un percorso ci passa
+  ma non può cominciare né finire lì.
+- `copies`: quante ce ne sono in tutto; senza, non finiscono mai.
+- `over`: la tessera va solo al posto di una di queste (le loro `zone`). Le linee che c'erano devono restare, e la tessera tolta
+  torna tra quelle da usare.
+- `on`: le condizioni sulla casella dove si può mettere (es. `[{"type": "counter", "counter": "soil", "min": 1}]`).
+- `tags`: etichette a piacere, per la condizione `tile`.
+
+Una linea non può finire fuori dal tavolo, e due linee che si incontrano su un lato si uniscono. Due tessere vicine non
+devono per forza combaciare.
+
+Le reti: in `nets` si elencano dei contatori per casella (pagina **Effetti, azioni e poteri**, **Contatori per casella**).
+Una casella con il contatore ad almeno 1 ha un segnalino di quella rete; la rete è tutto ciò che si raggiunge da lì
+seguendo le linee. Oltre una fermata con tutti i posti (`slots`) occupati da segnalini di altre reti non si passa: ci si
+può solo arrivare.
+
+Il tavolo:
+
+- `at` (in `table` di `tiles`): `[x, y, larghezza, altezza]`, dove sta la griglia quando ci sono anche delle carte. Solo con
+  `at` le tessere e le carte (`cards`) stanno insieme, su un tavolo solo.
+- `colors`: due colori per le caselle, alternati come su una scacchiera.
+- `shared`: `true` = la stessa cosa per tutti i giocatori, solo a turno. Vale per le tessere (in `tiles`), per un posto
+  delle carte e per un contatore per casella. Senza, ognuno ha il suo tavolo.
+- `private` (di un posto delle carte): gli altri ne vedono solo il dorso. `counted`: si legge quante carte ci sono.
+
+Le azioni:
+
+- `{"action": "lay", "tiles": ["grid_c1_r1"]}` aspetta che chi gioca metta una di quelle tessere, con un pulsante per
+  ognuna che ha un posto; si prova e si gira come le altre. `net`: deve continuare una linea di quella rete o, al posto di
+  un'altra, farne parte. `within` (un valore): una fermata si cambia solo se la rete ci arriva contando al massimo tante
+  fermate, quella di partenza compresa. `conditions`: altre condizioni sulla casella. `after`: `true` = solo in fondo alla
+  tessera appena messa. `do`: le azioni dopo, con `"touched"` = la casella della tessera. `button`, `skip` e `skip_do` sono
+  quelli delle tessere; se nessuna ha un posto l'azione si salta.
+- `{"action": "routes", "net": "flag", "runs": [2, 3], "counter": "flowing"}` trova i percorsi che insieme valgono di più e
+  scrive il totale nel contatore; restano disegnati sul tavolo fino alla fine del turno. `runs` dice quante fermate al massimo tocca
+  ogni percorso (al massimo 6 percorsi), oppure, con `{"cards": "mine"}`, un percorso per ogni carta di quei posti,
+  lungo quanto il suo valore. Un percorso va da una fermata a un'altra, passa da almeno un segnalino della rete e conta
+  ogni fermata una volta; due percorsi possono incontrarsi in una fermata, mai usare la stessa linea.
+
+Le condizioni guardano la casella che si sta controllando, o quella di `zone`:
+
+- `{"type": "tile"}`: c'è una tessera; con `tiles` una di quelle, con `tag` una con quell'etichetta, con `"empty": true`
+  nessuna.
+- `{"type": "linked", "net": "flag"}`: la rete arriva alla tessera; con `within` entro tante fermate, con `free` se restano
+  almeno tanti posti senza segnalini.
+
+L'ordine dei turni: `next` (nel `flow`, solo a turno) è un valore, il posto al tavolo di chi gioca dopo (0 il primo); se è sotto
+zero tocca a chi segue.
+
+Nell'esempio tutti costruiscono canali sullo stesso tavolo. Al primo turno si mette una fontana con la bandierina; poi, a
+ogni turno, si allunga la linea fino a due tessere, o si ingrandisce una fontana, si può mettere una bandierina in una
+fontana raggiunta e si prende una pompa. Ogni pompa porta l'acqua su un percorso, e chi ne porta almeno 60 con la pompa
+grande gioca subito un altro turno.
 
 ### Un gioco intero
 
@@ -1557,7 +1675,8 @@ segnerebbe a matita.
   o di ogni round (valori che durano un turno), senza far scattare `counter_changed`.
 
 I contatori cambiano con due azioni degli effetti: `add` aggiunge `amount` al contatore `counter` (un numero negativo
-toglie), `set` lo porta ad `amount`. `amount` è un numero o un valore (pagina **Quando si segna una casella**, **Valori e
+toglie), `set` lo porta ad `amount`. Con `player` (`next` o `previous`, solo con `flow`) cambia il contatore di chi segue o
+di chi precede. `amount` è un numero o un valore (pagina **Quando si segna una casella**, **Valori e
 contatori**). Quando un contatore cambia scatta l'evento `counter_changed`, con `counter`; con `at_least` e `at_most`
 solo quando il valore ci arriva (prima non c'era, ora sì).
 
@@ -1581,7 +1700,8 @@ primo se sul foglio c'è quella fila, il secondo se basta un numero.
 Con `"scope": "zone"` il contatore ha un valore per ogni casella del foglio, non per giocatore: il terreno disegnato in
 un esagono della mappa, quante volte si è passati da un incrocio, una casella già visitata. Il valore di partenza è
 `start`; `start_zones` dà il valore di alcune caselle già stampate sul foglio (es. `{"cell_c3": 2}`). Non vanno insieme a
-`reset`, `public` e `hidden`.
+`reset`, `public` e `hidden`. Con `shared`: `true` (solo con `flow`, a turno) i valori sono gli stessi per tutti i
+giocatori, come su una mappa comune.
 
 ```json
 {
