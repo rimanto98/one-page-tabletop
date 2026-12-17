@@ -588,7 +588,7 @@ colonna, l'altro la riga) vanno in gruppi diversi.
   `if`, facoltativo, solo se valgono quelle condizioni).
 - `set_die`: il dado del gruppo `dice` al posto `place` (da 1, un numero o un valore) prende il valore `value`; con
   `fix`: `true` resta fermo, non si tira né si ritira finché `free_die` (con `place`, o senza per tutti i dadi del
-  gruppo) non lo lascia di nuovo. Un dado a 0 è messo da parte e non conta. Es.
+  gruppo) non lo lascia di nuovo. Un dado a 0 è messo da parte: non conta e nel pannello resta velato, senza numero. Es.
   `{"action": "set_die", "dice": "white", "place": 1, "value": 6, "fix": true}`: il primo dado bianco vale 6 fino a
   `{"action": "free_die", "dice": "white", "place": 1}`.
 
@@ -1533,7 +1533,7 @@ Altri valori, per meccaniche particolari:
 - con le pedine sul foglio: `tokens` (quante pedine, pagina **Pedine**, dove ci sono anche le loro condizioni `token`,
   `distance` e `reach`);
 - con i contatori per casella e le mappe (pagina **Effetti, azioni e poteri**): `counter` con `zone`, `written`,
-  `zone_count` e `steps`.
+  `zone_count`, `spread` e `steps`.
 
 Esempi: `{"die": "red"}`, `{"dice": "white", "read": "sum", "plus": 1}`,
 `{"dice": "white", "read": "count", "at_least": 5}`.
@@ -1715,11 +1715,12 @@ giocatori, come su una mappa comune.
 - `show` (facoltativo): come si vede nelle caselle il cui valore è almeno 1 e diverso da quello di partenza (le caselle
   stampate restano come sono). `look` è un segno per tutti i valori o un elenco, un segno per valore (il primo per 1,
   il secondo per 2…): `cross`, `circle`, `fill`, `strike`, `dot`, `star`, `outline` (il contorno della casella),
+  `die` (un dado con quel valore),
   `stamp` (ricopia la casella della legenda di `stamps` per quel valore, com'è disegnata sul foglio) o `text` (scrive
   la voce di `texts` per quel valore, o il numero; con `"look": ["text"]` e senza `texts` si scrive ogni numero
   diverso da quello di partenza, anche 0 e sotto zero). `color`: un colore, o uno per valore, al posto di quello del
   giocatore. `area` (`[x, y, larghezza, altezza]` in parti della casella, da 0 a 1): i segni `text`, `cross`, `circle`,
-  `star`, `outline` e `dot` solo in quella parte (con `outline`, il bordo di quella parte: es. la riga che vale adesso).
+  `star`, `outline`, `stamp` e `dot` solo in quella parte (con `outline`, il bordo di quella parte: es. la riga che vale adesso).
 
 Le azioni `add` e `set` dicono quale casella con `zone` (un posto, sotto) o `zones` (una scelta di caselle, sotto);
 senza, la casella appena toccata. Con più caselle `amount` può essere un elenco: la prima casella prende il valore
@@ -1742,7 +1743,8 @@ del dado `map`; la casella toccata aumenta di 1.
 
 Le azioni e i valori che guardano le caselle di una mappa (contatori per casella, pedine) usano i collegamenti tra le
 caselle (`links`, pagina **Il file del gioco e il foglio**). Un **posto** è una casella sola: il suo nome, `"touched"` (la casella appena
-toccata) o `{"token": "..."}` (dove sta la prima pedina del tipo). Una **scelta** è un elenco di caselle, in
+toccata), `"here"` (dentro una condizione, la casella che si sta controllando) o `{"token": "..."}` (dove sta la prima
+pedina del tipo). Una **scelta** è un elenco di caselle, in
 ordine:
 
 - un elenco di caselle scritte, oppure un posto;
@@ -1752,7 +1754,11 @@ ordine:
 - `{"zones": [...]}` o `{"groups": [...]}` con `if`: le caselle dove valgono le condizioni;
 - `{"path": ..., "to": {"zones": [...]}}` (o `groups`): la strada più corta dal posto (compreso) alla casella più
   vicina tra quelle;
-- `{"column": ...}`: il posto e le sue vicine sopra e sotto (con `if`, solo quelle dove valgono).
+- `{"column": ...}`: il posto e le sue vicine sopra e sotto (con `if`, solo quelle dove valgono);
+- `{"sight": ...}`: le caselle che si vedono dal posto in linea retta, in ogni direzione dei collegamenti, fino al bordo
+  (il posto non c'è). Con `stop` (condizioni) lo sguardo si ferma alla prima casella dove valgono, che resta fuori; con
+  `if` contano solo le caselle dove valgono. Senza `stop`, su una griglia collegata di lato, sono tutte le altre caselle
+  della stessa riga e della stessa colonna.
 
 Ogni scelta fatta con un dizionario può avere anche `from` (un valore: la casella da cui si comincia, da 1, poi le
 seguenti ricominciando dalla prima) e `count` (un valore: solo le prime tante). Es. tre caselle vuote di una fila a
@@ -1763,6 +1769,11 @@ I valori (pagina **Quando si segna una casella**, **Valori e contatori**) che gu
 
 - `zone_count`: quante caselle ha una scelta; per esempio le vicine ancora vuote:
   `{"zone_count": {"around": {"token": "scout"}, "if": [{"type": "counter", "counter": "soil", "max": 0}]}}`;
+  o, in una condizione, quante lampade illuminano la casella che si controlla, se i muri fermano la luce:
+  `{"zone_count": {"sight": "here", "stop": [{"type": "counter", "counter": "wall", "min": 1}], "if": [{"type": "counter",
+    "counter": "lamp", "min": 1}]}}`;
+- `spread`: quante caselle di una scelta si possono prendere insieme senza mai due nella stessa riga o colonna (es. per
+  sapere se c'è ancora posto per una torre in ogni riga);
 - `steps` con `to`: quanti passi dal posto alla casella più vicina tra quelle (-1 se non ci si arriva);
 - con un contatore per casella e una scelta in `zones`, `total`: la somma dei valori delle caselle, es.
   `{"total": "digit", "zones": ["top_1", "top_2"]}`;

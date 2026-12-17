@@ -1,23 +1,38 @@
 {
-	"version": "2026.12.17-0059",
+	"version": "2026.12.17-0128",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0059/One-Page-Tabletop.exe",
-			"bytes": 116635880,
-			"sha256": "d4e0a15b3c7a76620ace2ff75d3e59ea4424aa126b46db4d682ee9065bdbfece"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0128/One-Page-Tabletop.exe",
+			"bytes": 116638728,
+			"sha256": "97c913881e08695a96116bd97c9a678598fdd7bd363b4e03c60dfe4038e2d106"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0059/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0128/One-Page-Tabletop.apk",
 			"bytes": 33159299,
-			"sha256": "0cf174b7f2f955c4a71317781d33c89c9d261f86e12ae75d0c3bb5150369d298"
+			"sha256": "6479a5d23e6d6337a2ba80331be1d274b1921b8c9e75aadc32929867d8b5e712"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0059/One-Page-Tabletop-Creator.exe",
-			"bytes": 117182328,
-			"sha256": "03e8b3478f061f76c923fd69ddeebd1d783c9005c3545b75b34f905e3d4b1cca"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0128/One-Page-Tabletop-Creator.exe",
+			"bytes": 117187544,
+			"sha256": "c8b9cdc3df72eab74d49bf39e9ecb2276798f333e9a9f52d31b622662c5b8175"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.17-0128",
+			"it": [
+				"Ora si possono giocare i rompicapi in cui conta che cosa si vede da una casella: l'app guarda in riga e in colonna e aggiorna i segni da sola.",
+				"I dadi già usati del turno restano velati nel pannello, senza numero: si vede subito quali mancano.",
+				"Per chi crea: nel manuale le caselle in vista (**sight**) e il conto di quante ci stanno senza due nella stessa riga o colonna (**spread**), nella pagina **Effetti, azioni e poteri**.",
+				"Per chi crea: un contatore può mostrare un dado disegnato su ogni casella."
+			],
+			"en": [
+				"You can now play puzzles where it matters what a space can see: the app looks along rows and columns and updates the marks by itself.",
+				"Dice already used this turn stay faded in the panel, without a number, so you see at once which ones are left.",
+				"For creators: the manual explains spaces in sight (**sight**) and how many fit with never two in the same row or column (**spread**), on the page **Effects, actions and powers**.",
+				"For creators: a counter can show a die drawn on each space."
+			]
+		},
 		{
 			"version": "2026.12.17-0059",
 			"it": [
@@ -153,19 +168,6 @@
 				"App: when you join with a code and you don't have the game, the app tells you how big it is and asks before getting it (**Get it and join**).",
 				"App and creator program: clearer explanations.",
 				"Website: the questions, the **Create a game** page and the manual are rewritten to be clearer; on a computer the app's icon is added with **Install from the browser**."
-			]
-		},
-		{
-			"version": "2026.12.15-1921",
-			"it": [
-				"App: giochi con carte che si girano, si capovolgono e dicono da sole cosa succede, e tracce tenute con i dadi sul tavolo.",
-				"Programma per creare: nel manuale il paragrafo nuovo **Carte che si girano**, e si può ritirare un dado solo.",
-				"Sito: la pagina **Scrivere le regole con un'IA** dice passo per passo dove si trova ogni cosa, e le domande frequenti hanno una pagina loro con la ricerca."
-			],
-			"en": [
-				"App: games with cards that turn over or upside down and say by themselves what happens, and tracks kept with dice on the table.",
-				"Creator program: the manual has the new paragraph **Cards that turn over**, and a single die can be rerolled.",
-				"Website: the page **Writing the rules with an AI** says step by step where everything is, and the frequently asked questions have their own page with a search."
 			]
 		}
 	]

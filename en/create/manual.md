@@ -585,7 +585,7 @@ column, the other the row) go in different groups.
   with the others (with `if`, optional, only when those conditions hold).
 - `set_die`: the die of the `dice` group in place `place` (from 1, a number or a value) takes the value `value`; with
   `fix`: `true` it stays put, it is neither rolled nor rerolled until `free_die` (with `place`, or without it for all
-  the dice of the group) lets it go again. A die at 0 is set aside and does not count. E.g.
+  the dice of the group) lets it go again. A die at 0 is set aside: it does not count, and in the panel it stays faded, without a number. E.g.
   `{"action": "set_die", "dice": "white", "place": 1, "value": 6, "fix": true}`: the first white die is worth 6 until
   `{"action": "free_die", "dice": "white", "place": 1}`.
 
@@ -1525,7 +1525,7 @@ Other values, for particular mechanics:
 - with pieces on the sheet: `tokens` (how many pieces, page **Pieces**, which also has their conditions `token`,
   `distance` and `reach`);
 - with counters per box and maps (page **Effects, actions and powers**): `counter` with `zone`, `written`,
-  `zone_count` and `steps`.
+  `zone_count`, `spread` and `steps`.
 
 Examples: `{"die": "red"}`, `{"dice": "white", "read": "sum", "plus": 1}`,
 `{"dice": "white", "read": "count", "at_least": 5}`.
@@ -1706,12 +1706,12 @@ shared map.
 
 - `show` (optional): how it looks in the boxes whose value is at least 1 and different from the starting one (printed
   boxes stay as they are). `look` is one mark for all values or a list, one mark per value (the first for 1, the
-  second for 2…): `cross`, `circle`, `fill`, `strike`, `dot`, `star`, `outline` (the box's outline), `stamp` (copies the
+  second for 2…): `cross`, `circle`, `fill`, `strike`, `dot`, `star`, `outline` (the box's outline), `die` (a die with that value), `stamp` (copies the
   legend box of `stamps` for that value, as it is drawn on the sheet) or `text` (writes the entry of `texts` for that
   value, or the number; with `"look": ["text"]` and no `texts` every number different from the starting one is
   written, 0 and below zero too). `color`: one color, or one per value, instead of the player's. `area`
   (`[x, y, width, height]` in parts of the box, from 0 to 1): the marks `text`, `cross`,
-  `circle`, `star`, `outline` and `dot` only in that part (with `outline`, the border of that part: e.g. the row that counts now).
+  `circle`, `star`, `outline`, `stamp` and `dot` only in that part (with `outline`, the border of that part: e.g. the row that counts now).
 
 The actions `add` and `set` say which box with `zone` (a spot, below) or `zones` (a selection of boxes, below);
 without them, the box just tapped. With several boxes `amount` can be a list: the first box takes the value number
@@ -1733,8 +1733,8 @@ die `map`; the tapped box goes up by 1.
 ### Spots and selections of boxes
 
 The actions and values that look at the boxes of a map (counters per box, pieces) use the links between the boxes
-(`links`, page **The game file and the sheet**). A **spot** is a single box: its name, `"touched"` (the box just tapped) or `{"token": "..."}`
-(where the first piece of the kind is). A **selection** is a list of boxes, in order:
+(`links`, page **The game file and the sheet**). A **spot** is a single box: its name, `"touched"` (the box just tapped),
+`"here"` (inside a condition, the box being checked) or `{"token": "..."}` (where the first piece of the kind is). A **selection** is a list of boxes, in order:
 
 - a list of written boxes, or a spot;
 - `{"around": ...}`: the boxes next to the spot; with `"steps": [2, 3]` those from 2 to 3 steps away. The nearest
@@ -1743,7 +1743,11 @@ The actions and values that look at the boxes of a map (counters per box, pieces
 - `{"zones": [...]}` or `{"groups": [...]}` with `if`: the boxes where the conditions hold;
 - `{"path": ..., "to": {"zones": [...]}}` (or `groups`): the shortest way from the spot (included) to the nearest of
   those boxes;
-- `{"column": ...}`: the spot and its neighbours above and below (with `if`, only those where they hold).
+- `{"column": ...}`: the spot and its neighbours above and below (with `if`, only those where they hold);
+- `{"sight": ...}`: the boxes seen from the spot in a straight line, in every direction of the links, up to the edge (the
+  spot is not included). With `stop` (conditions) the view ends at the first box where they hold, which is left out; with
+  `if` only the boxes where they hold count. Without `stop`, on a grid linked side by side, they are all the other boxes
+  of the same row and of the same column.
 
 Every selection written as a dictionary can also have `from` (a value: the box to start from, from 1, then the next
 ones going back to the first) and `count` (a value: only the first that many). E.g. three empty boxes of a row starting
@@ -1754,6 +1758,11 @@ The values (page **When a box can be marked**, **Values and counters**) that loo
 
 - `zone_count`: how many boxes a selection has; for example the neighbours still empty:
   `{"zone_count": {"around": {"token": "scout"}, "if": [{"type": "counter", "counter": "soil", "max": 0}]}}`;
+  or, in a condition, how many lamps light the box being checked, if walls stop the light:
+  `{"zone_count": {"sight": "here", "stop": [{"type": "counter", "counter": "wall", "min": 1}], "if": [{"type": "counter",
+    "counter": "lamp", "min": 1}]}}`;
+- `spread`: how many boxes of a selection can be taken together with never two in the same row or column (e.g. to know
+  whether there is still room for a tower in every row);
 - `steps` with `to`: how many steps from the spot to the nearest of those boxes (-1 if it can't be reached);
 - with a counter per box and a selection in `zones`, `total`: the sum of the values of the boxes, e.g.
   `{"total": "digit", "zones": ["top_1", "top_2"]}`;

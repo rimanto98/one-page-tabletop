@@ -9,7 +9,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../img/icon-192.png">
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
-<link rel="stylesheet" href="../../site.css?v=20261217T000100">
+<link rel="stylesheet" href="../../site.css?v=20261217T002944">
 <link rel="alternate" hreflang="it" href="../../crea/conditions.html">
 </head>
 <body data-copy="Copy" data-copied="Copied">
@@ -103,7 +103,7 @@
 <p>In the course of the game (<code>flow</code>, page <b><a href="round.html">The round</a></b>) a value can also read the dice rolled in the turn (before the roll the dice are worth 0):</p>
 <ul><li><code>die</code>: the only die of the group, only for one-die groups; with <code>assign</code> the die being used, and with <code>&quot;read&quot;: &quot;place&quot;</code> its place in the group, from 1 (e.g. the first two dice of a group give different things from the others).</li><li><code>dice</code> with <code>read</code>:<ul><li><code>&quot;sum&quot;</code>: the total; <code>&quot;best&quot;</code>: the highest; <code>&quot;worst&quot;</code>: the lowest;</li><li><code>&quot;count&quot;</code>: how many show at least <code>at_least</code> and/or at most <code>at_most</code> (numbers or values);</li><li><code>&quot;pairs&quot;</code>: how many pairs;</li><li><code>&quot;tens&quot;</code>: with two dice, the first gives the tens and the second the units (from 11 to 66);</li><li><code>&quot;first&quot;</code>: with <code>at_least</code> and/or <code>at_most</code> as in <code>&quot;count&quot;</code>, the place (from 1) of the first die that fits, 0 if none;</li><li><code>&quot;hand&quot;</code>: the dice as a poker hand (the higher, the better the hand); it is compared with a written hand, e.g. <code>{&quot;hand&quot;: [5, 5, 5, 2, 2]}</code>, with <code>compare</code>. <code>ranks</code> (optional, the same in the rolled hand and in the written one) is the order of the hand types from the best, among <code>five</code>, <code>four</code>, <code>full</code>, <code>straight</code> (at least five dice all different and in a row), <code>three</code>, <code>two_pairs</code>, <code>pair</code> and <code>high</code>; with the same type, the most repeated faces count first, then the highest.</li></ul></li><li><code>places</code> (places from 1, e.g. <code>[1, 2]</code>): only those dice of the group are read.</li></ul>
 <p>Other values, for particular mechanics:</p>
-<ul><li>with lines (<code>line</code>, page <b><a href="round.html">The round</a></b>): <code>isolated</code> with <code>by</code> (how many marked boxes of the <code>isolated</code> groups are closed in by the lines between the boxes of <code>by</code>: apart from every other one and with only lines around; touching the border at one point is fine) and <code>unused</code> (how many boxes of the groups hold no line);</li><li>with pieces on the sheet: <code>tokens</code> (how many pieces, page <b><a href="pieces.html">Pieces</a></b>, which also has their conditions <code>token</code>, <code>distance</code> and <code>reach</code>);</li><li>with counters per box and maps (page <b><a href="effects.html">Effects, actions and powers</a></b>): <code>counter</code> with <code>zone</code>, <code>written</code>, <code>zone_count</code> and <code>steps</code>.</li></ul>
+<ul><li>with lines (<code>line</code>, page <b><a href="round.html">The round</a></b>): <code>isolated</code> with <code>by</code> (how many marked boxes of the <code>isolated</code> groups are closed in by the lines between the boxes of <code>by</code>: apart from every other one and with only lines around; touching the border at one point is fine) and <code>unused</code> (how many boxes of the groups hold no line);</li><li>with pieces on the sheet: <code>tokens</code> (how many pieces, page <b><a href="pieces.html">Pieces</a></b>, which also has their conditions <code>token</code>, <code>distance</code> and <code>reach</code>);</li><li>with counters per box and maps (page <b><a href="effects.html">Effects, actions and powers</a></b>): <code>counter</code> with <code>zone</code>, <code>written</code>, <code>zone_count</code>, <code>spread</code> and <code>steps</code>.</li></ul>
 <p>Examples: <code>{&quot;die&quot;: &quot;red&quot;}</code>, <code>{&quot;dice&quot;: &quot;white&quot;, &quot;read&quot;: &quot;sum&quot;, &quot;plus&quot;: 1}</code>, <code>{&quot;dice&quot;: &quot;white&quot;, &quot;read&quot;: &quot;count&quot;, &quot;at_least&quot;: 5}</code>.</p>
 <pre><code class="language-json">[
   {&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 3},
@@ -120,7 +120,7 @@
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../../licenze.txt">Licences</a></footer>
 </main>
-<script src="../../site.js?v=20261217T000100"></script>
+<script src="../../site.js?v=20261217T002944"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261217T000100">
+<link rel="stylesheet" href="../site.css?v=20261217T002944">
 <link rel="alternate" hreflang="en" href="../en/create/conditions.html">
 </head>
 <body data-copy="Copia" data-copied="Copiato">
@@ -103,7 +103,7 @@
 <p>Nel corso della partita (<code>flow</code>, pagina <b><a href="round.html">Il round</a></b>) un valore legge anche i dadi tirati nel turno (prima del tiro i dadi valgono 0):</p>
 <ul><li><code>die</code>: l'unico dado del gruppo, solo per i gruppi di un dado; con <code>assign</code> il dado che si sta usando, e con <code>&quot;read&quot;: &quot;place&quot;</code> il suo posto nel gruppo, da 1 (es. i primi due dadi di un gruppo danno cose diverse dagli altri).</li><li><code>dice</code> con <code>read</code>:<ul><li><code>&quot;sum&quot;</code>: la somma; <code>&quot;best&quot;</code>: il più alto; <code>&quot;worst&quot;</code>: il più basso;</li><li><code>&quot;count&quot;</code>: quanti fanno almeno <code>at_least</code> e/o al massimo <code>at_most</code> (numeri o valori);</li><li><code>&quot;pairs&quot;</code>: quante coppie;</li><li><code>&quot;tens&quot;</code>: con due dadi, il primo le decine e il secondo le unità (da 11 a 66);</li><li><code>&quot;first&quot;</code>: con <code>at_least</code> e/o <code>at_most</code> come <code>&quot;count&quot;</code>, il posto (da 1) del primo dado che ci sta, 0 se nessuno;</li><li><code>&quot;hand&quot;</code>: la mano dei dadi come al poker (più è alto, migliore è la mano); si confronta con una mano scritta, es. <code>{&quot;hand&quot;: [5, 5, 5, 2, 2]}</code>, con <code>compare</code>. <code>ranks</code> (facoltativo, uguale nella mano tirata e in quella scritta) è l'ordine dei tipi di mano dal migliore, tra <code>five</code>, <code>four</code>, <code>full</code>, <code>straight</code> (almeno cinque dadi tutti diversi e di fila), <code>three</code>, <code>two_pairs</code>, <code>pair</code> e <code>high</code>; a parità di tipo contano prima le facce ripetute di più, poi le più alte.</li></ul></li><li><code>places</code> (posti da 1, es. <code>[1, 2]</code>): si leggono solo quei dadi del gruppo.</li></ul>
 <p>Altri valori, per meccaniche particolari:</p>
-<ul><li>con le linee (<code>line</code>, pagina <b><a href="round.html">Il round</a></b>): <code>isolated</code> con <code>by</code> (quante caselle segnate dei gruppi di <code>isolated</code> sono chiuse dalle linee tra le caselle di <code>by</code>: separate da ogni altra e con attorno solo linee; toccare il bordo in un punto va bene) e <code>unused</code> (quante caselle dei gruppi non reggono nessuna linea);</li><li>con le pedine sul foglio: <code>tokens</code> (quante pedine, pagina <b><a href="pieces.html">Pedine</a></b>, dove ci sono anche le loro condizioni <code>token</code>, <code>distance</code> e <code>reach</code>);</li><li>con i contatori per casella e le mappe (pagina <b><a href="effects.html">Effetti, azioni e poteri</a></b>): <code>counter</code> con <code>zone</code>, <code>written</code>, <code>zone_count</code> e <code>steps</code>.</li></ul>
+<ul><li>con le linee (<code>line</code>, pagina <b><a href="round.html">Il round</a></b>): <code>isolated</code> con <code>by</code> (quante caselle segnate dei gruppi di <code>isolated</code> sono chiuse dalle linee tra le caselle di <code>by</code>: separate da ogni altra e con attorno solo linee; toccare il bordo in un punto va bene) e <code>unused</code> (quante caselle dei gruppi non reggono nessuna linea);</li><li>con le pedine sul foglio: <code>tokens</code> (quante pedine, pagina <b><a href="pieces.html">Pedine</a></b>, dove ci sono anche le loro condizioni <code>token</code>, <code>distance</code> e <code>reach</code>);</li><li>con i contatori per casella e le mappe (pagina <b><a href="effects.html">Effetti, azioni e poteri</a></b>): <code>counter</code> con <code>zone</code>, <code>written</code>, <code>zone_count</code>, <code>spread</code> e <code>steps</code>.</li></ul>
 <p>Esempi: <code>{&quot;die&quot;: &quot;red&quot;}</code>, <code>{&quot;dice&quot;: &quot;white&quot;, &quot;read&quot;: &quot;sum&quot;, &quot;plus&quot;: 1}</code>, <code>{&quot;dice&quot;: &quot;white&quot;, &quot;read&quot;: &quot;count&quot;, &quot;at_least&quot;: 5}</code>.</p>
 <pre><code class="language-json">[
   {&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;coins&quot;, &quot;min&quot;: 3},
@@ -120,7 +120,7 @@
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licenze</a></footer>
 </main>
-<script src="../site.js?v=20261217T000100"></script>
+<script src="../site.js?v=20261217T002944"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
