@@ -1,23 +1,36 @@
 {
-	"version": "2026.12.17-0128",
+	"version": "2026.12.17-0200",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0128/One-Page-Tabletop.exe",
-			"bytes": 116638728,
-			"sha256": "97c913881e08695a96116bd97c9a678598fdd7bd363b4e03c60dfe4038e2d106"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0200/One-Page-Tabletop.exe",
+			"bytes": 116639256,
+			"sha256": "de1a69461c08fa24f1c5aabf98774544f6dce5ed70ee2827a51c40bfc17aa51c"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0128/One-Page-Tabletop.apk",
-			"bytes": 33159299,
-			"sha256": "6479a5d23e6d6337a2ba80331be1d274b1921b8c9e75aadc32929867d8b5e712"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0200/One-Page-Tabletop.apk",
+			"bytes": 33175683,
+			"sha256": "af6dd2dc3f27d57a780c98f4620993ec1626a40b234db88f220e906f06f25766"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0128/One-Page-Tabletop-Creator.exe",
-			"bytes": 117187544,
-			"sha256": "c8b9cdc3df72eab74d49bf39e9ecb2276798f333e9a9f52d31b622662c5b8175"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0200/One-Page-Tabletop-Creator.exe",
+			"bytes": 115446584,
+			"sha256": "f41d52ccca8d709f2b504c79ca3e21f1931bf1403383a311ac035c97a0fc4049"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.17-0200",
+			"it": [
+				"Nel browser dopo un aggiornamento si scarica molto meno: il motore resta in memoria e arriva solo ciò che è cambiato.",
+				"Nel browser la prima apertura è più breve: la musica del menu arriva quando l'app è già partita.",
+				"I numeri sui dadi piccoli sono più puliti e si leggono meglio."
+			],
+			"en": [
+				"In the browser, updates download much less: the engine stays in memory and only what changed is fetched.",
+				"In the browser, the first start is shorter: the menu music arrives once the app is already running.",
+				"The numbers on the small dice are cleaner and easier to read."
+			]
+		},
 		{
 			"version": "2026.12.17-0128",
 			"it": [
@@ -155,19 +168,6 @@
 				"Website: **Create a game** starts from the three ways to create (on your own, with an AI in a chat, an AI that does it all) and says step by step what you do and what the AI does.",
 				"Manual: all reread, with clearer explanations on how to select, remove and name boxes and where each entry of the rules goes.",
 				"Creator program: the commands for the AI work the same in the Command Prompt, PowerShell and Bash."
-			]
-		},
-		{
-			"version": "2026.12.15-1957",
-			"it": [
-				"App: entrando con un codice, se il gioco ti manca l'app dice quanto pesa e chiede prima di riceverlo (**Ricevi ed entra**).",
-				"App e programma per creare: spiegazioni più chiare.",
-				"Sito: le domande, la pagina **Crea un gioco** e il manuale sono riscritti per essere più chiari; sul computer l'icona dell'app si aggiunge con **Installa dal browser**."
-			],
-			"en": [
-				"App: when you join with a code and you don't have the game, the app tells you how big it is and asks before getting it (**Get it and join**).",
-				"App and creator program: clearer explanations.",
-				"Website: the questions, the **Create a game** page and the manual are rewritten to be clearer; on a computer the app's icon is added with **Install from the browser**."
 			]
 		}
 	]
