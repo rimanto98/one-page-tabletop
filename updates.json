@@ -1,23 +1,36 @@
 {
-	"version": "2026.12.17-0200",
+	"version": "2026.12.17-0313",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0200/One-Page-Tabletop.exe",
-			"bytes": 116639256,
-			"sha256": "de1a69461c08fa24f1c5aabf98774544f6dce5ed70ee2827a51c40bfc17aa51c"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0313/One-Page-Tabletop.exe",
+			"bytes": 116664328,
+			"sha256": "04b9b287b67a584710fb7adbae818a8908f2f33228913e0d6a499b437b577c76"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0200/One-Page-Tabletop.apk",
-			"bytes": 33175683,
-			"sha256": "af6dd2dc3f27d57a780c98f4620993ec1626a40b234db88f220e906f06f25766"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0313/One-Page-Tabletop.apk",
+			"bytes": 33192727,
+			"sha256": "581e15171189ef12d70bdcbc6c1eb7dbd05dc06e3bbc2e9ad7ee00aea82ae793"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0200/One-Page-Tabletop-Creator.exe",
-			"bytes": 115446584,
-			"sha256": "f41d52ccca8d709f2b504c79ca3e21f1931bf1403383a311ac035c97a0fc4049"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.17-0313/One-Page-Tabletop-Creator.exe",
+			"bytes": 115493272,
+			"sha256": "8fcb81beed792b904707e441de8d27de3eb70e6c28d0baf72fcfa2da2c879d9f"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.17-0313",
+			"it": [
+				"Chi crea giochi può far contare gli angoli dove si incontrano le tessere e far camminare una pedina sulle strade disegnate.",
+				"Chi crea giochi può usare le linee tracciate come una rete: percorso migliore, linee colorate o cancellate.",
+				"Più mosse si possono annullare quando si gira una carta di cui si conosce già l'altro lato."
+			],
+			"en": [
+				"Game makers can use what meets at the corners of the tiles, and let a piece walk along the printed roads.",
+				"Game makers can use drawn lines as a network: best path, coloured lines, lines to erase.",
+				"More moves can be undone when you turn a card whose other side is already known."
+			]
+		},
 		{
 			"version": "2026.12.17-0200",
 			"it": [
@@ -155,19 +168,6 @@
 			],
 			"en": [
 				"Website, manual and creator program: it is clearer when an AI can create the game on its own and when you use it in a chat instead."
-			]
-		},
-		{
-			"version": "2026.12.15-2209",
-			"it": [
-				"Sito: **Crea un gioco** comincia dai tre modi per creare (da solo, con un'IA in una chat, un'IA che fa tutto) e dice passo per passo che cosa fai tu e che cosa fa l'IA.",
-				"Manuale: riletto tutto, con spiegazioni più chiare su come si scelgono, si tolgono e si chiamano le caselle e su dove va ogni voce delle regole.",
-				"Programma per creare: i comandi per l'IA funzionano uguali nel Prompt dei comandi, in PowerShell e in Bash."
-			],
-			"en": [
-				"Website: **Create a game** starts from the three ways to create (on your own, with an AI in a chat, an AI that does it all) and says step by step what you do and what the AI does.",
-				"Manual: all reread, with clearer explanations on how to select, remove and name boxes and where each entry of the rules goes.",
-				"Creator program: the commands for the AI work the same in the Command Prompt, PowerShell and Bash."
 			]
 		}
 	]

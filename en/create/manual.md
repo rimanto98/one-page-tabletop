@@ -707,11 +707,20 @@ the one where the line ends; tapping the first one again lets it go. The boxes a
 - `dice` (optional): a dice group of the `flow`. Each end wants a die that meets its box `dice` conditions (its number,
   in `playable` → `zones`), different dice for the two ends; with `per_use`: `true` one more die for each line the end
   already holds. If all the dice suit both ends, they are enough.
-- `do`: the actions after the line. `skip` (optional): a button to draw nothing, with the actions `skip_do`. Without
+- `linked` (optional): `true` = a line only goes between two linked boxes (`links`, page **The game file and the sheet**),
+  like the trails of a map.
+- `first` (optional): the conditions (as in `playable`) of the box the line starts from, that is the one tapped first;
+  the other one can be any.
+- `erase` (optional): `true` = it erases instead of drawing: tapping the two ends removes a line that is there.
+- `color` (optional): the color of the line (e.g. `"#3b3632"`), instead of the player's.
+- `do`: the actions after the line; there `"touched"` is the box where the line ends. `skip` (optional): a button to draw nothing, with the actions `skip_do`. Without
   `skip`, if no line can be drawn the action is skipped.
 
 In the example a string is stretched between two stakes on different sides with the numbers of the dice, never over a
 sown bed; then the counter counts the closed beds (`isolated` values, page **When a box can be marked**); **Pass** marks a penalty.
+
+A line can also be drawn by itself, without taps, with the action `draw_line` (page **Effects, actions and powers**, **Lines
+as a network**, which also tells how to count the steps and find the best path).
 
 ### Dice to use
 
@@ -1127,7 +1136,8 @@ cards of the paragraph above, **Cards on the table**.
   `value`, `text`, `suit`, `tags`, `zone` (its picture on the sheet) and `do`. At the start the first one shows.
 - `{"action": "turn_cards", "places": "touched"}`: turns the cards to the next face (after the last one, the first
   again); with `"face": "night"` to that very face, and cards without it stay as they are. With `"what": "front"` it
-  only turns the top card. Turning shows something new, so the move can't be undone.
+  only turns the top card. Turning shows something new, so the move can't be undone; with `"known": true` it can (the
+  player already knows the other side, for example because the cards can be looked through at any time).
 - The condition `{"type": "card", "face": "night"}` holds if the top card shows that face. `card` recognizes the card
   whichever way it is turned.
 - `do`, in the card or in a face: the actions it carries, each with a name (here `visit`), with the same actions as
@@ -1251,6 +1261,88 @@ first); below zero, it's the following player's turn.
 In the example everybody builds channels on the same table. On the first turn you lay a fountain with your flag; then, every turn, you
 extend the line by up to two tiles, or enlarge a fountain, you can put a flag on a fountain you have reached, and you take a
 pump. Each pump carries water along one route, and whoever carries at least 60 with the big pump plays another turn right away.
+
+### Tile corners and walking pieces
+
+Where three hexagonal tiles (or four square ones) meet there is a meeting point: a game can look at what each tile has in
+that corner and put something there. And a piece can walk along the drawn roads, from one tile to the next.
+
+```json
+{
+  "counters": {"hive": {"label": "Hives", "scope": "zone", "show": {"look": "star", "color": "#b07a10"}}},
+  "cards": {
+    "table": {"columns": 9, "rows": 7, "places": [
+      {"id": "bag", "at": [7.2, 0.2, 1.6, 2.6], "label": "Bag", "cards": {"tag": "bed"}, "shuffle": true, "down": true, "counted": true},
+      {"id": "next", "at": [7.2, 3.6, 1.6, 2.6], "label": "To lay"},
+      {"id": "compost", "hidden": true}
+    ]},
+    "list": [
+      {"id": "a", "label": "Avenue", "zone": "grid_c1_r1", "tags": ["bed"]},
+      {"id": "b", "label": "Bend", "zone": "grid_c2_r1", "tags": ["bed"]},
+      {"id": "c", "label": "Fork", "zone": "grid_c3_r1", "tags": ["bed"]}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "hex", "columns": 7, "rows": 6, "at": [0, 0, 7, 7], "follow": true},
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Avenue", "sides": ["path", "grass", "grass", "path", "grass", "grass"], "parts": [[0, 3]],
+        "corners": ["rose", "lily", "lily", "rose", "", "lily"]},
+      {"zone": "grid_c2_r1", "label": "Bend", "sides": ["path", "grass", "path", "grass", "grass", "grass"], "parts": [[0, 2]],
+        "corners": ["lily", "rose", "rose", "", "lily", "rose"]},
+      {"zone": "grid_c3_r1", "label": "Fork", "sides": ["path", "grass", "path", "grass", "path", "grass"], "parts": [[0, 2, 4]],
+        "corners": ["rose", "rose", "lily", "lily", "rose", "lily"]}
+    ]
+  },
+  "tokens": {
+    "walker": {"label": "Gardener", "picture": "grid_c4_r1", "size": 0.2},
+    "trace": {"label": "Where they come from", "color": "#8a6a3d", "size": 0.07}
+  },
+  "flow": {"players": "turns", "rounds": 3, "turn": [
+    {"action": "move_cards", "from": "bag", "to": "next", "count": 1},
+    {"action": "if", "if": [{"type": "compare", "value": {"tokens": "walker"}, "min": 1}], "then": [
+      {"action": "lay", "from": "next", "auto": true, "must": true, "conditions": [{"type": "along", "token": "walker", "behind": {"token": "trace"}}],
+        "skip": "It doesn't fit", "skip_do": [{"action": "move_cards", "from": "next", "to": "compost"}], "do": [
+        {"action": "move_token", "kind": "trace", "to": {"token": "walker"}},
+        {"action": "move_token", "kind": "walker", "to": "touched"},
+        {"action": "touch", "groups": ["corners"], "mark": false, "skip": "No hive",
+          "conditions": [{"type": "corner", "word": "rose", "min": 2, "tile": {"token": "walker"}}],
+          "do": [{"action": "add", "counter": "hive", "amount": 1, "zone": "touched"}]}
+      ]}
+    ], "else": [
+      {"action": "lay", "from": "next", "auto": true, "button": "Start here", "do": [
+        {"action": "put_token", "kind": "trace", "zone": "touched"},
+        {"action": "put_token", "kind": "walker", "zone": "touched"}
+      ]}
+    ]}
+  ]},
+  "scoring": [{"type": "value", "value": {"written": "hive"}, "label": "Hives"}]
+}
+```
+
+- `corners` (of a tile in `tiles`): what is in each corner, with words of your choice (`""` = nothing), clockwise, as many
+  as the sides. The first is the corner where side 0 starts: the top left one, both in hexagons and in squares. Corners
+  don't have to match. If a tile has them, every meeting point of the table is a small round box of the group `corners`:
+  it can be tapped with `touch` and has its own counters per box.
+- `{"type": "corner", "word": "rose", "min": 2}`: at the meeting point at least `min` tiles (1 by default) have that word.
+  With `tile` (a spot) one of them is the tile of that box.
+- `{"type": "corner", "words": ["rose", "rose", "lily"]}`: the tiles around the point are as many as the words and say them in
+  this order, clockwise, starting from any of them. Here too you can add `tile`.
+- `{"corners": {"token": "walker"}}` is the selection of the meeting points of a box, clockwise from the first (page
+  **Effects, actions and powers**, **Spots and selections of boxes**), with `if` too.
+- `{"type": "along", "token": "walker"}`: the box is next to the piece's, on a side its road reaches, with or without a
+  tile. The roads are the `parts` of the tile, or its lines. With `behind` (a spot: the box the piece comes from) only the
+  road coming from there counts: useful when a tile has more than one road.
+- `lay` with `from` instead of `hands`: the tiles are the cards of that place on the table, the ones with the `zone` of a
+  tile. Once laid, the card is gone; with `skip` it stays where it is, and `skip_do` moves it.
+- More entries of `lay`, with `hands` or with `from`: `conditions` (more conditions on the box), `do` (the actions after
+  laying it, with `"touched"` = its box), `auto`: `true` (the tile shows up already tried in the first place where it
+  fits), `must`: `true` (the `skip` button is only there if the tile doesn't fit anywhere).
+- `follow` (in the `table` of `tiles`): `true` = when a tile reaches the edge, everything on the grid moves together back to
+  the middle, as long as there is room. It doesn't work with `shared`.
+- `picture` (of a piece in `tokens`): a box of the sheet; its drawing goes inside the round piece.
+
+In the example, every turn you draw a flower bed and lay it at the end of the gardener's path, and the gardener walks onto it.
+Where two roses meet in a corner of the new bed you can put a hive, and each hive is worth a point.
 
 ### A whole game
 
@@ -1525,7 +1617,7 @@ Other values, for particular mechanics:
 - with pieces on the sheet: `tokens` (how many pieces, page **Pieces**, which also has their conditions `token`,
   `distance` and `reach`);
 - with counters per box and maps (page **Effects, actions and powers**): `counter` with `zone`, `written`,
-  `zone_count`, `spread` and `steps`.
+  `zone_count`, `spread` and `steps`; with the drawn lines, `trail`.
 
 Examples: `{"die": "red"}`, `{"dice": "white", "read": "sum", "plus": 1}`,
 `{"dice": "white", "read": "count", "at_least": 5}`.
@@ -1747,7 +1839,8 @@ The actions and values that look at the boxes of a map (counters per box, pieces
 - `{"sight": ...}`: the boxes seen from the spot in a straight line, in every direction of the links, up to the edge (the
   spot is not included). With `stop` (conditions) the view ends at the first box where they hold, which is left out; with
   `if` only the boxes where they hold count. Without `stop`, on a grid linked side by side, they are all the other boxes
-  of the same row and of the same column.
+  of the same row and of the same column;
+- `{"corners": ...}`: the meeting points around a tile (page **The round: dice, cards and the end of the game**, **Tile corners and walking pieces**).
 
 Every selection written as a dictionary can also have `from` (a value: the box to start from, from 1, then the next
 ones going back to the first) and `count` (a value: only the first that many). E.g. three empty boxes of a row starting
@@ -1768,6 +1861,36 @@ The values (page **When a box can be marked**, **Values and counters**) that loo
   `{"total": "digit", "zones": ["top_1", "top_2"]}`;
 - in the same way `number`: the digits of the boxes read in order as a number (3, 1 and 5 make 315), e.g.
   `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`.
+
+### Lines as a network
+
+The lines drawn between boxes (action `line`, page **The round**) make a network: two boxes joined by a line are one step apart.
+
+```json
+[
+  {"action": "draw_line", "from": "touched", "to": {"around": "touched", "hour": 12, "counterclockwise": true, "if": [{"type": "distance", "zones": "touched", "lines": true, "at_least": 2}]}, "color": "#2a6fb0"},
+  {"action": "set", "counter": "harvest", "amount": {"trail": {"token": "scout"}, "worth": "fruit", "stop": [{"type": "counter", "counter": "fence", "min": 1}]}}
+]
+```
+
+- The action `draw_line` draws a line by itself from the first box of the selection `from` (usually a spot) to the first
+  box of the selection `to`; if either is missing, or the line is already there, nothing happens. `color` (optional) is the
+  color of the line, instead of the player's.
+- In `around`, `"lines": true` counts the steps along the drawn lines instead of the links. `hour` (1 to 12, as on a
+  clock: 12 up, 3 right) says which direction the turn starts from, and `"counterclockwise": true` turns the other way
+  round: it is for rules such as **the first free neighbour, starting from the top**.
+- The condition `distance` (page **Pieces**) with `"lines": true` counts the steps in the same way: the boxes the lines don't
+  reach are as far as can be.
+- `{"trail": <spot>, "worth": "<counter per box>"}` is the best path along the lines that starts from the spot and never
+  goes through the same box twice: the one with the highest sum of that counter (without `worth`, the one with the most
+  boxes). With `stop` (conditions) it gets to the boxes where they hold but goes no further. As a value it is the total,
+  the starting box included; as a selection it is the boxes of the path in order. In the selection, with `last` (conditions),
+  there is only the last box of the path where they hold; if several paths are equally good, one for each (only the ones
+  closest to the end).
+
+In the example, a blue trail leaves the tapped box towards the first neighbour not yet joined to it, turning
+counterclockwise from the top; then the counter `harvest` takes the fruit of the best trail that starts from the piece
+`scout`, without going past the fences.
 
 ## Actions with a limit per round
 
@@ -2107,7 +2230,8 @@ the turn.
 Each kind of piece (the key is its name): `label`, `color`, `shape` (`circle`, the default, or `square`, a cube),
 `size` (its size compared with the box, 0.13 by default) and `dim` (tags that make it look lighter). With
 `"color": "player"` the piece has its owner's color; with `"public": true` everyone's sheet also shows the other
-players' pieces (a shared board where each one moves their own piece).
+players' pieces (a shared board where each one moves their own piece). With `picture` (a box of the sheet) that drawing goes
+inside the round piece.
 
 The conditions on boxes (in `touch`, in the targets of `assign` and in `playable`), with `with` and `without` (tags the
 piece must have or not have):
@@ -2116,7 +2240,8 @@ piece must have or not have):
 - `distance`: the steps along the links from the nearest piece of kind `token` (or from the boxes of `zones` or
   `groups`) are at least `at_least` and/or at most `at_most` (numbers or values). With `"zones": "touched"` they are counted
   from the box just tapped, without any pieces too (for instance the second of two adjacent places). With no pieces, `at_least` always
-  holds.
+  holds. With `"lines": true` the steps are the lines drawn between the boxes (page **Effects, actions and powers**,
+  **Lines as a network**).
 - `reach`: the piece `token` gets here in `steps` steps (a value), with `line` in a straight line; it only enters the
   boxes of the groups of `through` (`groups`) and never where there is a piece of the kinds `free_of`. With `up_to`
   it gets there in at most `steps` steps; with `stop` (`zones` or `groups`) it goes no further than those boxes (it

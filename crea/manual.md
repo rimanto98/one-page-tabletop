@@ -711,11 +711,20 @@ la linea finisce; toccare di nuovo la prima la lascia. Le caselle da cui una lin
 - `dice` (facoltativo): un gruppo di dadi del `flow`. Ogni estremo vuole un dado che rispetti le sue condizioni `dice`
   di casella (il suo numero, in `playable` → `zones`), dadi diversi per i due estremi; con `per_use`: `true` un dado in
   più per ogni linea che l'estremo regge già. Se tutti i dadi vanno bene per tutti e due gli estremi, bastano.
-- `do`: le azioni dopo la linea. `skip` (facoltativo): un pulsante per non tracciare niente, con le azioni `skip_do`.
+- `linked` (facoltativo): `true` = una linea va solo tra due caselle collegate (`links`, pagina **Il file del gioco e il
+  foglio**), come i sentieri di una mappa.
+- `first` (facoltativo): le condizioni (come in `playable`) della casella da cui la linea parte, cioè quella che si tocca
+  per prima; l'altra può essere qualsiasi.
+- `erase` (facoltativo): `true` = invece di tracciare si cancella: toccando i due estremi si toglie una linea che c'è.
+- `color` (facoltativo): il colore della linea (es. `"#3b3632"`), al posto di quello del giocatore.
+- `do`: le azioni dopo la linea; lì `"touched"` è la casella dove la linea finisce. `skip` (facoltativo): un pulsante per non tracciare niente, con le azioni `skip_do`.
   Senza `skip`, se nessuna linea si può tracciare l'azione si salta.
 
 Nell'esempio si tende uno spago tra due paletti di lati diversi con i numeri dei dadi, mai sopra un'aiuola seminata;
 poi il contatore conta le aiuole chiuse (valori `isolated`, pagina **Quando si segna una casella**); **Passo** segna una penalità.
+
+Una linea si può anche tracciare da sé, senza tocchi, con l'azione `draw_line` (pagina **Effetti, azioni e poteri**, **Linee
+come una rete**, dove c'è anche come contare i passi e trovare il percorso migliore).
 
 ### Dadi da usare
 
@@ -1132,7 +1141,8 @@ carte del paragrafo prima, **Carte sul tavolo**.
   `value`, `text`, `suit`, `tags`, `zone` (il suo disegno sul foglio) e `do` suoi. All'inizio si vede la prima.
 - `{"action": "turn_cards", "places": "touched"}`: gira le carte sulla faccia dopo (dopo l'ultima torna la prima); con
   `"face": "night"` proprio su quella, e le carte che non l'hanno restano come sono. Con `"what": "front"` gira solo la
-  carta davanti. Girando si vede qualcosa di nuovo, quindi la mossa non si annulla.
+  carta davanti. Girando si vede qualcosa di nuovo, quindi la mossa non si annulla; con `"known": true` sì (chi gioca
+  conosce già l'altro lato, per esempio perché le carte si possono guardare quando si vuole).
 - La condizione `{"type": "card", "face": "night"}` vale se la carta davanti mostra quella faccia. `card` riconosce la
   carta comunque sia girata.
 - `do`, nella carta o in una faccia: le azioni che porta con sé, ognuna con un nome (qui `visit`), con le stesse azioni
@@ -1259,6 +1269,89 @@ Nell'esempio tutti costruiscono canali sullo stesso tavolo. Al primo turno si me
 ogni turno, si allunga la linea fino a due tessere, o si ingrandisce una fontana, si può mettere una bandierina in una
 fontana raggiunta e si prende una pompa. Ogni pompa porta l'acqua su un percorso, e chi ne porta almeno 60 con la pompa
 grande gioca subito un altro turno.
+
+### Angoli delle tessere e pedine in cammino
+
+Dove si incontrano tre tessere a esagono (o quattro quadrate) c'è un punto d'incontro: un gioco può guardare che cosa
+c'è in quell'angolo su ogni tessera e metterci qualcosa. E una pedina può camminare sulle strade disegnate, da una
+tessera alla vicina.
+
+```json
+{
+  "counters": {"hive": {"label": "Arnie", "scope": "zone", "show": {"look": "star", "color": "#b07a10"}}},
+  "cards": {
+    "table": {"columns": 9, "rows": 7, "places": [
+      {"id": "bag", "at": [7.2, 0.2, 1.6, 2.6], "label": "Sacchetto", "cards": {"tag": "bed"}, "shuffle": true, "down": true, "counted": true},
+      {"id": "next", "at": [7.2, 3.6, 1.6, 2.6], "label": "Da mettere"},
+      {"id": "compost", "hidden": true}
+    ]},
+    "list": [
+      {"id": "a", "label": "Viale", "zone": "grid_c1_r1", "tags": ["bed"]},
+      {"id": "b", "label": "Curva", "zone": "grid_c2_r1", "tags": ["bed"]},
+      {"id": "c", "label": "Bivio", "zone": "grid_c3_r1", "tags": ["bed"]}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "hex", "columns": 7, "rows": 6, "at": [0, 0, 7, 7], "follow": true},
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Viale", "sides": ["path", "grass", "grass", "path", "grass", "grass"], "parts": [[0, 3]],
+        "corners": ["rose", "lily", "lily", "rose", "", "lily"]},
+      {"zone": "grid_c2_r1", "label": "Curva", "sides": ["path", "grass", "path", "grass", "grass", "grass"], "parts": [[0, 2]],
+        "corners": ["lily", "rose", "rose", "", "lily", "rose"]},
+      {"zone": "grid_c3_r1", "label": "Bivio", "sides": ["path", "grass", "path", "grass", "path", "grass"], "parts": [[0, 2, 4]],
+        "corners": ["rose", "rose", "lily", "lily", "rose", "lily"]}
+    ]
+  },
+  "tokens": {
+    "walker": {"label": "Giardiniere", "picture": "grid_c4_r1", "size": 0.2},
+    "trace": {"label": "Da dove viene", "color": "#8a6a3d", "size": 0.07}
+  },
+  "flow": {"players": "turns", "rounds": 3, "turn": [
+    {"action": "move_cards", "from": "bag", "to": "next", "count": 1},
+    {"action": "if", "if": [{"type": "compare", "value": {"tokens": "walker"}, "min": 1}], "then": [
+      {"action": "lay", "from": "next", "auto": true, "must": true, "conditions": [{"type": "along", "token": "walker", "behind": {"token": "trace"}}],
+        "skip": "Non ci sta", "skip_do": [{"action": "move_cards", "from": "next", "to": "compost"}], "do": [
+        {"action": "move_token", "kind": "trace", "to": {"token": "walker"}},
+        {"action": "move_token", "kind": "walker", "to": "touched"},
+        {"action": "touch", "groups": ["corners"], "mark": false, "skip": "Niente arnia",
+          "conditions": [{"type": "corner", "word": "rose", "min": 2, "tile": {"token": "walker"}}],
+          "do": [{"action": "add", "counter": "hive", "amount": 1, "zone": "touched"}]}
+      ]}
+    ], "else": [
+      {"action": "lay", "from": "next", "auto": true, "button": "Si parte", "do": [
+        {"action": "put_token", "kind": "trace", "zone": "touched"},
+        {"action": "put_token", "kind": "walker", "zone": "touched"}
+      ]}
+    ]}
+  ]},
+  "scoring": [{"type": "value", "value": {"written": "hive"}, "label": "Arnie"}]
+}
+```
+
+- `corners` (di una tessera di `tiles`): che cosa c'è in ogni angolo, con parole a tua scelta (`""` = niente), in senso
+  orario, tante quante i lati. La prima è l'angolo dove comincia il lato 0: negli esagoni e nei quadrati quello in alto a
+  sinistra. Gli angoli non devono combaciare. Se una tessera li ha, ogni punto d'incontro del tavolo è una casella piccola
+  e tonda del gruppo `corners`: si tocca con `touch` e ha i suoi contatori per casella.
+- `{"type": "corner", "word": "rose", "min": 2}`: nel punto d'incontro almeno `min` tessere (di base 1) hanno quella parola.
+  Con `tile` (un posto) una è la tessera di quella casella.
+- `{"type": "corner", "words": ["rose", "rose", "lily"]}`: le tessere attorno al punto sono tante quante le parole e le
+  dicono in quest'ordine, in senso orario, cominciando da una qualsiasi. Anche qui si può aggiungere `tile`.
+- `{"corners": {"token": "walker"}}` è la scelta dei punti d'incontro di una casella, in senso orario dal primo (pagina
+  **Effetti, azioni e poteri**, **Posti e scelte di caselle**), anche con `if`.
+- `{"type": "along", "token": "walker"}`: la casella è accanto a quella della pedina, dal lato dove arriva la sua strada, con o
+  senza una tessera. Le strade sono le parti (`parts`) della tessera, o le sue linee. Con `behind` (un posto: la casella da
+  cui la pedina viene) conta solo la strada che arriva da lì: serve quando su una tessera le strade sono più di una.
+- `lay` con `from` al posto di `hands`: le tessere sono le carte di quel posto del tavolo, quelle con la `zone` di una
+  tessera. Mettendola la carta se ne va; con `skip` resta dov'è, e la sposta `skip_do`.
+- Altre voci di `lay`, con `hands` o con `from`: `conditions` (altre condizioni sulla casella), `do` (le azioni dopo averla
+  messa, con `"touched"` = la sua casella), `auto`: `true` (la tessera compare già provata nel primo posto dove va), `must`:
+  `true` (il pulsante `skip` c'è solo se la tessera non va da nessuna parte).
+- `follow` (in `table` di `tiles`): `true` = quando una tessera arriva sul bordo, tutto ciò che sta sulla griglia si sposta
+  insieme per tornare in mezzo, finché c'è posto. Non vale con `shared`.
+- `picture` (di una pedina in `tokens`): una casella del foglio; il suo disegno sta dentro la pedina tonda.
+
+Nell'esempio ogni turno si pesca un'aiuola e si mette in fondo al sentiero del giardiniere, che ci cammina sopra. Dove due
+rose si incontrano in un angolo dell'aiuola nuova si può mettere un'arnia, e ogni arnia vale un punto.
 
 ### Un gioco intero
 
@@ -1533,7 +1626,7 @@ Altri valori, per meccaniche particolari:
 - con le pedine sul foglio: `tokens` (quante pedine, pagina **Pedine**, dove ci sono anche le loro condizioni `token`,
   `distance` e `reach`);
 - con i contatori per casella e le mappe (pagina **Effetti, azioni e poteri**): `counter` con `zone`, `written`,
-  `zone_count`, `spread` e `steps`.
+  `zone_count`, `spread` e `steps`; con le linee tracciate, `trail`.
 
 Esempi: `{"die": "red"}`, `{"dice": "white", "read": "sum", "plus": 1}`,
 `{"dice": "white", "read": "count", "at_least": 5}`.
@@ -1758,7 +1851,9 @@ ordine:
 - `{"sight": ...}`: le caselle che si vedono dal posto in linea retta, in ogni direzione dei collegamenti, fino al bordo
   (il posto non c'è). Con `stop` (condizioni) lo sguardo si ferma alla prima casella dove valgono, che resta fuori; con
   `if` contano solo le caselle dove valgono. Senza `stop`, su una griglia collegata di lato, sono tutte le altre caselle
-  della stessa riga e della stessa colonna.
+  della stessa riga e della stessa colonna;
+- `{"corners": ...}`: i punti d'incontro attorno a una tessera (pagina **Il round: dadi, carte e fine della partita**, **Angoli delle tessere e pedine in
+  cammino**).
 
 Ogni scelta fatta con un dizionario può avere anche `from` (un valore: la casella da cui si comincia, da 1, poi le
 seguenti ricominciando dalla prima) e `count` (un valore: solo le prime tante). Es. tre caselle vuote di una fila a
@@ -1779,6 +1874,36 @@ I valori (pagina **Quando si segna una casella**, **Valori e contatori**) che gu
   `{"total": "digit", "zones": ["top_1", "top_2"]}`;
 - allo stesso modo `number`: le cifre delle caselle lette in ordine come un numero (3, 1 e 5 fanno 315), es.
   `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`.
+
+### Linee come una rete
+
+Le linee tracciate tra le caselle (azione `line`, pagina **Il round**) fanno una rete: due caselle unite da una linea sono a un passo.
+
+```json
+[
+  {"action": "draw_line", "from": "touched", "to": {"around": "touched", "hour": 12, "counterclockwise": true, "if": [{"type": "distance", "zones": "touched", "lines": true, "at_least": 2}]}, "color": "#2a6fb0"},
+  {"action": "set", "counter": "harvest", "amount": {"trail": {"token": "scout"}, "worth": "fruit", "stop": [{"type": "counter", "counter": "fence", "min": 1}]}}
+]
+```
+
+- L'azione `draw_line` traccia da sé una linea dalla prima casella della scelta `from` (di solito un posto) alla prima
+  casella della scelta `to`; se una delle due manca, o se la linea c'è già, non succede niente. `color` (facoltativo) è il colore
+  della linea, al posto di quello del giocatore.
+- In `around`, `"lines": true` conta i passi sulle linee tracciate invece che sui collegamenti. `hour` (da 1 a 12, come
+  su un orologio: 12 in alto, 3 a destra) dice da quale direzione si comincia a girare e `"counterclockwise": true` fa girare
+  in senso antiorario: serve per le regole come **la prima vicina libera, partendo dall'alto**.
+- La condizione `distance` (pagina **Pedine**) con `"lines": true` conta i passi allo stesso modo: le caselle che le linee non
+  raggiungono sono lontanissime.
+- `{"trail": <posto>, "worth": "<contatore per casella>"}` è il percorso migliore lungo le linee che comincia dal posto e
+  non passa mai due volte dalla stessa casella: quello con la somma più alta di quel contatore (senza `worth`, quello con
+  più caselle). Con `stop` (condizioni) si arriva alle caselle dove valgono ma non si va oltre. Come valore è il totale, la
+  casella di partenza compresa; come scelta sono le caselle del percorso in ordine. Nella scelta, con `last` (condizioni),
+  c'è solo l'ultima casella del percorso dove valgono; se i percorsi migliori sono più d'uno, una per ognuno (solo quelle
+  più vicine alla fine).
+
+Nell'esempio, dalla casella toccata parte un sentiero blu verso la prima vicina non ancora unita a lei, girando in senso
+antiorario dall'alto; poi il contatore `harvest` prende la frutta del sentiero migliore che comincia dalla pedina
+`scout`, senza superare gli steccati.
 
 ## Azioni con un limite per round
 
@@ -2117,7 +2242,8 @@ ferma prima e conta un urto. Con un cuneo, **Blocca un masso** tiene fermo per i
 Ogni tipo di pedina (la chiave è il suo nome): `label`, `color`, `shape` (`circle`, di base, o `square`, un cubetto),
 `size` (la grandezza rispetto alla casella, di base 0.13) e `dim` (etichette che la fanno vedere più chiara). Con
 `"color": "player"` la pedina ha il colore di chi la ha; con `"public": true` sul foglio di ognuno si vedono anche
-quelle degli altri (un tabellone comune dove ognuno muove la sua pedina).
+quelle degli altri (un tabellone comune dove ognuno muove la sua pedina). Con `picture` (una casella del foglio) dentro la
+pedina tonda c'è quel disegno.
 
 Le condizioni sulle caselle (in `touch`, nei bersagli di `assign` e in `playable`), con `with` e `without` (etichette
 che la pedina deve avere o non avere):
@@ -2126,6 +2252,7 @@ che la pedina deve avere o non avere):
 - `distance`: i passi sui collegamenti dalla pedina più vicina del tipo `token` (o dalle caselle di `zones` o `groups`)
   sono almeno `at_least` e/o al massimo `at_most` (numeri o valori). Con `"zones": "touched"` si contano dalla casella
   appena toccata, anche senza pedine (per esempio il secondo di due posti vicini). Senza pedine `at_least` vale sempre.
+  Con `"lines": true` i passi sono le linee tracciate tra le caselle (pagina **Effetti, azioni e poteri**, **Linee come una rete**).
 - `reach`: la pedina `token` arriva qui in `steps` passi (un valore), con `line` in linea dritta; entra solo nelle
   caselle dei gruppi di `through` (`groups`) e mai dove c'è una pedina dei tipi `free_of`. Con `up_to` arriva in
   al massimo `steps` passi; con `stop` (`zones` o `groups`) non va oltre quelle caselle (ci si ferma, come in un
