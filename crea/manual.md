@@ -1862,7 +1862,7 @@ giocatori, come su una mappa comune.
   la voce di `texts` per quel valore, o il numero; con `"look": ["text"]` e senza `texts` si scrive ogni numero
   diverso da quello di partenza, anche 0 e sotto zero). `color`: un colore, o uno per valore, al posto di quello del
   giocatore. `area` (`[x, y, larghezza, altezza]` in parti della casella, da 0 a 1): i segni `text`, `cross`, `circle`,
-  `star`, `outline`, `stamp` e `dot` solo in quella parte (con `outline`, il bordo di quella parte: es. la riga che vale adesso).
+  `star`, `outline`, `stamp`, `die` e `dot` solo in quella parte (con `outline`, il bordo di quella parte: es. la riga che vale adesso).
 
 Le azioni `add` e `set` dicono quale casella con `zone` (un posto, sotto) o `zones` (una scelta di caselle, sotto);
 senza, la casella appena toccata. Con più caselle `amount` può essere un elenco: la prima casella prende il valore

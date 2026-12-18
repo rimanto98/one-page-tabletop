@@ -9,7 +9,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../img/icon-192.png">
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
-<link rel="stylesheet" href="../../site.css?v=20261218T120838">
+<link rel="stylesheet" href="../../site.css?v=20261218T124457">
 <link rel="alternate" hreflang="it" href="../../crea/effects.html">
 </head>
 <body data-copy="Copy" data-copied="Copied">
@@ -75,7 +75,7 @@
       &quot;show&quot;: {&quot;look&quot;: [&quot;stamp&quot;, &quot;stamp&quot;, &quot;text&quot;], &quot;stamps&quot;: [&quot;legend_a&quot;, &quot;legend_b&quot;, &quot;&quot;], &quot;texts&quot;: [&quot;&quot;, &quot;&quot;, &quot;X&quot;]}}
   }
 }</code></pre>
-<ul><li><code>show</code> (optional): how it looks in the boxes whose value is at least 1 and different from the starting one (printed boxes stay as they are). <code>look</code> is one mark for all values or a list, one mark per value (the first for 1, the second for 2…): <code>cross</code>, <code>circle</code>, <code>fill</code>, <code>strike</code>, <code>dot</code>, <code>star</code>, <code>outline</code> (the box's outline), <code>die</code> (a die with that value; with <code>faces</code>, the name of another per-box counter, the number on the die is that counter's value in the same box and this value only picks mark and color), <code>stamp</code> (copies the legend box of <code>stamps</code> for that value, as it is drawn on the sheet) or <code>text</code> (writes the entry of <code>texts</code> for that value, or the number; with <code>&quot;look&quot;: [&quot;text&quot;]</code> and no <code>texts</code> every number different from the starting one is written, 0 and below zero too). <code>color</code>: one color, or one per value, instead of the player's. <code>area</code> (<code>[x, y, width, height]</code> in parts of the box, from 0 to 1): the marks <code>text</code>, <code>cross</code>, <code>circle</code>, <code>star</code>, <code>outline</code>, <code>stamp</code> and <code>dot</code> only in that part (with <code>outline</code>, the border of that part: e.g. the row that counts now).</li></ul>
+<ul><li><code>show</code> (optional): how it looks in the boxes whose value is at least 1 and different from the starting one (printed boxes stay as they are). <code>look</code> is one mark for all values or a list, one mark per value (the first for 1, the second for 2…): <code>cross</code>, <code>circle</code>, <code>fill</code>, <code>strike</code>, <code>dot</code>, <code>star</code>, <code>outline</code> (the box's outline), <code>die</code> (a die with that value; with <code>faces</code>, the name of another per-box counter, the number on the die is that counter's value in the same box and this value only picks mark and color), <code>stamp</code> (copies the legend box of <code>stamps</code> for that value, as it is drawn on the sheet) or <code>text</code> (writes the entry of <code>texts</code> for that value, or the number; with <code>&quot;look&quot;: [&quot;text&quot;]</code> and no <code>texts</code> every number different from the starting one is written, 0 and below zero too). <code>color</code>: one color, or one per value, instead of the player's. <code>area</code> (<code>[x, y, width, height]</code> in parts of the box, from 0 to 1): the marks <code>text</code>, <code>cross</code>, <code>circle</code>, <code>star</code>, <code>outline</code>, <code>stamp</code>, <code>die</code> and <code>dot</code> only in that part (with <code>outline</code>, the border of that part: e.g. the row that counts now).</li></ul>
 <p>The actions <code>add</code> and <code>set</code> say which box with <code>zone</code> (a spot, below) or <code>zones</code> (a selection of boxes, below); without them, the box just tapped. With several boxes <code>amount</code> can be a list: the first box takes the value number <code>from</code> of the list (0 by default, also a value such as a die), the others the following ones, starting again from the beginning when the list ends. In conditions and values <code>counter</code> looks at the box being checked (in <code>touch</code>, <code>playable</code>, in the targets of <code>assign</code>), or at the one of <code>zone</code>. The value <code>written</code> counts the boxes whose value differs from the starting one (e.g. one point for every drawn box).</p>
 <pre><code class="language-json">[
   {&quot;action&quot;: &quot;set&quot;, &quot;counter&quot;: &quot;soil&quot;, &quot;zones&quot;: {&quot;around&quot;: {&quot;token&quot;: &quot;scout&quot;}}, &quot;amount&quot;: [1, 2, 1, 3, 1, 2], &quot;from&quot;: {&quot;die&quot;: &quot;map&quot;}},
@@ -127,7 +127,7 @@
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../../licenze.txt">Licences</a></footer>
 </main>
-<script src="../../site.js?v=20261218T120838"></script>
+<script src="../../site.js?v=20261218T124457"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

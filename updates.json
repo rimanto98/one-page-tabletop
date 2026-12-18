@@ -1,23 +1,34 @@
 {
-	"version": "2026.12.18-1306",
+	"version": "2026.12.18-1343",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1306/One-Page-Tabletop.exe",
-			"bytes": 116725800,
-			"sha256": "9ef72b898c729faba155cb3e83c696d58f902b4660910f41e1f958947fb78b91"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1343/One-Page-Tabletop.exe",
+			"bytes": 116726104,
+			"sha256": "230da8393e74cf9d78bf8f77f9eaebf27063e759c7146cefd18b6cc91726a044"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1306/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1343/One-Page-Tabletop.apk",
 			"bytes": 33251773,
-			"sha256": "137f76515a94cf28eb5228fa533aee6ab9bfb141e688239bc153b57b15c24a3e"
+			"sha256": "4932178bdebbfe3151a99abae97c245e9a524481ebdc9d805fbbcd9d254a9699"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1306/One-Page-Tabletop-Creator.exe",
-			"bytes": 115564008,
-			"sha256": "3eea1d41e945a0abd7a150565bb50b3dd7cdd698235f87f5d212c8cddfb94113"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1343/One-Page-Tabletop-Creator.exe",
+			"bytes": 115564328,
+			"sha256": "a9e7e5be8e181e41b9f51efb6046a5d7de67cf010ebbed5b4c17fb8803f54576"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.18-1343",
+			"it": [
+				"Nel browser niente più quadratini al posto delle frecce: nella stanza online i giocatori si spostano con due icone, e in **Controlla** del programma per creare le regole si leggono per intero.",
+				"Chi crea un gioco può disegnare un dado anche in una parte sola della casella, come gli altri segni."
+			],
+			"en": [
+				"No more little boxes instead of arrows in the browser: in the online room players move with two icons, and in the creator's **Check** the rules read in full.",
+				"Game creators can draw a die in just one part of a box, like the other marks."
+			]
+		},
 		{
 			"version": "2026.12.18-1306",
 			"it": [
@@ -155,21 +166,6 @@
 			],
 			"en": [
 				"In the browser the game always opens in its latest version: the **Updates** section is now only in the Windows and Android apps."
-			]
-		},
-		{
-			"version": "2026.12.16-0147",
-			"it": [
-				"Dadi rifatti: ogni finitura è un materiale riconoscibile, con i disegni dentro il dado, e i dadi piccoli sono nitidi come quelli grandi.",
-				"Suoni dei dadi più morbidi, soprattutto il metallo.",
-				"Con il mouse, la manina compare su tutto ciò che si può toccare e **Punti** si accende come il menu.",
-				"Nel browser la sezione **Aggiornamenti** ora funziona."
-			],
-			"en": [
-				"New dice: each finish is a material you can recognize, with patterns inside the die, and the small dice are as sharp as the big ones.",
-				"Softer dice sounds, especially metal.",
-				"With a mouse, the hand pointer appears on everything you can click, and **Points** lights up like the menu.",
-				"In the browser, the **Updates** section now works."
 			]
 		}
 	]
