@@ -1401,6 +1401,95 @@ tessera alla vicina.
 Nell'esempio ogni turno si pesca un'aiuola e si mette in fondo al sentiero del giardiniere, che ci cammina sopra. Dove due
 rose si incontrano in un angolo dell'aiuola nuova si può mettere un'arnia, e ogni arnia vale un punto.
 
+### Tessere a più caselle
+
+Una tessera può coprire più caselle del tavolo, ognuna con una cosa sua, e si può mettere **sopra** quelle già messe, come
+carte da sovrapporre. Di ogni casella conta ciò che si vede: l'ultima tessera messa lì.
+
+```json
+{
+  "counters": {
+    "thread": {"label": "Filo"},
+    "lint": {"label": "Polvere", "scope": "zone", "max": 6, "show": {"look": "die", "color": "#8a6a3d"}}
+  },
+  "cards": {
+    "table": {"columns": 9, "rows": 7, "places": [
+      {"id": "basket", "at": [7.2, 0.2, 1.6, 2], "label": "Cesto", "cards": {"tag": "cloth"}, "shuffle": true, "down": true, "counted": true},
+      {"id": "left", "at": [7.2, 2.5, 1.6, 2], "group": "hand", "label": "Da cucire"},
+      {"id": "right", "at": [7.2, 4.8, 1.6, 2], "group": "hand", "label": "Da cucire"},
+      {"id": "scraps", "hidden": true}
+    ]},
+    "list": [
+      {"id": "a", "label": "Rose", "zone": "grid_c1_r1", "tags": ["cloth"], "copies": 2},
+      {"id": "b", "label": "Strappo", "zone": "grid_c2_r1", "tags": ["cloth"], "copies": 2},
+      {"id": "c", "label": "Toppa", "zone": "grid_c3_r1", "tags": ["cloth"], "copies": 2}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 8, "rows": 8, "at": [0, 0, 7, 7], "follow": true},
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Rose", "cells": [["rose", "hole"], ["patch", "rose"]]},
+      {"zone": "grid_c2_r1", "label": "Strappo", "cells": [["hole", "patch"], ["hole", "rose"]]},
+      {"zone": "grid_c3_r1", "label": "Toppa", "cells": [["patch", "patch"], ["rose", ""]]}
+    ]
+  },
+  "flow": {"players": "turns", "rounds": 4, "turn": [
+    {"action": "deal", "from": "basket", "to": {"groups": ["hand"], "if": [{"type": "card", "empty": true}]}},
+    {"action": "lay", "from": ["left", "right"], "modes": ["cover", "beside"],
+      "cover": [
+        {"put": ["patch"], "on": ["hole", "patch"]},
+        {"put": ["rose"], "on": ["rose"]},
+        {"put": ["hole"], "on": ["hole"], "if": [{"type": "counter", "counter": "lint", "max": 0}]}
+      ],
+      "must": true, "skip": "Non ci sta", "skip_do": [{"action": "move_cards", "from": "touched", "to": "scraps"}],
+      "do": [
+        {"action": "add", "counter": "thread", "amount": {"laid": "covered", "plus": {"laid": "matched"}}},
+        {"action": "set", "counter": "lint", "amount": 0, "zones": {"groups": ["table"], "if": [{"type": "tile", "last": true}]}},
+        {"action": "add", "counter": "lint", "amount": 1, "zones": {"groups": ["table"], "if": [{"type": "tile", "words": ["hole"], "last": false}]}}
+      ]}
+  ]},
+  "scoring": [
+    {"type": "value", "value": {"counter": "thread"}, "label": "Filo"},
+    {"type": "value", "value": {"zone_count": {"groups": ["table"], "if": [{"type": "tile", "words": ["rose"], "next_to": ["rose"]}]}, "times": 2}, "label": "Rose vicine"},
+    {"type": "value", "value": {"zone_count": {"groups": ["table"], "if": [{"type": "tile", "words": ["hole"]}]}, "times": -1}, "label": "Buchi"}
+  ]
+}
+```
+
+Le tessere e il loro tavolo:
+
+- `cells` (di una tessera di `tiles`, al posto di `sides`): le caselle che copre, riga per riga dall'alto, ognuna con una
+  parola a tua scelta; `""` = lì non c'è niente. Le righe sono tutte lunghe uguali, al massimo 4 × 4. Il disegno della
+  `zone` si divide in parti uguali, una per casella. O tutte le tessere hanno `cells` o nessuna, e solo sui quadrati.
+- `ratio` (in `table` di `tiles`, solo con i quadrati): quante volte una casella è alta rispetto alla larghezza, da 0.5 a 2 (di
+  base 1). Serve quando le tessere sono rettangolari: allora si possono solo capovolgere.
+- `turns` (in `tiles`): i giri permessi, in quarti di giro in senso orario. Di base tutti; `[0]` = sempre dritte, `[0, 2]` = dritte
+  o capovolte.
+
+Mettere una tessera (le altre voci di `lay` valgono come sempre):
+
+- `modes`: come si può mettere, in ordine; il secondo modo vale solo se con il primo non c'è nessun posto. `"cover"` (quello
+  di base): copre almeno una casella già coperta, e il resto può uscire sul tavolo vuoto. `"beside"`: non copre niente e almeno
+  una sua casella tocca di lato una casella con la stessa parola. La prima tessera va sempre in mezzo al tavolo.
+- `cover`: che cosa può andare sopra che cosa. Ogni voce dice che le parole di `put` vanno sulle parole di `on`, con `if` solo se
+  nella casella coperta valgono quelle condizioni. Una parola va sopra un'altra se almeno una voce lo permette; tutte le
+  caselle coperte devono andare bene.
+- `from` può essere un elenco di posti: la tessera si sceglie tra le carte di tutti, per esempio una mano in vista.
+
+Chi gioca tocca una casella che la tessera deve coprire; toccandola ancora la tessera si sposta o gira, fino al pulsante.
+
+Guardare le caselle:
+
+- `{"type": "tile", "words": ["rose"]}`: nella casella si vede una di quelle parole. Con `next_to` accanto (non in diagonale) se ne vede
+  una di quelle; con `last` la casella è (`true`) o non è (`false`) dell'ultima tessera messa.
+- Il valore `{"laid": "covered"}`, nelle azioni di `do` di un `lay`, sono le caselle che la tessera ha coperto;
+  `{"laid": "matched"}` quanti suoi lati toccano una casella con la stessa parola.
+
+Nell'esempio si cuce una coperta: a ogni turno si sceglie una delle due stoffe e la si mette sopra le altre. Le toppe
+coprono i buchi, le rose solo altre rose, i buchi solo i buchi senza polvere; se non si può, la stoffa va accanto, e se non
+va nemmeno lì si butta. Ogni casella coperta è un punto di filo, i buchi che restano in vista prendono polvere, e alla fine contano
+le rose vicine e i buchi.
+
 ### Un gioco intero
 
 Da soli, sul foglio di prova degli esempi (pagina **Crea il tuo gioco**): si tira finché si osa. Ogni turno si tirano due dadi e la somma va nel bottino; con un

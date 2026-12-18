@@ -1392,6 +1392,95 @@ that corner and put something there. And a piece can walk along the drawn roads,
 In the example, every turn you draw a flower bed and lay it at the end of the gardener's path, and the gardener walks onto it.
 Where two roses meet in a corner of the new bed you can put a hive, and each hive is worth a point.
 
+### Tiles with several boxes
+
+A tile can cover several boxes of the table, each with something of its own, and it can be laid **on top of** the ones already
+there, like overlapping cards. In each box only what you can see counts: the last tile laid there.
+
+```json
+{
+  "counters": {
+    "thread": {"label": "Thread"},
+    "lint": {"label": "Dust", "scope": "zone", "max": 6, "show": {"look": "die", "color": "#8a6a3d"}}
+  },
+  "cards": {
+    "table": {"columns": 9, "rows": 7, "places": [
+      {"id": "basket", "at": [7.2, 0.2, 1.6, 2], "label": "Basket", "cards": {"tag": "cloth"}, "shuffle": true, "down": true, "counted": true},
+      {"id": "left", "at": [7.2, 2.5, 1.6, 2], "group": "hand", "label": "To sew"},
+      {"id": "right", "at": [7.2, 4.8, 1.6, 2], "group": "hand", "label": "To sew"},
+      {"id": "scraps", "hidden": true}
+    ]},
+    "list": [
+      {"id": "a", "label": "Roses", "zone": "grid_c1_r1", "tags": ["cloth"], "copies": 2},
+      {"id": "b", "label": "Tear", "zone": "grid_c2_r1", "tags": ["cloth"], "copies": 2},
+      {"id": "c", "label": "Patch", "zone": "grid_c3_r1", "tags": ["cloth"], "copies": 2}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 8, "rows": 8, "at": [0, 0, 7, 7], "follow": true},
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Roses", "cells": [["rose", "hole"], ["patch", "rose"]]},
+      {"zone": "grid_c2_r1", "label": "Tear", "cells": [["hole", "patch"], ["hole", "rose"]]},
+      {"zone": "grid_c3_r1", "label": "Patch", "cells": [["patch", "patch"], ["rose", ""]]}
+    ]
+  },
+  "flow": {"players": "turns", "rounds": 4, "turn": [
+    {"action": "deal", "from": "basket", "to": {"groups": ["hand"], "if": [{"type": "card", "empty": true}]}},
+    {"action": "lay", "from": ["left", "right"], "modes": ["cover", "beside"],
+      "cover": [
+        {"put": ["patch"], "on": ["hole", "patch"]},
+        {"put": ["rose"], "on": ["rose"]},
+        {"put": ["hole"], "on": ["hole"], "if": [{"type": "counter", "counter": "lint", "max": 0}]}
+      ],
+      "must": true, "skip": "It doesn't fit", "skip_do": [{"action": "move_cards", "from": "touched", "to": "scraps"}],
+      "do": [
+        {"action": "add", "counter": "thread", "amount": {"laid": "covered", "plus": {"laid": "matched"}}},
+        {"action": "set", "counter": "lint", "amount": 0, "zones": {"groups": ["table"], "if": [{"type": "tile", "last": true}]}},
+        {"action": "add", "counter": "lint", "amount": 1, "zones": {"groups": ["table"], "if": [{"type": "tile", "words": ["hole"], "last": false}]}}
+      ]}
+  ]},
+  "scoring": [
+    {"type": "value", "value": {"counter": "thread"}, "label": "Thread"},
+    {"type": "value", "value": {"zone_count": {"groups": ["table"], "if": [{"type": "tile", "words": ["rose"], "next_to": ["rose"]}]}, "times": 2}, "label": "Roses together"},
+    {"type": "value", "value": {"zone_count": {"groups": ["table"], "if": [{"type": "tile", "words": ["hole"]}]}, "times": -1}, "label": "Holes"}
+  ]
+}
+```
+
+The tiles and their table:
+
+- `cells` (of a tile in `tiles`, instead of `sides`): the boxes it covers, row by row from the top, each with a word of
+  your choice; `""` = nothing there. The rows all have the same length, 4 × 4 at most. The drawing of the `zone` is split into
+  equal parts, one per box. Either all the tiles have `cells` or none, and only on squares.
+- `ratio` (in the `table` of `tiles`, only with squares): how many times a box is as tall as it is wide, from 0.5 to 2 (1 by
+  default). Use it when the tiles are rectangular: then they can only be turned upside down.
+- `turns` (in `tiles`): the allowed turns, in clockwise quarter turns. All of them by default; `[0]` = always upright, `[0, 2]` =
+  upright or upside down.
+
+Laying a tile (the other entries of `lay` work as usual):
+
+- `modes`: how it can be laid, in order; the second way only counts if there is no place with the first. `"cover"` (the default):
+  it covers at least one box already covered, and the rest can stick out onto the empty table. `"beside"`: it covers nothing and
+  at least one of its boxes touches, side by side, a box with the same word. The first tile always goes in the middle.
+- `cover`: what can go on top of what. Each entry says that the words of `put` go on the words of `on`, with `if` only when those
+  conditions hold in the covered box. A word goes on another if at least one entry allows it; every covered box must be
+  fine.
+- `from` can be a list of places: the tile is chosen among the cards of all of them, for example a hand in plain sight.
+
+The player taps a box the tile has to cover; tapping it again moves or turns the tile, until the button is pressed.
+
+Looking at the boxes:
+
+- `{"type": "tile", "words": ["rose"]}`: one of those words can be seen in the box. With `next_to` one of those is in view beside it (not
+  diagonally); with `last` the box belongs (`true`) or doesn't belong (`false`) to the last tile laid.
+- The value `{"laid": "covered"}`, in the `do` actions of a `lay`, is how many boxes the tile covered;
+  `{"laid": "matched"}` how many of its sides touch a box with the same word.
+
+In the example you sew a quilt: every turn you choose one of two pieces of cloth and lay it on top of the others. Patches
+cover holes, roses only other roses, holes only holes without dust; if that can't be done, the cloth goes beside, and if it
+doesn't fit there either it's thrown away. Each covered box is a point of thread, the holes still in view gather dust, and at
+the end the roses next to each other and the holes count.
+
 ### A whole game
 
 Alone, on the examples' test sheet (page **Create your game**): roll as long as you dare. Each turn two dice are rolled and their sum goes into the pot; a

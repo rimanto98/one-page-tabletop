@@ -1,23 +1,36 @@
 {
-	"version": "2026.12.18-1343",
+	"version": "2026.12.18-1823",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1343/One-Page-Tabletop.exe",
-			"bytes": 116726104,
-			"sha256": "230da8393e74cf9d78bf8f77f9eaebf27063e759c7146cefd18b6cc91726a044"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1823/One-Page-Tabletop.exe",
+			"bytes": 116745536,
+			"sha256": "b7b313cbcd1e555573d5e40536308691e87c7a94ac7008f0ece740b8121375de"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1343/One-Page-Tabletop.apk",
-			"bytes": 33251773,
-			"sha256": "4932178bdebbfe3151a99abae97c245e9a524481ebdc9d805fbbcd9d254a9699"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1823/One-Page-Tabletop.apk",
+			"bytes": 33268487,
+			"sha256": "d53812df42dfac89b93b1b68b3f913147694cc39b65682417bc1a1205b50d62d"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1343/One-Page-Tabletop-Creator.exe",
-			"bytes": 115564328,
-			"sha256": "a9e7e5be8e181e41b9f51efb6046a5d7de67cf010ebbed5b4c17fb8803f54576"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1823/One-Page-Tabletop-Creator.exe",
+			"bytes": 115596880,
+			"sha256": "7455030ee95fa8d9ea06a6045b3d86cef37797acb3c615cc931fe723e5f7ddb9"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.18-1823",
+			"it": [
+				"Da Windows e Android, chi gioca nel browser può scaricare l'app anche da lì: **Scarica l'app** è in fondo ai tuoi giochi.",
+				"Quando provi una tessera sopra un'altra, adesso la vedi per intero prima di metterla.",
+				"Chi crea un gioco può fare tessere a più caselle, da mettere una sopra l'altra come carte, e dire che cosa può coprire che cosa."
+			],
+			"en": [
+				"On Windows and Android, if you play in the browser you can get the app right there: **Download the app** is below your games.",
+				"When you try a tile on top of another one, you now see all of it before laying it.",
+				"Game creators can make tiles with several boxes, to lay on top of each other like cards, and say what can cover what."
+			]
+		},
 		{
 			"version": "2026.12.18-1343",
 			"it": [
@@ -157,15 +170,6 @@
 			],
 			"en": [
 				"Music keeps playing when you change the language, and the menu music picks up where it left off when you come back from a game."
-			]
-		},
-		{
-			"version": "2026.12.16-0218",
-			"it": [
-				"Nel browser il gioco si apre sempre con l'ultima versione: la sezione **Aggiornamenti** resta solo nelle app per Windows e Android."
-			],
-			"en": [
-				"In the browser the game always opens in its latest version: the **Updates** section is now only in the Windows and Android apps."
 			]
 		}
 	]
