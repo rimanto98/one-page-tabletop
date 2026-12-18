@@ -283,6 +283,14 @@ Per le pedine e per i giochi con una mappa le caselle si collegano a coppie, in 
 {"links": [["field_1", "field_2"], ["field_2", "field_3"]]}
 ```
 
+I **muri** della mappa, che fermano lo sguardo (azione `measure`, pagina **Effetti, azioni e poteri**, **Misure sulla
+mappa**), stanno in `walls` dentro `sheet`: ogni muro è un tratto dritto tra due punti, con le stesse misure delle caselle
+(da 0 a 1). Un muro non toglie i collegamenti: tra due caselle divise da un muro che non si attraversa il collegamento non si mette.
+
+```json
+{"walls": [[[0.4, 0.1], [0.4, 0.5]], [[0.4, 0.5], [0.7, 0.5]]]}
+```
+
 Le **frecce** stampate sul foglio, che le pedine seguono da sole (`move_tokens`, pagina **Pedine**), stanno in
 `arrows` dentro `sheet`: per ogni casella, un valore (di solito la faccia di un dado) e la casella dove porta.
 
@@ -535,7 +543,8 @@ round normale, e queste:
 - `run`: fa le azioni della parte `part`; con `card` quelle di una carta (**Carte che si girano**).
 - `end`: la partita finisce, con `result` e `text` come nelle fini.
 
-Ogni azione può avere `log`: la riga della cronologia (**Cosa è successo**) quando succede. Nelle condizioni di `if`,
+Ogni azione può avere `log`: la riga della cronologia (**Cosa è successo**) quando succede; con `"log": ""` l'azione
+non scrive niente (utile per i tiri e le scelte di servizio). Nelle condizioni di `if`,
 `while` ed `end` valgono quelle che non guardano una casella: `dice_double`, `group_complete`, `group_open`,
 `min_marked`, `rounds` e quelle sui valori.
 
@@ -1994,7 +2003,9 @@ ordine:
   cammino**).
 
 Ogni scelta fatta con un dizionario può avere anche `from` (un valore: la casella da cui si comincia, da 1, poi le
-seguenti ricominciando dalla prima) e `count` (un valore: solo le prime tante). Es. tre caselle vuote di una fila a
+seguenti ricominciando dalla prima) e `count` (un valore: solo le prime tante). L'ordine è: si gira l'elenco con `from`, si
+tolgono le caselle dove `if` non vale, si prendono le prime `count`. Con `from` e `count` si sceglie anche una casella per
+numero, senza `if`: `{"groups": ["beds"], "from": {"counter": "turn"}, "count": 1}`. Es. tre caselle vuote di una fila a
 partire da quella del dado: `{"zones": ["ring_1", "ring_2", "ring_3", "ring_4"], "if": [{"type": "counter", "counter":
 "filled", "max": 0}], "from": {"die": "start"}, "count": 3}`.
 
@@ -2011,7 +2022,35 @@ I valori (pagina **Quando si segna una casella**, **Valori e contatori**) che gu
 - con un contatore per casella e una scelta in `zones`, `total`: la somma dei valori delle caselle, es.
   `{"total": "digit", "zones": ["top_1", "top_2"]}`;
 - allo stesso modo `number`: le cifre delle caselle lette in ordine come un numero (3, 1 e 5 fanno 315), es.
-  `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`.
+  `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`;
+- `lowest` e `highest`: il valore più basso e quello più alto tra le caselle della scelta (0 se non ce n'è nessuna), es. il
+  vaso con meno acqua: `{"lowest": "water", "zones": {"groups": ["beds"], "if": [{"type": "counter", "counter": "seed",
+  "min": 1}]}}`.
+
+### Misure sulla mappa
+
+L'azione `measure` scrive in un contatore per casella una misura presa da una o più caselle di partenza: i passi che
+servono per arrivarci o che cosa si vede. Si fa il conto una volta sola; le condizioni e le scelte che vengono dopo leggono il
+contatore, anche su mappe grandi.
+
+```json
+[
+  {"action": "measure", "counter": "walk", "from": {"token": "scout"}, "what": "steps", "first": "side", "if": [{"type": "counter", "counter": "puddle", "max": 0}]},
+  {"action": "measure", "counter": "seen", "from": {"token": "scout"}, "what": "sight"}
+]
+```
+
+- `counter`: un contatore con `"scope": "zone"`. Le caselle dove non si arriva, o che non si vedono, tornano al suo `start`:
+  per i passi conviene `"start": -1`.
+- `from`: un posto o una scelta di caselle.
+- `"what": "steps"` (anche se non si scrive): quanti passi sui collegamenti, 0 nelle caselle di partenza. Con `if` si entra
+  solo nelle caselle dove le condizioni valgono; con `"first": "side"` il primo passo non può essere in diagonale.
+- `"what": "sight"`: 1 nelle caselle che si vedono da quelle di partenza, che invece restano fuori. Una casella si vede se
+  almeno una linea dritta da un suo angolo a un angolo dell'altra non attraversa nessun muro (`walls`, pagina **Il file del
+  gioco e il foglio**); caselle segnate e pedine non fermano lo sguardo.
+
+Nell'esempio la pedina `scout` evita le pozzanghere: un tocco con la condizione `{"type": "counter", "counter": "walk",
+"min": 1, "max": 4}` la porta al massimo a quattro passi, e con `seen` almeno a 1 solo dove vede.
 
 ### Linee come una rete
 

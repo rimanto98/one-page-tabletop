@@ -280,6 +280,14 @@ For pieces and for games with a map, boxes are linked in pairs, in `links` insid
 {"links": [["field_1", "field_2"], ["field_2", "field_3"]]}
 ```
 
+The **walls** of the map, which block the view (action `measure`, page **Effects, actions and powers**, **Measures on the
+map**), go in `walls` inside `sheet`: each wall is a straight segment between two points, in the same units as the boxes
+(from 0 to 1). A wall doesn't remove links: between two boxes split by a wall that can't be crossed, leave the link out.
+
+```json
+{"walls": [[[0.4, 0.1], [0.4, 0.5]], [[0.4, 0.5], [0.7, 0.5]]]}
+```
+
 The **arrows** printed on the sheet, which pieces follow by themselves (`move_tokens`, page **Pieces**), go in `arrows`
 inside `sheet`: for each box, a value (usually a die face) and the box it points to.
 
@@ -532,7 +540,8 @@ normal round, and these:
 - `run`: does the actions of the part `part`; with `card` those of a card (**Cards that turn over**).
 - `end`: the game ends, with `result` and `text` as in the endings.
 
-Every action can have `log`: the history line (**What happened**) when it happens. In the conditions of `if`, `while`
+Every action can have `log`: the history line (**What happened**) when it happens; with `"log": ""` the action writes
+nothing (useful for bookkeeping rolls and choices). In the conditions of `if`, `while`
 and `end` only those that don't look at a box work: `dice_double`, `group_complete`, `group_open`, `min_marked`,
 `rounds` and the value ones.
 
@@ -1981,7 +1990,9 @@ The actions and values that look at the boxes of a map (counters per box, pieces
 - `{"corners": ...}`: the meeting points around a tile (page **The round: dice, cards and the end of the game**, **Tile corners and walking pieces**).
 
 Every selection written as a dictionary can also have `from` (a value: the box to start from, from 1, then the next
-ones going back to the first) and `count` (a value: only the first that many). E.g. three empty boxes of a row starting
+ones going back to the first) and `count` (a value: only the first that many). The order is: the list is turned with
+`from`, the boxes where `if` doesn't hold are dropped, the first `count` are taken. With `from` and `count` you can also pick
+a box by its number, without `if`: `{"groups": ["beds"], "from": {"counter": "turn"}, "count": 1}`. E.g. three empty boxes of a row starting
 from the one of the die: `{"zones": ["ring_1", "ring_2", "ring_3", "ring_4"], "if": [{"type": "counter", "counter":
 "filled", "max": 0}], "from": {"die": "start"}, "count": 3}`.
 
@@ -1998,7 +2009,35 @@ The values (page **When a box can be marked**, **Values and counters**) that loo
 - with a counter per box and a selection in `zones`, `total`: the sum of the values of the boxes, e.g.
   `{"total": "digit", "zones": ["top_1", "top_2"]}`;
 - in the same way `number`: the digits of the boxes read in order as a number (3, 1 and 5 make 315), e.g.
-  `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`.
+  `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`;
+- `lowest` and `highest`: the lowest and the highest value among the boxes of the selection (0 if there are none), e.g. the
+  pot with the least water: `{"lowest": "water", "zones": {"groups": ["beds"], "if": [{"type": "counter", "counter": "seed",
+  "min": 1}]}}`.
+
+### Measures on the map
+
+The action `measure` writes in a counter per box a measure taken from one or more starting boxes: the steps needed to get
+there or what can be seen. The sum is done only once; the conditions and selections that come later read the counter, even
+on large maps.
+
+```json
+[
+  {"action": "measure", "counter": "walk", "from": {"token": "scout"}, "what": "steps", "first": "side", "if": [{"type": "counter", "counter": "puddle", "max": 0}]},
+  {"action": "measure", "counter": "seen", "from": {"token": "scout"}, "what": "sight"}
+]
+```
+
+- `counter`: a counter with `"scope": "zone"`. The boxes that can't be reached, or can't be seen, go back to its `start`:
+  for the steps `"start": -1` works best.
+- `from`: a spot or a selection of boxes.
+- `"what": "steps"` (also when left out): how many steps along the links, 0 in the starting boxes. With `if` only the boxes
+  where the conditions hold can be entered; with `"first": "side"` the first step can't be diagonal.
+- `"what": "sight"`: 1 in the boxes seen from the starting ones, which are left out. A box is seen if at least one straight
+  line from one of its corners to a corner of the other crosses no wall (`walls`, page **The game file and the sheet**);
+  marked boxes and pieces don't block the view.
+
+In the example the piece `scout` avoids the puddles: a tap with the condition `{"type": "counter", "counter": "walk",
+"min": 1, "max": 4}` takes it four steps away at most, and with `seen` at least 1 only where it can see.
 
 ### Lines as a network
 

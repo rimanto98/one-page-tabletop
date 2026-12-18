@@ -1,23 +1,36 @@
 {
-	"version": "2026.12.18-1823",
+	"version": "2026.12.18-2346",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1823/One-Page-Tabletop.exe",
-			"bytes": 116745536,
-			"sha256": "b7b313cbcd1e555573d5e40536308691e87c7a94ac7008f0ece740b8121375de"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-2346/One-Page-Tabletop.exe",
+			"bytes": 116752760,
+			"sha256": "e0d897799118e330b9e9687ffcb1dc33951bc75d6a500eb40c691f1c7d03c7c1"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1823/One-Page-Tabletop.apk",
-			"bytes": 33268487,
-			"sha256": "d53812df42dfac89b93b1b68b3f913147694cc39b65682417bc1a1205b50d62d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-2346/One-Page-Tabletop.apk",
+			"bytes": 33268825,
+			"sha256": "e2055161d4efd7336c699777322ddd7805a2e56e8c3a2ff7559610295135d1ef"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1823/One-Page-Tabletop-Creator.exe",
-			"bytes": 115596880,
-			"sha256": "7455030ee95fa8d9ea06a6045b3d86cef37797acb3c615cc931fe723e5f7ddb9"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-2346/One-Page-Tabletop-Creator.exe",
+			"bytes": 115610072,
+			"sha256": "9a3581f0af19c0300dfd4d4a7c340fce502ab6e98426aa5ab2f2a09e61c8e32d"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.18-2346",
+			"it": [
+				"La linguetta dell'aiuto non resta più sopra una casella quando il pannello cambia altezza.",
+				"Chi crea un gioco: **Controlla** dice quando una condizione è scritta fuori posto, prima non valeva e basta.",
+				"Chi crea un gioco può disegnare i muri di una mappa e far contare al gioco i passi attorno agli ostacoli e le caselle in vista."
+			],
+			"en": [
+				"The player aid tab no longer stays over a box when the panel changes height.",
+				"Game creators: **Check** now tells you when a condition is in the wrong place; before, it was silently ignored.",
+				"Game creators can draw the walls of a map and let the game count steps around obstacles and the boxes in sight."
+			]
+		},
 		{
 			"version": "2026.12.18-1823",
 			"it": [
@@ -161,15 +174,6 @@
 				"For creators: rulebooks full of pictures take up much less space, and so does the game file you share.",
 				"For creators: a box's outline can highlight just one part of it, such as the row that counts now (**Effects** in the manual).",
 				"For creators: when comparing a box's value, the game always looks at the right box, not the last one touched."
-			]
-		},
-		{
-			"version": "2026.12.16-0238",
-			"it": [
-				"Cambiando lingua la musica continua, e tornando da una partita quella del menu riprende da dove era."
-			],
-			"en": [
-				"Music keeps playing when you change the language, and the menu music picks up where it left off when you come back from a game."
 			]
 		}
 	]
