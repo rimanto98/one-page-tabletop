@@ -1,23 +1,34 @@
 {
-	"version": "2026.12.18-1223",
+	"version": "2026.12.18-1306",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1223/One-Page-Tabletop.exe",
-			"bytes": 116724456,
-			"sha256": "5eb32df398f536ce7a201578b2d10b713e45c73d68a22935fa456a5be8b45027"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1306/One-Page-Tabletop.exe",
+			"bytes": 116725800,
+			"sha256": "9ef72b898c729faba155cb3e83c696d58f902b4660910f41e1f958947fb78b91"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1223/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1306/One-Page-Tabletop.apk",
 			"bytes": 33251773,
-			"sha256": "13b0f93c3a1b41765c4a5783ce135884b5319c8b69002c0c12b27c4e3b09e6e4"
+			"sha256": "137f76515a94cf28eb5228fa533aee6ab9bfb141e688239bc153b57b15c24a3e"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1223/One-Page-Tabletop-Creator.exe",
-			"bytes": 115562680,
-			"sha256": "568f24cf2bbe9f57681a845f6f3cfc27273219e3d294b293f91a7cad58470a1b"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1306/One-Page-Tabletop-Creator.exe",
+			"bytes": 115564008,
+			"sha256": "3eea1d41e945a0abd7a150565bb50b3dd7cdd698235f87f5d212c8cddfb94113"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.18-1306",
+			"it": [
+				"**Manda a un altro dispositivo** ora funziona anche verso il browser: prima nel browser il passaggio poteva fermarsi a metà.",
+				"Se un passaggio si interrompe, dopo un minuto la finestra lo dice invece di restare ad aspettare."
+			],
+			"en": [
+				"**Send to another device** now works with the browser too: before, the transfer could stop halfway in the browser.",
+				"If a transfer stops, after a minute the window says so instead of waiting forever."
+			]
+		},
 		{
 			"version": "2026.12.18-1223",
 			"it": [
@@ -159,21 +170,6 @@
 				"Softer dice sounds, especially metal.",
 				"With a mouse, the hand pointer appears on everything you can click, and **Points** lights up like the menu.",
 				"In the browser, the **Updates** section now works."
-			]
-		},
-		{
-			"version": "2026.12.16-0107",
-			"it": [
-				"In partita i dadi hanno una riga loro e sono più grandi; menu, round e **Punti** stanno in alto, più discreti.",
-				"Colori dei giocatori nuovi, in tono con il tavolo e più facili da distinguere, anche per chi è daltonico.",
-				"In tre o più sul telefono i nomi dei giocatori si leggono interi.",
-				"Con il foglio ingrandito, un'icona in basso a destra lo mostra di nuovo intero."
-			],
-			"en": [
-				"During a game the dice have their own row and are bigger; menu, round and **Points** sit at the top, less prominent.",
-				"New player colors that match the table and are easier to tell apart, also for color-blind players.",
-				"With three or more players on a phone, names are shown in full.",
-				"When the sheet is zoomed in, an icon at the bottom right shows it whole again."
 			]
 		}
 	]

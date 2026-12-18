@@ -1,13 +1,13 @@
-// Service worker del sito di One Page Tabletop (scritto da tools/site_builder.gd: 20261218T112526 cambia a ogni pubblicazione).
+// Service worker del sito di One Page Tabletop (scritto da tools/site_builder.gd: 20261218T120838 cambia a ogni pubblicazione).
 // - Pagine: prima dalla rete (così si vede sempre l'ultima versione), senza rete dalla memoria.
 // - Tutto il resto (motore, gioco, immagini): dalla memoria di questa versione, altrimenti dalla rete, una volta sola.
 //   Stile e script hanno nell'indirizzo la pubblicazione (?v=…): una pagina nuova non trova mai quelli vecchi.
 // - Una versione nuova svuota la memoria di quelle vecchie: motore e gioco restano sempre della stessa versione.
 // - I file pesanti (motore, app, musica) hanno nel nome il loro contenuto (tools/web_files.gd): finché il nome è lo stesso
 //   restano in memoria anche tra una pubblicazione e l'altra.
-const CACHE = 'opt-20261218T112526';
+const CACHE = 'opt-20261218T120838';
 const KEPT = 'opt-kept';
-const KEPT_FILES = ["motore/godot-97dea4921f38.js","motore/godot-97dea4921f38.wasm","motore/godot-97dea4921f38.audio.worklet.js","motore/godot-97dea4921f38.audio.position.worklet.js","gioca/app-3b8bcf31ac56.pck","gioca/menu-24807ee23817.ogg","creator/app-2ceedb261556.pck"];
+const KEPT_FILES = ["motore/godot-97dea4921f38.js","motore/godot-97dea4921f38.wasm","motore/godot-97dea4921f38.audio.worklet.js","motore/godot-97dea4921f38.audio.position.worklet.js","gioca/app-dac15f1e1788.pck","gioca/menu-24807ee23817.ogg","creator/app-3ebaecbc683b.pck"];
 
 self.addEventListener('install', () => self.skipWaiting());
 
