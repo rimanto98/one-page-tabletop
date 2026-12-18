@@ -692,6 +692,53 @@ Nell'esempio il germoglio stampato (`seed_1`, `seed_2`, nel gruppo `seed` con `p
 prima volta dove si vuole, poi attaccato a ciò che c'è già; poi il dado verde dà il pezzo che fa crescere il germoglio
 nell'orto.
 
+### Figure da togliere e caselle che cadono
+
+Per i giochi in cui pezzi colorati cadono in un pozzo e si tolgono quando ne fanno una figura, i pezzi sono i valori di
+un contatore per casella (pagina **Effetti, azioni e poteri**): il valore dice il colore, 0 = casella vuota.
+
+```json
+{
+  "counters": {
+    "stone": {"scope": "zone", "show": {"look": "die", "color": ["#8a8a8a", "#f4f1ea"], "faces": "column"}},
+    "column": {"scope": "zone", "start_zones": {"well_1_1": 1, "well_1_2": 1, "well_2_1": 2, "well_2_2": 2}},
+    "taken": {"label": "Colore tolto"}, "points": {"label": "Punti"}
+  },
+  "turn": [
+    {"action": "set", "counter": "stone", "zones": ["drop_1", "drop_2"], "amount": [1, 2], "from": {"die": "white"}},
+    {"action": "fall", "counter": "stone", "groups": ["well", "drop"], "to": "s"},
+    {"action": "match", "counter": "stone", "grid": "well", "into": "taken", "button": "Togli i sassi",
+     "figures": [
+       {"shape": [[0, 0], [1, 0], [0, 1], [1, 1]], "label": "Quadrato", "do": [{"action": "add", "counter": "points", "amount": 5}]},
+       {"shape": [[0, 0], [1, 0], [2, 0]], "turn": true, "label": "Fila", "do": [{"action": "add", "counter": "points", "amount": 2}]}
+     ],
+     "do": [{"action": "fall", "counter": "stone", "groups": ["well"], "to": "s"}]}
+  ]
+}
+```
+
+- `{"action": "fall", "counter": "stone", "groups": ["well"], "to": "s"}` (anche negli effetti): i valori diversi da
+  quello di partenza scivolano verso un lato finché toccano il bordo o un'altra casella piena, senza cambiare ordine.
+  `to`: `s` (in basso, di base), `n` (in alto), `e` (a destra) o `w` (a sinistra). Le file sono le colonne (o le righe)
+  delle caselle dei gruppi di `groups`, ricavate dal disegno: le caselle di partenza sopra una colonna cadono nella
+  colonna. Con `counters` (un elenco) al posto di `counter` i valori degli altri contatori viaggiano con il primo.
+- `match` aspetta che chi gioca tolga una figura: caselle della griglia di `grid` con lo stesso valore di `counter`
+  che insieme fanno una delle forme di `figures`. Chi gioca tocca una casella: la figura compare velata; toccandola
+  ancora passa a un'altra figura che prende la stessa casella; il pulsante la toglie.
+- In `figures` ogni forma ha `shape` (celle `[colonna, riga]`, o il nome di una forma di `shapes` del `flow`), `turn`
+  (`true` = anche girata di un quarto) e `mirror` (con `turn`: anche capovolta), `label` (il nome nella cronologia) e
+  `do` (le azioni quando si toglie).
+- Tolta una figura, le sue caselle tornano al valore di partenza; `into` (un contatore del giocatore) prende il valore
+  che avevano; poi si fanno le azioni `do` dell'azione, poi quelle della figura.
+- `zones` (facoltativo, una scelta di caselle, pagina **Effetti, azioni e poteri**): solo quelle caselle possono far parte di
+  una figura (es. non quelle oltre il bordo). `button`: la scritta del pulsante, di base **Togli queste**. `skip`: la
+  scritta di un pulsante per non togliere niente, con le sue azioni `skip_do`. Senza figure l'azione si salta.
+- Per togliere tutte le figure una dopo l'altra: un `repeat` che azzera `into`, fa `match` ed esce con `stop` se
+  `into` è rimasto 0.
+
+Nell'esempio il dado bianco dice in quale colonna cade un sasso grigio (1) o bianco (2), poi chi gioca toglie un
+quadrato o una fila di sassi uguali e quelli sopra cadono. Il dado disegnato mostra il numero della colonna (`faces`).
+
 ### Linee tra due caselle
 
 `line` aspetta che chi gioca tracci una linea dritta tra due caselle: tocca la prima (si cerchia), poi quella dove
@@ -841,7 +888,8 @@ in `tables`, accanto a `flow` (valgono solo con il `flow`), e si usano con l'azi
 - `{"action": "table", "table": "weather"}` tira (o pesca) e fa le azioni della voce uscita; con `value` legge la
   tabella con un valore già pronto, senza tirare (una tabella senza `roll` né `draw` si legge solo così). Se nessuna
   voce comprende il valore, non succede niente. Con `put_back` (un valore, da 1) la voce di quel numero torna nel
-  mucchio, se non ci sono già tutte le sue copie (es. un incontro non concluso si potrà ripescare).
+  mucchio, se non ci sono già tutte le sue copie (es. un incontro non concluso si potrà ripescare); con `take` (un
+  valore, da 1) si prende dal mucchio proprio la voce di quel numero, se c'è ancora, e si fanno le sue azioni.
 - Nei testi `{label}` è il nome della voce uscita e `{value}` il valore con cui è uscita (o il dado che si sta usando,
   con `assign`).
 
@@ -1808,7 +1856,8 @@ giocatori, come su una mappa comune.
 - `show` (facoltativo): come si vede nelle caselle il cui valore è almeno 1 e diverso da quello di partenza (le caselle
   stampate restano come sono). `look` è un segno per tutti i valori o un elenco, un segno per valore (il primo per 1,
   il secondo per 2…): `cross`, `circle`, `fill`, `strike`, `dot`, `star`, `outline` (il contorno della casella),
-  `die` (un dado con quel valore),
+  `die` (un dado con quel valore; con `faces`, il nome di un altro contatore per casella, il numero del dado è il
+  valore di quello nella stessa casella e questo valore sceglie solo segno e colore),
   `stamp` (ricopia la casella della legenda di `stamps` per quel valore, com'è disegnata sul foglio) o `text` (scrive
   la voce di `texts` per quel valore, o il numero; con `"look": ["text"]` e senza `texts` si scrive ogni numero
   diverso da quello di partenza, anche 0 e sotto zero). `color`: un colore, o uno per valore, al posto di quello del

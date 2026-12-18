@@ -689,6 +689,53 @@ In the example the printed sprout (`seed_1`, `seed_2`, in the `seed` group with 
 first time anywhere, then joined to what is already there; then the green die gives the piece that makes the sprout
 grow in the plot.
 
+### Figures to remove and boxes that fall
+
+For games where colored pieces fall into a well and are removed when they make a figure, the pieces are the values of a
+per-box counter (page **Effects, actions and powers**): the value says the color, 0 = empty box.
+
+```json
+{
+  "counters": {
+    "stone": {"scope": "zone", "show": {"look": "die", "color": ["#8a8a8a", "#f4f1ea"], "faces": "column"}},
+    "column": {"scope": "zone", "start_zones": {"well_1_1": 1, "well_1_2": 1, "well_2_1": 2, "well_2_2": 2}},
+    "taken": {"label": "Color removed"}, "points": {"label": "Points"}
+  },
+  "turn": [
+    {"action": "set", "counter": "stone", "zones": ["drop_1", "drop_2"], "amount": [1, 2], "from": {"die": "white"}},
+    {"action": "fall", "counter": "stone", "groups": ["well", "drop"], "to": "s"},
+    {"action": "match", "counter": "stone", "grid": "well", "into": "taken", "button": "Remove the stones",
+     "figures": [
+       {"shape": [[0, 0], [1, 0], [0, 1], [1, 1]], "label": "Square", "do": [{"action": "add", "counter": "points", "amount": 5}]},
+       {"shape": [[0, 0], [1, 0], [2, 0]], "turn": true, "label": "Row", "do": [{"action": "add", "counter": "points", "amount": 2}]}
+     ],
+     "do": [{"action": "fall", "counter": "stone", "groups": ["well"], "to": "s"}]}
+  ]
+}
+```
+
+- `{"action": "fall", "counter": "stone", "groups": ["well"], "to": "s"}` (in effects too): the values different
+  from the starting one slide toward one side until they touch the edge or another full box, keeping their order.
+  `to`: `s` (down, by default), `n` (up), `e` (right) or `w` (left). The lines are the columns (or the rows) of the
+  boxes of the groups in `groups`, worked out from the drawing: the starting boxes above a column fall into the column.
+  With `counters` (a list) instead of `counter` the values of the other counters travel with the first one.
+- `match` waits for the player to remove a figure: boxes of the grid of `grid` with the same value of `counter` that
+  together make one of the shapes in `figures`. The player taps a box: the figure appears veiled; tapping again moves
+  to another figure that takes the same box; the button removes it.
+- In `figures` each shape has `shape` (cells `[column, row]`, or the name of a shape in `shapes` of the `flow`), `turn`
+  (`true` = also turned by a quarter) and `mirror` (with `turn`: also flipped), `label` (the name in the history) and
+  `do` (the actions when it is removed).
+- Once a figure is removed, its boxes go back to the starting value; `into` (a player counter) takes the value they
+  had; then the actions `do` of the action are done, then those of the figure.
+- `zones` (optional, a selection of boxes, page **Effects, actions and powers**): only those boxes can be part of a figure (e.g. not
+  those beyond the edge). `button`: the text of the button, **Remove these** by default. `skip`: the text of a button
+  that removes nothing, with its actions `skip_do`. Without figures the action is skipped.
+- To remove all figures one after another: a `repeat` that sets `into` to 0, does `match` and leaves with `stop` if
+  `into` is still 0.
+
+In the example the white die says into which column a grey (1) or white (2) stone falls, then the player removes a
+square or a row of equal stones and those above fall. The drawn die shows the number of the column (`faces`).
+
 ### Lines between two boxes
 
 `line` waits for the player to draw a straight line between two boxes: they tap the first one (it gets circled), then
@@ -840,7 +887,8 @@ A table gives an entry from a roll; a pile gives an entry drawn at random, which
   `value` it reads the table with a ready value, without rolling (a table without `roll` or `draw` can only be read
   this way). If no entry covers the value, nothing happens. With `put_back` (a value, from 1) the entry with that
   number goes back into the pile, unless all its copies are already there (e.g. an unfinished encounter can be drawn
-  again).
+  again); with `take` (a value, from 1) exactly the entry with that number is taken from the pile, if it is still
+  there, and its actions are done.
 - In texts `{label}` is the name of the entry that came up and `{value}` the value it came up with (or the die being
   used, with `assign`).
 
@@ -1798,7 +1846,8 @@ shared map.
 
 - `show` (optional): how it looks in the boxes whose value is at least 1 and different from the starting one (printed
   boxes stay as they are). `look` is one mark for all values or a list, one mark per value (the first for 1, the
-  second for 2…): `cross`, `circle`, `fill`, `strike`, `dot`, `star`, `outline` (the box's outline), `die` (a die with that value), `stamp` (copies the
+  second for 2…): `cross`, `circle`, `fill`, `strike`, `dot`, `star`, `outline` (the box's outline), `die` (a die with that value; with `faces`, the name of another per-box counter, the
+  number on the die is that counter's value in the same box and this value only picks mark and color), `stamp` (copies the
   legend box of `stamps` for that value, as it is drawn on the sheet) or `text` (writes the entry of `texts` for that
   value, or the number; with `"look": ["text"]` and no `texts` every number different from the starting one is
   written, 0 and below zero too). `color`: one color, or one per value, instead of the player's. `area`

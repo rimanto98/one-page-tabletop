@@ -1,23 +1,34 @@
 {
-	"version": "2026.12.18-0055",
+	"version": "2026.12.18-1223",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-0055/One-Page-Tabletop.exe",
-			"bytes": 116710536,
-			"sha256": "8305fbb49d22d86f2640c6e24964e4df2b088ca8a188e6d3c67277664940614e"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1223/One-Page-Tabletop.exe",
+			"bytes": 116724456,
+			"sha256": "5eb32df398f536ce7a201578b2d10b713e45c73d68a22935fa456a5be8b45027"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-0055/One-Page-Tabletop.apk",
-			"bytes": 33230792,
-			"sha256": "82274727b01c89630ea2a60e901a3ece9fcd571f3a3265e4a9798808658e8456"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1223/One-Page-Tabletop.apk",
+			"bytes": 33251773,
+			"sha256": "13b0f93c3a1b41765c4a5783ce135884b5319c8b69002c0c12b27c4e3b09e6e4"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-0055/One-Page-Tabletop-Creator.exe",
-			"bytes": 115539480,
-			"sha256": "5de3d96a9d388ad33fd71eefd8a9df6854150edfef839e34c5b86197bbb98311"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-1223/One-Page-Tabletop-Creator.exe",
+			"bytes": 115562680,
+			"sha256": "568f24cf2bbe9f57681a845f6f3cfc27273219e3d294b293f91a7cad58470a1b"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.18-1223",
+			"it": [
+				"Chi crea un gioco può far cadere i valori nelle caselle verso un lato e far togliere figure di caselle con lo stesso valore.",
+				"Il gioco online è stato aggiornato: per giocare insieme tutti devono avere questa versione."
+			],
+			"en": [
+				"Game creators can now make values fall across the boxes toward one side and let players remove patterns of boxes with the same value.",
+				"Online play has been updated: everyone needs this version to play together."
+			]
+		},
 		{
 			"version": "2026.12.18-0055",
 			"it": [
@@ -163,17 +174,6 @@
 				"New player colors that match the table and are easier to tell apart, also for color-blind players.",
 				"With three or more players on a phone, names are shown in full.",
 				"When the sheet is zoomed in, an icon at the bottom right shows it whole again."
-			]
-		},
-		{
-			"version": "2026.12.15-2325",
-			"it": [
-				"Programma per creare: **Controlla** segnala le voci delle regole che non esistono, prima ignorate senza avviso.",
-				"Programma per creare: i comandi per le IA trovano anche i file scritti con il solo nome."
-			],
-			"en": [
-				"Creator program: **Check** points out rule entries that don't exist; before, they were ignored without a warning.",
-				"Creator program: the commands for AIs also find files written by name only."
 			]
 		}
 	]
