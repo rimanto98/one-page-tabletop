@@ -3,8 +3,9 @@
 This manual explains how to turn a one-page **roll & write** game (dice or cards, a pencil, a sheet) into a game for
 **One Page Tabletop**. Every rule has an example to copy, and every page can also be read on its own.
 
-If you want an AI to help you, start from one of these two pages: **Writing the rules with an AI**, if you talk to the AI in
-a chat, or **An AI that creates the game on its own**, if the AI opens your files and runs programs, like Claude Code.
+The simplest way to create a game is to have an AI do it: the page **An AI that creates the game on its own** is all you
+need. The rest of the manual is the technical part, for those who want to write the rules themselves, get help from an AI in
+a chat (page **Writing the rules with an AI**) or understand how a game is made.
 
 ## What you need
 
@@ -19,14 +20,14 @@ a chat, or **An AI that creates the game on its own**, if the AI opens your file
 You write the rules by combining the ones the app knows: dice, cards, boxes, numbers to write, shapes, paths, pieces and
 many more. If your game has a rule that is not in the manual, use the one that is closest to it.
 
-## How it works
+## Creating the game yourself
 
 
-You create the game with the **creator program**, One Page Tabletop Creator, which is separate from the app you play
-with. You open it from the website, on the page **Create a game**: **Open in the browser**, with nothing to install, or
-**Download for Windows**.
+To create the game yourself you use the **creator program**, One Page Tabletop Creator, which is separate from the app you play
+with. You open it from the website, on the page **Create it yourself, step by step**: **Open in the browser**, with
+nothing to install, or **Download for Windows**.
 
-The first screen has the **New game** button and the list **Your games**. When you open a game, five tabs appear at the
+The first screen has **Create it yourself**, with the **New game** button, and the list **Your games**. When you open a game, five tabs appear at the
 top: **Boxes**, **Rules**, **Check**, **Try** and **Share**. Each step below, from 2 to 6, is done in the tab with the
 same name.
 
@@ -615,14 +616,15 @@ marked.
   "text": "Monete {counter:coins}: cosa compri?",
   "again": true,
   "options": [
-    {"label": "Una stella (3)", "id": "star", "if": [{"type": "counter", "counter": "coins", "min": 3}], "do": [{"action": "add", "counter": "coins", "amount": -3}, {"action": "mark_next", "group": "star"}]},
-    {"label": "Un passo (1)", "if": [{"type": "counter", "counter": "coins", "min": 1}], "do": [{"action": "add", "counter": "coins", "amount": -1}, {"action": "mark_next", "group": "sequence"}]},
+    {"label": "Una stella", "note": "Paghi 3 monete", "id": "star", "if": [{"type": "counter", "counter": "coins", "min": 3}], "do": [{"action": "add", "counter": "coins", "amount": -3}, {"action": "mark_next", "group": "star"}]},
+    {"label": "Un passo", "note": "Paghi 1 moneta", "if": [{"type": "counter", "counter": "coins", "min": 1}], "do": [{"action": "add", "counter": "coins", "amount": -1}, {"action": "mark_next", "group": "sequence"}]},
     {"label": "Esci", "id": "out", "done": true}
   ]
 }
 ```
 
 - `options`: the buttons. `label` is the text, `if` (optional) the conditions: if they don't hold the button is off.
+  `note` (optional) is the explanation, shown smaller under the text: what it costs, what it gives.
   `do` are the button's actions (`stop` too, to leave a repeat). `id` (optional) is the choice's name for **Learn to
   play** (a `choose` step with `choice`); by default it's the button's number, from `1`.
 - `again`: `true` = after a choice the buttons come back, until a button with `done`: `true` is chosen (a market: buy
@@ -631,7 +633,11 @@ marked.
   in view, off.
 - If no button is on, the choice is skipped. The history keeps the chosen button.
 
-In texts (`text`, `log`, `label`) `{counter:coins}` becomes the value of the counter `coins` and `{dice:white}` the
+**Short texts.** A button's text is 2–4 words (at most 32 letters): **A star**, with the price in the `note`. The `text`
+first says what to do (**Tap a box.**), then the state if needed (**You have 3 coins.**), in less than 120 letters: a phone
+has no room for more. **Check** warns about the ones that are too long.
+
+In texts (`text`, `log`, `label`, `note`) `{counter:coins}` becomes the value of the counter `coins` and `{dice:white}` the
 dice of group `white` rolled in the turn. A market, a trade or a recipe are choices: `if` says whether you can pay,
 `do` pays and gives.
 
@@ -813,7 +819,7 @@ with different numbers are still left, the player picks one.
   the chosen die (for example `dice` with `value`: the column of the number) and the target's own `conditions` too
   (optional, as in `touch`: two targets on the same boxes can want different dice and do different actions; the first
   one that fits counts); they are marked with their effects.
-  With `label`: a button, enabled if `if` holds with the die; with `dice` (for example `2`) the button takes several
+  With `label`: a button (with a `note` too, as in `choose`), enabled if `if` holds with the die; with `dice` (for example `2`) the button takes several
   dice: after the first one the player taps the other small dice, then the actions start. `do`: the actions after
   using it. With `mark`: `false`
   the box is not marked and only the target's `conditions` count (to move a piece, page **Pieces**).
@@ -850,7 +856,7 @@ answers (a roll, a choice, a tap, a die to use): for items or powers to use when
 }
 ```
 
-- Each button has `label`, `if` (it is shown only if it holds) and `do`: the actions, done at once; when they are over
+- Each button has `label` (and `note`, as in `choose`), `if` (it is shown only if it holds) and `do`: the actions, done at once; when they are over
   the game goes back to what was going on. Actions that wait for the player (for example a `touch`) work too.
 - `during` (optional): the actions during which the button is shown, by name (for instance `["assign"]`: only while
   choosing a die to use, not halfway through a tap). Without it, it's always shown.
@@ -2449,11 +2455,12 @@ steps (1 by default) from a piece of that kind, with `zones` or `groups` only th
 # Learn to play
 
 
-**Learn to play** is a guided game that teaches the game one step at a time. Players open it in the app, with the button
-under **Play** on the game's card.
+**Learn to play** is a guided game that teaches the game one step at a time. Players open it from
+the game's page, with the **Learn to play** button.
 
 Each step is a speech bubble with a sentence. If the step asks for a move (roll, mark a box, confirm, choose), the game
-goes on when the player makes it; if it is just to read, it goes on with **Next**. During the guided game only the step's
+goes on when the player makes it; if it is just to read, it goes on with **Next**. The box, the die or the button to tap
+has a pulsing yellow outline; an equal die, with the same number and the same colour, works too. During the guided game only the step's
 move is allowed, and the dice always show the numbers you wrote: this way the sentences always match what is on the
 screen. The last step is to read, and **Done** goes back to the game's menu. The guided game is not saved and does not
 count in the best scores.
@@ -2493,7 +2500,8 @@ Each step:
 - `dice`: with `"roll"`, the dice values (otherwise from the seed).
 - `zone`: with `"mark"`, the box to tap; `value`: the number to write (or the number of the choice) if there is more
   than one.
-- `choice`: with `"choose"`, the button to press; `throws`: the results of the rolls the choice makes, in order
+- `choice`: with `"choose"`, the button to press (its `id`, or `"pick:2"` and `"hold:2"` for the third die of the
+  panel: counting starts from 0); `throws`: the results of the rolls the choice makes, in order
   (`[[5, 2], [3]]`). `throws` also goes with `"mark"` and `"confirm"`, if they start a roll (for instance the dice that
   roll by themselves on the next turn).
 - `player`: the player who makes the move or whose sheet is shown (default 0, the first).
@@ -2502,8 +2510,12 @@ Each step:
   points), `menu` (the menu), `players` (the players), `choices` (the choice buttons).
 
 **Check** plays the steps one by one and lists those that don't work (a box that cannot be marked with those dice, a
-choice that isn't there). A good tutorial is short (10 to 30 steps), shows every part of the sheet at least once and
-ends by saying how to win.
+choice that isn't there). A good tutorial is short: 10 to 30 steps, with sentences of about thirty words. It plays
+one whole turn, two at most, and does not repeat what it has already shown; rare cases are told in a couple of bubbles at
+the end, along with how to win. **Check** warns if there are more than 36 steps or if a bubble goes over 45 words.
+Always say what to tap with the words on the screen: the button's name between `**`, the die's number (and its colour, if
+two dice show the same number in different colours). **Check** warns if, with more than one button lit, the sentence
+doesn't name the right one.
 
 The tutorial's texts, like the group names, stay in the language you write them in.
 
@@ -2521,7 +2533,7 @@ are on the page **An AI that creates the game on its own**.
 
 
 - **The creator program**, One Page Tabletop Creator: it is free and separate from the app you play with. You open it from
-  the website, on the page **Create a game**: **Open in the browser** or **Download for Windows**. All the buttons named on
+  the website, on the page **Create it yourself, step by step**: **Open in the browser** or **Download for Windows**. All the buttons named on
   this page are in the program.
 - **The game sheet**: an image or a PDF on your computer.
 - **The game's rules**: the rulebook, a PDF too, or an explanation in your own words.
@@ -2532,7 +2544,7 @@ You don't have to look for the manual for the AI: it is already in the text you 
 ## Where things are in the program
 
 
-The first screen has the **New game** button and the list **Your games**. When you open a game, five tabs appear at the
+The first screen has **Create it yourself**, with the **New game** button, and the list **Your games**. When you open a game, five tabs appear at the
 top:
 
 - **Boxes**: your sheet, with the boxes to mark. **Find** looks for the boxes; **Group…** names the ones you selected.
@@ -2589,7 +2601,7 @@ An example of how to explain the game in the chat (step 4):
   **↶** in the **Boxes** tab.
 - **Paste the rules… doesn't find the rules in the answer.** Copy the AI's whole answer again: the rules are the block of
   text that starts with `{`.
-- **You want to ask the AI questions before you start.** On the website, on the page **Create a game**, tap **Copy the
+- **You want to ask the AI questions before you start.** On the website, on the page **Create it yourself, step by step**, tap **Copy the
   manual** and paste it into the chat. That text is only the manual: to have the rules written use **Copy for the AI**,
   which also contains your sheet's boxes.
 
@@ -2672,7 +2684,8 @@ they are made don't send them again: the next answer only needs `rules` and the 
 In the creator program, the **Check** tab shows three things:
 
 - the **errors**: badly written parts of the rules, to fix before sharing the game;
-- the **warnings**: parts that work but might be a mistake, for example a group that is never marked;
+- the **warnings**: parts that work but might be a mistake, for example a group that is never marked, or texts too long
+  for a phone;
 - **The rules in sentences**: read them as if you were a player. If a sentence differs from the rulebook, that rule needs
   fixing.
 
@@ -2684,20 +2697,19 @@ reaches its end.
 
 
 An AI that works on your computer can create the whole game for you, from the sheet to the `.optgame` file. You send it a
-message and answer its questions: **you don't have to download the creator program or type commands**, the AI does it.
+message and answer its questions: it takes care of the rest.
 
-You need a Windows computer and an AI that can read your files and run programs, such as Claude Code. A chat window is not
-enough, not even if the AI is installed on your computer (for example Ollama's chat): with a chat, follow the page
-**Writing the rules with an AI**.
+You need a Windows computer with an AI that opens files and runs programs, such as Claude Code. A chat window is not
+enough, not even if the AI is installed on your computer: with a chat, follow the page **Writing the rules with an AI**.
 
 ## What you do
 
-1. Put the game's sheet and rulebook (images or PDFs) in a folder.
-2. Open the AI on your computer and paste the message below. At the end, write where the folder is, for example
-   `C:\Games\My game`.
-3. If the AI asks for permission to download or run the program, allow it. If it asks how a rule works, answer.
-4. When it has finished, you find the `.optgame` file in the same folder: add it to the app with **Import** and play. If
-   a rule is not right, tell the AI and have it fixed.
+1. **Prepare a folder.** Put the game's sheet and rulebook in it: photos, images or PDFs.
+2. **Send the AI the message below.** At the end, write where the folder is, for example `C:\Games\My game`.
+3. **Wait and play.** If the AI asks for a permission or how a rule works, answer. At the end you find the `.optgame` file
+   in the folder: add it to the app with **Import**.
+
+Did you find a wrong rule while playing? Tell the AI: it corrects the game and makes the file again.
 
 The message to copy:
 
@@ -2707,7 +2719,7 @@ The message to copy:
 > Ask me only about the rules that are unclear. The sheet and the rulebook are in this folder:
 
 Do you already have the creator program on your computer? There is a ready-made message on its first screen too, in the
-box **Let an AI create the game**: tap **Copy the message**.
+box **Let an AI create it**: tap **Copy the message**.
 
 ## Instructions for the AI
 

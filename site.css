@@ -385,11 +385,12 @@ details[open] summary svg { transform: rotate(90deg); }
 	border-radius: var(--radius); background: var(--paper-deep); }
 .manual-page pre code { padding: 0; background: none; font-size: 14px; line-height: 1.5; overflow-wrap: normal; }
 /* Un messaggio da copiare: va a capo, sotto il pulsante **Copia**. */
-.manual-page pre.message { margin-top: var(--m); padding-top: 52px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.manual-page pre.message { margin-top: var(--m); padding-top: 72px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .manual-page blockquote { margin: var(--m) 0 0; padding: var(--m) var(--l); border-left: 4px solid var(--paper-line);
 	border-radius: 0 var(--radius) var(--radius) 0; background: rgba(255, 255, 255, 0.35); }
 .manual-page blockquote p + p { margin-top: var(--s); }
 .manual-page .steps { margin-top: var(--l); }
+.steps li > div { flex: 1; min-width: 0; }
 .intro-actions { display: flex; flex-wrap: wrap; gap: var(--m); padding-top: var(--s); }
 /* Il pulsante **Copia** degli esempi, piccolo, in alto a destra (site.js mette l'esempio in .code-block). */
 .code-block { position: relative; }

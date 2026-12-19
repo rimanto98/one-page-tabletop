@@ -3,8 +3,9 @@
 Questo manuale spiega come trasformare un gioco **roll & write** da una pagina (dadi o carte, matita, un foglio) in
 un gioco per **One Page Tabletop**. Ogni regola ha un esempio da copiare, e ogni pagina si legge anche da sola.
 
-Se vuoi farti aiutare da un'IA, parti da una di queste due pagine: **Scrivere le regole con un'IA**, se con l'IA parli in
-una chat, oppure **Un'IA che crea il gioco da sola**, se l'IA apre i tuoi file e avvia i programmi, come Claude Code.
+Il modo più semplice di creare un gioco è farlo fare a un'IA: ti basta la pagina **Un'IA che crea il gioco da sola**. Il
+resto del manuale è la parte tecnica, per chi vuole scrivere le regole da sé, farsi aiutare da un'IA in una chat (pagina
+**Scrivere le regole con un'IA**) o capire come è fatto un gioco.
 
 ## Cosa ti serve
 
@@ -19,14 +20,14 @@ una chat, oppure **Un'IA che crea il gioco da sola**, se l'IA apre i tuoi file e
 Le regole si scrivono combinando quelle che l'app conosce: dadi, carte, caselle, numeri da scrivere, forme, percorsi,
 pedine e molte altre. Se il tuo gioco ha una regola che nel manuale non c'è, usa quella che le somiglia di più.
 
-## Come si lavora
+## Creare il gioco da sé
 
 
-Il gioco si crea con il **programma per creare**, One Page Tabletop Creator, che è separato dall'app con cui si gioca.
-Lo apri dal sito, nella pagina **Crea un gioco**: **Apri nel browser**, senza installare niente, o **Scarica per
-Windows**.
+Chi crea il gioco da sé usa il **programma per creare**, One Page Tabletop Creator, che è separato dall'app con cui si gioca.
+Lo apri dal sito, nella pagina **Crealo tu, passo per passo**: **Apri nel browser**, senza installare niente, o
+**Scarica per Windows**.
 
-Nella prima schermata ci sono il pulsante **Nuovo gioco** e l'elenco **I tuoi giochi**. Quando apri un gioco, in alto
+Nella prima schermata ci sono **Crealo tu**, con il pulsante **Nuovo gioco**, e l'elenco **I tuoi giochi**. Quando apri un gioco, in alto
 compaiono cinque schede: **Caselle**, **Regole**, **Controlla**, **Prova** e **Condividi**. Ogni passo qui sotto, dal 2
 al 6, si fa nella scheda con lo stesso nome.
 
@@ -618,14 +619,15 @@ si segna una stella.
   "text": "Monete {counter:coins}: cosa compri?",
   "again": true,
   "options": [
-    {"label": "Una stella (3)", "id": "star", "if": [{"type": "counter", "counter": "coins", "min": 3}], "do": [{"action": "add", "counter": "coins", "amount": -3}, {"action": "mark_next", "group": "star"}]},
-    {"label": "Un passo (1)", "if": [{"type": "counter", "counter": "coins", "min": 1}], "do": [{"action": "add", "counter": "coins", "amount": -1}, {"action": "mark_next", "group": "sequence"}]},
+    {"label": "Una stella", "note": "Paghi 3 monete", "id": "star", "if": [{"type": "counter", "counter": "coins", "min": 3}], "do": [{"action": "add", "counter": "coins", "amount": -3}, {"action": "mark_next", "group": "star"}]},
+    {"label": "Un passo", "note": "Paghi 1 moneta", "if": [{"type": "counter", "counter": "coins", "min": 1}], "do": [{"action": "add", "counter": "coins", "amount": -1}, {"action": "mark_next", "group": "sequence"}]},
     {"label": "Esci", "id": "out", "done": true}
   ]
 }
 ```
 
 - `options`: i pulsanti. `label` è la scritta, `if` (facoltativo) le condizioni: se non valgono il pulsante è spento.
+  `note` (facoltativo) è la spiegazione, che si legge più piccola sotto la scritta: quanto costa, che cosa dà.
   `do` sono le azioni del pulsante (anche `stop`, per uscire da una ripetizione). `id` (facoltativo) è il nome della
   scelta per **Impara a giocare** (passo `choose` con `choice`); di base è il numero del pulsante, da `1`.
 - `again`: `true` = dopo una scelta si torna ai pulsanti, finché si sceglie un pulsante con `done`: `true` (un mercato:
@@ -634,7 +636,11 @@ si segna una stella.
   spenti.
 - Se nessun pulsante è acceso la scelta si salta. Nella cronologia resta il pulsante scelto.
 
-Nei testi (`text`, `log`, `label`) `{counter:coins}` diventa il valore del contatore `coins` e `{dice:white}` i dadi
+**Scritte brevi.** La scritta di un pulsante è di 2–4 parole (al massimo 32 lettere): **Una stella**, e il prezzo nella
+`note`. Il `text` dice prima di tutto che cosa fare (**Tocca una casella.**), poi se serve lo stato (**Hai 3 monete.**),
+in meno di 120 lettere: di più su un telefono non ci sta. **Controlla** avvisa di quelle troppo lunghe.
+
+Nei testi (`text`, `log`, `label`, `note`) `{counter:coins}` diventa il valore del contatore `coins` e `{dice:white}` i dadi
 del gruppo `white` usciti nel turno. Un mercato, uno scambio o una ricetta sono scelte: `if` dice se si può pagare, `do`
 paga e dà.
 
@@ -817,7 +823,7 @@ anche così restano dadi con numeri diversi, va scelto.
   con il dado scelto (per esempio `dice` con `value`: la colonna del numero) e anche le `conditions` del bersaglio
   (facoltative, come in `touch`: due bersagli sulle stesse caselle possono volere dadi diversi e fare azioni diverse;
   vale il primo che va bene); si segnano con i loro effetti. Con
-  `label`: un pulsante, acceso se `if` vale con il dado; con `dice` (per esempio `2`) il pulsante prende più dadi:
+  `label`: un pulsante (anche con `note`, come in `choose`), acceso se `if` vale con il dado; con `dice` (per esempio `2`) il pulsante prende più dadi:
   dopo il primo chi gioca tocca gli altri dadi piccoli, poi partono le azioni. `do`: le azioni dopo averlo usato. Con `mark`: `false` la
   casella non si segna e contano solo le `conditions` del bersaglio (per spostare una pedina, pagina **Pedine**).
 - Nei testi e nelle azioni `{"die": "white"}` vale il dado che si sta usando.
@@ -853,7 +859,7 @@ risposta (un tiro, una scelta, un tocco, un dado da usare): per oggetti o poteri
 }
 ```
 
-- Ogni pulsante ha `label`, `if` (si vede solo se vale) e `do`: le azioni, che si fanno subito; finite, si torna a ciò
+- Ogni pulsante ha `label` (e `note`, come in `choose`), `if` (si vede solo se vale) e `do`: le azioni, che si fanno subito; finite, si torna a ciò
   che si stava facendo. Anche le azioni che aspettano chi gioca (per esempio un `touch`).
 - `during` (facoltativo): le azioni durante le quali il pulsante si vede, per nome (per esempio `["assign"]`: solo
   mentre si sceglie un dado da usare, non a metà di un tocco). Senza, si vede sempre.
@@ -2460,11 +2466,13 @@ passi (di base 1) da una pedina di quel tipo, con `zones` o `groups` solo quelle
 # Impara a giocare
 
 
-**Impara a giocare** è una partita guidata che insegna il gioco un passo alla volta. Chi gioca la apre dall'app, con il
-pulsante sotto **Gioca** nella scheda del gioco.
+**Impara a giocare** è una partita guidata che insegna il gioco un passo alla volta. Chi gioca la apre dalla
+pagina del gioco, con il pulsante **Impara a giocare**.
 
 Ogni passo è un fumetto con una frase. Se il passo chiede una mossa (lanciare, segnare una casella, confermare,
-scegliere), si va avanti quando chi gioca la fa; se è solo da leggere, si va avanti con **Avanti**. Durante la partita
+scegliere), si va avanti quando chi gioca la fa; se è solo da leggere, si va avanti con **Avanti**. La casella, il dado
+o il pulsante da toccare hanno un bordo giallo che respira; un dado uguale, con lo stesso numero e lo stesso colore, va
+bene lo stesso. Durante la partita
 guidata si può fare solo la mossa del passo, e i dadi danno sempre i numeri che hai scritto tu: così le frasi
 corrispondono sempre a ciò che si vede. L'ultimo passo è da leggere, e con **Fine** si torna al menu del gioco. La
 partita guidata non si salva e non conta nei migliori punteggi.
@@ -2505,7 +2513,8 @@ Ogni passo:
 - `dice`: con `"roll"`, i valori dei dadi (altrimenti dal seme).
 - `zone`: con `"mark"`, la casella da toccare; `value`: il numero da scrivere (o il numero della scelta) se ce n'è più
   d'uno.
-- `choice`: con `"choose"`, il pulsante da premere; `throws`: gli esiti dei tiri che la scelta fa, in ordine
+- `choice`: con `"choose"`, il pulsante da premere (il suo `id`, o `"pick:2"` e `"hold:2"` per il terzo dado del
+  pannello: si conta da 0); `throws`: gli esiti dei tiri che la scelta fa, in ordine
   (`[[5, 2], [3]]`). `throws` va anche con `"mark"` e `"confirm"`, se fanno partire un tiro (per esempio i dadi che si
   tirano da soli al turno dopo).
 - `player`: il giocatore che fa la mossa o di cui si guarda il foglio (di base 0, il primo).
@@ -2514,8 +2523,12 @@ Ogni passo:
   punti), `menu` (il menu), `players` (i giocatori), `choices` (i pulsanti delle scelte).
 
 **Controlla** gioca i passi uno per uno e dice quelli che non vanno (una casella che non si può segnare con quei dadi,
-una scelta che non c'è). Un buon tutorial è breve (da 10 a 30 passi), fa vedere ogni parte del foglio almeno una volta
-e finisce dicendo come si vince.
+una scelta che non c'è). Un buon tutorial è breve: da 10 a 30 passi, con frasi
+di una trentina di parole. Fa giocare un turno intero, al massimo due, e non ripete ciò che ha già fatto vedere; i casi
+rari si raccontano in un paio di fumetti alla fine, dicendo come si vince. **Controlla** avvisa se i passi sono più di
+36 o se un fumetto supera le 45 parole. Di' sempre che cosa toccare con le parole che si vedono: il nome del pulsante tra
+`**`, il numero del dado (e il colore, se ce ne sono due con lo stesso numero ma di colore diverso). **Controlla** avvisa
+se, con più pulsanti accesi, la frase non nomina quello giusto.
 
 I testi del tutorial, come i nomi dei gruppi, restano nella lingua in cui li scrivi.
 
@@ -2533,7 +2546,7 @@ nella pagina **Un'IA che crea il gioco da sola**.
 
 
 - **Il programma per creare**, One Page Tabletop Creator: è gratis e separato dall'app con cui si gioca. Lo apri dal sito,
-  nella pagina **Crea un gioco**: **Apri nel browser** o **Scarica per Windows**. Tutti i pulsanti nominati in questa
+  nella pagina **Crealo tu, passo per passo**: **Apri nel browser** o **Scarica per Windows**. Tutti i pulsanti nominati in questa
   pagina sono nel programma.
 - **Il foglio del gioco**: un'immagine o un PDF sul tuo computer.
 - **Le regole del gioco**: il regolamento, anche in PDF, oppure una spiegazione con parole tue.
@@ -2544,7 +2557,7 @@ Il manuale per l'IA non devi cercarlo: è già nel testo che copi dal programma.
 ## Dove sono le cose nel programma
 
 
-Nella prima schermata ci sono il pulsante **Nuovo gioco** e l'elenco **I tuoi giochi**. Quando apri un gioco, in alto
+Nella prima schermata ci sono **Crealo tu**, con il pulsante **Nuovo gioco**, e l'elenco **I tuoi giochi**. Quando apri un gioco, in alto
 compaiono cinque schede:
 
 - **Caselle**: il tuo foglio, con le caselle da segnare. **Trova** cerca le caselle; **Gruppo…** dà un nome a quelle che
@@ -2603,8 +2616,8 @@ Un esempio di come spiegare il gioco nella chat (passo 4):
   nella scheda **Caselle** tocca **↶**.
 - **Incolla le regole… non trova le regole nella risposta.** Copia di nuovo tutta la risposta dell'IA: le regole sono il
   blocco di testo che comincia con `{`.
-- **Vuoi fare domande all'IA prima di cominciare.** Sul sito, nella pagina **Crea un gioco**, tocca **Copia il manuale** e
-  incollalo nella chat. Quel testo è solo il manuale: per far scrivere le regole usa **Copia per l'IA**, che contiene anche
+- **Vuoi fare domande all'IA prima di cominciare.** Sul sito, nella pagina **Crealo tu, passo per passo**, tocca **Copia il
+  manuale** e incollalo nella chat. Quel testo è solo il manuale: per far scrivere le regole usa **Copia per l'IA**, che contiene anche
   le caselle del tuo foglio.
 
 Le tre parti qui sotto (**Il testo per l'IA**, **Correggere le caselle**, **Errori frequenti**) sono istruzioni per l'IA, che le
@@ -2688,7 +2701,8 @@ sono fatte non rimandarle: nella risposta dopo bastano `rules` e le correzioni n
 Nel programma per creare, la scheda **Controlla** mostra tre cose:
 
 - gli **errori**: parti delle regole scritte male, da correggere prima di condividere il gioco;
-- gli **avvisi**: parti che funzionano ma potrebbero essere uno sbaglio, per esempio un gruppo che non si segna mai;
+- gli **avvisi**: parti che funzionano ma potrebbero essere uno sbaglio, per esempio un gruppo che non si segna mai, o
+  scritte troppo lunghe per un telefono;
 - **Le regole in frasi**: leggile come se fossi chi gioca. Se una frase è diversa dal regolamento, la regola va corretta.
 
 Poi apri la scheda **Prova**: con **Gioca una partita** giochi davvero, con **Fai giocare il computer** controlli che la
@@ -2699,21 +2713,19 @@ partita arrivi alla fine.
 
 
 Un'IA che lavora sul tuo computer può creare tutto il gioco al posto tuo, dal foglio al file `.optgame`. Tu le mandi un
-messaggio e rispondi alle sue domande: **non devi scaricare il programma per creare né scrivere comandi**, lo fa lei.
+messaggio e rispondi alle sue domande: al resto pensa lei.
 
-Serve un computer Windows e un'IA che sa leggere i tuoi file e avviare programmi, come Claude Code. Una finestra di chat
-non basta, nemmeno se l'IA è installata sul tuo computer (per esempio la chat di Ollama): con una chat segui la pagina
-**Scrivere le regole con un'IA**.
+Ti serve un computer Windows con un'IA che apre i file e avvia i programmi, come Claude Code. Una finestra di chat non
+basta, nemmeno se l'IA è installata sul tuo computer: con una chat segui la pagina **Scrivere le regole con un'IA**.
 
 ## Che cosa fai tu
 
-1. Metti in una cartella il foglio e il regolamento del gioco (immagini o PDF).
-2. Apri l'IA sul tuo computer e incolla il messaggio qui sotto. In fondo scrivi dov'è la cartella, per esempio
-   `C:\Giochi\Il mio gioco`.
-3. Se l'IA chiede il permesso di scaricare o avviare il programma, daglielo. Se ti chiede come funziona una regola,
-   rispondi.
-4. Quando ha finito, nella stessa cartella trovi il file `.optgame`: aggiungilo all'app con **Importa** e gioca. Se una
-   regola non è giusta, scrivilo all'IA e falla correggere.
+1. **Prepara una cartella.** Mettici il foglio e il regolamento del gioco: foto, immagini o PDF.
+2. **Manda all'IA il messaggio qui sotto.** In fondo scrivi dov'è la cartella, per esempio `C:\Giochi\Il mio gioco`.
+3. **Aspetta e gioca.** Se l'IA ti chiede un permesso o come funziona una regola, rispondi. Alla fine nella cartella trovi
+   il file `.optgame`: aggiungilo all'app con **Importa**.
+
+Giocando trovi una regola sbagliata? Scrivilo all'IA: corregge il gioco e rifà il file.
 
 Il messaggio da copiare:
 
@@ -2723,7 +2735,7 @@ Il messaggio da copiare:
 > Chiedimi solo le regole che non sono chiare. Il foglio e il regolamento sono in questa cartella:
 
 Hai già il programma per creare sul computer? Trovi un messaggio già pronto anche nella sua prima schermata, nel riquadro
-**Fai creare il gioco a un'IA**: tocca **Copia il messaggio**.
+**Fallo creare a un'IA**: tocca **Copia il messaggio**.
 
 ## Istruzioni per l'IA
 

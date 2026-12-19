@@ -1,23 +1,52 @@
 {
-	"version": "2026.12.18-2346",
+	"version": "2026.12.19-1413",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-2346/One-Page-Tabletop.exe",
-			"bytes": 116752760,
-			"sha256": "e0d897799118e330b9e9687ffcb1dc33951bc75d6a500eb40c691f1c7d03c7c1"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.19-1413/One-Page-Tabletop.exe",
+			"bytes": 116775656,
+			"sha256": "f907f275f214d3afe994234348b8e3b29d5ba33f00f3f1afd10bba66fde17e0d"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-2346/One-Page-Tabletop.apk",
-			"bytes": 33268825,
-			"sha256": "e2055161d4efd7336c699777322ddd7805a2e56e8c3a2ff7559610295135d1ef"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.19-1413/One-Page-Tabletop.apk",
+			"bytes": 33285861,
+			"sha256": "b70c0be27824f6ec1370b237ae702f0a214c959955e015c6c733e09b26c32f82"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.18-2346/One-Page-Tabletop-Creator.exe",
-			"bytes": 115610072,
-			"sha256": "9a3581f0af19c0300dfd4d4a7c340fce502ab6e98426aa5ab2f2a09e61c8e32d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.19-1413/One-Page-Tabletop-Creator.exe",
+			"bytes": 115640480,
+			"sha256": "d834aac4dfa27bde75edf66a451daa5b196b7513c00f0b2a6da03300742ac86f"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.19-1413",
+			"it": [
+				"La libreria è più compatta: una riga per gioco, quelli giocati di recente in cima, e puoi vedere solo quelli **Da soli** o **In gruppo**.",
+				"Toccando un gioco si apre la sua pagina. Se è per una persona sola, **Gioca** comincia subito.",
+				"**Tieni premuto** su una carta o su una parte del foglio per vederla da vicino.",
+				"I pulsanti dicono poche parole, con la spiegazione sotto più piccola, e i dadi nel pannello sono meno ingombranti.",
+				"**Impara a giocare** è più breve nei giochi più lunghi. Per averlo, importa di nuovo il file del gioco.",
+				"**Impara a giocare** indica proprio il dado o il pulsante da toccare, con un bordo giallo; se due dadi sono uguali va bene uno qualsiasi.",
+				"Nel browser **Scarica l'app** è in alto a destra, senza scorrere i giochi.",
+				"**I tuoi dati** è più semplice: **Da un dispositivo all'altro…** per portarli con te, **Copia di sicurezza…** per tenerli in un file.",
+				"Chi crea un gioco può mettere una spiegazione sotto i pulsanti, e **Controlla** avvisa quando una scritta è troppo lunga o un fumetto non dice quale pulsante premere.",
+				"Creare un gioco è più semplice: il sito e il programma per creare partono dai tre passi per farlo fare tutto a un'IA. La parte tecnica è in una pagina a parte.",
+				"Le pagine scorrono col dito anche nei browser in cui restavano ferme, come Safari su iPhone."
+			],
+			"en": [
+				"The library is more compact: one row per game, the recently played ones on top, and you can see only the **Solo** ones or those to play **With others**.",
+				"Tapping a game opens its page. If it is for one person, **Play** starts right away.",
+				"**Press and hold** a card or a part of the sheet to see it up close.",
+				"Buttons say just a few words, with the explanation below in smaller text, and the dice in the panel take up less room.",
+				"**Learn to play** is shorter in the longest games. To get it, import the game's file again.",
+				"**Learn to play** points at the exact die or button to tap, with a yellow outline; if two dice are equal, either one works.",
+				"In the browser, **Download the app** is at the top right, with no need to scroll past your games.",
+				"**Your data** is simpler: **From one device to another…** to take it with you, **Backup…** to keep it in a file.",
+				"Game creators can add an explanation under buttons, and **Check** warns when a text is too long or a bubble doesn't say which button to press.",
+				"Creating a game is simpler: the website and the creator program start from the three steps to have an AI do it all. The technical part is on a separate page.",
+				"Pages scroll with your finger also in the browsers where they stayed still, such as Safari on iPhone."
+			]
+		},
 		{
 			"version": "2026.12.18-2346",
 			"it": [
@@ -161,19 +190,6 @@
 				"Better-looking dice: numbers and pips are carved in, and the light changes as the die turns.",
 				"New see-through **Glass** finish instead of glitter; the other finishes are calmer too.",
 				"In the browser, the dice are ready sooner."
-			]
-		},
-		{
-			"version": "2026.12.16-0325",
-			"it": [
-				"Per chi crea: i regolamenti pieni di illustrazioni pesano molto meno, e così il file del gioco da condividere.",
-				"Per chi crea: il contorno di una casella può evidenziarne solo una parte, per esempio la riga che vale adesso (**Effetti** nel manuale).",
-				"Per chi crea: confrontando il valore di una casella, il gioco guarda sempre quella giusta e non l'ultima toccata."
-			],
-			"en": [
-				"For creators: rulebooks full of pictures take up much less space, and so does the game file you share.",
-				"For creators: a box's outline can highlight just one part of it, such as the row that counts now (**Effects** in the manual).",
-				"For creators: when comparing a box's value, the game always looks at the right box, not the last one touched."
 			]
 		}
 	]

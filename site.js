@@ -173,9 +173,10 @@
 		box.append(block);
 		const button = document.createElement('button');
 		button.type = 'button';
-		button.className = 'key copy-code';
+		const message = block.classList.contains('message');
+		button.className = message ? 'key primary copy-code' : 'key copy-code';
 		button.append(document.createElement('span'));
-		button.firstChild.textContent = document.body.dataset.copy;
+		button.firstChild.textContent = message ? document.body.dataset.copyMessage : document.body.dataset.copy;
 		button.addEventListener('click', () => copy(button, block.querySelector('code').textContent));
 		box.append(button);
 	});

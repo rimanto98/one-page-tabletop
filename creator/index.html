@@ -21,6 +21,9 @@ body {
 	touch-action: none;
 	font-family: "Fredoka", system-ui, sans-serif;
 	-webkit-tap-highlight-color: transparent;
+	/* Tenendo premuto sul foglio lo si vede da vicino: il browser non deve selezionare né aprire il suo menu. */
+	-webkit-user-select: none; user-select: none;
+	-webkit-touch-callout: none;
 }
 #canvas { display: block; }
 #canvas:focus { outline: none; }
@@ -94,7 +97,7 @@ a.key {
 <div id="busy" role="status"><div><span class="die"></span><span id="busy-text"></span></div></div>
 <script src="../motore/godot-97dea4921f38.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"../motore/godot-97dea4921f38","mainPack":"app-b7692b504091.pck","experimentalVK":true,"fileSizes":{"app-b7692b504091.pck":2352980,"../motore/godot-97dea4921f38.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"../motore/godot-97dea4921f38","mainPack":"app-35b16b45ae96.pck","experimentalVK":true,"fileSizes":{"app-35b16b45ae96.pck":2383388,"../motore/godot-97dea4921f38.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 // La musica del menu, che l'app chiede quando è già partita (MusicPlayer); l'indirizzo lo scrive tools/web_files.gd.
