@@ -1,23 +1,32 @@
 {
-	"version": "2026.12.19-1413",
+	"version": "2026.12.19-1917",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.19-1413/One-Page-Tabletop.exe",
-			"bytes": 116775656,
-			"sha256": "f907f275f214d3afe994234348b8e3b29d5ba33f00f3f1afd10bba66fde17e0d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.19-1917/One-Page-Tabletop.exe",
+			"bytes": 116775640,
+			"sha256": "3a2bd3b4160f5052e8d965b2955b99880e4e38e0538a1c5b7e426ad5d7401c48"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.19-1413/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.19-1917/One-Page-Tabletop.apk",
 			"bytes": 33285861,
-			"sha256": "b70c0be27824f6ec1370b237ae702f0a214c959955e015c6c733e09b26c32f82"
+			"sha256": "5e0a0d816d42f74256610021967e1957f8eade7383da1366b1fdbb86652d5c99"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.19-1413/One-Page-Tabletop-Creator.exe",
-			"bytes": 115640480,
-			"sha256": "d834aac4dfa27bde75edf66a451daa5b196b7513c00f0b2a6da03300742ac86f"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.19-1917/One-Page-Tabletop-Creator.exe",
+			"bytes": 115640496,
+			"sha256": "e4b164c4c946b6f78ac8e2bb7c6546c62822b2edf5d3434dc14b0194bfd9ba4c"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.19-1917",
+			"it": [
+				"Si possono giocare giochi con tavoli più grandi: fino a 200 posti per carte, mappe e segnalini (prima 100)."
+			],
+			"en": [
+				"You can play games with bigger tables: up to 200 places for cards, maps and tokens (it was 100)."
+			]
+		},
 		{
 			"version": "2026.12.19-1413",
 			"it": [
@@ -177,19 +186,6 @@
 				"While you try out a tile, the marks of its cell no longer cover it.",
 				"For creators: the manual has a new section, **Tiles with lines** (page **The round**), with a whole example game.",
 				"For creators: **Check** explains long rules and values such as the number of players better."
-			]
-		},
-		{
-			"version": "2026.12.16-1343",
-			"it": [
-				"Dadi più belli: numeri e puntini sono incavati, e la luce cambia mentre il dado gira.",
-				"Nuova finitura **Vetro**, trasparente, al posto del glitter; anche le altre hanno disegni più calmi.",
-				"Nel browser i dadi sono pronti prima."
-			],
-			"en": [
-				"Better-looking dice: numbers and pips are carved in, and the light changes as the die turns.",
-				"New see-through **Glass** finish instead of glitter; the other finishes are calmer too.",
-				"In the browser, the dice are ready sooner."
 			]
 		}
 	]

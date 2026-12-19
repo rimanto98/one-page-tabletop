@@ -1106,7 +1106,7 @@ tiles only on a table with `at` (**Tiles with lines**).
 ```
 
 - `table`: the table, `columns` × `rows` cells (at most 40 × 40), used to say where the places are.
-- `places`: where cards go. `id` is the name; `at` where it is (`[x, y, width, height]` in table cells, decimals too);
+- `places`: where cards go (at most 200). `id` is the name; `at` where it is (`[x, y, width, height]` in table cells, decimals too);
   `label` the text when it's empty. Places are the game's boxes: conditions, taps and counters name them like those of
   the sheet, by name or by `group` (without one, the group has the place's name). Places of the same group are in a row,
   each linked to the next (for the `distance` condition).

@@ -1109,7 +1109,7 @@ Con le tessere stanno insieme solo su un tavolo con `at` (**Tessere con le linee
 ```
 
 - `table`: il tavolo, di `columns` × `rows` caselle (al massimo 40 × 40), serve a dire dove stanno i posti.
-- `places`: i posti delle carte. `id` è il nome; `at` dove sta (`[x, y, larghezza, altezza]` in caselle del tavolo,
+- `places`: i posti delle carte (al massimo 200). `id` è il nome; `at` dove sta (`[x, y, larghezza, altezza]` in caselle del tavolo,
   anche con la virgola); `label` la scritta quando è vuoto. I posti sono le caselle del gioco: condizioni, tocchi e
   contatori li nominano come quelle del foglio, per nome o per `group` (senza, il gruppo ha il nome del posto). I posti
   dello stesso gruppo sono in fila, ognuno collegato al successivo (per la condizione `distance`).
