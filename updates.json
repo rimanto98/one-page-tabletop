@@ -1,23 +1,42 @@
 {
-	"version": "2026.12.19-1917",
+	"version": "2026.12.21-1916",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.19-1917/One-Page-Tabletop.exe",
-			"bytes": 116775640,
-			"sha256": "3a2bd3b4160f5052e8d965b2955b99880e4e38e0538a1c5b7e426ad5d7401c48"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.21-1916/One-Page-Tabletop.exe",
+			"bytes": 116778296,
+			"sha256": "4ee366857fe2a409ff2c10b6583fc56ae6eb9a39635e0deb665311b2f3f0ac47"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.19-1917/One-Page-Tabletop.apk",
-			"bytes": 33285861,
-			"sha256": "5e0a0d816d42f74256610021967e1957f8eade7383da1366b1fdbb86652d5c99"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.21-1916/One-Page-Tabletop.apk",
+			"bytes": 33290120,
+			"sha256": "efe0cd7cd542caa354b8eca1de288a35baccbdf980dc394fdeea456078fae9b2"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.19-1917/One-Page-Tabletop-Creator.exe",
-			"bytes": 115640496,
-			"sha256": "e4b164c4c946b6f78ac8e2bb7c6546c62822b2edf5d3434dc14b0194bfd9ba4c"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.21-1916/One-Page-Tabletop-Creator.exe",
+			"bytes": 115643152,
+			"sha256": "fd8165b2d6316626294f42e5e83a65c6dc2ca3600c376a82d4d9dda22fd40ecb"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.21-1916",
+			"it": [
+				"Nella libreria ogni gioco ha di nuovo l'anteprima del suo foglio, così si riconosce a colpo d'occhio.",
+				"Online, se tu e chi ospita avete versioni diverse dello stesso gioco, il messaggio lo dice e spiega come ricevere la sua.",
+				"I poteri che non usano una mossa si possono usare anche dopo aver finito le mosse del round.",
+				"Sul telefono, dopo aver toccato un pulsante come **Confermo**, non resta più sopra la sua spiegazione.",
+				"Toccando il nome di un giocatore si guarda il suo foglio e basta: i dadi si lanciano solo dai dadi.",
+				"Nel browser **F11** mette il gioco a schermo intero."
+			],
+			"en": [
+				"In the library every game shows a preview of its sheet again, so you can tell them apart at a glance.",
+				"Online, if you and the host have different versions of the same game, the message says so and explains how to get theirs.",
+				"Powers that don't use a move can be used even after you've used up the round's moves.",
+				"On the phone, after you tap a button like **Confirm**, its explanation no longer stays on top.",
+				"Tapping a player's name only shows their sheet: you roll the dice from the dice.",
+				"In the browser **F11** puts the game in full screen."
+			]
+		},
 		{
 			"version": "2026.12.19-1917",
 			"it": [
@@ -169,23 +188,6 @@
 				"Dice already used this turn stay faded in the panel, without a number, so you see at once which ones are left.",
 				"For creators: the manual explains spaces in sight (**sight**) and how many fit with never two in the same row or column (**spread**), on the page **Effects, actions and powers**.",
 				"For creators: a counter can show a die drawn on each space."
-			]
-		},
-		{
-			"version": "2026.12.17-0059",
-			"it": [
-				"Ora si possono giocare i giochi in cui tutti costruiscono strade, canali o binari sulla stessa mappa: i percorsi migliori li trova l'app e li disegna sul tavolo.",
-				"In questi giochi tessere e carte stanno insieme su un tavolo solo, e le carte in mano le vede solo chi le ha.",
-				"Mentre provi una tessera, i segni della casella non la coprono più.",
-				"Per chi crea: nel manuale la nuova sezione **Tessere con le linee** (pagina **Il round**), con un gioco intero di esempio.",
-				"Per chi crea: **Controlla** racconta meglio le regole lunghe e i valori come il numero di giocatori."
-			],
-			"en": [
-				"You can now play games where everyone builds roads, channels or tracks on the same map: the app finds the best routes and draws them on the table.",
-				"In these games tiles and cards share a single table, and only you can see the cards in your hand.",
-				"While you try out a tile, the marks of its cell no longer cover it.",
-				"For creators: the manual has a new section, **Tiles with lines** (page **The round**), with a whole example game.",
-				"For creators: **Check** explains long rules and values such as the number of players better."
 			]
 		}
 	]
