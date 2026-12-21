@@ -1,23 +1,34 @@
 {
-	"version": "2026.12.21-1916",
+	"version": "2026.12.21-1950",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.21-1916/One-Page-Tabletop.exe",
-			"bytes": 116778296,
-			"sha256": "4ee366857fe2a409ff2c10b6583fc56ae6eb9a39635e0deb665311b2f3f0ac47"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.21-1950/One-Page-Tabletop.exe",
+			"bytes": 116779176,
+			"sha256": "eb5c9d402d3ce49ae2f925ead36ac3d9f0c2cf9c34107341a97fc4378e341798"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.21-1916/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.21-1950/One-Page-Tabletop.apk",
 			"bytes": 33290120,
-			"sha256": "efe0cd7cd542caa354b8eca1de288a35baccbdf980dc394fdeea456078fae9b2"
+			"sha256": "9172e718342d0ac402db389e1c85ce0a501a9015cace22f0ee0a8144633a8c3f"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.21-1916/One-Page-Tabletop-Creator.exe",
-			"bytes": 115643152,
-			"sha256": "fd8165b2d6316626294f42e5e83a65c6dc2ca3600c376a82d4d9dda22fd40ecb"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.21-1950/One-Page-Tabletop-Creator.exe",
+			"bytes": 115644032,
+			"sha256": "a1dc33d2a91931179fdb5b1f0e06c23e46381009dfce5f1255646f1fe8a4fa56"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.21-1950",
+			"it": [
+				"Due tocchi di fila su **Annulla** annullano una mossa sola, e una notifica dice che cosa è tornato vuoto.",
+				"In **Cosa è successo** ogni mossa annullata dice quali caselle ha tolto."
+			],
+			"en": [
+				"Two quick taps on **Undo** undo a single move, and a notice tells you what was cleared.",
+				"In **What happened** every undone move says which boxes it cleared."
+			]
+		},
 		{
 			"version": "2026.12.21-1916",
 			"it": [
@@ -173,21 +184,6 @@
 				"In the browser, updates download much less: the engine stays in memory and only what changed is fetched.",
 				"In the browser, the first start is shorter: the menu music arrives once the app is already running.",
 				"The numbers on the small dice are cleaner and easier to read."
-			]
-		},
-		{
-			"version": "2026.12.17-0128",
-			"it": [
-				"Ora si possono giocare i rompicapi in cui conta che cosa si vede da una casella: l'app guarda in riga e in colonna e aggiorna i segni da sola.",
-				"I dadi già usati del turno restano velati nel pannello, senza numero: si vede subito quali mancano.",
-				"Per chi crea: nel manuale le caselle in vista (**sight**) e il conto di quante ci stanno senza due nella stessa riga o colonna (**spread**), nella pagina **Effetti, azioni e poteri**.",
-				"Per chi crea: un contatore può mostrare un dado disegnato su ogni casella."
-			],
-			"en": [
-				"You can now play puzzles where it matters what a space can see: the app looks along rows and columns and updates the marks by itself.",
-				"Dice already used this turn stay faded in the panel, without a number, so you see at once which ones are left.",
-				"For creators: the manual explains spaces in sight (**sight**) and how many fit with never two in the same row or column (**spread**), on the page **Effects, actions and powers**.",
-				"For creators: a counter can show a die drawn on each space."
 			]
 		}
 	]
