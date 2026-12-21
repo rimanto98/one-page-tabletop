@@ -1,23 +1,40 @@
 {
-	"version": "2026.12.21-1950",
+	"version": "2026.12.22-0047",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.21-1950/One-Page-Tabletop.exe",
-			"bytes": 116779176,
-			"sha256": "eb5c9d402d3ce49ae2f925ead36ac3d9f0c2cf9c34107341a97fc4378e341798"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0047/One-Page-Tabletop.exe",
+			"bytes": 116781176,
+			"sha256": "a0e91c50adedfeaab6a67af06de6d66991ca7310101ed7b7ffea3b5ac640f03e"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.21-1950/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0047/One-Page-Tabletop.apk",
 			"bytes": 33290120,
-			"sha256": "9172e718342d0ac402db389e1c85ce0a501a9015cace22f0ee0a8144633a8c3f"
+			"sha256": "78d828e68f8bdadfa66ca9bd1dc251641336d0b3b7b456e35b85ea0daea902aa"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.21-1950/One-Page-Tabletop-Creator.exe",
-			"bytes": 115644032,
-			"sha256": "a1dc33d2a91931179fdb5b1f0e06c23e46381009dfce5f1255646f1fe8a4fa56"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0047/One-Page-Tabletop-Creator.exe",
+			"bytes": 115646720,
+			"sha256": "6391ba497bcd7e401e2324448b58453ba92bac0c48de2cfb4ee3d7d5328de186"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.22-0047",
+			"it": [
+				"Con il telefono in orizzontale **Lancia i dadi** e **Confermo** restano sempre in vista: se le scelte non ci stanno, la colonna scorre.",
+				"Sul telefono in verticale le scelte hanno una riga loro, sotto **Da fare**.",
+				"Il lancio dei dadi è al centro dello schermo.",
+				"In **Cosa è successo** le caselle hanno nomi che si capiscono, come **Fila, casella 3**.",
+				"La pagina del gioco si adatta meglio ai telefoni lunghi e stretti."
+			],
+			"en": [
+				"With the phone sideways, **Roll the dice** and **Confirm** always stay in view: if the choices don't fit, the column scrolls.",
+				"On an upright phone the choices get a row of their own, under **To do**.",
+				"The dice roll in the middle of the screen.",
+				"In **What happened** boxes have names you can understand, like **Row, box 3**.",
+				"The game page fits long, narrow phones better."
+			]
+		},
 		{
 			"version": "2026.12.21-1950",
 			"it": [
@@ -171,19 +188,6 @@
 				"Game makers can use what meets at the corners of the tiles, and let a piece walk along the printed roads.",
 				"Game makers can use drawn lines as a network: best path, coloured lines, lines to erase.",
 				"More moves can be undone when you turn a card whose other side is already known."
-			]
-		},
-		{
-			"version": "2026.12.17-0200",
-			"it": [
-				"Nel browser dopo un aggiornamento si scarica molto meno: il motore resta in memoria e arriva solo ciò che è cambiato.",
-				"Nel browser la prima apertura è più breve: la musica del menu arriva quando l'app è già partita.",
-				"I numeri sui dadi piccoli sono più puliti e si leggono meglio."
-			],
-			"en": [
-				"In the browser, updates download much less: the engine stays in memory and only what changed is fetched.",
-				"In the browser, the first start is shorter: the menu music arrives once the app is already running.",
-				"The numbers on the small dice are cleaner and easier to read."
 			]
 		}
 	]

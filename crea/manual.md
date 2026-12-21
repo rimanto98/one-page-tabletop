@@ -264,7 +264,9 @@ spunta), `line` (un tratto, per le recinzioni tra due punti).
 Nei `groups` ogni gruppo può avere:
 
 - `mark`: il segno delle sue caselle;
-- `label`: il nome per i giocatori, usato nelle frasi (**Da fare**, **Cosa è successo**) al posto dell'`id`;
+- `label`: il nome per i giocatori, usato nelle frasi (**Da fare**, **Cosa è successo**) al posto dell'`id`, che chi gioca
+  non conosce: dàllo a ogni gruppo (**Controlla** avvisa se manca). In una fila corta la cronologia dice anche quale
+  casella (**Fila, casella 3**);
 - `printed`: `true` se le sue caselle sono già piene sul foglio stampato (una forma disegnata, caselle già annerite):
   contano come segnate dall'inizio, ma non ci si disegna sopra (il loro segno, `printed`, non si vede);
 - `hidden`: `true` se gli altri giocatori non devono vedere quali caselle sono segnate (pagina **Il round**, **Segreti**).

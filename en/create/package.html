@@ -9,7 +9,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../img/icon-192.png">
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
-<link rel="stylesheet" href="../../site.css?v=20261221T185205">
+<link rel="stylesheet" href="../../site.css?v=20261221T234922">
 <link rel="alternate" hreflang="it" href="../../crea/package.html">
 </head>
 <body data-copy="Copy" data-copy-message="Copy the message" data-copied="Copied">
@@ -75,7 +75,7 @@ music/01_theme.ogg</code></pre>
 <ul><li><code>id</code>: unique in the sheet. The rules use it for single boxes.</li><li><code>group</code>: its group. Boxes with the same <code>group</code> form the group.</li><li><code>shape</code>: the shape of the area you tap: <code>rect</code> (rectangle), <code>ellipse</code> (circle or oval inside the rectangle) or <code>polygon</code>.</li><li><code>rect</code>: <code>[x, y, width, height]</code>, for <code>rect</code> and <code>ellipse</code>. For <code>polygon</code> use <code>points</code> instead: at least three points <code>[x, y]</code>.</li><li><code>mark</code> (optional): this box's mark, if different from its group's.</li><li><code>mark_rect</code> (optional): <code>[x, y, width, height]</code> where the mark is drawn, if different from the area you tap (e.g. you tap a large drawing, but the cross goes in the small square next to it); with <code>fill</code> the round inside it is filled instead of the whole box.</li><li><code>tags</code> (optional): free labels to count boxes of different groups (the <code>count_reached</code> event with <code>tag</code>).</li></ul>
 <p>The marks (<code>mark</code>): <code>cross</code> (the default), <code>circle</code>, <code>fill</code> (filled box), <code>check</code> (a tick), <code>line</code> (a stroke, for fences between two dots).</p>
 <p>In <code>groups</code> each group can have:</p>
-<ul><li><code>mark</code>: the mark of its boxes;</li><li><code>label</code>: the name players see, used in sentences (<b>To do</b>, <b>What happened</b>) instead of the <code>id</code>;</li><li><code>printed</code>: <code>true</code> if its boxes are already filled on the printed sheet (a drawn shape, boxes already blacked out): they count as marked from the start, but nothing is drawn on them (their mark, <code>printed</code>, can't be seen);</li><li><code>hidden</code>: <code>true</code> if the other players must not see which boxes are marked (page <b><a href="round.html">The round</a></b>, <b>Secrets</b>).</li></ul>
+<ul><li><code>mark</code>: the mark of its boxes;</li><li><code>label</code>: the name players see, used in sentences (<b>To do</b>, <b>What happened</b>) instead of the <code>id</code>, which players don't know: give one to every group (<b>Check</b> warns when it is missing). In a short row the history also says which box (<b>Row, box 3</b>);</li><li><code>printed</code>: <code>true</code> if its boxes are already filled on the printed sheet (a drawn shape, boxes already blacked out): they count as marked from the start, but nothing is drawn on them (their mark, <code>printed</code>, can't be seen);</li><li><code>hidden</code>: <code>true</code> if the other players must not see which boxes are marked (page <b><a href="round.html">The round</a></b>, <b>Secrets</b>).</li></ul>
 <p><b>The order of a group's boxes</b> matters (the first free one, the next one, left to right): in a straight row the boxes follow their order on the sheet, in the direction given by the first boxes of the file (usually left to right or top to bottom); in a path that turns, the order of the file counts.</p>
 <p><b>Neighbouring boxes</b>: for the rules about adjacent boxes (shapes, paths, areas) the app works them out from the drawing: two boxes are neighbours if they touch side by side or one above the other, not diagonally.</p>
 <h2 id="links">Links</h2>
@@ -100,7 +100,7 @@ music/01_theme.ogg</code></pre>
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../../licenze.txt">Licences</a></footer>
 </main>
-<script src="../../site.js?v=20261221T185205"></script>
+<script src="../../site.js?v=20261221T234922"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

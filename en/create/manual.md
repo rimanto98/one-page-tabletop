@@ -261,7 +261,9 @@ fences between two dots).
 In `groups` each group can have:
 
 - `mark`: the mark of its boxes;
-- `label`: the name players see, used in sentences (**To do**, **What happened**) instead of the `id`;
+- `label`: the name players see, used in sentences (**To do**, **What happened**) instead of the `id`, which players
+  don't know: give one to every group (**Check** warns when it is missing). In a short row the history also says which
+  box (**Row, box 3**);
 - `printed`: `true` if its boxes are already filled on the printed sheet (a drawn shape, boxes already blacked out):
   they count as marked from the start, but nothing is drawn on them (their mark, `printed`, can't be seen);
 - `hidden`: `true` if the other players must not see which boxes are marked (page **The round**, **Secrets**).
