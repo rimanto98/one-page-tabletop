@@ -598,6 +598,10 @@ colonna, l'altro la riga) vanno in gruppi diversi.
   dadi di quei posti; con `lock_first`: `true` solo le facce di `lock` uscite prima del primo ritiro. `unlock` lascia
   toccare, una volta per azione, un dado fermo che mostra una delle facce di `faces`, per ritirarlo con gli altri (con
   `if`, facoltativo, solo se valgono quelle condizioni).
+  Con `keep`: `true` i dadi tenuti restano fermi (come con `set_die` e `fix`) e a ogni ritiro se ne tengono altri; con
+  **Basta così** quelli non tenuti si mettono da parte, a 0. Con `hold` (un numero o un valore) per ritirare o smettere
+  bisogna tenere almeno tanti dadi nuovi (o tutti quelli rimasti). Un altro tiro dello stesso gruppo, a metà (per
+  esempio da un pulsante di `anytime`), lascia i dadi toccati e non ancora fermi.
 - `set_die`: il dado del gruppo `dice` al posto `place` (da 1, un numero o un valore) prende il valore `value`; con
   `fix`: `true` resta fermo, non si tira né si ritira finché `free_die` (con `place`, o senza per tutti i dadi del
   gruppo) non lo lascia di nuovo. Un dado a 0 è messo da parte: non conta e nel pannello resta velato, senza numero. Es.
@@ -1506,6 +1510,86 @@ Nell'esempio si cuce una coperta: a ogni turno si sceglie una delle due stoffe e
 coprono i buchi, le rose solo altre rose, i buchi solo i buchi senza polvere; se non si può, la stoffa va accanto, e se non
 va nemmeno lì si butta. Ogni casella coperta è un punto di filo, i buchi che restano in vista prendono polvere, e alla fine contano
 le rose vicine e i buchi.
+
+### Tessere coperte
+
+Una tessera può stare coperta: si vede il dorso, non ha strade né etichette e il suo nome resta nascosto finché non si
+scopre. Il dorso è una casella del foglio, `back` in `tiles`. Sul tavolo delle tessere le caselle vicine (di lato, non in
+diagonale) sono collegate: lì valgono anche `distance` e `around` (pagina **Effetti, azioni e poteri**).
+
+```json
+{
+  "counters": {"roses": {"label": "Rose"}},
+  "cards": {
+    "table": {"columns": 7, "rows": 6, "places": [
+      {"id": "bag", "at": [5.2, 0.2, 1.6, 1.6], "label": "Sacchetto", "cards": {"tag": "bed"}, "shuffle": true, "down": true, "counted": true},
+      {"id": "next", "hidden": true}
+    ]},
+    "list": [
+      {"id": "a", "label": "Viale", "zone": "grid_c1_r1", "tags": ["bed"]},
+      {"id": "b", "label": "Curva", "zone": "grid_c2_r1", "tags": ["bed"]},
+      {"id": "c", "label": "Incrocio", "zone": "grid_c3_r1", "tags": ["bed"]}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 5, "rows": 5, "at": [0, 0, 5, 5]},
+    "back": "grid_c4_r1",
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Viale", "sides": ["x", "x", "x", "x"], "parts": [[0, 2]], "tags": ["rose"]},
+      {"zone": "grid_c2_r1", "label": "Curva", "sides": ["x", "x", "x", "x"], "parts": [[0, 1]]},
+      {"zone": "grid_c3_r1", "label": "Incrocio", "sides": ["x", "x", "x", "x"], "parts": [[0, 1, 2, 3]], "tags": ["rose"]}
+    ]
+  },
+  "tokens": {"walker": {"label": "Giardiniere", "picture": "grid_c5_r1", "size": 0.3}},
+  "flow": {"players": "turns", "rounds": 6,
+    "setup": [
+      {"action": "move_cards", "from": "bag", "to": "next", "count": 1},
+      {"action": "lay", "from": "next", "auto": true, "button": "Si comincia", "do": [{"action": "put_token", "kind": "walker", "zone": "touched"}]}
+    ],
+    "turn": [
+      {"action": "choose", "options": [
+        {"id": "hide", "label": "Aiuola coperta", "if": [{"type": "compare", "value": {"stack": "bag", "read": "count"}, "min": 1}], "do": [
+          {"action": "move_cards", "from": "bag", "to": "next", "count": 1},
+          {"action": "lay", "from": "next", "down": true, "auto": true, "conditions": [{"type": "distance", "token": "walker", "at_most": 1}]}
+        ]},
+        {"id": "show", "label": "Scopri un'aiuola", "do": [
+          {"action": "lay", "flip": true, "skip": "Niente", "conditions": [{"type": "distance", "token": "walker", "at_most": 1}]}
+        ]},
+        {"id": "walk", "label": "Cammina", "do": [
+          {"action": "touch", "groups": ["table"], "mark": false, "skip": "Resta qui",
+            "conditions": [{"type": "along", "token": "walker", "both": true}, {"type": "tile", "down": false}],
+            "do": [
+              {"action": "move_token", "kind": "walker", "to": "touched"},
+              {"action": "if", "if": [{"type": "tile", "tag": "rose", "zone": "touched"}], "then": [{"action": "add", "counter": "roses", "amount": 1}]}
+            ]}
+        ]},
+        {"id": "cover", "label": "Cambia un'aiuola", "do": [
+          {"action": "touch", "groups": ["table"], "mark": false, "skip": "Niente",
+            "conditions": [{"type": "tile"}, {"type": "distance", "token": "walker", "at_least": 1, "at_most": 1}],
+            "do": [{"action": "turn_tile", "zone": "touched"}]}
+        ]}
+      ]}
+    ]},
+  "scoring": [{"type": "counter", "counter": "roses", "points": 1, "label": "Rose"}]
+}
+```
+
+- `back` (in `tiles`): la casella del foglio con il dorso, uguale per tutte le tessere. Serve per tutto ciò che copre.
+- `tags` (di una tessera di `list`): etichette di tutta la tessera, da guardare con la condizione `tile` e `tag`.
+- `lay` con `down`: `true` mette la tessera coperta: chi gioca sceglie solo dove, non come è girata e non la vede.
+- `lay` con `flip`: `true` non prende una tessera da una mano o da un posto: chi gioca tocca una tessera coperta del
+  tavolo (dove valgono le `conditions`), poi la tocca ancora per girarla come vuole; il pulsante la scopre lì. Ciò che
+  si vede scoprendola è nuovo: la mossa non si annulla.
+- `{"action": "turn_tile", "zone": "touched"}`: gira sull'altro lato la tessera di quella casella (un posto); con `down`:
+  `true` la copre, con `down`: `false` la scopre. Resta girata com'era.
+- Nella condizione `tile`, `down`: `true` vuol dire che nella casella c'è una tessera coperta, `false` scoperta. Una
+  tessera coperta non ha mai le `tiles`, le etichette o le parole che la condizione chiede.
+- Nella condizione `along`, `both`: `true` vuole anche che la tessera della casella abbia la strada dalla parte della
+  pedina, così si passa solo dove le strade continuano.
+
+Nell'esempio il giardiniere cammina tra aiuole coperte e scoperte. A ogni turno si mette un'aiuola coperta accanto a lui,
+se ne scopre una girandola come conviene, si cammina dove i vialetti continuano (ogni aiuola con le rose vale un punto) o
+si cambia di lato un'aiuola vicina.
 
 ### Un gioco intero
 

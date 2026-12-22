@@ -595,6 +595,10 @@ column, the other the row) go in different groups.
   only the dice in those places stay put; with `lock_first`: `true` only the `lock` faces rolled before the first
   reroll. `unlock` lets the player tap, once per action, a locked die showing one of the faces in `faces`, to reroll it
   with the others (with `if`, optional, only when those conditions hold).
+  With `keep`: `true` the kept dice stay put (as with `set_die` and `fix`) and on each reroll more are kept; with
+  **That's enough** the dice not kept are set aside, at 0. With `hold` (a number or a value) rerolling or stopping needs
+  at least that many new dice kept (or all those left). Another roll of the same group halfway through (for example from
+  an `anytime` button) lets go of the dice tapped and not yet put.
 - `set_die`: the die of the `dice` group in place `place` (from 1, a number or a value) takes the value `value`; with
   `fix`: `true` it stays put, it is neither rolled nor rerolled until `free_die` (with `place`, or without it for all
   the dice of the group) lets it go again. A die at 0 is set aside: it does not count, and in the panel it stays faded, without a number. E.g.
@@ -1497,6 +1501,87 @@ In the example you sew a quilt: every turn you choose one of two pieces of cloth
 cover holes, roses only other roses, holes only holes without dust; if that can't be done, the cloth goes beside, and if it
 doesn't fit there either it's thrown away. Each covered box is a point of thread, the holes still in view gather dust, and at
 the end the roses next to each other and the holes count.
+
+### Covered tiles
+
+A tile can lie covered: its back shows, it has no roads or tags and its name stays hidden until it is uncovered. The
+back is a sheet box, `back` in `tiles`. On the tile table neighbouring boxes (side by side, not diagonally) are linked:
+there `distance` and `around` work too (page **Effects, actions and powers**).
+
+```json
+{
+  "counters": {"roses": {"label": "Roses"}},
+  "cards": {
+    "table": {"columns": 7, "rows": 6, "places": [
+      {"id": "bag", "at": [5.2, 0.2, 1.6, 1.6], "label": "Bag", "cards": {"tag": "bed"}, "shuffle": true, "down": true, "counted": true},
+      {"id": "next", "hidden": true}
+    ]},
+    "list": [
+      {"id": "a", "label": "Avenue", "zone": "grid_c1_r1", "tags": ["bed"]},
+      {"id": "b", "label": "Bend", "zone": "grid_c2_r1", "tags": ["bed"]},
+      {"id": "c", "label": "Crossing", "zone": "grid_c3_r1", "tags": ["bed"]}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 5, "rows": 5, "at": [0, 0, 5, 5]},
+    "back": "grid_c4_r1",
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Avenue", "sides": ["x", "x", "x", "x"], "parts": [[0, 2]], "tags": ["rose"]},
+      {"zone": "grid_c2_r1", "label": "Bend", "sides": ["x", "x", "x", "x"], "parts": [[0, 1]]},
+      {"zone": "grid_c3_r1", "label": "Crossing", "sides": ["x", "x", "x", "x"], "parts": [[0, 1, 2, 3]], "tags": ["rose"]}
+    ]
+  },
+  "tokens": {"walker": {"label": "Gardener", "picture": "grid_c5_r1", "size": 0.3}},
+  "flow": {"players": "turns", "rounds": 6,
+    "setup": [
+      {"action": "move_cards", "from": "bag", "to": "next", "count": 1},
+      {"action": "lay", "from": "next", "auto": true, "button": "Start", "do": [{"action": "put_token", "kind": "walker", "zone": "touched"}]}
+    ],
+    "turn": [
+      {"action": "choose", "options": [
+        {"id": "hide", "label": "Covered bed", "if": [{"type": "compare", "value": {"stack": "bag", "read": "count"}, "min": 1}], "do": [
+          {"action": "move_cards", "from": "bag", "to": "next", "count": 1},
+          {"action": "lay", "from": "next", "down": true, "auto": true, "conditions": [{"type": "distance", "token": "walker", "at_most": 1}]}
+        ]},
+        {"id": "show", "label": "Uncover a bed", "do": [
+          {"action": "lay", "flip": true, "skip": "Nothing", "conditions": [{"type": "distance", "token": "walker", "at_most": 1}]}
+        ]},
+        {"id": "walk", "label": "Walk", "do": [
+          {"action": "touch", "groups": ["table"], "mark": false, "skip": "Stay here",
+            "conditions": [{"type": "along", "token": "walker", "both": true}, {"type": "tile", "down": false}],
+            "do": [
+              {"action": "move_token", "kind": "walker", "to": "touched"},
+              {"action": "if", "if": [{"type": "tile", "tag": "rose", "zone": "touched"}], "then": [{"action": "add", "counter": "roses", "amount": 1}]}
+            ]}
+        ]},
+        {"id": "cover", "label": "Turn a bed over", "do": [
+          {"action": "touch", "groups": ["table"], "mark": false, "skip": "Nothing",
+            "conditions": [{"type": "tile"}, {"type": "distance", "token": "walker", "at_least": 1, "at_most": 1}],
+            "do": [{"action": "turn_tile", "zone": "touched"}]}
+        ]}
+      ]}
+    ]},
+  "scoring": [{"type": "counter", "counter": "roses", "points": 1, "label": "Roses"}]
+}
+```
+
+- `back` (in `tiles`): the sheet box with the back, the same for every tile. Everything that covers needs it.
+- `tags` (of a tile in `list`): tags of the whole tile, to look at with the `tile` condition and `tag`.
+- `lay` with `down`: `true` puts the tile down covered: the player only chooses where, not how it is turned, and does not
+  see it.
+- `lay` with `flip`: `true` takes no tile from a hand or a place: the player taps a covered tile on the table (where the
+  `conditions` hold), then taps it again to turn it as they like; the button uncovers it there. What shows when it is
+  uncovered is new: the move cannot be undone.
+- `{"action": "turn_tile", "zone": "touched"}`: turns the tile in that box (a place) to its other side; with `down`:
+  `true` it covers it, with `down`: `false` it uncovers it. It stays turned as it was.
+- In the `tile` condition, `down`: `true` means the box has a covered tile, `false` an uncovered one. A covered tile never
+  has the `tiles`, tags or words the condition asks for.
+- In the `along` condition, `both`: `true` also wants the box's tile to have the road on the piece's side, so one only
+  passes where the roads go on.
+
+In the example the gardener walks among covered and uncovered beds. Each turn a covered bed goes next to them, one is
+uncovered and turned as it suits, they walk where the paths go on (each bed with roses is worth a point) or a nearby bed
+is turned over.
 
 ### A whole game
 

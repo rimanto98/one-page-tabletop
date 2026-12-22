@@ -1,23 +1,34 @@
 {
-	"version": "2026.12.22-0047",
+	"version": "2026.12.22-0105",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0047/One-Page-Tabletop.exe",
-			"bytes": 116781176,
-			"sha256": "a0e91c50adedfeaab6a67af06de6d66991ca7310101ed7b7ffea3b5ac640f03e"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0105/One-Page-Tabletop.exe",
+			"bytes": 116789464,
+			"sha256": "1ee0d5aaaaf52cde9a10d01b52d5549ab8e4ca6e14da64e80cf40d42a0c38c52"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0047/One-Page-Tabletop.apk",
-			"bytes": 33290120,
-			"sha256": "78d828e68f8bdadfa66ca9bd1dc251641336d0b3b7b456e35b85ea0daea902aa"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0105/One-Page-Tabletop.apk",
+			"bytes": 33306504,
+			"sha256": "b2526493e934bb18c08e40dfea4d6f255039ba140d3d4b0862c2564f3ea8ffac"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0047/One-Page-Tabletop-Creator.exe",
-			"bytes": 115646720,
-			"sha256": "6391ba497bcd7e401e2324448b58453ba92bac0c48de2cfb4ee3d7d5328de186"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0105/One-Page-Tabletop-Creator.exe",
+			"bytes": 115666176,
+			"sha256": "ff1668f465206a6b8a567be42ab93902955b4c40e7271ddc6f6983dbf4aa2861"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.22-0105",
+			"it": [
+				"Nei giochi con le tessere ora si possono mettere tessere coperte e scoprirle dopo, girandole come conviene.",
+				"Per chi crea: tessere coperte, ritiri che tengono fermi i dadi e strade che devono continuare dalle due parti (manuale, pagina **Il round: dadi, carte e fine della partita**)."
+			],
+			"en": [
+				"Games with tiles can now place tiles face down and reveal them later, turning them the way you like.",
+				"For creators: face-down tiles, rerolls that keep dice in place and roads that must continue on both sides (manual, page **The round: dice, cards and the end of the game**)."
+			]
+		},
 		{
 			"version": "2026.12.22-0047",
 			"it": [
@@ -175,19 +186,6 @@
 				"**Send to another device**: with a code, your data goes straight to another phone, computer or browser.",
 				"Restoring a backup never loses anything: the most recent saved game is kept, and **Go back to the previous data** undoes it.",
 				"Saved games and settings are stored more safely: if the app closes halfway, the previous version is kept."
-			]
-		},
-		{
-			"version": "2026.12.17-0313",
-			"it": [
-				"Chi crea giochi può far contare gli angoli dove si incontrano le tessere e far camminare una pedina sulle strade disegnate.",
-				"Chi crea giochi può usare le linee tracciate come una rete: percorso migliore, linee colorate o cancellate.",
-				"Più mosse si possono annullare quando si gira una carta di cui si conosce già l'altro lato."
-			],
-			"en": [
-				"Game makers can use what meets at the corners of the tiles, and let a piece walk along the printed roads.",
-				"Game makers can use drawn lines as a network: best path, coloured lines, lines to erase.",
-				"More moves can be undone when you turn a card whose other side is already known."
 			]
 		}
 	]
