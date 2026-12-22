@@ -262,8 +262,8 @@ In `groups` each group can have:
 
 - `mark`: the mark of its boxes;
 - `label`: the name players see, used in sentences (**To do**, **What happened**) instead of the `id`, which players
-  don't know: give one to every group (**Check** warns when it is missing). In a short row the history also says which
-  box (**Row, box 3**);
+  don't know: give one to every group (**Check** warns when it is missing). The history also says which box: in a row
+  (**Row, box 3**) or, if the group is a large grid, the row and column (**Map, row 2, column 5**);
 - `printed`: `true` if its boxes are already filled on the printed sheet (a drawn shape, boxes already blacked out):
   they count as marked from the start, but nothing is drawn on them (their mark, `printed`, can't be seen);
 - `hidden`: `true` if the other players must not see which boxes are marked (page **The round**, **Secrets**).
@@ -544,7 +544,11 @@ normal round, and these:
 - `end`: the game ends, with `result` and `text` as in the endings.
 
 Every action can have `log`: the history line (**What happened**) when it happens; with `"log": ""` the action writes
-nothing (useful for bookkeeping rolls and choices). In the conditions of `if`, `while`
+nothing (useful for bookkeeping rolls and choices). A button of `choose` or `anytime` can have its own `log` too, in
+place of the action's: `"log": ""` for a button that only explains, like **What does it do…**, and the same on the taps and choices it opens (also those the cards bring): if one is missing, **Check** says so. Without `log` the history
+says by itself what was done and where, with the groups' names for the players (`label`, page **The game file and the sheet**):
+**marks Row, box 3** for a tap, **uses the 4 on Row, box 3** for a die, **places Path in Table, row 2, column 3** for a
+tile; tapping a face-up card place, the name of the top card. In the conditions of `if`, `while`
 and `end` only those that don't look at a box work: `dice_double`, `group_complete`, `group_open`, `min_marked`,
 `rounds` and the value ones.
 

@@ -1,23 +1,38 @@
 {
-	"version": "2026.12.22-0105",
+	"version": "2026.12.22-0208",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0105/One-Page-Tabletop.exe",
-			"bytes": 116789464,
-			"sha256": "1ee0d5aaaaf52cde9a10d01b52d5549ab8e4ca6e14da64e80cf40d42a0c38c52"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0208/One-Page-Tabletop.exe",
+			"bytes": 116793224,
+			"sha256": "b44792828419746a31512aa556c3567bc70adc92f1373fe836fd1ad97d398139"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0105/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0208/One-Page-Tabletop.apk",
 			"bytes": 33306504,
-			"sha256": "b2526493e934bb18c08e40dfea4d6f255039ba140d3d4b0862c2564f3ea8ffac"
+			"sha256": "b2781f91e7b4dc9e0c1a4e17348d4fe4f25730e8d97f0ab8ed3f223980114e9d"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0105/One-Page-Tabletop-Creator.exe",
-			"bytes": 115666176,
-			"sha256": "ff1668f465206a6b8a567be42ab93902955b4c40e7271ddc6f6983dbf4aa2861"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0208/One-Page-Tabletop-Creator.exe",
+			"bytes": 115675168,
+			"sha256": "ce494fc143725c0be4e2a8efff736a637402c24e42aa68131a33f87f0b3dcf1e"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.22-0208",
+			"it": [
+				"In **Cosa è successo** di ogni gioco si legge che cosa si è fatto e dove: **usa il 4 su Fila, casella 3**, **mette una tessera in Tavolo, riga 2, colonna 3**; una carta scoperta si chiama per nome.",
+				"Giocando da soli su uno schermo largo i dadi piccoli stanno al centro del pannello.",
+				"Il lancio dei dadi torna al centro del foglio.",
+				"Nel programma per creare, **Controlla** avvisa dei pulsanti che spiegano soltanto ma scrivono righe in **Cosa è successo**."
+			],
+			"en": [
+				"In every game's **What happened** you can read what was done and where: **uses the 4 on Row, box 3**, **places a tile in Table, row 2, column 3**; a face-up card is called by its name.",
+				"Playing alone on a wide screen, the small dice sit in the middle of the panel.",
+				"The dice roll is back in the middle of the sheet.",
+				"In the creator program, **Check** warns about buttons that only explain but write lines in **What happened**."
+			]
+		},
 		{
 			"version": "2026.12.22-0105",
 			"it": [
@@ -171,21 +186,6 @@
 			"en": [
 				"Game creators can now make values fall across the boxes toward one side and let players remove patterns of boxes with the same value.",
 				"Online play has been updated: everyone needs this version to play together."
-			]
-		},
-		{
-			"version": "2026.12.18-0055",
-			"it": [
-				"Nuova sezione **I tuoi dati** nelle Impostazioni: salva una copia di giochi, partite salvate, punteggi, nome e dadi, e rimettila quando vuoi.",
-				"**Manda a un altro dispositivo**: con un codice i tuoi dati passano direttamente su un altro telefono, computer o browser.",
-				"Rimettendo una copia non si perde niente: resta la partita più recente e **Torna ai dati di prima** rimette tutto com'era.",
-				"Partite e impostazioni si salvano in modo più sicuro: se l'app si chiude a metà resta la versione di prima."
-			],
-			"en": [
-				"New **Your data** section in Settings: save a backup of your games, saved games, scores, name and dice, and restore it whenever you like.",
-				"**Send to another device**: with a code, your data goes straight to another phone, computer or browser.",
-				"Restoring a backup never loses anything: the most recent saved game is kept, and **Go back to the previous data** undoes it.",
-				"Saved games and settings are stored more safely: if the app closes halfway, the previous version is kept."
 			]
 		}
 	]

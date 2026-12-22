@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261222T000708">
+<link rel="stylesheet" href="../site.css?v=20261222T011026">
 <link rel="alternate" hreflang="en" href="../en/create/package.html">
 </head>
 <body data-copy="Copia" data-copy-message="Copia il messaggio" data-copied="Copiato">
@@ -75,7 +75,7 @@ music/01_theme.ogg</code></pre>
 <ul><li><code>id</code>: unico nel foglio. Le regole lo usano per le caselle singole.</li><li><code>group</code>: il suo gruppo. Le caselle con lo stesso <code>group</code> formano il gruppo.</li><li><code>shape</code>: la forma dell'area che si tocca: <code>rect</code> (rettangolo), <code>ellipse</code> (cerchio o ovale dentro il rettangolo) o <code>polygon</code> (poligono).</li><li><code>rect</code>: <code>[x, y, larghezza, altezza]</code>, per <code>rect</code> ed <code>ellipse</code>. Per <code>polygon</code> invece <code>points</code>: almeno tre punti <code>[x, y]</code>.</li><li><code>mark</code> (facoltativo): il segno di questa casella, se diverso da quello del gruppo.</li><li><code>mark_rect</code> (facoltativo): <code>[x, y, larghezza, altezza]</code> dove disegnare il segno, se è diverso dall'area che si tocca (es. si tocca un disegno grande, ma la croce va nel quadratino accanto); con <code>fill</code> si riempie il tondo del riquadro invece di tutta la casella.</li><li><code>tags</code> (facoltativo): etichette libere per contare caselle di gruppi diversi (evento <code>count_reached</code> con <code>tag</code>).</li></ul>
 <p>I segni (<code>mark</code>): <code>cross</code> (croce, quello di base), <code>circle</code> (cerchio), <code>fill</code> (casella riempita), <code>check</code> (una spunta), <code>line</code> (un tratto, per le recinzioni tra due punti).</p>
 <p>Nei <code>groups</code> ogni gruppo può avere:</p>
-<ul><li><code>mark</code>: il segno delle sue caselle;</li><li><code>label</code>: il nome per i giocatori, usato nelle frasi (<b>Da fare</b>, <b>Cosa è successo</b>) al posto dell'<code>id</code>, che chi gioca non conosce: dàllo a ogni gruppo (<b>Controlla</b> avvisa se manca). In una fila corta la cronologia dice anche quale casella (<b>Fila, casella 3</b>);</li><li><code>printed</code>: <code>true</code> se le sue caselle sono già piene sul foglio stampato (una forma disegnata, caselle già annerite): contano come segnate dall'inizio, ma non ci si disegna sopra (il loro segno, <code>printed</code>, non si vede);</li><li><code>hidden</code>: <code>true</code> se gli altri giocatori non devono vedere quali caselle sono segnate (pagina <b><a href="round.html">Il round</a></b>, <b>Segreti</b>).</li></ul>
+<ul><li><code>mark</code>: il segno delle sue caselle;</li><li><code>label</code>: il nome per i giocatori, usato nelle frasi (<b>Da fare</b>, <b>Cosa è successo</b>) al posto dell'<code>id</code>, che chi gioca non conosce: dàllo a ogni gruppo (<b>Controlla</b> avvisa se manca). La cronologia dice anche quale casella: in una fila (<b>Fila, casella 3</b>) o, se il gruppo è una griglia grande, la riga e la colonna (<b>Mappa, riga 2, colonna 5</b>);</li><li><code>printed</code>: <code>true</code> se le sue caselle sono già piene sul foglio stampato (una forma disegnata, caselle già annerite): contano come segnate dall'inizio, ma non ci si disegna sopra (il loro segno, <code>printed</code>, non si vede);</li><li><code>hidden</code>: <code>true</code> se gli altri giocatori non devono vedere quali caselle sono segnate (pagina <b><a href="round.html">Il round</a></b>, <b>Segreti</b>).</li></ul>
 <p><b>L'ordine delle caselle di un gruppo</b> conta (la prima libera, la prossima, da sinistra a destra): in una fila dritta le caselle vanno nell'ordine in cui stanno sul foglio, nel verso dato dalle prime caselle del file (di solito da sinistra a destra o dall'alto in basso); in un percorso che gira vale l'ordine del file.</p>
 <p><b>Caselle vicine</b>: per le regole sulle caselle accanto (forme, percorsi, aree) l'app le ricava dal disegno: due caselle sono vicine se si toccano di lato o una sopra l'altra, non in diagonale.</p>
 <h2 id="collegamenti">Collegamenti</h2>
@@ -100,7 +100,7 @@ music/01_theme.ogg</code></pre>
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licenze</a></footer>
 </main>
-<script src="../site.js?v=20261222T000708"></script>
+<script src="../site.js?v=20261222T011026"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

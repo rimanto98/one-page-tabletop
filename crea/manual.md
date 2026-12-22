@@ -265,8 +265,8 @@ Nei `groups` ogni gruppo può avere:
 
 - `mark`: il segno delle sue caselle;
 - `label`: il nome per i giocatori, usato nelle frasi (**Da fare**, **Cosa è successo**) al posto dell'`id`, che chi gioca
-  non conosce: dàllo a ogni gruppo (**Controlla** avvisa se manca). In una fila corta la cronologia dice anche quale
-  casella (**Fila, casella 3**);
+  non conosce: dàllo a ogni gruppo (**Controlla** avvisa se manca). La cronologia dice anche quale casella: in una fila
+  (**Fila, casella 3**) o, se il gruppo è una griglia grande, la riga e la colonna (**Mappa, riga 2, colonna 5**);
 - `printed`: `true` se le sue caselle sono già piene sul foglio stampato (una forma disegnata, caselle già annerite):
   contano come segnate dall'inizio, ma non ci si disegna sopra (il loro segno, `printed`, non si vede);
 - `hidden`: `true` se gli altri giocatori non devono vedere quali caselle sono segnate (pagina **Il round**, **Segreti**).
@@ -547,7 +547,11 @@ round normale, e queste:
 - `end`: la partita finisce, con `result` e `text` come nelle fini.
 
 Ogni azione può avere `log`: la riga della cronologia (**Cosa è successo**) quando succede; con `"log": ""` l'azione
-non scrive niente (utile per i tiri e le scelte di servizio). Nelle condizioni di `if`,
+non scrive niente (utile per i tiri e le scelte di servizio). Anche un pulsante di `choose` o di `anytime` può avere il
+suo `log`, al posto di quello dell'azione: `"log": ""` per un pulsante che spiega soltanto, come **Che cosa fa…**, e lo stesso sui tocchi e sulle scelte che apre (anche quelli portati dalle carte): se ne manca uno, **Controlla** lo dice. Senza
+`log` la cronologia dice da sé che cosa si è fatto e dove, con il nome dei gruppi per i giocatori (`label`, pagina **Il file
+del gioco e il foglio**): **segna Fila, casella 3** per un tocco, **usa il 4 su Fila, casella 3** per un dado, **mette
+Viale in Tavolo, riga 2, colonna 3** per una tessera; toccando un posto delle carte scoperto, il nome della carta in cima. Nelle condizioni di `if`,
 `while` ed `end` valgono quelle che non guardano una casella: `dice_double`, `group_complete`, `group_open`,
 `min_marked`, `rounds` e quelle sui valori.
 
