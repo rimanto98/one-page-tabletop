@@ -2631,7 +2631,8 @@ se, con più pulsanti accesi, la frase non nomina quello giusto.
 
 Scrivi per chi non ha mai visto il gioco e legge su un telefono:
 
-- frasi legate da congiunzioni e due punti, non spezzate da tanti punti, e niente incisi che rendono la frase ambigua;
+- punteggiatura usata bene e congiunzioni, così il discorso scorre e non si spezza in tanti punti; niente incisi che
+  rendono la frase ambigua;
 - un fumetto per ogni parte dello schermo di cui parli, con la freccia su quella parte (i dadi, poi il foglio);
 - ogni fumetto si capisce da solo, senza ricordare quello prima;
 - le cose si chiamano sempre con la parola stampata sul foglio, sulle carte o sulle tessere, nella lingua in cui è

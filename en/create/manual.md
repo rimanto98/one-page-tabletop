@@ -2619,8 +2619,8 @@ doesn't name the right one.
 
 Write for someone who has never seen the game and reads on a phone:
 
-- sentences joined by conjunctions and colons, not broken up by many full stops, and no asides that make a sentence
-  ambiguous;
+- punctuation used well and conjunctions, so the text flows instead of breaking into many full stops; no asides that
+  make a sentence ambiguous;
 - one bubble for each part of the screen you talk about, with the arrow on that part (the dice, then the sheet);
 - each bubble makes sense on its own, without remembering the one before;
 - things are always called by the word printed on the sheet, the cards or the tiles, in the language it is printed in,
