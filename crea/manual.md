@@ -2629,10 +2629,17 @@ rari si raccontano in un paio di fumetti alla fine, dicendo come si vince. **Con
 `**`, il numero del dado (e il colore, se ce ne sono due con lo stesso numero ma di colore diverso). **Controlla** avvisa
 se, con più pulsanti accesi, la frase non nomina quello giusto.
 
-Scrivi per chi non ha mai visto il gioco e legge su un telefono: frasi corte, un'idea per frase, niente incisi tra
-virgole o tra parentesi (una cosa detta a metà frase si legge male). Chiama ogni cosa sempre con la stessa parola,
-quella scritta sul foglio o sul pulsante, e la prima volta di' che cos'è con una frase sua (**I dadi blu sono le tue
-guardie.**). Evita le parole che si capiscono in due modi e i giri di frase che nessuno direbbe a voce.
+Scrivi per chi non ha mai visto il gioco e legge su un telefono:
+
+- frasi legate da congiunzioni e due punti, non spezzate da tanti punti, e niente incisi che rendono la frase ambigua;
+- un fumetto per ogni parte dello schermo di cui parli, con la freccia su quella parte (i dadi, poi il foglio);
+- ogni fumetto si capisce da solo, senza ricordare quello prima;
+- le cose si chiamano sempre con la parola stampata sul foglio, sulle carte o sulle tessere, nella lingua in cui è
+  stampata, anche se il resto del testo è in un'altra lingua: così chi legge la trova sul foglio e nel regolamento; la
+  prima volta di' che cos'è (**I dadi blu sono le tue GUARDS.**);
+- i numeri dicono da dove vengono (**è uscito 3 sul dado nero**, non **colonna 3**);
+- niente parole di tempo o di contesto che il gioco non usa (**oggi** in un gioco senza giorni);
+- niente parole che si capiscono in due modi né giri di frase che nessuno direbbe a voce.
 
 I testi del tutorial, come i nomi dei gruppi, restano nella lingua in cui li scrivi.
 

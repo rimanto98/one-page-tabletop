@@ -2617,10 +2617,18 @@ Always say what to tap with the words on the screen: the button's name between `
 two dice show the same number in different colours). **Check** warns if, with more than one button lit, the sentence
 doesn't name the right one.
 
-Write for someone who has never seen the game and reads on a phone: short sentences, one idea per sentence, no asides
-between commas or brackets (something said mid-sentence reads badly). Always call each thing by the same word, the one
-written on the sheet or on the button, and the first time say what it is in a sentence of its own (**The blue dice are
-your guards.**). Avoid words that can be read two ways and turns of phrase nobody would say out loud.
+Write for someone who has never seen the game and reads on a phone:
+
+- sentences joined by conjunctions and colons, not broken up by many full stops, and no asides that make a sentence
+  ambiguous;
+- one bubble for each part of the screen you talk about, with the arrow on that part (the dice, then the sheet);
+- each bubble makes sense on its own, without remembering the one before;
+- things are always called by the word printed on the sheet, the cards or the tiles, in the language it is printed in,
+  even if the rest of the text is in another language: that way the reader finds it on the sheet and in the rulebook;
+  the first time, say what it is (**The blue dice are your GUARDIE.**);
+- numbers say where they come from (**the black die shows 3**, not **column 3**);
+- no words of time or context the game doesn't use (**today** in a game without days);
+- no words that can be read two ways and no turns of phrase nobody would say out loud.
 
 The tutorial's texts, like the group names, stay in the language you write them in.
 
