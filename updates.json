@@ -1,23 +1,32 @@
 {
-	"version": "2026.12.23-1734",
+	"version": "2026.12.23-1956",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-1734/One-Page-Tabletop.exe",
-			"bytes": 116824120,
-			"sha256": "16746c895296905114547e92092f80094794f7bf3e5fa205618fd6e25c10369b"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-1956/One-Page-Tabletop.exe",
+			"bytes": 116824168,
+			"sha256": "c4824e6d5cb3bc281180e909d13e8eec3b4645e5f9be7150a352e7515a263ff5"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-1734/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-1956/One-Page-Tabletop.apk",
 			"bytes": 33324230,
-			"sha256": "1717d189cdcc0441cf518b8178a48b9d92ab0e7075f7eeb3d31613e047d210bb"
+			"sha256": "594bbae8a6e58a876b15156ba9d11c7f727255143aa6fcd4e33aec589c332fb0"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-1734/One-Page-Tabletop-Creator.exe",
-			"bytes": 115709456,
-			"sha256": "065bb955a1f2d3dcc31ae539f13cb5bd5f1c4a60b06407d4e130345f9c69afed"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-1956/One-Page-Tabletop-Creator.exe",
+			"bytes": 115709504,
+			"sha256": "e6288b33aa6b3eefde217d533b8848c8101e53e4abc33dab60ad0fa59cdb7a99"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.23-1956",
+			"it": [
+				"Nella libreria il filtro per quante persone dice **Un giocatore** o **Più giocatori**."
+			],
+			"en": [
+				"In the library the players filter now says **One player** or **Several players**."
+			]
+		},
 		{
 			"version": "2026.12.23-1734",
 			"it": [
@@ -205,19 +214,6 @@
 				"The player aid tab no longer stays over a box when the panel changes height.",
 				"Game creators: **Check** now tells you when a condition is in the wrong place; before, it was silently ignored.",
 				"Game creators can draw the walls of a map and let the game count steps around obstacles and the boxes in sight."
-			]
-		},
-		{
-			"version": "2026.12.18-1823",
-			"it": [
-				"Da Windows e Android, chi gioca nel browser può scaricare l'app anche da lì: **Scarica l'app** è in fondo ai tuoi giochi.",
-				"Quando provi una tessera sopra un'altra, adesso la vedi per intero prima di metterla.",
-				"Chi crea un gioco può fare tessere a più caselle, da mettere una sopra l'altra come carte, e dire che cosa può coprire che cosa."
-			],
-			"en": [
-				"On Windows and Android, if you play in the browser you can get the app right there: **Download the app** is below your games.",
-				"When you try a tile on top of another one, you now see all of it before laying it.",
-				"Game creators can make tiles with several boxes, to lay on top of each other like cards, and say what can cover what."
 			]
 		}
 	]
