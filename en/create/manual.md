@@ -53,7 +53,7 @@ same name.
 5. **Try**: play a real game, solo or taking turns. **Let the computer play** checks that the game reaches its end.
 6. **Share**: check the name and the version, add a rulebook, a player aid, music and an icon if you like, then tap
    **Create the .optgame file**. Send the file to whoever you like, or publish it on a Discord server, on itch.io or on
-   your own site. Whoever receives it adds it to the app with **Import**.
+   your own site. Whoever receives it adds it to the app with **Import**; afterwards the downloaded file can be deleted.
 
 Before sending the file, see that the **Check** tab shows no errors: the app does not import a game with errors in its
 rules.
@@ -201,7 +201,8 @@ music/01_theme.ogg
   "rulebook": {"pages": ["rulebook/page_001.png"]},
   "aid": {"pages": ["aid/page_001.png"]},
   "music": {"tracks": ["music/01_theme.ogg"]},
-  "tutorial": {"steps": []}
+  "tutorial": {"steps": []},
+  "about": {"text": "Fill the rows before the rounds run out.", "types": ["Dice"], "themes": ["Abstract"], "weight": 1.5}
 }
 ```
 
@@ -217,8 +218,12 @@ music/01_theme.ogg
   **Points**, **Pieces**).
 - `rulebook`, `aid`, `music`: the pages and the tracks, with their path inside the folder.
 - `tutorial`: the guided game (page **Learn to play**).
+- `about` (optional): what helps people find the game in the library. `text` is a short description, `types` and
+  `themes` the kinds of game and the themes (short words, eight at most), which players use to filter the library;
+  `weight` the complexity from 1 (light) to 5 (heavy) and `rating` a score from 0 to 10, which they use to sort it.
+  Everything is written in the game's language.
 
-The entries `name`, `version`, `rulebook`, `aid`, `music` and `tutorial` do not change how the game is played: after
+The entries `name`, `version`, `rulebook`, `aid`, `music`, `tutorial` and `about` do not change how the game is played: after
 changing them, whoever has the game can still play online with whoever has the new version.
 
 ## Boxes
@@ -2240,6 +2245,10 @@ During the game the available powers are buttons next to the actions.
 The `scoring` entry is the list of score entries: a player's points are their sum. Each entry has a `type`, a `label`
 (the entry's name in the score box, usually the letter printed on the sheet) and the data of its type. Points are shown
 entry by entry during the game (**Points**) and at the end.
+
+**A game without points** has no `scoring` entry: you just win or lose (with the end of the game flow, section **The course of the game** of the
+page **The round: dice, cards and the end of the game**, or with the goal of the pieces). Then the app shows neither **Points** nor best scores, and the end says
+**Victory** or **Defeat**. Don't add points the rulebook doesn't have.
 
 ```json
 {

@@ -1,23 +1,60 @@
 {
-	"version": "2026.12.22-0208",
+	"version": "2026.12.23-0953",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0208/One-Page-Tabletop.exe",
-			"bytes": 116793224,
-			"sha256": "b44792828419746a31512aa556c3567bc70adc92f1373fe836fd1ad97d398139"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-0953/One-Page-Tabletop.exe",
+			"bytes": 116825544,
+			"sha256": "f9c792708a129870d3fd86f203bd1f35f07de3ad0c1437142a65ef3b38c966d1"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0208/One-Page-Tabletop.apk",
-			"bytes": 33306504,
-			"sha256": "b2781f91e7b4dc9e0c1a4e17348d4fe4f25730e8d97f0ab8ed3f223980114e9d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-0953/One-Page-Tabletop.apk",
+			"bytes": 33324230,
+			"sha256": "0353d2b3965e15a1858892b6670159a233a02a771a7131f1849185b5f406415a"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.22-0208/One-Page-Tabletop-Creator.exe",
-			"bytes": 115675168,
-			"sha256": "ce494fc143725c0be4e2a8efff736a637402c24e42aa68131a33f87f0b3dcf1e"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-0953/One-Page-Tabletop-Creator.exe",
+			"bytes": 115709600,
+			"sha256": "5c24ff7067c583e595f86f5354761208671751a4247fe980fd5623011bfb882c"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.23-0953",
+			"it": [
+				"Nel regolamento ingrandito la pagina scorre anche in su e in giù.",
+				"Il tasto **Indietro** del telefono dalla pagina di un gioco torna alla libreria.",
+				"Sul PC il clic destro sul foglio lo mostra da vicino; sul tavolo vuoto attorno a carte e tessere la lente non si apre.",
+				"In **Cosa è successo** il resto di una forma o delle caselle vicine non si chiama più **segno in omaggio**.",
+				"Tornare al menu da una partita è molto più veloce, e la musica parte quando la pagina si è girata.",
+				"In **I tuoi dati** **Rimetti una copia** ora si chiama **Carica una copia**; nel menu di un gioco **Condividi** si chiama **Scarica**.",
+				"La libreria non ha più le schede: le **Impostazioni** si aprono dalla loro icona in alto a destra, e l'intestazione resta ferma mentre la pagina scorre.",
+				"Nella libreria la stella di un gioco lo mette tra i **Preferiti**, in cima; con tanti giochi si filtrano per tipo, complessità e tema e si ordinano per **Nome**, **Voto** o **Complessità**.",
+				"Accanto a **Importa** c'è l'aiuto per aggiungere un gioco; mentre lo aggiunge l'app lo dice, e alla fine ricorda che il file scaricato si può cancellare.",
+				"Quando esce una versione nuova, aprendo l'app una finestra la annuncia con le novità: **Aggiorna** o **Più tardi**.",
+				"Nella pagina di un gioco la freccia per tornare indietro resta ferma in alto mentre la pagina scorre.",
+				"**Importa** accetta anche un file .zip con tanti giochi dentro, e li aggiunge tutti insieme.",
+				"I giochi che si vincono o si perdono, senza punti, finiscono con **Vittoria** o **Sconfitta**: niente punti né migliori punteggi.",
+				"A fine partita **Rigioca** ricomincia subito con gli stessi giocatori e le stesse opzioni; **Nuova partita** torna alla preparazione.",
+				"Su Windows l'app parte a schermo intero; in **Impostazioni** → **Schermo** si sceglie tra **Schermo intero**, **Finestra a tutto schermo** e **Finestra**."
+			],
+			"en": [
+				"In the enlarged rulebook the page also scrolls up and down.",
+				"The phone's **Back** button on a game's page goes back to the library.",
+				"On a PC, right-clicking the sheet shows it up close; the empty table around cards and tiles no longer opens the close-up view.",
+				"In **What happened** the rest of a shape or of the nearby boxes is no longer called a **free mark**.",
+				"Going back to the menu from a game is much faster, and the music starts once the page has turned.",
+				"In **Your data**, **Restore a copy** is now called **Load a copy**; in a game's menu **Share** is now called **Download**.",
+				"The library no longer has tabs: **Settings** open from the gear at the top right, and the header stays still while the page scrolls.",
+				"In the library a game's star puts it among the **Favorites**, at the top; with many games you can filter them by type, complexity and theme and sort them by **Name**, **Rating** or **Complexity**.",
+				"Next to **Import** there is help on adding a game; while adding it the app says so, and at the end it reminds you that the downloaded file can be deleted.",
+				"When a new version comes out, a window announces it with the news when you open the app: **Update** or **Later**.",
+				"On a game's page the back arrow stays at the top while the page scrolls.",
+				"**Import** also accepts a .zip file with many games inside, and adds them all at once.",
+				"Games you just win or lose, without points, end with **Victory** or **Defeat**: no points and no best scores.",
+				"At the end of a game **Play again** starts over right away with the same players and options; **New game** goes back to the setup.",
+				"On Windows the app starts in full screen; in **Settings** → **Screen** you choose between **Full screen**, **Maximized window** and **Window**."
+			]
+		},
 		{
 			"version": "2026.12.22-0208",
 			"it": [
@@ -175,17 +212,6 @@
 			"en": [
 				"**Send to another device** now works with the browser too: before, the transfer could stop halfway in the browser.",
 				"If a transfer stops, after a minute the window says so instead of waiting forever."
-			]
-		},
-		{
-			"version": "2026.12.18-1223",
-			"it": [
-				"Chi crea un gioco può far cadere i valori nelle caselle verso un lato e far togliere figure di caselle con lo stesso valore.",
-				"Il gioco online è stato aggiornato: per giocare insieme tutti devono avere questa versione."
-			],
-			"en": [
-				"Game creators can now make values fall across the boxes toward one side and let players remove patterns of boxes with the same value.",
-				"Online play has been updated: everyone needs this version to play together."
 			]
 		}
 	]

@@ -54,7 +54,7 @@ al 6, si fa nella scheda con lo stesso nome.
    fine.
 6. **Condividi**: controlla nome e versione, aggiungi se vuoi regolamento, aiuto, musica e icona, poi tocca **Crea il
    file .optgame**. Manda il file a chi vuoi, o pubblicalo su un server Discord, su itch.io o sul tuo sito. Chi lo riceve
-   lo aggiunge all'app con **Importa**.
+   lo aggiunge all'app con **Importa**; dopo, il file scaricato si può cancellare.
 
 Prima di mandare il file, guarda che la scheda **Controlla** non segnali errori: l'app non importa un gioco con errori
 nelle regole.
@@ -204,7 +204,8 @@ music/01_theme.ogg
   "rulebook": {"pages": ["rulebook/page_001.png"]},
   "aid": {"pages": ["aid/page_001.png"]},
   "music": {"tracks": ["music/01_theme.ogg"]},
-  "tutorial": {"steps": []}
+  "tutorial": {"steps": []},
+  "about": {"text": "Riempi le file prima che finiscano i round.", "types": ["Dadi"], "themes": ["Astratto"], "weight": 1.5}
 }
 ```
 
@@ -220,8 +221,12 @@ music/01_theme.ogg
   **Pedine**).
 - `rulebook`, `aid`, `music`: le pagine e i brani, con il percorso dentro la cartella.
 - `tutorial`: la partita guidata (pagina **Impara a giocare**).
+- `about` (facoltativa): ciò che aiuta a trovare il gioco nella libreria. `text` è una descrizione breve, `types` e
+  `themes` i tipi di gioco e i temi (parole brevi, al massimo otto), con cui chi gioca filtra la libreria; `weight` la
+  complessità da 1 (leggera) a 5 (pesante) e `rating` un voto da 0 a 10, con cui la mette in ordine. Tutto si scrive
+  nella lingua del gioco.
 
-Le voci `name`, `version`, `rulebook`, `aid`, `music` e `tutorial` non cambiano il modo di giocare: cambiandole, chi ha
+Le voci `name`, `version`, `rulebook`, `aid`, `music`, `tutorial` e `about` non cambiano il modo di giocare: cambiandole, chi ha
 già il gioco può ancora giocare online con chi ha la versione nuova.
 
 ## Le caselle
@@ -2252,6 +2257,10 @@ In partita i poteri disponibili sono pulsanti accanto alle azioni.
 La voce `scoring` è l'elenco delle voci di punteggio: i punti di un giocatore sono la loro somma. Ogni voce ha un
 `type`, un `label` (il nome della voce nel riquadro dei punti, di solito la lettera stampata sul foglio) e i dati del
 suo tipo. I punti si vedono durante la partita voce per voce (**Punti**) e a fine partita.
+
+**Un gioco senza punti** non ha la voce `scoring`: si vince o si perde e basta (con la fine del corso della partita,
+sezione **Il corso della partita** della pagina **Il round: dadi, carte e fine della partita**, o con l'obiettivo delle pedine). Allora l'app non mostra **Punti** né i migliori
+punteggi, e la fine dice **Vittoria** o **Sconfitta**. Non aggiungere punti che il regolamento non ha.
 
 ```json
 {
