@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261223T085456">
+<link rel="stylesheet" href="../site.css?v=20261223T104833">
 <link rel="alternate" hreflang="en" href="../en/create/tutorial.html">
 </head>
 <body data-copy="Copia" data-copy-message="Copia il messaggio" data-copied="Copiato">
@@ -53,6 +53,7 @@
 <p>Ogni passo:</p>
 <ul><li><code>text</code>: la frase del fumetto. I pulsanti e i nomi citati vanno in grassetto, tra <code>**</code>.</li><li><code>do</code>: cosa deve fare chi gioca: <code>&quot;&quot;</code> o niente (solo da leggere), <code>&quot;roll&quot;</code> (lanciare), <code>&quot;mark&quot;</code> (segnare), <code>&quot;confirm&quot;</code> (confermare), <code>&quot;choose&quot;</code> (premere un pulsante di scelta, nel corso della partita).</li><li><code>dice</code>: con <code>&quot;roll&quot;</code>, i valori dei dadi (altrimenti dal seme).</li><li><code>zone</code>: con <code>&quot;mark&quot;</code>, la casella da toccare; <code>value</code>: il numero da scrivere (o il numero della scelta) se ce n'è più d'uno.</li><li><code>choice</code>: con <code>&quot;choose&quot;</code>, il pulsante da premere (il suo <code>id</code>, o <code>&quot;pick:2&quot;</code> e <code>&quot;hold:2&quot;</code> per il terzo dado del pannello: si conta da 0); <code>throws</code>: gli esiti dei tiri che la scelta fa, in ordine (<code>[[5, 2], [3]]</code>). <code>throws</code> va anche con <code>&quot;mark&quot;</code> e <code>&quot;confirm&quot;</code>, se fanno partire un tiro (per esempio i dadi che si tirano da soli al turno dopo).</li><li><code>player</code>: il giocatore che fa la mossa o di cui si guarda il foglio (di base 0, il primo).</li><li><code>show</code>: caselle o gruppi da far vedere sul foglio.</li><li><code>at</code>: dove punta il fumetto fuori dal foglio: <code>dice</code> (i dadi), <code>confirm</code> (il pulsante di conferma), <code>score</code> (i punti), <code>menu</code> (il menu), <code>players</code> (i giocatori), <code>choices</code> (i pulsanti delle scelte).</li></ul>
 <p><b>Controlla</b> gioca i passi uno per uno e dice quelli che non vanno (una casella che non si può segnare con quei dadi, una scelta che non c'è). Un buon tutorial è breve: da 10 a 30 passi, con frasi di una trentina di parole. Fa giocare un turno intero, al massimo due, e non ripete ciò che ha già fatto vedere; i casi rari si raccontano in un paio di fumetti alla fine, dicendo come si vince. <b>Controlla</b> avvisa se i passi sono più di 36 o se un fumetto supera le 45 parole. Di' sempre che cosa toccare con le parole che si vedono: il nome del pulsante tra <code>**</code>, il numero del dado (e il colore, se ce ne sono due con lo stesso numero ma di colore diverso). <b>Controlla</b> avvisa se, con più pulsanti accesi, la frase non nomina quello giusto.</p>
+<p>Scrivi per chi non ha mai visto il gioco e legge su un telefono: frasi corte, un'idea per frase, niente incisi tra virgole o tra parentesi (una cosa detta a metà frase si legge male). Chiama ogni cosa sempre con la stessa parola, quella scritta sul foglio o sul pulsante, e la prima volta di' che cos'è con una frase sua (<b>I dadi blu sono le tue guardie.</b>). Evita le parole che si capiscono in due modi e i giri di frase che nessuno direbbe a voce.</p>
 <p>I testi del tutorial, come i nomi dei gruppi, restano nella lingua in cui li scrivi.</p>
 			<nav class="pager" aria-label="Pagine del manuale"><a class="key previous" href="pieces.html" rel="prev" title="Pagina prima"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Pedine</span></a><a class="key next" href="ai.html" rel="next" title="Pagina dopo"><span>Scrivere le regole con un'IA</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
 		</article>
@@ -60,7 +61,7 @@
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licenze</a></footer>
 </main>
-<script src="../site.js?v=20261223T085456"></script>
+<script src="../site.js?v=20261223T104833"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

@@ -186,7 +186,7 @@ music/01_theme.ogg
 - `icon.png` (optional): the game's icon in the library, square.
 - `rulebook/` (optional): the rulebook pages to leaf through during the game.
 - `aid/` (optional): the player aid pages, always at hand next to the sheet.
-- `music/` (optional): the game's music tracks (`ogg`, `mp3` or `wav`).
+- `music/` (optional): the game's music tracks (`ogg`, `mp3` or `wav`). Without it, the app's menu music keeps playing during the game.
 
 ## The game.json
 
@@ -2616,6 +2616,11 @@ the end, along with how to win. **Check** warns if there are more than 36 steps 
 Always say what to tap with the words on the screen: the button's name between `**`, the die's number (and its colour, if
 two dice show the same number in different colours). **Check** warns if, with more than one button lit, the sentence
 doesn't name the right one.
+
+Write for someone who has never seen the game and reads on a phone: short sentences, one idea per sentence, no asides
+between commas or brackets (something said mid-sentence reads badly). Always call each thing by the same word, the one
+written on the sheet or on the button, and the first time say what it is in a sentence of its own (**The blue dice are
+your guards.**). Avoid words that can be read two ways and turns of phrase nobody would say out loud.
 
 The tutorial's texts, like the group names, stay in the language you write them in.
 

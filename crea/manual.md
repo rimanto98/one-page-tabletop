@@ -189,7 +189,7 @@ music/01_theme.ogg
 - `icon.png` (facoltativa): l'icona del gioco nella libreria, quadrata.
 - `rulebook/` (facoltativa): le pagine del regolamento da sfogliare in partita.
 - `aid/` (facoltativa): le pagine dell'aiuto per i giocatori, sempre a portata accanto al foglio.
-- `music/` (facoltativa): i brani della partita (`ogg`, `mp3` o `wav`).
+- `music/` (facoltativa): i brani della partita (`ogg`, `mp3` o `wav`). Senza, in partita continua la musica del menu dell'app.
 
 ## Il game.json
 
@@ -2628,6 +2628,11 @@ rari si raccontano in un paio di fumetti alla fine, dicendo come si vince. **Con
 36 o se un fumetto supera le 45 parole. Di' sempre che cosa toccare con le parole che si vedono: il nome del pulsante tra
 `**`, il numero del dado (e il colore, se ce ne sono due con lo stesso numero ma di colore diverso). **Controlla** avvisa
 se, con più pulsanti accesi, la frase non nomina quello giusto.
+
+Scrivi per chi non ha mai visto il gioco e legge su un telefono: frasi corte, un'idea per frase, niente incisi tra
+virgole o tra parentesi (una cosa detta a metà frase si legge male). Chiama ogni cosa sempre con la stessa parola,
+quella scritta sul foglio o sul pulsante, e la prima volta di' che cos'è con una frase sua (**I dadi blu sono le tue
+guardie.**). Evita le parole che si capiscono in due modi e i giri di frase che nessuno direbbe a voce.
 
 I testi del tutorial, come i nomi dei gruppi, restano nella lingua in cui li scrivi.
 

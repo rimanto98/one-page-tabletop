@@ -1,23 +1,34 @@
 {
-	"version": "2026.12.23-0953",
+	"version": "2026.12.23-1146",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-0953/One-Page-Tabletop.exe",
-			"bytes": 116825544,
-			"sha256": "f9c792708a129870d3fd86f203bd1f35f07de3ad0c1437142a65ef3b38c966d1"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-1146/One-Page-Tabletop.exe",
+			"bytes": 116825672,
+			"sha256": "3469ca45dc4d88afa44759a1c0b80224bdb556a0388067a7fb98dabd23f370f1"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-0953/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-1146/One-Page-Tabletop.apk",
 			"bytes": 33324230,
-			"sha256": "0353d2b3965e15a1858892b6670159a233a02a771a7131f1849185b5f406415a"
+			"sha256": "f12e4644beb73877a9dd1ef4ffc4e2d75ad321f52b206e6a49680101ab926f5e"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-0953/One-Page-Tabletop-Creator.exe",
-			"bytes": 115709600,
-			"sha256": "5c24ff7067c583e595f86f5354761208671751a4247fe980fd5623011bfb882c"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-1146/One-Page-Tabletop-Creator.exe",
+			"bytes": 115710784,
+			"sha256": "f67f5495f254fd7a6d446e80e719024c6b6df325712c9c79e6677f19ba705856"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.23-1146",
+			"it": [
+				"Un gioco senza musica sua tiene quella del menu, senza fermarla.",
+				"Il manuale per chi crea spiega come scrivere i fumetti di **Impara a giocare** perché si capiscano al primo colpo."
+			],
+			"en": [
+				"A game without its own music keeps the menu music, without stopping.",
+				"The creator manual explains how to write **Learn to play** bubbles that are clear at first reading."
+			]
+		},
 		{
 			"version": "2026.12.23-0953",
 			"it": [
@@ -201,17 +212,6 @@
 			"en": [
 				"No more little boxes instead of arrows in the browser: in the online room players move with two icons, and in the creator's **Check** the rules read in full.",
 				"Game creators can draw a die in just one part of a box, like the other marks."
-			]
-		},
-		{
-			"version": "2026.12.18-1306",
-			"it": [
-				"**Manda a un altro dispositivo** ora funziona anche verso il browser: prima nel browser il passaggio poteva fermarsi a metà.",
-				"Se un passaggio si interrompe, dopo un minuto la finestra lo dice invece di restare ad aspettare."
-			],
-			"en": [
-				"**Send to another device** now works with the browser too: before, the transfer could stop halfway in the browser.",
-				"If a transfer stops, after a minute the window says so instead of waiting forever."
 			]
 		}
 	]
