@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261223T105943">
+<link rel="stylesheet" href="../site.css?v=20261223T163609">
 <link rel="alternate" hreflang="en" href="../en/create/package.html">
 </head>
 <body data-copy="Copia" data-copy-message="Copia il messaggio" data-copied="Copiato">
@@ -53,11 +53,11 @@ music/01_theme.ogg</code></pre>
   &quot;rulebook&quot;: {&quot;pages&quot;: [&quot;rulebook/page_001.png&quot;]},
   &quot;aid&quot;: {&quot;pages&quot;: [&quot;aid/page_001.png&quot;]},
   &quot;music&quot;: {&quot;tracks&quot;: [&quot;music/01_theme.ogg&quot;]},
-  &quot;tutorial&quot;: {&quot;steps&quot;: []},
-  &quot;about&quot;: {&quot;text&quot;: &quot;Riempi le file prima che finiscano i round.&quot;, &quot;types&quot;: [&quot;Dadi&quot;], &quot;themes&quot;: [&quot;Astratto&quot;], &quot;weight&quot;: 1.5}
+  &quot;tutorial&quot;: {&quot;steps&quot;: []}
 }</code></pre>
-<ul><li><code>format_version</code>: la versione del formato, oggi sempre <code>1</code>.</li><li><code>id</code>: l'identità del gioco. La sceglie il programma quando crei il gioco e <b>non si cambia più</b>, nemmeno rinominando il gioco: i migliori punteggi e la partita salvata sono legati a lui, e un <code>.optgame</code> con lo stesso <code>id</code> sostituisce il gioco che c'è già. Solo lettere minuscole, numeri e trattini bassi, con un pezzo a caso perché sia unico (es. <code>my_game_4821</code>).</li><li><code>name</code>: il nome del gioco nella libreria.</li><li><code>version</code>: la versione del gioco (es. <code>&quot;1.0.0&quot;</code>), da aumentare quando lo cambi. Online chi ospita manda il gioco a chi non ce l'ha o ce l'ha con regole diverse.</li><li><code>sheet</code>: il foglio e le sue caselle (sotto). Con più fogli, gli altri in <code>more_sheets</code>.</li><li><code>rules</code>: le regole (pagine <b><a href="round.html">Il round</a></b>, <b><a href="conditions.html">Quando si segna una casella</a></b>, <b><a href="effects.html">Effetti, azioni e poteri</a></b>, <b><a href="scoring.html">I punti</a></b>, <b><a href="pieces.html">Pedine</a></b>).</li><li><code>rulebook</code>, <code>aid</code>, <code>music</code>: le pagine e i brani, con il percorso dentro la cartella.</li><li><code>tutorial</code>: la partita guidata (pagina <b><a href="tutorial.html">Impara a giocare</a></b>).</li><li><code>about</code> (facoltativa): ciò che aiuta a trovare il gioco nella libreria. <code>text</code> è una descrizione breve, <code>types</code> e <code>themes</code> i tipi di gioco e i temi (parole brevi, al massimo otto), con cui chi gioca filtra la libreria; <code>weight</code> la complessità da 1 (leggera) a 5 (pesante) e <code>rating</code> un voto da 0 a 10, con cui la mette in ordine. Tutto si scrive nella lingua del gioco.</li></ul>
-<p>Le voci <code>name</code>, <code>version</code>, <code>rulebook</code>, <code>aid</code>, <code>music</code>, <code>tutorial</code> e <code>about</code> non cambiano il modo di giocare: cambiandole, chi ha già il gioco può ancora giocare online con chi ha la versione nuova.</p>
+<ul><li><code>format_version</code>: la versione del formato, oggi sempre <code>1</code>.</li><li><code>id</code>: l'identità del gioco. La sceglie il programma quando crei il gioco e <b>non si cambia più</b>, nemmeno rinominando il gioco: i migliori punteggi e la partita salvata sono legati a lui, e un <code>.optgame</code> con lo stesso <code>id</code> sostituisce il gioco che c'è già. Solo lettere minuscole, numeri e trattini bassi, con un pezzo a caso perché sia unico (es. <code>my_game_4821</code>).</li><li><code>name</code>: il nome del gioco nella libreria.</li><li><code>version</code>: la versione del gioco (es. <code>&quot;1.0.0&quot;</code>), da aumentare quando lo cambi. Online chi ospita manda il gioco a chi non ce l'ha o ce l'ha con regole diverse.</li><li><code>sheet</code>: il foglio e le sue caselle (sotto). Con più fogli, gli altri in <code>more_sheets</code>.</li><li><code>rules</code>: le regole (pagine <b><a href="round.html">Il round</a></b>, <b><a href="conditions.html">Quando si segna una casella</a></b>, <b><a href="effects.html">Effetti, azioni e poteri</a></b>, <b><a href="scoring.html">I punti</a></b>, <b><a href="pieces.html">Pedine</a></b>).</li><li><code>rulebook</code>, <code>aid</code>, <code>music</code>: le pagine e i brani, con il percorso dentro la cartella.</li><li><code>tutorial</code>: la partita guidata (pagina <b><a href="tutorial.html">Impara a giocare</a></b>).</li><li><code>about</code>: una voce delle versioni di prima, che l'app ignora: se c'è, si può togliere.</li></ul>
+<p>Il tipo del gioco (<b>Dadi</b>, <b>Carte</b>, <b>Tessere</b>…), con cui chi gioca filtra la libreria, non si scrive: l'app lo ricava dalle regole.</p>
+<p>Le voci <code>name</code>, <code>version</code>, <code>rulebook</code>, <code>aid</code>, <code>music</code> e <code>tutorial</code> non cambiano il modo di giocare: cambiandole, chi ha già il gioco può ancora giocare online con chi ha la versione nuova.</p>
 <h2 id="le-caselle">Le caselle</h2>
 <p>Le posizioni sono <b>proporzioni dell'immagine</b>, da 0 a 1: <code>[0, 0]</code> è l'angolo in alto a sinistra, <code>[1, 1]</code> quello in basso a destra. Così le caselle restano al loro posto con qualsiasi grandezza dell'immagine.</p>
 <pre><code class="language-json">{
@@ -101,7 +101,7 @@ music/01_theme.ogg</code></pre>
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licenze</a></footer>
 </main>
-<script src="../site.js?v=20261223T105943"></script>
+<script src="../site.js?v=20261223T163609"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

@@ -201,8 +201,7 @@ music/01_theme.ogg
   "rulebook": {"pages": ["rulebook/page_001.png"]},
   "aid": {"pages": ["aid/page_001.png"]},
   "music": {"tracks": ["music/01_theme.ogg"]},
-  "tutorial": {"steps": []},
-  "about": {"text": "Fill the rows before the rounds run out.", "types": ["Dice"], "themes": ["Abstract"], "weight": 1.5}
+  "tutorial": {"steps": []}
 }
 ```
 
@@ -218,12 +217,12 @@ music/01_theme.ogg
   **Points**, **Pieces**).
 - `rulebook`, `aid`, `music`: the pages and the tracks, with their path inside the folder.
 - `tutorial`: the guided game (page **Learn to play**).
-- `about` (optional): what helps people find the game in the library. `text` is a short description, `types` and
-  `themes` the kinds of game and the themes (short words, eight at most), which players use to filter the library;
-  `weight` the complexity from 1 (light) to 5 (heavy) and `rating` a score from 0 to 10, which they use to sort it.
-  Everything is written in the game's language.
+- `about`: an entry from earlier versions, which the app ignores: if it is there, it can be removed.
 
-The entries `name`, `version`, `rulebook`, `aid`, `music`, `tutorial` and `about` do not change how the game is played: after
+The kind of game (**Dice**, **Cards**, **Tiles**…), which players use to filter the library, is not written: the app
+works it out from the rules.
+
+The entries `name`, `version`, `rulebook`, `aid`, `music` and `tutorial` do not change how the game is played: after
 changing them, whoever has the game can still play online with whoever has the new version.
 
 ## Boxes
@@ -2610,9 +2609,10 @@ Each step:
   points), `menu` (the menu), `players` (the players), `choices` (the choice buttons).
 
 **Check** plays the steps one by one and lists those that don't work (a box that cannot be marked with those dice, a
-choice that isn't there). A good tutorial is short: 10 to 30 steps, with sentences of about thirty words. It plays
-one whole turn, two at most, and does not repeat what it has already shown; rare cases are told in a couple of bubbles at
-the end, along with how to win. **Check** warns if there are more than 36 steps or if a bubble goes over 45 words.
+choice that isn't there). A good tutorial plays one whole turn, two at most, with as many steps as that takes and
+without repeating what it has already shown; rare cases are told in a couple of bubbles at the end, along with how to
+win. **Check** warns if the tutorial also plays the third turn. A bubble must fit on a phone screen next to what it
+points at, without covering it: if it is too long, split it into two bubbles.
 Always say what to tap with the words on the screen: the button's name between `**`, the die's number (and its colour, if
 two dice show the same number in different colours). **Check** warns if, with more than one button lit, the sentence
 doesn't name the right one.

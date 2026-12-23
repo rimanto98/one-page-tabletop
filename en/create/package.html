@@ -9,7 +9,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../img/icon-192.png">
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
-<link rel="stylesheet" href="../../site.css?v=20261223T105943">
+<link rel="stylesheet" href="../../site.css?v=20261223T163609">
 <link rel="alternate" hreflang="it" href="../../crea/package.html">
 </head>
 <body data-copy="Copy" data-copy-message="Copy the message" data-copied="Copied">
@@ -53,11 +53,11 @@ music/01_theme.ogg</code></pre>
   &quot;rulebook&quot;: {&quot;pages&quot;: [&quot;rulebook/page_001.png&quot;]},
   &quot;aid&quot;: {&quot;pages&quot;: [&quot;aid/page_001.png&quot;]},
   &quot;music&quot;: {&quot;tracks&quot;: [&quot;music/01_theme.ogg&quot;]},
-  &quot;tutorial&quot;: {&quot;steps&quot;: []},
-  &quot;about&quot;: {&quot;text&quot;: &quot;Fill the rows before the rounds run out.&quot;, &quot;types&quot;: [&quot;Dice&quot;], &quot;themes&quot;: [&quot;Abstract&quot;], &quot;weight&quot;: 1.5}
+  &quot;tutorial&quot;: {&quot;steps&quot;: []}
 }</code></pre>
-<ul><li><code>format_version</code>: the format version, today always <code>1</code>.</li><li><code>id</code>: the game's identity. The program chooses it when you create the game and it <b>never changes</b>, not even when the game is renamed: the best scores and the saved game belong to it, and an <code>.optgame</code> with the same <code>id</code> replaces the game already there. Only lowercase letters, digits and underscores, with a random part so that it is unique (e.g. <code>my_game_4821</code>).</li><li><code>name</code>: the game's name in the library.</li><li><code>version</code>: the game's version (e.g. <code>&quot;1.0.0&quot;</code>), to raise when you change it. Online, the host sends the game to whoever does not have it or has it with different rules.</li><li><code>sheet</code>: the sheet and its boxes (below). With more sheets, the others go in <code>more_sheets</code>.</li><li><code>rules</code>: the rules (pages <b><a href="round.html">The round</a></b>, <b><a href="conditions.html">When a box can be marked</a></b>, <b><a href="effects.html">Effects, actions and powers</a></b>, <b><a href="scoring.html">Points</a></b>, <b><a href="pieces.html">Pieces</a></b>).</li><li><code>rulebook</code>, <code>aid</code>, <code>music</code>: the pages and the tracks, with their path inside the folder.</li><li><code>tutorial</code>: the guided game (page <b><a href="tutorial.html">Learn to play</a></b>).</li><li><code>about</code> (optional): what helps people find the game in the library. <code>text</code> is a short description, <code>types</code> and <code>themes</code> the kinds of game and the themes (short words, eight at most), which players use to filter the library; <code>weight</code> the complexity from 1 (light) to 5 (heavy) and <code>rating</code> a score from 0 to 10, which they use to sort it. Everything is written in the game's language.</li></ul>
-<p>The entries <code>name</code>, <code>version</code>, <code>rulebook</code>, <code>aid</code>, <code>music</code>, <code>tutorial</code> and <code>about</code> do not change how the game is played: after changing them, whoever has the game can still play online with whoever has the new version.</p>
+<ul><li><code>format_version</code>: the format version, today always <code>1</code>.</li><li><code>id</code>: the game's identity. The program chooses it when you create the game and it <b>never changes</b>, not even when the game is renamed: the best scores and the saved game belong to it, and an <code>.optgame</code> with the same <code>id</code> replaces the game already there. Only lowercase letters, digits and underscores, with a random part so that it is unique (e.g. <code>my_game_4821</code>).</li><li><code>name</code>: the game's name in the library.</li><li><code>version</code>: the game's version (e.g. <code>&quot;1.0.0&quot;</code>), to raise when you change it. Online, the host sends the game to whoever does not have it or has it with different rules.</li><li><code>sheet</code>: the sheet and its boxes (below). With more sheets, the others go in <code>more_sheets</code>.</li><li><code>rules</code>: the rules (pages <b><a href="round.html">The round</a></b>, <b><a href="conditions.html">When a box can be marked</a></b>, <b><a href="effects.html">Effects, actions and powers</a></b>, <b><a href="scoring.html">Points</a></b>, <b><a href="pieces.html">Pieces</a></b>).</li><li><code>rulebook</code>, <code>aid</code>, <code>music</code>: the pages and the tracks, with their path inside the folder.</li><li><code>tutorial</code>: the guided game (page <b><a href="tutorial.html">Learn to play</a></b>).</li><li><code>about</code>: an entry from earlier versions, which the app ignores: if it is there, it can be removed.</li></ul>
+<p>The kind of game (<b>Dice</b>, <b>Cards</b>, <b>Tiles</b>…), which players use to filter the library, is not written: the app works it out from the rules.</p>
+<p>The entries <code>name</code>, <code>version</code>, <code>rulebook</code>, <code>aid</code>, <code>music</code> and <code>tutorial</code> do not change how the game is played: after changing them, whoever has the game can still play online with whoever has the new version.</p>
 <h2 id="boxes">Boxes</h2>
 <p>Positions are <b>proportions of the image</b>, from 0 to 1: <code>[0, 0]</code> is the top left corner, <code>[1, 1]</code> the bottom right one. This way the boxes stay in place whatever the size of the image.</p>
 <pre><code class="language-json">{
@@ -101,7 +101,7 @@ music/01_theme.ogg</code></pre>
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../../licenze.txt">Licences</a></footer>
 </main>
-<script src="../../site.js?v=20261223T105943"></script>
+<script src="../../site.js?v=20261223T163609"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

@@ -204,8 +204,7 @@ music/01_theme.ogg
   "rulebook": {"pages": ["rulebook/page_001.png"]},
   "aid": {"pages": ["aid/page_001.png"]},
   "music": {"tracks": ["music/01_theme.ogg"]},
-  "tutorial": {"steps": []},
-  "about": {"text": "Riempi le file prima che finiscano i round.", "types": ["Dadi"], "themes": ["Astratto"], "weight": 1.5}
+  "tutorial": {"steps": []}
 }
 ```
 
@@ -221,12 +220,12 @@ music/01_theme.ogg
   **Pedine**).
 - `rulebook`, `aid`, `music`: le pagine e i brani, con il percorso dentro la cartella.
 - `tutorial`: la partita guidata (pagina **Impara a giocare**).
-- `about` (facoltativa): ciò che aiuta a trovare il gioco nella libreria. `text` è una descrizione breve, `types` e
-  `themes` i tipi di gioco e i temi (parole brevi, al massimo otto), con cui chi gioca filtra la libreria; `weight` la
-  complessità da 1 (leggera) a 5 (pesante) e `rating` un voto da 0 a 10, con cui la mette in ordine. Tutto si scrive
-  nella lingua del gioco.
+- `about`: una voce delle versioni di prima, che l'app ignora: se c'è, si può togliere.
 
-Le voci `name`, `version`, `rulebook`, `aid`, `music`, `tutorial` e `about` non cambiano il modo di giocare: cambiandole, chi ha
+Il tipo del gioco (**Dadi**, **Carte**, **Tessere**…), con cui chi gioca filtra la libreria, non si scrive: l'app lo
+ricava dalle regole.
+
+Le voci `name`, `version`, `rulebook`, `aid`, `music` e `tutorial` non cambiano il modo di giocare: cambiandole, chi ha
 già il gioco può ancora giocare online con chi ha la versione nuova.
 
 ## Le caselle
@@ -2622,10 +2621,10 @@ Ogni passo:
   punti), `menu` (il menu), `players` (i giocatori), `choices` (i pulsanti delle scelte).
 
 **Controlla** gioca i passi uno per uno e dice quelli che non vanno (una casella che non si può segnare con quei dadi,
-una scelta che non c'è). Un buon tutorial è breve: da 10 a 30 passi, con frasi
-di una trentina di parole. Fa giocare un turno intero, al massimo due, e non ripete ciò che ha già fatto vedere; i casi
-rari si raccontano in un paio di fumetti alla fine, dicendo come si vince. **Controlla** avvisa se i passi sono più di
-36 o se un fumetto supera le 45 parole. Di' sempre che cosa toccare con le parole che si vedono: il nome del pulsante tra
+una scelta che non c'è). Un buon tutorial fa giocare un turno intero, al massimo due, con tanti passi quanti ne servono e
+senza ripetere ciò che ha già fatto vedere; i casi rari si raccontano in un paio di fumetti alla fine, dicendo come si
+vince. **Controlla** avvisa se il tutorial fa giocare anche il terzo turno. Un fumetto deve stare sullo schermo di un
+telefono accanto a ciò che indica, senza coprirlo: se è troppo lungo, dividilo in due fumetti. Di' sempre che cosa toccare con le parole che si vedono: il nome del pulsante tra
 `**`, il numero del dado (e il colore, se ce ne sono due con lo stesso numero ma di colore diverso). **Controlla** avvisa
 se, con più pulsanti accesi, la frase non nomina quello giusto.
 
