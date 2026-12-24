@@ -1,23 +1,34 @@
 {
-	"version": "2026.12.24-0106",
+	"version": "2026.12.24-1410",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-0106/One-Page-Tabletop.exe",
-			"bytes": 116899088,
-			"sha256": "8282c00ecf9ada006e70775c7f1c1300bb16967b7c516a968836585e84fb5b5f"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1410/One-Page-Tabletop.exe",
+			"bytes": 116899776,
+			"sha256": "109895f83961fa8fd75af17d33b84ca309c4f6f28bf1b2880c19e8db51a3df54"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-0106/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1410/One-Page-Tabletop.apk",
 			"bytes": 33394707,
-			"sha256": "e65e41c1c89b34363258851f1ad59e903fd2649e1bd9f1def6bb4aa55a7c371b"
+			"sha256": "27b882282a8983f3ea1bbd39aa3ef1ba66aa1051efa40ddc6df4e0405a8d45dd"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-0106/One-Page-Tabletop-Creator.exe",
-			"bytes": 115869976,
-			"sha256": "2ecf403f05a04d152b1b14f89ac8455320c7e1123616b2aadde2d6258ed62325"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1410/One-Page-Tabletop-Creator.exe",
+			"bytes": 115871784,
+			"sha256": "25532eb0e72ef616aa39eaac25102108b3d6f815f8bf0a352a72aa23265fe3b4"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.24-1410",
+			"it": [
+				"Nei giochi in cui conta tenere basso il punteggio vince chi ne fa meno, anche nei **Migliori punteggi**.",
+				"Una partita persa senza punti non entra più nei **Migliori punteggi**."
+			],
+			"en": [
+				"In games where you keep your score low, the lowest score wins, also in **Best scores**.",
+				"A game lost without points no longer enters **Best scores**."
+			]
+		},
 		{
 			"version": "2026.12.24-0106",
 			"it": [
@@ -187,15 +198,6 @@
 				"On the phone, after you tap a button like **Confirm**, its explanation no longer stays on top.",
 				"Tapping a player's name only shows their sheet: you roll the dice from the dice.",
 				"In the browser **F11** puts the game in full screen."
-			]
-		},
-		{
-			"version": "2026.12.19-1917",
-			"it": [
-				"Si possono giocare giochi con tavoli più grandi: fino a 200 posti per carte, mappe e segnalini (prima 100)."
-			],
-			"en": [
-				"You can play games with bigger tables: up to 200 places for cards, maps and tokens (it was 100)."
 			]
 		}
 	]

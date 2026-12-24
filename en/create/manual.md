@@ -2772,7 +2772,7 @@ During the game the available powers are buttons next to the actions.
 
 # Points
 
-> This page explains the `scoring` and `tiebreak` entries. A game's rules go in the `rules` section of the
+> This page explains the `scoring`, `tiebreak` and `lowest_wins` entries. A game's rules go in the `rules` section of the
 > `game.json`, the file the creator program prepares for you (page **The game file and the sheet**).
 >
 > **Is an AI writing the rules?** This page is already in the text you copy with **Copy for the AI**: you don't
@@ -2947,6 +2947,19 @@ more in them wins, in order. If they are equal there too, they share the place.
 
 ```json
 {"tiebreak": [{"label": "Largest area", "type": "largest_fenced_area", "group": "fence", "points": 1}]}
+```
+
+## Lowest score wins
+
+With `"lowest_wins": true` in the rules whoever scores fewer points wins, and the best scores go from the lowest. It is
+for games that count something to keep low: mistakes, time, damage. The tiebreak stays as it is: with equal points,
+whoever scores more in it wins.
+
+A player who loses with an end of the game flow that has `"score": false` does not enter the best scores and comes
+after the others in the ranking: this way a game lost early does not become the best score.
+
+```json
+{"lowest_wins": true, "scoring": [{"label": "Mistakes", "type": "counter", "counter": "errors", "points": 1}]}
 ```
 
 

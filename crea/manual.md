@@ -2784,7 +2784,7 @@ In partita i poteri disponibili sono pulsanti accanto alle azioni.
 
 # I punti
 
-> Questa pagina spiega le voci `scoring` e `tiebreak`. Le regole di un gioco stanno nella sezione
+> Questa pagina spiega le voci `scoring`, `tiebreak` e `lowest_wins`. Le regole di un gioco stanno nella sezione
 > `rules` del `game.json`, il file che il programma per creare prepara per te (pagina **Il file del gioco e il foglio**).
 >
 > **Le regole le scrive un'IA?** Questa pagina è già nel testo che copi con **Copia per l'IA**: non devi
@@ -2958,6 +2958,19 @@ più, nell'ordine. Se sono pari anche lì, il posto è lo stesso.
 
 ```json
 {"tiebreak": [{"label": "Area più grande", "type": "largest_fenced_area", "group": "fence", "points": 1}]}
+```
+
+## Vince il punteggio più basso
+
+Con `"lowest_wins": true` nelle regole vince chi fa meno punti, e i migliori punteggi vanno dal più basso. Serve ai
+giochi che contano qualcosa da tenere basso: errori, tempo, danni. Lo spareggio resta com'è: a parità vince chi ne fa di
+più.
+
+Chi perde con una fine del corso della partita che ha `"score": false` non entra nei migliori punteggi e in classifica
+va dopo gli altri: così una partita persa presto non diventa il punteggio migliore.
+
+```json
+{"lowest_wins": true, "scoring": [{"label": "Errori", "type": "counter", "counter": "errors", "points": 1}]}
 ```
 
 
