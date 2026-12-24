@@ -218,12 +218,44 @@ music/01_theme.ogg
 - `rulebook`, `aid`, `music`: the pages and the tracks, with their path inside the folder.
 - `tutorial`: the guided game (page **Learn to play**).
 - `about`: an entry from earlier versions, which the app ignores: if it is there, it can be removed.
+- `updates` (optional): the address of the list of your published games, for new versions (below, **New versions of
+  the game**).
 
 The kind of game (**Dice**, **Cards**, **Tiles**…), which players use to filter the library, is not written: the app
 works it out from the rules.
 
-The entries `name`, `version`, `rulebook`, `aid`, `music` and `tutorial` do not change how the game is played: after
-changing them, whoever has the game can still play online with whoever has the new version.
+The entries `name`, `version`, `rulebook`, `aid`, `music`, `tutorial` and `updates` do not change how the game is
+played: after changing them, whoever has the game can still play online with whoever has the new version.
+
+## New versions of the game
+
+If you publish the game on a site of yours, the app can tell whoever has it that a new version is out. It is optional:
+without the `updates` entry the app checks nothing.
+
+In the `game.json` write the address of a list of your games, starting with `https://`:
+
+```json
+{"updates": "https://example.com/my_games/list.json"}
+```
+
+The list is a JSON file on your site, with one entry per game: the game's `id`, the published `version` and the
+`.optgame` `file` to download (the full address, or the path starting from the list's folder). Other entries are
+ignored, and a list can also have a single game.
+
+```json
+[
+  {"id": "my_game_4821", "version": "1.2.0", "file": "files/my_game_4821.optgame"},
+  {"id": "other_game_1937", "version": "0.3.1", "file": "https://example.com/other_game_1937.optgame"}
+]
+```
+
+When a player opens the game's page, the app reads the list. If the version there is newer than theirs (the numbers are
+compared one by one: `1.0.10` comes after `1.0.9`), **There is a new version of the game** appears with **Update**, which
+downloads the file, checks it like an import and puts it in place of the old one. Best scores stay; the saved game stays
+too, unless the rules change: in that case the app asks first. To publish a new version raise `version` in the
+`game.json`, create the `.optgame` and put it on the site together with the updated list. For the version of the app
+that runs in the browser, your site must allow reading from other sites (the header `Access-Control-Allow-Origin: *`
+for the list and the files).
 
 ## Boxes
 

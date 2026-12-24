@@ -221,12 +221,44 @@ music/01_theme.ogg
 - `rulebook`, `aid`, `music`: le pagine e i brani, con il percorso dentro la cartella.
 - `tutorial`: la partita guidata (pagina **Impara a giocare**).
 - `about`: una voce delle versioni di prima, che l'app ignora: se c'è, si può togliere.
+- `updates` (facoltativa): l'indirizzo dell'elenco dei tuoi giochi pubblicati, per le versioni nuove (sotto,
+  **Versioni nuove del gioco**).
 
 Il tipo del gioco (**Dadi**, **Carte**, **Tessere**…), con cui chi gioca filtra la libreria, non si scrive: l'app lo
 ricava dalle regole.
 
-Le voci `name`, `version`, `rulebook`, `aid`, `music` e `tutorial` non cambiano il modo di giocare: cambiandole, chi ha
-già il gioco può ancora giocare online con chi ha la versione nuova.
+Le voci `name`, `version`, `rulebook`, `aid`, `music`, `tutorial` e `updates` non cambiano il modo di giocare:
+cambiandole, chi ha già il gioco può ancora giocare online con chi ha la versione nuova.
+
+## Versioni nuove del gioco
+
+Se pubblichi il gioco su un sito tuo, l'app può dire a chi ce l'ha che è uscita una versione nuova. È facoltativo:
+senza la voce `updates` l'app non controlla niente.
+
+Nel `game.json` scrivi l'indirizzo di un elenco dei tuoi giochi, che comincia con `https://`:
+
+```json
+{"updates": "https://example.com/my_games/list.json"}
+```
+
+L'elenco è un file JSON sul tuo sito, con una voce per gioco: l'`id` del gioco, la `version` pubblicata e il `file`
+`.optgame` da scaricare (l'indirizzo intero, o il percorso a partire dalla cartella dell'elenco). Le altre voci si
+ignorano, e un elenco può avere anche un gioco solo.
+
+```json
+[
+  {"id": "my_game_4821", "version": "1.2.0", "file": "files/my_game_4821.optgame"},
+  {"id": "other_game_1937", "version": "0.3.1", "file": "https://example.com/other_game_1937.optgame"}
+]
+```
+
+Quando chi gioca apre la pagina del gioco, l'app legge l'elenco. Se lì la versione è più nuova della sua (i numeri si
+confrontano uno per uno: `1.0.10` viene dopo `1.0.9`), compare **C'è una versione nuova del gioco** con **Aggiorna**, che
+scarica il file, lo controlla come un'importazione e lo mette al posto di quello vecchio. I migliori punteggi restano; la
+partita salvata resta, a meno che cambino le regole: in quel caso l'app chiede prima. Per pubblicare una versione nuova
+alza `version` nel `game.json`, crea il `.optgame` e mettilo sul sito insieme all'elenco aggiornato. Nella versione
+dell'app che gira nel browser il tuo sito deve permettere la lettura da altri siti (l'intestazione
+`Access-Control-Allow-Origin: *` per l'elenco e i file).
 
 ## Le caselle
 

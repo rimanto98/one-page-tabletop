@@ -1,23 +1,34 @@
 {
-	"version": "2026.12.24-1916",
+	"version": "2026.12.24-2227",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1916/One-Page-Tabletop.exe",
-			"bytes": 116928584,
-			"sha256": "79b52e6824bc6827dfb120e9e775bd1e7451bc9a9c6ad5d388bebb3a58b4b144"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-2227/One-Page-Tabletop.exe",
+			"bytes": 116939056,
+			"sha256": "9616f2e93a287ecefca3201be08c188bc02e0f63e87c5ca29e5717ab4b874f41"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1916/One-Page-Tabletop.apk",
-			"bytes": 33427972,
-			"sha256": "4cd28c81bc1c99ea829d0bb9369f81ce610a8e3d1a037f240046cc1d49176089"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-2227/One-Page-Tabletop.apk",
+			"bytes": 33432408,
+			"sha256": "b3d412a631f21b98f36d9b3083759fdd2d49cf85607b02fb535c607f304a0a0d"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1916/One-Page-Tabletop-Creator.exe",
-			"bytes": 115922744,
-			"sha256": "6c5aa43f40c3a25e310ac3a5541b227851e78e2a2b1cc71bc0efdf34f96066d2"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-2227/One-Page-Tabletop-Creator.exe",
+			"bytes": 115936960,
+			"sha256": "f239fe13fa34521f716fb8e3b6c2abfe9cebd7fc59b0e4116cec531f17533e14"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.24-2227",
+			"it": [
+				"Se un gioco ha una versione nuova, la sua pagina lo dice: **Aggiorna** la scarica e tiene i punteggi.",
+				"Per chi crea: la voce **updates** del game.json, con l'indirizzo dell'elenco dei propri giochi."
+			],
+			"en": [
+				"If a game has a new version, its page says so: **Update** downloads it and keeps your scores.",
+				"For creators: the **updates** entry of the game.json, with the address of the list of your games."
+			]
+		},
 		{
 			"version": "2026.12.24-1916",
 			"it": [
@@ -181,17 +192,6 @@
 				"Playing alone on a wide screen, the small dice sit in the middle of the panel.",
 				"The dice roll is back in the middle of the sheet.",
 				"In the creator program, **Check** warns about buttons that only explain but write lines in **What happened**."
-			]
-		},
-		{
-			"version": "2026.12.22-0105",
-			"it": [
-				"Nei giochi con le tessere ora si possono mettere tessere coperte e scoprirle dopo, girandole come conviene.",
-				"Per chi crea: tessere coperte, ritiri che tengono fermi i dadi e strade che devono continuare dalle due parti (manuale, pagina **Il round: dadi, carte e fine della partita**)."
-			],
-			"en": [
-				"Games with tiles can now place tiles face down and reveal them later, turning them the way you like.",
-				"For creators: face-down tiles, rerolls that keep dice in place and roads that must continue on both sides (manual, page **The round: dice, cards and the end of the game**)."
 			]
 		}
 	]
