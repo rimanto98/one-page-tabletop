@@ -1,23 +1,32 @@
 {
-	"version": "2026.12.24-2227",
+	"version": "2026.12.25-0052",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-2227/One-Page-Tabletop.exe",
-			"bytes": 116939056,
-			"sha256": "9616f2e93a287ecefca3201be08c188bc02e0f63e87c5ca29e5717ab4b874f41"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-0052/One-Page-Tabletop.exe",
+			"bytes": 116939472,
+			"sha256": "2a0e0018af4a8887dcd43a2e7cc20f30530cfb7faa2ce69419dcd3fddecbb0f6"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-2227/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-0052/One-Page-Tabletop.apk",
 			"bytes": 33432408,
-			"sha256": "b3d412a631f21b98f36d9b3083759fdd2d49cf85607b02fb535c607f304a0a0d"
+			"sha256": "ef47f7c08d7277c0e50e0bfb55a660ae5fe5a6f99a9fcccefe28b253c7ec651a"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-2227/One-Page-Tabletop-Creator.exe",
-			"bytes": 115936960,
-			"sha256": "f239fe13fa34521f716fb8e3b6c2abfe9cebd7fc59b0e4116cec531f17533e14"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-0052/One-Page-Tabletop-Creator.exe",
+			"bytes": 115937376,
+			"sha256": "6b3f89d6ec3543fdb9f6890d695e033053579698617a4ad55566b1bf99a06b82"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.25-0052",
+			"it": [
+				"Mentre si scarica un aggiornamento di un gioco o si importano tanti giochi, una barra dice a che punto si è."
+			],
+			"en": [
+				"While a game update downloads or many games are imported, a bar shows how far along it is."
+			]
+		},
 		{
 			"version": "2026.12.24-2227",
 			"it": [
@@ -177,21 +186,6 @@
 				"Games you just win or lose, without points, end with **Victory** or **Defeat**: no points and no best scores.",
 				"At the end of a game **Play again** starts over right away with the same players and options; **New game** goes back to the setup.",
 				"On Windows the app starts in full screen; in **Settings** → **Screen** you choose between **Full screen**, **Maximized window** and **Window**."
-			]
-		},
-		{
-			"version": "2026.12.22-0208",
-			"it": [
-				"In **Cosa è successo** di ogni gioco si legge che cosa si è fatto e dove: **usa il 4 su Fila, casella 3**, **mette una tessera in Tavolo, riga 2, colonna 3**; una carta scoperta si chiama per nome.",
-				"Giocando da soli su uno schermo largo i dadi piccoli stanno al centro del pannello.",
-				"Il lancio dei dadi torna al centro del foglio.",
-				"Nel programma per creare, **Controlla** avvisa dei pulsanti che spiegano soltanto ma scrivono righe in **Cosa è successo**."
-			],
-			"en": [
-				"In every game's **What happened** you can read what was done and where: **uses the 4 on Row, box 3**, **places a tile in Table, row 2, column 3**; a face-up card is called by its name.",
-				"Playing alone on a wide screen, the small dice sit in the middle of the panel.",
-				"The dice roll is back in the middle of the sheet.",
-				"In the creator program, **Check** warns about buttons that only explain but write lines in **What happened**."
 			]
 		}
 	]
