@@ -1,23 +1,38 @@
 {
-	"version": "2026.12.23-2015",
+	"version": "2026.12.24-0106",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-2015/One-Page-Tabletop.exe",
-			"bytes": 116825448,
-			"sha256": "6cf32078989d84fa45e1470a6797f35b595a7b5b8352ff4aeb09f96335c42d96"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-0106/One-Page-Tabletop.exe",
+			"bytes": 116899088,
+			"sha256": "8282c00ecf9ada006e70775c7f1c1300bb16967b7c516a968836585e84fb5b5f"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-2015/One-Page-Tabletop.apk",
-			"bytes": 33324230,
-			"sha256": "612e69106d8f3a79d8e9ab62de66e19176493cd2953aac114963c4353f1e0322"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-0106/One-Page-Tabletop.apk",
+			"bytes": 33394707,
+			"sha256": "e65e41c1c89b34363258851f1ad59e903fd2649e1bd9f1def6bb4aa55a7c371b"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.23-2015/One-Page-Tabletop-Creator.exe",
-			"bytes": 115710784,
-			"sha256": "888d44785b55290693525b269b9c05c76dc426af02f5b93dc26d1702f2fa4c6f"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-0106/One-Page-Tabletop-Creator.exe",
+			"bytes": 115869976,
+			"sha256": "2ecf403f05a04d152b1b14f89ac8455320c7e1123616b2aadde2d6258ed62325"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.24-0106",
+			"it": [
+				"L'app sa giocare tanti tipi di giochi nuovi: tessere che si spostano, si capovolgono o hanno le porte, carte collegate sulla mappa, dadi con altre facce e misure sulla mappa.",
+				"Per giocare online serve la stessa versione dell'app: aggiornatela tutti.",
+				"**Importa** apre gli zip di giochi di qualsiasi peso, anche sul telefono, dice a che punto è e si ferma con **Annulla**.",
+				"Per eliminare tanti giochi insieme: **⋯** di un gioco, **Seleziona più giochi**, scegli i giochi ed **Elimina**."
+			],
+			"en": [
+				"The app can play many new kinds of games: tiles that slide, flip over or have doors, cards linked on the map, dice with other faces and measures on the map.",
+				"To play online everyone needs the same app version: update it on every device.",
+				"**Import** opens game zips of any size, on phones too, shows how far along it is and stops with **Cancel**.",
+				"To delete many games at once: a game's **⋯**, **Select several games**, pick the games and **Delete**."
+			]
+		},
 		{
 			"version": "2026.12.23-1956",
 			"it": [
@@ -181,35 +196,6 @@
 			],
 			"en": [
 				"You can play games with bigger tables: up to 200 places for cards, maps and tokens (it was 100)."
-			]
-		},
-		{
-			"version": "2026.12.19-1413",
-			"it": [
-				"La libreria è più compatta: una riga per gioco, quelli giocati di recente in cima, e puoi vedere solo quelli **Da soli** o **In gruppo**.",
-				"Toccando un gioco si apre la sua pagina. Se è per una persona sola, **Gioca** comincia subito.",
-				"**Tieni premuto** su una carta o su una parte del foglio per vederla da vicino.",
-				"I pulsanti dicono poche parole, con la spiegazione sotto più piccola, e i dadi nel pannello sono meno ingombranti.",
-				"**Impara a giocare** è più breve nei giochi più lunghi. Per averlo, importa di nuovo il file del gioco.",
-				"**Impara a giocare** indica proprio il dado o il pulsante da toccare, con un bordo giallo; se due dadi sono uguali va bene uno qualsiasi.",
-				"Nel browser **Scarica l'app** è in alto a destra, senza scorrere i giochi.",
-				"**I tuoi dati** è più semplice: **Da un dispositivo all'altro…** per portarli con te, **Copia di sicurezza…** per tenerli in un file.",
-				"Chi crea un gioco può mettere una spiegazione sotto i pulsanti, e **Controlla** avvisa quando una scritta è troppo lunga o un fumetto non dice quale pulsante premere.",
-				"Creare un gioco è più semplice: il sito e il programma per creare partono dai tre passi per farlo fare tutto a un'IA. La parte tecnica è in una pagina a parte.",
-				"Le pagine scorrono col dito anche nei browser in cui restavano ferme, come Safari su iPhone."
-			],
-			"en": [
-				"The library is more compact: one row per game, the recently played ones on top, and you can see only the **Solo** ones or those to play **With others**.",
-				"Tapping a game opens its page. If it is for one person, **Play** starts right away.",
-				"**Press and hold** a card or a part of the sheet to see it up close.",
-				"Buttons say just a few words, with the explanation below in smaller text, and the dice in the panel take up less room.",
-				"**Learn to play** is shorter in the longest games. To get it, import the game's file again.",
-				"**Learn to play** points at the exact die or button to tap, with a yellow outline; if two dice are equal, either one works.",
-				"In the browser, **Download the app** is at the top right, with no need to scroll past your games.",
-				"**Your data** is simpler: **From one device to another…** to take it with you, **Backup…** to keep it in a file.",
-				"Game creators can add an explanation under buttons, and **Check** warns when a text is too long or a bubble doesn't say which button to press.",
-				"Creating a game is simpler: the website and the creator program start from the three steps to have an AI do it all. The technical part is on a separate page.",
-				"Pages scroll with your finger also in the browsers where they stayed still, such as Safari on iPhone."
 			]
 		}
 	]

@@ -538,7 +538,8 @@ pagina **Effetti, azioni e poteri**, sezione **Contatori**.
   `"over"` la partita finisce e vale la classifica) e `text` (il motivo, a fine partita). Si guardano a fine turno; con
   `now`: `true` dopo ogni azione (il turno si ferma subito). Con `who`: `"all"` la fine vale per tutti (`"won"`
   vincono tutti insieme, `"lost"` perdono tutti); con `score`: `false` chi perde fa 0 punti (con `"won"`, tutti gli
-  altri). Chi vince è primo in classifica.
+  altri). Chi vince è primo in classifica. Con `winners` vince una squadra (sotto, **Tutti insieme: aspettare, nomi e
+  squadre**).
 
 Le azioni: quelle degli effetti (pagina **Effetti, azioni e poteri**), tranne `extra_move` e `bonus` che valgono solo nel
 round normale, e queste:
@@ -572,10 +573,19 @@ caselle segnate; la partita finisce e chi ci arriva perde.
 
 ### I dadi
 
-I dadi del gioco stanno in `dice`, dentro `flow`, a gruppi con un nome: ogni gruppo ha `count` dadi a sei facce, `label` (il nome per
-chi gioca, di base il nome del gruppo) e `color` (facoltativo, il colore dei dadi; oppure `colors`, un colore per dado,
-es. `["#f4efe3", "#f4efe3", "#2b2b2b"]` per due dadi chiari e uno scuro). Dadi con compiti diversi (uno dà la
-colonna, l'altro la riga) vanno in gruppi diversi.
+I dadi del gioco stanno in `dice`, dentro `flow`, a gruppi con un nome: ogni gruppo ha `count` dadi, `label` (il nome per
+chi gioca, di base il nome del gruppo), `color` (facoltativo, il colore dei dadi; oppure `colors`, un colore per dado,
+es. `["#f4efe3", "#f4efe3", "#2b2b2b"]` per due dadi chiari e uno scuro) e `sides` (facoltativo, le facce: 4, 6, 8, 10,
+12 o 20; di base 6). Dadi con compiti diversi (uno dà la colonna, l'altro la riga) o con facce diverse vanno in gruppi
+diversi: i gruppi tirati nella stessa mossa rotolano insieme, anche un d4 con un d8 (es.
+`"hero": {"count": 1, "sides": 8}` e `"beast": {"count": 1, "sides": 4, "color": "#3f7d3a"}`, tirati uno dopo
+l'altro con `auto` sul secondo).
+
+Dadi con dei simboli al posto dei numeri hanno `faces`: le sei scritte stampate sulle facce, dalla faccia 1 alla 6, es.
+`["Sole", "Sole", "Luna", "Luna", "Stella", "Stella"]` (due facce per simbolo). Se i dadi dello stesso gruppo sono diversi tra
+loro, `faces` è un elenco di sei scritte per ogni dado, nell'ordine dei dadi. Le scritte si vedono sui dadi, nel pannello e
+nella cronologia; le condizioni e i valori leggono i numeri delle facce, quindi conviene mettere vicine le facce con lo
+stesso simbolo: qui `{"dice": "fruit", "read": "count", "at_most": 2}` conta le mele.
 
 ```json
 {
@@ -602,7 +612,10 @@ colonna, l'altro la riga) vanno in gruppi diversi.
   **Basta così** smette prima. `lock` è l'elenco delle facce che restano ferme: un dado che ne mostra una non si
   ritira più. Le azioni
   di `do` si fanno a ogni ritiro (per esempio pagarlo). Con `max` si ritira solo se i dadi da ritirare sono al massimo
-  tanti (es. `1`: un dado solo). Solo con `players` `"turns"`. Con `lock_places` (posti da 1) restano fermi solo i
+  tanti (es. `1`: un dado solo), con `min` solo se sono almeno tanti; con `must`: `true` i ritiri sono obbligatori (niente
+  **Basta così**; se i dadi liberi sono meno di `min` il ritiro si salta). Es. `"min": 2, "max": 2, "must": true`: si
+  tengono gli altri e se ne ritirano sempre esattamente due. Solo con `players` `"turns"`. Con `lock_places` (posti da 1) restano fermi solo i
+  tengono gli altri e se ne ritirano sempre esattamente due; con `keep` i dadi tenuti restano fermi e, finiti i ritiri, si va avanti da soli. Solo con `players` `"turns"`. Con `lock_places` (posti da 1) restano fermi solo i
   dadi di quei posti; con `lock_first`: `true` solo le facce di `lock` uscite prima del primo ritiro. `unlock` lascia
   toccare, una volta per azione, un dado fermo che mostra una delle facce di `faces`, per ritirarlo con gli altri (con
   `if`, facoltativo, solo se valgono quelle condizioni).
@@ -751,6 +764,12 @@ un contatore per casella (pagina **Effetti, azioni e poteri**): il valore dice i
   `to`: `s` (in basso, di base), `n` (in alto), `e` (a destra) o `w` (a sinistra). Le file sono le colonne (o le righe)
   delle caselle dei gruppi di `groups`, ricavate dal disegno: le caselle di partenza sopra una colonna cadono nella
   colonna. Con `counters` (un elenco) al posto di `counter` i valori degli altri contatori viaggiano con il primo.
+- Con `steps` (un numero o un valore, es. `{"die": "white"}`) ogni valore scivola al massimo di tanti passi (sempre
+  fermandosi prima di un'altra casella piena), come pezzi che avanzano di quanto dice un dado. Con `out` (solo con
+  `steps`) i valori che andrebbero oltre il bordo escono dalla fila: la casella torna al valore di partenza e il valore
+  si somma al contatore del giocatore `out` (con `counters`, un elenco: un contatore per ognuno, o `""` per nessuno).
+  Es. `{"action": "fall", "counter": "stone", "groups": ["well_1"], "to": "s", "steps": {"die": "white"}, "out": "lost"}`:
+  i sassi della prima colonna scendono di quanto dice il dado bianco, e quelli che escono dal fondo vanno in `lost`.
 - `match` aspetta che chi gioca tolga una figura: caselle della griglia di `grid` con lo stesso valore di `counter`
   che insieme fanno una delle forme di `figures`. Chi gioca tocca una casella: la figura compare velata; toccandola
   ancora passa a un'altra figura che prende la stessa casella; il pulsante la toglie.
@@ -791,6 +810,8 @@ la linea finisce; toccare di nuovo la prima la lascia. Le caselle da cui una lin
   foglio**), come i sentieri di una mappa.
 - `first` (facoltativo): le condizioni (come in `playable`) della casella da cui la linea parte, cioè quella che si tocca
   per prima; l'altra può essere qualsiasi.
+- `last` (facoltativo): le condizioni della casella dove la linea finisce, quella che si tocca per seconda (es. un
+  sentiero che entra nella palude solo con due dadi).
 - `erase` (facoltativo): `true` = invece di tracciare si cancella: toccando i due estremi si toglie una linea che c'è.
 - `color` (facoltativo): il colore della linea (es. `"#3b3632"`), al posto di quello del giocatore.
 - `do`: le azioni dopo la linea; lì `"touched"` è la casella dove la linea finisce. `skip` (facoltativo): un pulsante per non tracciare niente, con le azioni `skip_do`.
@@ -842,13 +863,13 @@ anche così restano dadi con numeri diversi, va scelto.
   casella non si segna e contano solo le `conditions` del bersaglio (per spostare una pedina, pagina **Pedine**).
 - Nei testi e nelle azioni `{"die": "white"}` vale il dado che si sta usando.
 - `change` (facoltativo): pulsanti che cambiano il dado scelto prima di usarlo (`amount`: quanto aggiungere, anche
-  meno; il dado resta tra 1 e 6), con `if` e `do` per pagare.
+  meno; il dado resta tra 1 e le sue facce), con `if` e `do` per pagare.
 - `unused` (facoltativo): le azioni per ogni dado non usato. `skip` (facoltativo): la scritta del pulsante per smettere
   prima. Con `hide`: `true` i pulsanti spenti non si vedono.
 - L'azione finisce quando i dadi da usare sono finiti o nessuno va più bene da nessuna parte. Con `"until_skip": true`
   aspetta comunque il pulsante `skip` (per esempio perché un pulsante `anytime` può dare un altro dado).
 - `{"action": "return_die", "dice": "white"}`, tra le azioni di un dado usato, lo rimette tra quelli da usare; con
-  `value` torna con quel valore (tra 1 e 6). In un pulsante che prende più dadi `which` dice quale, da `1`
+  `value` torna con quel valore (tra 1 e le facce del dado). In un pulsante che prende più dadi `which` dice quale, da `1`
   nell'ordine in cui sono stati toccati; anche il valore `{"die": "white", "which": 2}` legge il secondo.
 - `{"action": "add_die", "dice": "white"}` aggiunge un dado al gruppo fino al prossimo tiro: tirato, o con il `value`
   dato. Come `return_die`, vale solo a turno (`players` `"turns"`).
@@ -921,6 +942,8 @@ in `tables`, accanto a `flow` (valgono solo con il `flow`), e si usano con l'azi
   valore, da 1) si prende dal mucchio proprio la voce di quel numero, se c'è ancora, e si fanno le sue azioni.
 - Nei testi `{label}` è il nome della voce uscita e `{value}` il valore con cui è uscita (o il dado che si sta usando,
   con `assign`).
+- Nelle azioni di una voce il valore `{"result": true}` è il numero con cui è uscita (es. `{"action": "set", "counter":
+  "last", "amount": {"result": true}}` scrive il tiro in un contatore, per confrontarlo dopo).
 
 Nell'esempio, a ogni turno si tira un dado sul tempo (1 o 2 tolgono una moneta, 6 segna una stella) e si pesca dallo
 scrigno comune: tre monete e una stella, finché ce ne sono.
@@ -959,6 +982,46 @@ tutte coperte (non quali sono segnate) e il contatore come **?**.
 
 Nell'esempio le stelle bonus sono segrete; a ogni turno la riserva segreta cresce di 1 e, quando chi segue ne ha
 almeno 3, le riserve si svelano.
+
+### Tutti insieme: aspettare, nomi e squadre
+
+Quando si gioca tutti insieme (`players`: `"together"`) ognuno fa le stesse azioni, ognuno al suo ritmo. Per i giochi in
+cui una cosa la fa uno solo e gli altri aspettano (un voto, un capo che sceglie), ci sono un'attesa, i nomi di chi gioca nei
+testi e la vittoria di una squadra.
+
+```json
+{
+  "counters": {"pick": {"label": "Scelta"}, "team": {"label": "Squadra"}, "leader": {"label": "Capo", "scope": "shared"}},
+  "flow": {
+    "players": "together",
+    "setup": [{"action": "if", "if": [{"type": "compare", "value": {"seat": true}, "in": [0, 2]}], "then": [{"action": "set", "counter": "team", "amount": 1}]}],
+    "turn": [
+      {"action": "choose", "text": "Sole o Luna? Il capo è {player:leader}.", "secret": true, "options": [
+        {"label": "Sole", "do": [{"action": "set", "counter": "pick", "amount": 1}]},
+        {"label": "Luna", "do": [{"action": "set", "counter": "pick", "amount": 2}]}]},
+      {"action": "wait", "text": "Aspetta che scelgano tutti."},
+      {"action": "if", "if": [{"type": "counter", "counter": "pick", "min": 1, "max": 1}], "then": [{"action": "add", "counter": "leader", "amount": 0, "log": "ha scelto **Sole**"}]},
+      {"action": "end", "result": "won", "text": "Il Sole sorge", "winners": [{"type": "counter", "counter": "team", "min": 1}]}
+    ]
+  }
+}
+```
+
+- `{"action": "wait"}` (solo tutti insieme): chi ci arriva aspetta; quando ci sono arrivati tutti (o hanno finito le
+  azioni) tutti vanno avanti insieme, nell'ordine dei posti al tavolo. `text` è la riga **Da fare** mentre si aspetta (di
+  base **Aspetta gli altri.**). Ciò che si è fatto prima dell'attesa non si annulla più quando si va avanti.
+  Andando avanti uno dopo l'altro, chi viene dopo vede già i contatori comuni cambiati da chi lo precede: se un
+  contatore dice chi fa una cosa (il capo), il capo nuovo si scrive in un altro contatore e lo si copia dopo l'attesa
+  seguente, così la cosa la fa uno solo.
+- `{player:3}` nei testi è il nome di chi siede al posto 3 (da 0, il primo); `{player:leader}` il nome di chi siede al
+  posto che dice il contatore `leader`. Con un pulsante per posto (e `hide`, così si vedono solo quelli che ci sono) si
+  sceglie un giocatore.
+- `winners` in una fine (in `end` o nell'azione `end`): le condizioni che dicono chi vince, guardate sul foglio di ognuno;
+  vincono tutti quelli per cui valgono (una squadra), gli altri perdono. Non va con `who`: `"all"`. Tutti insieme la
+  partita finisce subito, senza **Confermo**.
+
+Nell'esempio chi siede ai posti 0 e 2 è nella squadra del Sole. Ognuno sceglie in segreto, poi aspetta gli altri; quando
+hanno scelto tutti, la cronologia dice chi ha scelto **Sole** e vince la squadra del Sole.
 
 ### Mani di carte
 
@@ -1055,7 +1118,8 @@ in `tiles`, accanto a `flow` (valgono solo con il `flow`); arrivano dalle voci d
   tessera (con una sola è già scelta), poi una casella che respira in giallo. La prima tessera va nella casella al
   centro; le altre accanto a una tessera già messa, dove tutti i lati che si toccano combaciano. La tessera compare
   velata; toccandola ancora gira al modo successivo in cui ci sta; il pulsante (`button`, di base **Metti qui**) la
-  mette e fa le azioni `do` della sua voce. Con `skip` un pulsante la toglie dalla mano senza metterla e fa `skip_do`.
+  mette e fa le azioni `do` della sua voce. Con `skip` un pulsante la toglie dalla mano senza metterla e fa `skip_do`;
+  la cronologia dice **scarta …**, oppure la frase di `skip_log` (`""` = nessuna riga, per esempio quando `skip_do` ha la sua).
   Con le mani vuote l'azione si salta.
 - `apart` (in `lay`): etichette di `tags` che non vanno mai nella stessa regione. Una tessera con quell'etichetta non si
   può mettere dove la sua parte si unirebbe a una regione che ce l'ha già. Una tessera senza l'etichetta può invece unire
@@ -1127,15 +1191,22 @@ Con le tessere stanno insieme solo su un tavolo con `at` (**Tessere con le linee
   anche con la virgola); `label` la scritta quando è vuoto. I posti sono le caselle del gioco: condizioni, tocchi e
   contatori li nominano come quelle del foglio, per nome o per `group` (senza, il gruppo ha il nome del posto). I posti
   dello stesso gruppo sono in fila, ognuno collegato al successivo (per la condizione `distance`).
+- `links` (in `table`, facoltativo): come si collegano i posti. `"row"` (di base): quelli dello stesso gruppo in fila.
+  `"sides"`: quelli dello stesso gruppo che si toccano con un lato, come le caselle di una mappa (per `around`,
+  `distance` e `path`), per esempio un gruppo di posti da 1 × 1 messi a griglia. Oppure un elenco di coppie di posti,
+  come i `links` del foglio (pagina **Il file del gioco e il foglio**, **Collegamenti**), anche tra gruppi diversi: per
+  una mappa disegnata su una carta, con un posto sopra ogni sua casella, o per collegare il primo posto di una fila a
+  metà di un'altra. Es. `"links": [["field_1", "field_2"], ["field_2", "field_5"]]`. Un gruppo con un suo posto
+  nell'elenco non è più in fila: valgono solo i collegamenti scritti; gli altri gruppi restano in fila.
 - `cards` di un posto: le carte che ci stanno all'inizio, dalla prima in alto: un elenco di `id`, o `{"tag": "job"}`
   per tutte quelle con quell'etichetta. `shuffle`: `true` = mescolate.
 - L'aspetto di un posto: `down`: `true` = carte coperte (si vede il dorso e quante sono); `fan`: di quante carte si vede
   almeno il bordo, di base una; `total`: `true` = con più carte si legge la somma dei valori; `counted`: `true` = si legge
   quante carte ci sono; `private`: `true` = gli altri ne vedono solo il dorso; `hide_empty`: `true` = il
-  posto vuoto non si disegna; `hidden`: `true` = non si vede mai (la scatola delle carte fuori dal gioco, `at` non serve).
+  posto vuoto non si disegna; `hidden`: `true` = non si vede mai (la scatola delle carte fuori dal gioco, `at` non serve); `spread`: `true` = le carte stanno una accanto all'altra lungo il lato più lungo del posto, tutte intere (per esempio i pochi dadi e segnalini messi in un punto).
 - `suits`: i semi. `label` è il nome, `color` il colore, `symbol` il disegno: `spade`, `heart`, `club`, `diamond`,
   `star`, `circle`, `square` o `triangle`.
-- `list`: le carte (al massimo 300). `id` e `label` sono i nomi; `value` il valore nei conti; `text` ciò che c'è scritto
+- `list`: le carte (al massimo 600). `id` e `label` sono i nomi; `value` il valore nei conti; `text` ciò che c'è scritto
   (di base il valore); `suit` il seme; `tags` delle etichette a piacere; `zone` la casella del foglio con il suo disegno, se
   ne ha uno; `tuck` quante carte si porta sotto quando `deal` la distribuisce (nessuna, se nel mazzo non ce ne sono
   abbastanza).
@@ -1160,7 +1231,7 @@ Posti e scelte si scrivono come per i contatori (pagina **Effetti, azioni e pote
   non lo è.
 - Il valore `{"stack": {"groups": ["row"]}}` legge le pile. `read`: `sum` (la somma dei valori, di base), `count` (quante carte),
   `front` (il valore della carta davanti), `lowest` e `highest` (la somma più bassa e più alta tra le pile), `piles`
-  (quante pile hanno carte), `best` (il valore più alto di una carta sola). Con `tag` o `suit` conta solo le carte così;
+  (quante pile hanno carte), `best` (il valore più alto di una carta sola), `suits` (quanti semi diversi ci sono tra tutte le carte; quelle senza seme non contano). Con `tag` o `suit` conta solo le carte così;
   con `player` (`next` o `previous`) guarda le pile di chi segue o di chi precede.
 
 Nell'esempio ogni turno riempie i due posti dei lavori e tira tre dadi: un dado grande almeno quanto la pila la finisce,
@@ -1214,7 +1285,7 @@ carte del paragrafo prima, **Carte sul tavolo**.
 }
 ```
 
-- `faces` (al massimo 6): le facce, ognuna con un nome a piacere (qui `day` e `night`). Ognuna può avere `label`,
+- `faces` (al massimo 12): le facce, ognuna con un nome a piacere (qui `day` e `night`). Ognuna può avere `label`,
   `value`, `text`, `suit`, `tags`, `zone` (il suo disegno sul foglio) e `do` suoi. All'inizio si vede la prima.
 - `{"action": "turn_cards", "places": "touched"}`: gira le carte sulla faccia dopo (dopo l'ultima torna la prima); con
   `"face": "night"` proprio su quella, e le carte che non l'hanno restano come sono. Con `"what": "front"` gira solo la
@@ -1225,7 +1296,10 @@ carte del paragrafo prima, **Carte sul tavolo**.
 - `do`, nella carta o in una faccia: le azioni che porta con sé, ognuna con un nome (qui `visit`), con le stesse azioni
   di `turn`. Le fa partire `{"action": "run", "card": "touched", "part": "visit"}` con la carta davanti a quel posto; se
   la carta non ha quel nome non succede niente.
-- Nei testi `{card:street_1}` diventa il nome della carta davanti al posto `street_1`.
+- Nei testi `{card:street_1}` diventa il nome della carta davanti al posto `street_1`; `{card:touched}` quello della carta
+  davanti al posto appena toccato.
+- Nei testi `{card:street_1}` diventa il nome della carta davanti al posto `street_1`, e `{card:touched}` quello della carta
+  davanti al posto appena toccato (anche nel `log` del tocco).
 
 Nell'esempio si tirano due dadi, se ne può ritirare uno, poi si visita un posto: se la somma arriva al suo valore la
 carta dà le sue monete. Dopo la visita la carta si gira: di notte il cancello rende di più ma chiede un tiro più alto, il
@@ -1314,6 +1388,8 @@ Il tavolo:
 - `at` (in `table` di `tiles`): `[x, y, larghezza, altezza]`, dove sta la griglia quando ci sono anche delle carte. Solo con
   `at` le tessere e le carte (`cards`) stanno insieme, su un tavolo solo.
 - `colors`: due colori per le caselle, alternati come su una scacchiera.
+- `label` (nel `table` di `tiles`): il nome delle caselle del tavolo per chi gioca, come in **Cosa è successo** (**Orto, riga 2,
+  colonna 3**); senza, **Tavolo**.
 - `shared`: `true` = la stessa cosa per tutti i giocatori, solo a turno. Vale per le tessere (in `tiles`), per un posto
   delle carte e per un contatore per casella. Senza, ognuno ha il suo tavolo.
 - `private` (di un posto delle carte): gli altri ne vedono solo il dorso. `counted`: si legge quante carte ci sono.
@@ -1422,7 +1498,12 @@ tessera alla vicina.
   tessera. Mettendola la carta se ne va; con `skip` resta dov'è, e la sposta `skip_do`.
 - Altre voci di `lay`, con `hands` o con `from`: `conditions` (altre condizioni sulla casella), `do` (le azioni dopo averla
   messa, con `"touched"` = la sua casella), `auto`: `true` (la tessera compare già provata nel primo posto dove va), `must`:
-  `true` (il pulsante `skip` c'è solo se la tessera non va da nessuna parte).
+  `true` (il pulsante `skip` c'è solo se la tessera non va da nessuna parte), `turn` (un valore: la tessera va solo girata
+  così, in quarti di giro in senso orario sui quadrati e in sesti sugli esagoni; 0 = come è disegnata).
+- `{"side": "touched", "from": {"token": "walker"}}` (un valore, sul tavolo): da che lato della casella `from` sta l'altra,
+  da 1 = in alto, poi in senso orario (fino a 4 sui quadrati, a 6 sugli esagoni); 0 se non sono vicine. Con `turn` fa
+  mettere una tessera con il suo lato di sotto verso chi arriva: `"turn": {"side": "touched", "from": {"token":
+  "walker"}, "plus": -1}`.
 - `follow` (in `table` di `tiles`): `true` = quando una tessera arriva sul bordo, tutto ciò che sta sulla griglia si sposta
   insieme per tornare in mezzo, finché c'è posto. Non vale con `shared`.
 - `picture` (di una pedina in `tokens`): una casella del foglio; il suo disegno sta dentro la pedina tonda.
@@ -1488,24 +1569,48 @@ carte da sovrapporre. Di ogni casella conta ciò che si vede: l'ultima tessera m
 Le tessere e il loro tavolo:
 
 - `cells` (di una tessera di `tiles`, al posto di `sides`): le caselle che copre, riga per riga dall'alto, ognuna con una
-  parola a tua scelta; `""` = lì non c'è niente. Le righe sono tutte lunghe uguali, al massimo 4 × 4. Il disegno della
+  parola a tua scelta; `""` = lì non c'è niente. Le righe sono tutte lunghe uguali, al massimo 8 × 8. Il disegno della
+  parola a tua scelta; `""` = lì non c'è niente. Le righe sono tutte lunghe uguali, al massimo 5 × 5. Il disegno della
   `zone` si divide in parti uguali, una per casella. O tutte le tessere hanno `cells` o nessuna, e solo sui quadrati.
-- `ratio` (in `table` di `tiles`, solo con i quadrati): quante volte una casella è alta rispetto alla larghezza, da 0.5 a 2 (di
+- `ratio` (in `table` di `tiles`, solo con i quadrati): quante volte una casella è alta rispetto alla larghezza, da 0.5 a 4 (di
   base 1). Serve quando le tessere sono rettangolari: allora si possono solo capovolgere.
 - `turns` (in `tiles`): i giri permessi, in quarti di giro in senso orario. Di base tutti; `[0]` = sempre dritte, `[0, 2]` = dritte
   o capovolte.
+- `mirror` (di una tessera con `cells`): la casella del foglio con il disegno dell'altra faccia, come quando si gira una tessera
+  stampata sui due lati (il disegno sta allo specchio da sinistra a destra). Così la tessera si può anche mettere girata
+  sull'altra faccia: le sue caselle vanno allo specchio, e si vede quel disegno. Senza, la tessera si gira ma non si capovolge.
 
 Mettere una tessera (le altre voci di `lay` valgono come sempre):
 
 - `modes`: come si può mettere, in ordine; il secondo modo vale solo se con il primo non c'è nessun posto. `"cover"` (quello
   di base): copre almeno una casella già coperta, e il resto può uscire sul tavolo vuoto. `"beside"`: non copre niente e almeno
-  una sua casella tocca di lato una casella con la stessa parola. La prima tessera va sempre in mezzo al tavolo.
+  una sua casella tocca di lato una casella con la stessa parola. `"free"`: non copre niente e va dove si vuole, anche lontano
+  dalle altre. La prima tessera va in mezzo al tavolo, tranne con `"free"`.
 - `cover`: che cosa può andare sopra che cosa. Ogni voce dice che le parole di `put` vanno sulle parole di `on`, con `if` solo se
   nella casella coperta valgono quelle condizioni. Una parola va sopra un'altra se almeno una voce lo permette; tutte le
   caselle coperte devono andare bene.
+- `most` (in una voce di `cover`, facoltativo): la voce vale al massimo per tante caselle della stessa tessera, un numero o un
+  valore (es. `{"counter": "patches_left"}`); le caselle che un'altra voce senza `most` permette non contano. Con
+  `{"put": ["rose", "hole"], "on": ["rose", "hole"], "most": 1}` una tessera può coprire una sola parola diversa dalla sua.
 - `from` può essere un elenco di posti: la tessera si sceglie tra le carte di tutti, per esempio una mano in vista.
 
 Chi gioca tocca una casella che la tessera deve coprire; toccandola ancora la tessera si sposta o gira, fino al pulsante.
+
+Una tessera stampata sui due lati (il retro è il suo disegno allo specchio), pescata dal sacchetto e messa dove si vuole senza
+coprirne altre:
+
+```json
+{
+  "tiles": {
+    "table": {"grid": "square", "columns": 6, "rows": 6, "at": [0, 0, 6, 6]},
+    "list": [{"zone": "grid_c1_r1", "label": "Gancio", "mirror": "grid_c2_r1", "cells": [["tile", ""], ["tile", "tile"]]}]
+  },
+  "tables": {"bag": {"label": "Sacchetto", "draw": true, "rows": [{"tile": "grid_c1_r1", "copies": 6}]}},
+  "hands": {"hand": {"label": "Mano", "from": "bag", "max": 1}},
+  "flow": {"players": "turns", "rounds": 6, "turn": [{"action": "table", "table": "bag", "into": "hand"},
+    {"action": "lay", "hands": ["hand"], "modes": ["free"]}]}
+}
+```
 
 Guardare le caselle:
 
@@ -1518,6 +1623,93 @@ Nell'esempio si cuce una coperta: a ogni turno si sceglie una delle due stoffe e
 coprono i buchi, le rose solo altre rose, i buchi solo i buchi senza polvere; se non si può, la stoffa va accanto, e se non
 va nemmeno lì si butta. Ogni casella coperta è un punto di filo, i buchi che restano in vista prendono polvere, e alla fine contano
 le rose vicine e i buchi.
+
+### Quadrati da completare
+
+Le tessere a più caselle possono anche andare **accanto o in parte sopra** alle altre, purché una loro cosa tocchi una cosa
+già in vista, e quattro caselle in quadrato possono formare una figura che fa succedere qualcosa: tre segni intorno a una
+lanterna, per esempio, la accendono.
+
+```json
+{
+  "counters": {
+    "shine": {"label": "Lanterne accese"},
+    "light": {"label": "Luce", "scope": "zone", "show": {"look": "circle", "color": "#e0a800"}}
+  },
+  "cards": {
+    "table": {"columns": 9, "rows": 7, "places": [
+      {"id": "deck", "at": [7.2, 0.2, 1.6, 1.6], "label": "Mazzo", "cards": {"tag": "glass"}, "shuffle": true, "down": true, "counted": true},
+      {"id": "hand", "at": [7.2, 2.2, 1.6, 1.6], "label": "Da mettere"},
+      {"id": "used", "hidden": true}
+    ]},
+    "list": [
+      {"id": "a", "label": "Luna", "zone": "grid_c1_r1", "tags": ["glass"], "copies": 3},
+      {"id": "b", "label": "Sole", "zone": "grid_c2_r1", "tags": ["glass"], "copies": 3},
+      {"id": "c", "label": "Stella", "zone": "grid_c3_r1", "tags": ["glass"], "copies": 3}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 7, "rows": 7, "at": [0, 0, 7, 7], "follow": true},
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Luna", "cells": [["moon_blue", "lamp"], ["lamp", "sun_red"]]},
+      {"zone": "grid_c2_r1", "label": "Sole", "cells": [["sun_blue", "lamp"], ["lamp", "star_green"]]},
+      {"zone": "grid_c3_r1", "label": "Stella", "cells": [["star_red", "lamp"], ["lamp", "moon_green"]]}
+    ],
+    "traits": {"moon_blue": ["moon", "blue"], "sun_red": ["sun", "red"], "sun_blue": ["sun", "blue"],
+      "star_green": ["star", "green"], "star_red": ["star", "red"], "moon_green": ["moon", "green"]}
+  },
+  "flow": {"players": "turns", "rounds": 8, "turn": [
+    {"action": "if", "if": [{"type": "compare", "value": {"round": true}, "min": 5, "max": 5}], "then": [
+      {"action": "clear_tiles"},
+      {"action": "set", "counter": "light", "amount": 0, "zones": {"groups": ["table"], "if": [{"type": "counter", "counter": "light", "min": 1}]}},
+      {"action": "move_cards", "from": "used", "to": "deck"},
+      {"action": "shuffle_cards", "place": "deck"}
+    ]},
+    {"action": "deal", "from": "deck", "to": "hand"},
+    {"action": "lay", "from": "hand", "into": "used", "modes": ["any"], "partial": true,
+      "link": {"put": ["moon_blue", "sun_red", "sun_blue", "star_green", "star_red", "moon_green"],
+        "to": ["moon_blue", "sun_red", "sun_blue", "star_green", "star_red", "moon_green"]},
+      "cover": [{"put": ["moon_blue", "sun_red", "sun_blue", "star_green", "star_red", "moon_green", "lamp"],
+        "on": ["moon_blue", "sun_red", "sun_blue", "star_green", "star_red", "moon_green", "lamp"],
+        "if": [{"type": "counter", "counter": "light", "max": 0}]}],
+      "must": true, "skip": "Non ci sta", "skip_do": [{"action": "move_cards", "from": "touched", "to": "used"}],
+      "do": [
+        {"action": "add", "counter": "shine", "amount": {"zone_count": {"groups": ["table"], "if": [
+          {"type": "tile", "words": ["lamp"], "square": ["moon_blue", "sun_red", "sun_blue", "star_green", "star_red", "moon_green"], "set": true},
+          {"type": "counter", "counter": "light", "max": 0}]}}},
+        {"action": "set", "counter": "light", "amount": 1, "zones": {"groups": ["table"], "if": [
+          {"type": "tile", "words": ["lamp"], "square": ["moon_blue", "sun_red", "sun_blue", "star_green", "star_red", "moon_green"], "set": true},
+          {"type": "counter", "counter": "light", "max": 0}]}}
+      ]}
+  ]},
+  "scoring": [{"type": "counter", "counter": "shine", "points": 1, "label": "Lanterne accese"}]
+}
+```
+
+Mettere la tessera (si aggiunge a ciò che dice **Tessere a più caselle**):
+
+- `modes`: `"any"` = la tessera può coprire o no; ciò che copre deve andare bene come dice `cover`.
+- `link`: `{"put": [...], "to": [...]}`: una casella della tessera con una parola di `put` deve toccare di lato (non in
+  diagonale) una casella fuori dalla tessera dove si vede una parola di `to`. Vale con ogni modo, tranne per la prima tessera.
+- `partial`: `true` = la tessera non può coprire per intero una tessera già messa (tutte le sue caselle insieme): la copre solo in
+  parte.
+- `into` (con `from`): la carta messa va in quel posto (di solito nascosto) invece di sparire, così si può riprendere più tardi.
+  Con `skip` la carta scelta passa davanti alle altre del suo posto: `skip_do` la sposta con `"count": 1`.
+- `{"action": "clear_tiles"}` toglie tutte le tessere dal tavolo; la tessera dopo va di nuovo in mezzo. I contatori per casella
+  restano come sono: azzerali con un'azione `set`.
+
+Guardare i quadrati:
+
+- `traits` (in `tiles`): i tratti di ogni parola, `{"<parola>": [<tratto>, …]}`, con elenchi lunghi uguali (es. forma e colore).
+- `{"type": "tile", "words": ["lamp"], "square": [...]}`: nella casella si vede `lamp` e la casella è in un quadrato di
+  2 × 2 caselle dove nelle altre tre si vede una parola di `square`.
+- `set`: `true` = quelle tre parole, per ogni tratto di `traits`, sono tutte uguali o tutte diverse (tre lune, o luna, sole e
+  stella; e tre colori uguali o tutti diversi).
+
+Nell'esempio si posano vetrate: ogni turno si pesca una vetrata e la si mette accanto o in parte sopra alle altre, con un segno
+accanto a un segno già in vista; mai su una lanterna accesa. Ogni lanterna chiusa in un quadrato da tre segni tutti uguali o tutti
+diversi, per forma e per colore, si accende e vale un punto. All'inizio del quinto round il tavolo si vuota e le vetrate tornano
+nel mazzo.
 
 ### Tessere coperte
 
@@ -1599,6 +1791,270 @@ Nell'esempio il giardiniere cammina tra aiuole coperte e scoperte. A ogni turno 
 se ne scopre una girandola come conviene, si cammina dove i vialetti continuano (ogni aiuola con le rose vale un punto) o
 si cambia di lato un'aiuola vicina.
 
+### Tessere da spostare
+
+Le tessere a più caselle già messe si possono spostare nel corso della partita, per esempio due file di tessere che si
+accavallano, dove si prende una tessera libera e la si fa scivolare sull'altra fila. Le caselle del tavolo sono i posti
+delle condizioni e dei contatori per casella, quindi servono anche le `cards` con il tavolo (più su, **Carte sul
+tavolo**), come nell'esempio.
+
+```json
+{
+  "counters": {
+    "level": {"label": "Altezza", "scope": "zone", "start": -1},
+    "reach": {"label": "Passi", "scope": "zone", "start": -1},
+    "crumbs": {"label": "Briciole"},
+    "effort": {"label": "Fatica"}
+  },
+  "cards": {
+    "table": {"columns": 8, "rows": 6, "places": [
+      {"id": "note", "at": [0.2, 4.3, 1.6, 1.4], "label": "Biglietto", "cards": ["n"]}
+    ]},
+    "list": [{"id": "n", "label": "Biglietto", "zone": "grid_c5_r1"}]
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 8, "rows": 2, "ratio": 2, "at": [0, 0, 8, 4]},
+    "turns": [0],
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Scatola bassa", "cells": [["1", "1", "2"]]},
+      {"zone": "grid_c2_r1", "label": "Scatola media", "cells": [["2", "3", "2"]]},
+      {"zone": "grid_c3_r1", "label": "Scatola alta", "cells": [["3", "3c", "1"]]}
+    ]
+  },
+  "tables": {"boxes": {"label": "Scatole", "draw": true, "rows": [{"tile": "grid_c1_r1"}, {"tile": "grid_c2_r1"}, {"tile": "grid_c3_r1"}]}},
+  "hands": {"boxes": {"label": "Scatole", "from": "boxes"}},
+  "tokens": {"mouse": {"label": "Topolino", "color": "#7a5c3a", "size": 0.3}},
+  "flow": {"players": "turns", "rounds": 5,
+    "setup": [
+      {"action": "repeat", "times": 3, "do": [{"action": "table", "table": "boxes", "into": "boxes"}]},
+      {"action": "put_tile", "hand": "boxes", "at": "0_0", "random": true},
+      {"action": "put_tile", "hand": "boxes", "at": "2_0", "random": true},
+      {"action": "put_tile", "hand": "boxes", "at": "4_0", "random": true},
+      {"action": "put_token", "kind": "mouse", "zone": "0_0"}
+    ],
+    "parts": {"levels": [
+      {"action": "set", "counter": "level", "amount": -1, "zones": {"groups": ["table"], "if": [{"type": "tile", "empty": true}]}},
+      {"action": "set", "counter": "level", "amount": 1, "zones": {"groups": ["table"], "if": [{"type": "tile", "words": ["1"]}]}},
+      {"action": "set", "counter": "level", "amount": 2, "zones": {"groups": ["table"], "if": [{"type": "tile", "words": ["2"]}]}},
+      {"action": "set", "counter": "level", "amount": 3, "zones": {"groups": ["table"], "if": [{"type": "tile", "words": ["3", "3c"]}]}},
+      {"action": "measure", "counter": "reach", "from": {"token": "mouse"}, "if": [{"type": "counter", "counter": "level", "min": 1}],
+        "climb": {"counter": "level", "up": 1, "down": 2}}
+    ]},
+    "turn": [
+      {"action": "shift_tile", "rows": [0, 1], "columns": 2, "overlap": true, "button": "Sposta qui", "skip": "Lascia stare",
+        "conditions": [{"type": "tile", "on_top": true}, {"type": "not", "of": [{"type": "tile", "same": {"token": "mouse"}}]}],
+        "do": [{"action": "add", "counter": "effort", "amount": {"laid": "shifted"}}]},
+      {"action": "run", "part": "levels"},
+      {"action": "touch", "groups": ["table"], "mark": false, "skip": "Resta qui",
+        "conditions": [{"type": "counter", "counter": "reach", "min": 1}],
+        "do": [
+          {"action": "move_token", "kind": "mouse", "to": "touched"},
+          {"action": "if", "if": [{"type": "tile", "zone": "touched", "words": ["3c"]}], "then": [{"action": "add", "counter": "crumbs", "amount": 1}]}
+        ]}
+    ]},
+  "scoring": [
+    {"type": "value", "value": {"counter": "crumbs", "times": 3}, "label": "Briciole"},
+    {"type": "value", "value": {"tile_count": ["0_1", "1_1", "2_1", "3_1", "4_1", "5_1", "6_1", "7_1"]}, "label": "Scatole giù"},
+    {"type": "value", "value": {"zone_count": {"groups": ["table"], "if": [{"type": "tile", "depth": 1, "words": ["3c"]}]}, "times": -1}, "label": "Briciole coperte"},
+    {"type": "value", "value": {"counter": "effort", "times": -1}, "label": "Fatica"}
+  ]
+}
+```
+
+- `{"action": "put_tile", "hand": "boxes", "at": "0_0", "random": true}`: mette subito sul tavolo una tessera della mano
+  (`hands`, con le righe della tabella che dicono la `tile`), con la sua casella in alto a sinistra in `at`, sopra quelle già
+  messe; la prima della mano, o una a caso con `random`. Con la mano vuota non succede niente. Serve per preparare il tavolo.
+- `shift_tile`: chi gioca tocca una casella dove si vede una tessera che nessun'altra copre e dove valgono le
+  `conditions`; la tessera compare velata nel primo posto dove può andare. Toccandola ancora va al posto dopo, toccando
+  un'altra casella va al posto più vicino che la copre; il pulsante (`button`, di base **Sposta qui**) la mette lì, sopra
+  tutte le altre, e fa le azioni di `do`, con la sua casella in alto a sinistra come `"touched"`. Le tessere restano girate
+  com'erano.
+  - `rows`: di quante righe si può spostare, es. `[0, 1]` = sulla stessa riga o su quella sotto (di base `[0]`); un numero
+    negativo va in su.
+  - `columns`: di quante colonne al massimo si può spostare di lato (un valore, di base 0).
+  - `overlap`: `true` vuole che la tessera copra almeno una casella già coperta da un'altra, se nella riga dove va ce n'è una.
+  - `skip` e `skip_do`: un pulsante per lasciar stare, e le azioni che fa. Se non c'è niente da spostare l'azione si salta.
+  - Una tessera non va mai sopra la casella di una pedina.
+- Il valore `{"laid": "shifted"}`, nelle azioni di `do` di uno `shift_tile`, è di quante colonne si è spostata la tessera.
+- Nella condizione `tile`: `"on_top": true` vuole che la tessera in vista nella casella non sia coperta da nessun'altra in
+  nessuna casella (`false` il contrario); `depth` guarda le parole `words` non in vista ma tante tessere più sotto (1 = quella
+  appena sotto); `same` (un posto) vuole che nella casella si veda la stessa tessera che si vede in quel posto.
+- Il valore `{"tile_count": <scelta di caselle>}` è quante tessere coprono almeno una di quelle caselle, anche le tessere
+  coperte da altre.
+- La misura `measure` con `climb` (pagina **Effetti, azioni e poteri**, **Misure sulla mappa**) fa camminare una pedina su e
+  giù per le tessere.
+
+Nell'esempio tre scatole stanno in fila, una sopra l'altra. A ogni turno si può far scivolare una scatola libera di lato o
+nella fila sotto (la fatica sono le colonne fatte), poi il topolino cammina dove sale al massimo di uno e scende al massimo
+di due; le briciole in cima valgono 3 punti, quelle rimaste sotto una scatola ne tolgono uno.
+
+### Porte e passi dritti
+
+Le tessere a più caselle possono avere delle **porte** nel bordo: una pedina esce da una tessera solo da lì. Dentro la
+tessera la pedina va dritta finché non sbatte contro qualcosa, come una biglia in un labirinto.
+
+```json
+{
+  "counters": {
+    "seen": {"label": "Già passato", "scope": "zone"},
+    "bones": {"label": "Ossi"}
+  },
+  "cards": {
+    "table": {"columns": 9, "rows": 7, "places": [
+      {"id": "pile", "at": [7.2, 0.2, 1.6, 2], "label": "Stanze", "cards": {"tag": "room"}, "shuffle": true, "down": true, "counted": true},
+      {"id": "next", "hidden": true}
+    ]},
+    "list": [
+      {"id": "a", "label": "Cucina", "zone": "grid_c1_r1", "tags": ["room"]},
+      {"id": "b", "label": "Cantina", "zone": "grid_c2_r1", "tags": ["room"]}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 12, "rows": 12, "at": [0, 0, 7, 7], "follow": true},
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Cucina", "cells": [["floor", "bone", "floor"], ["crate", "floor", "floor"], ["floor", "floor", "bone"]],
+        "doors": [{"cell": [1, 0], "side": 0}, {"cell": [2, 2], "side": 1, "word": "gate"}]},
+      {"zone": "grid_c2_r1", "label": "Cantina", "cells": [["floor", "floor", "floor"], ["bone", "crate", "floor"], ["floor", "floor", "floor"]],
+        "doors": [{"cell": [0, 2], "side": 3}, {"cell": [2, 0], "side": 0}]}
+    ]
+  },
+  "tokens": {"dog": {"label": "Cane", "size": 0.3}},
+  "flow": {"players": "turns", "rounds": 6,
+    "setup": [
+      {"action": "move_cards", "from": "pile", "to": "next", "count": 1},
+      {"action": "lay", "from": "next", "auto": true, "button": "Si comincia"},
+      {"action": "touch", "groups": ["table"], "mark": false, "conditions": [{"type": "door"}],
+        "do": [{"action": "put_token", "kind": "dog", "zone": "touched"}]}
+    ],
+    "turn": [
+      {"action": "move_cards", "from": "pile", "to": "next", "count": 1},
+      {"action": "lay", "from": "next", "must": true, "cover": [{"put": ["floor", "bone", "crate"], "on": ["floor", "bone"]}],
+        "door": {"on": [{"type": "tile", "last": true}], "to": [{"type": "tile", "last": true}]},
+        "skip": "Non ci sta", "skip_do": [{"action": "end", "result": "lost"}]},
+      {"action": "touch", "groups": ["table"], "mark": false, "skip": "Resta qui", "conditions": [{"type": "any", "of": [
+          {"type": "slide", "token": "dog", "stop": [{"type": "tile", "words": ["crate"]}], "if": [{"type": "counter", "counter": "seen", "max": 0}]},
+          {"type": "door", "toward": {"token": "dog"}, "words": [""]}]}],
+        "do": [
+          {"action": "repeat", "while": [{"type": "compare", "value": {"zone_count": {"straight": {"token": "dog"}, "to": "touched"}}, "min": 1}], "do": [
+            {"action": "move_token", "kind": "dog", "to": {"straight": {"token": "dog"}, "to": "touched", "count": 1}, "line": true},
+            {"action": "set", "counter": "seen", "amount": 1, "zone": {"token": "dog"}},
+            {"action": "if", "if": [{"type": "tile", "words": ["bone"], "zone": {"token": "dog"}}], "then": [{"action": "add", "counter": "bones", "amount": 1}]}
+          ]},
+          {"action": "if", "if": [{"type": "compare", "value": {"zone_count": {"straight": {"token": "dog"}, "to": "touched"}}, "max": 0}, {"type": "tile", "last": true, "zone": "touched"}],
+            "then": [{"action": "move_token", "kind": "dog", "to": "touched"}]}
+        ]}
+    ]},
+  "scoring": [{"type": "counter", "counter": "bones", "points": 1, "label": "Ossi"}]
+}
+```
+
+Le porte:
+
+- `doors` (di una tessera di `tiles` con `cells`): le porte della tessera, al massimo 16. Ogni porta ha `cell`, la casella
+  della tessera come [colonna, riga] contate da 0, e `side`, il lato da cui si apre: 0 sopra, 1 a destra, 2 sotto, 3 a
+  sinistra. Il lato deve stare sul bordo della tessera. `word` (facoltativa, di base `""`) dà un nome alla porta, per
+  distinguere porte diverse. Le porte girano con la tessera; una porta coperta da un'altra tessera non c'è più.
+- `lay` con `door`: `{"on": [<condizioni>], "to": [<condizioni>]}`: la tessera si può mettere solo dove almeno una sua
+  porta sta sopra una casella in cui valgono le condizioni di `on` e dà su una casella, fuori dalla tessera, in cui valgono
+  quelle di `to`. Le condizioni guardano il tavolo prima della tessera nuova.
+
+Guardare le caselle (condizioni di una casella del tavolo):
+
+- `{"type": "door", "toward": <posto>, "words": [""]}`: la casella si vede sulla sua tessera e ha una porta che dà sul
+  posto, che deve starle accanto (per esempio `{"token": "dog"}`, la casella della pedina). Senza `toward` basta una porta
+  qualsiasi; con `words` la porta deve avere una di quelle parole (`""` = una porta senza nome). Con
+  `"outside": [<condizioni>]` la porta deve dare su una casella dove valgono quelle condizioni.
+- `{"type": "slide", "token": "dog", "stop": [<condizioni>], "if": [<condizioni>]}`: la pedina arriva in questa casella
+  andando dritta finché può, di almeno un passo. Si ferma prima del bordo della tessera in vista (anche delle porte: per
+  passarle serve la condizione `door`), prima di una casella senza tessera, del bordo del tavolo e di una casella dove
+  valgono `stop`. Ogni casella attraversata, l'ultima compresa, deve avere `if`, altrimenti in quel verso non si va.
+  Con `"from_door": true` vale solo il verso che si allontana da una porta della casella di partenza. Con
+  `"passing": true` vale per tutte le caselle in cui la pedina passa, non solo per quella dove si ferma: insieme a
+  `outside` in `door`, una porta che dà su una casella della corsa (per girare in una porta senza prima sbattere contro niente).
+
+Due scelte di caselle in più per le azioni e i valori (pagina **Effetti, azioni e poteri**):
+`{"straight": <posto>, "to": <posto>}` sono le caselle in linea retta tra i due posti, senza il primo, fino al secondo
+compreso, e `{"outside": <posto>}` sono le caselle su cui danno le porte della casella. Con `"count": 1` nel `move_token` la pedina fa un passo
+alla volta, così si può guardare ogni casella in cui passa; con `"to": {"outside": "touched"}` cammina fino alla casella
+davanti alla porta toccata.
+
+Nell'esempio un cane corre tra le stanze. A ogni turno si pesca una stanza e la si mette sopra l'ultima, con una porta
+sopra di lei; poi il cane corre dritto fino a una scatola o a un muro, senza ripassare dove è già stato, raccogliendo gli
+ossi per strada, oppure passa da una porta senza nome nella stanza nuova.
+
+### Tessere di ognuno
+
+Sul tavolo in comune (`shared`) ognuno può prenotare una casella con una tessera coperta e costruirci sopra dopo, con
+una tessera scoperta: la tessera di prima torna in mano. Le tessere ricordano chi le ha messe.
+
+```json
+{
+  "cards": {
+    "table": {"columns": 8, "rows": 9, "places": [
+      {"id": "hand", "at": [0.1, 7.1, 6.0, 1.8], "label": "Mano", "fan": 6, "private": true, "cards": {"tag": "plot"}, "shuffle": true}
+    ]},
+    "list": [
+      {"id": "well", "label": "Pozzo", "zone": "grid_c1_r1", "tags": ["plot"]},
+      {"id": "barn", "label": "Fienile", "zone": "grid_c2_r1", "tags": ["plot"]},
+      {"id": "mill", "label": "Mulino", "zone": "grid_c3_r1", "tags": ["plot"]},
+      {"id": "hut", "label": "Capanna", "zone": "grid_c4_r1", "tags": ["plot", "home"]}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "hex", "columns": 5, "rows": 5, "radius": 2, "at": [0.1, 0.1, 7.8, 6.8]},
+    "shared": true,
+    "turns": [0],
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Pozzo", "sides": ["x", "x", "x", "x", "x", "x"], "back": "grid_c5_r1", "tags": ["water"]},
+      {"zone": "grid_c2_r1", "label": "Fienile", "sides": ["x", "x", "x", "x", "x", "x"], "back": "grid_c5_r1", "tags": ["farm"]},
+      {"zone": "grid_c3_r1", "label": "Mulino", "sides": ["x", "x", "x", "x", "x", "x"], "back": "grid_c5_r1", "tags": ["farm"],
+        "if": [{"type": "compare", "value": {"zone_count": {"around": "here", "if": [{"type": "tile", "tag": "water"}]}}, "min": 1}]},
+      {"zone": "grid_c4_r1", "label": "Capanna", "sides": ["x", "x", "x", "x", "x", "x"], "back": "grid_c5_r1", "tags": ["home"]}
+    ]
+  },
+  "flow": {"players": "turns", "rounds": 6, "turn": [
+    {"action": "choose", "options": [
+      {"id": "plot", "label": "Prenota un posto", "do": [
+        {"action": "lay", "from": "hand", "down": true, "seen": true, "anywhere": true, "conditions": [{"type": "tile", "empty": true}]}
+      ]},
+      {"id": "build", "label": "Costruisci", "do": [
+        {"action": "lay", "from": "hand", "anywhere": true, "fits": true, "replaced": "hand", "conditions": [{"type": "tile", "mine": true, "down": true}]}
+      ]},
+      {"id": "home", "label": "Costruisci una capanna", "do": [
+        {"action": "lay", "from": "hand", "tag": "home", "anywhere": true, "tile_if": false, "conditions": [{"type": "tile", "empty": true}]}
+      ]}
+    ]}
+  ]},
+  "scoring": [
+    {"type": "value", "label": "Capanne in compagnia", "value": {"zone_count": {"groups": ["table"], "if": [{"type": "tile", "mine": true, "tag": "home"},
+      {"type": "compare", "value": {"variety": {"around": "here"}, "tags": ["water", "farm", "home"]}, "min": 2}]}}},
+    {"type": "value", "label": "Pozzi", "value": {"sum": {"zone_count": {"around": "here", "if": [{"type": "tile", "mine": true, "down": false}]}},
+      "zones": {"groups": ["table"], "if": [{"type": "tile", "tag": "water"}]}}},
+    {"type": "majority", "label": "Viale", "points": 3, "ties": false,
+      "value": {"zone_count": {"line": "2_2", "toward": "2_1", "if": [{"type": "tile", "mine": true, "down": false}]}}}
+  ]
+}
+```
+
+- `radius` (in `table` di `tiles`, solo con `hex`): il tavolo è l'esagono di caselle a non più di tanti passi da quella in
+  mezzo, al posto di tutto il rettangolo.
+- `back` e `if` (di una tessera di `list`): il dorso di quella tessera, al posto di quello di tutte, e le condizioni della
+  casella dove la si può mettere scoperta (come in `playable`; `"here"` è la casella).
+- `lay` con `seen`: `true` (insieme a `down`): chi gioca sceglie la tessera vedendola, poi va coperta.
+- `lay` con `anywhere`: `true`: la tessera va in qualsiasi casella del tavolo dove valgono le `conditions`, anche lontana
+  dalle altre o al posto di una già messa; quella tolta torna, come carta, nel posto `replaced` (davanti), oppure esce dal
+  gioco. Una tessera scoperta va solo dove vale anche il suo `if`, tranne con `"tile_if": false`.
+- `lay` con `fits`: `true`: si scelgono solo le tessere che hanno un posto; se nessuna ce l'ha l'azione si salta. Con `tag`
+  (e `from`) si scelgono solo le carte con quell'etichetta. Con `quick`: `true` (senza `auto`) il tocco sulla casella mette
+  subito la tessera, nel primo modo che va, senza il pulsante.
+- Nella condizione `tile`, `mine`: `true` vuol dire che la tessera l'ha messa chi ha il foglio che si guarda (`false`: un
+  altro, o il gioco). Di una tessera coperta si vede di chi è.
+
+Nell'esempio a ogni turno si prenota un posto con una carta coperta, si costruisce su un proprio posto (il mulino solo
+accanto a un pozzo) o si mette una capanna dove si vuole. Una capanna vale un punto se attorno ci sono almeno due tipi
+di tessere; ogni pozzo dà un punto per ogni tessera propria accanto; chi ha più tessere sul viale che va dalla casella in
+mezzo verso nord prende 3 punti, a pari merito nessuno.
+
 ### Un gioco intero
 
 Da soli, sul foglio di prova degli esempi (pagina **Crea il tuo gioco**): si tira finché si osa. Ogni turno si tirano due dadi e la somma va nel bottino; con un
@@ -1608,7 +2064,7 @@ Nessuna riga di codice per questo gioco: è tutto qui.
 ```json
 {
   "counters": {
-    "breath": {"label": "Fiato", "start": 5, "min": 0, "max": 5, "show": {"zones": ["penalty_1", "penalty_2", "penalty_3", "penalty_4", "penalty_5"], "count": "missing", "look": "cross"}},
+    "stamina": {"label": "Fiato", "start": 5, "min": 0, "max": 5, "show": {"zones": ["penalty_1", "penalty_2", "penalty_3", "penalty_4", "penalty_5"], "count": "missing", "look": "cross"}},
     "pot": {"label": "Bottino", "reset": "turn", "show": {"zone": "score_b", "look": "number"}}
   },
   "flow": {
@@ -1620,7 +2076,7 @@ Nessuna riga di codice per questo gioco: è tutto qui.
         {"action": "roll", "dice": "white"},
         {"action": "if", "if": [{"type": "dice_double"}], "then": [
           {"action": "set", "counter": "pot", "amount": 0},
-          {"action": "add", "counter": "breath", "amount": -1, "log": "Doppio: bottino perso"},
+          {"action": "add", "counter": "stamina", "amount": -1, "log": "Doppio: bottino perso"},
           {"action": "stop"}
         ]},
         {"action": "add", "counter": "pot", "amount": {"dice": "white", "read": "sum"}},
@@ -1631,7 +2087,7 @@ Nessuna riga di codice per questo gioco: è tutto qui.
       ]},
       {"action": "mark_next", "group": "round"}
     ],
-    "end": [{"if": [{"type": "counter", "counter": "breath", "max": 0}], "result": "lost", "text": "Senza fiato"}]
+    "end": [{"if": [{"type": "counter", "counter": "stamina", "max": 0}], "result": "lost", "text": "Senza fiato"}]
   },
   "scoring": [{"label": "C", "type": "threshold", "group": "sequence", "values": [0, 2, 5, 9, 14, 20, 27, 35]}]
 }
@@ -2015,7 +2471,9 @@ segnerebbe a matita.
 
 I contatori cambiano con due azioni degli effetti: `add` aggiunge `amount` al contatore `counter` (un numero negativo
 toglie), `set` lo porta ad `amount`. Con `player` (`next` o `previous`, solo con `flow`) cambia il contatore di chi segue o
-di chi precede. `amount` è un numero o un valore (pagina **Quando si segna una casella**, **Valori e
+di chi precede; con `"player": "all"` lo cambia a ogni giocatore, e `amount` si calcola sul foglio di ognuno (es.
+`{"action": "add", "counter": "coins", "player": "all", "amount": {"marked": "star"}}`: ognuno prende una moneta per
+ogni stella che ha segnato lui). `amount` è un numero o un valore (pagina **Quando si segna una casella**, **Valori e
 contatori**). Quando un contatore cambia scatta l'evento `counter_changed`, con `counter`; con `at_least` e `at_most`
 solo quando il valore ci arriva (prima non c'era, ora sì).
 
@@ -2099,8 +2557,17 @@ ordine:
   (il posto non c'è). Con `stop` (condizioni) lo sguardo si ferma alla prima casella dove valgono, che resta fuori; con
   `if` contano solo le caselle dove valgono. Senza `stop`, su una griglia collegata di lato, sono tutte le altre caselle
   della stessa riga e della stessa colonna;
+- `{"straight": ..., "to": ...}`: le caselle in linea retta tra i due posti, nella stessa riga o colonna, senza il primo e
+  fino al secondo compreso; nessuna se non sono in linea. `to` può essere anche una scelta di caselle: allora fino alla
+  prima di loro che sta in linea. Con `count` le prime N, a partire dal primo posto;
+- `{"outside": ...}`: le caselle su cui danno le porte della tessera in vista nel posto (pagina **Il round: dadi, carte e
+  fine della partita**, **Porte e passi dritti**);
 - `{"corners": ...}`: i punti d'incontro attorno a una tessera (pagina **Il round: dadi, carte e fine della partita**, **Angoli delle tessere e pedine in
-  cammino**).
+  cammino**);
+- `{"line": ..., "toward": ...}`: le caselle in linea retta da un bordo all'altro che passano dal posto `line` e dalla sua
+  vicina `toward` (tutti e due un posto o una scelta, di cui vale la prima casella), in ordine; se le due caselle non
+  sono vicine, solo il posto. Es. la fila scelta da chi gioca, segnata con un contatore per casella: `{"line": "middle",
+  "toward": {"groups": ["map"], "if": [{"type": "counter", "counter": "arrow", "min": 1}]}}`.
 
 Ogni scelta fatta con un dizionario può avere anche `from` (un valore: la casella da cui si comincia, da 1, poi le
 seguenti ricominciando dalla prima) e `count` (un valore: solo le prime tante). L'ordine è: si gira l'elenco con `from`, si
@@ -2125,7 +2592,13 @@ I valori (pagina **Quando si segna una casella**, **Valori e contatori**) che gu
   `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`;
 - `lowest` e `highest`: il valore più basso e quello più alto tra le caselle della scelta (0 se non ce n'è nessuna), es. il
   vaso con meno acqua: `{"lowest": "water", "zones": {"groups": ["beds"], "if": [{"type": "counter", "counter": "seed",
-  "min": 1}]}}`.
+  "min": 1}]}}`;
+- `sum` con una scelta in `zones`: la somma di un valore calcolato in ogni casella della scelta, che dentro il valore è
+  `"here"`. Es. un punto ogni due caselle segnate attorno a ogni pozzo: `{"sum": {"zone_count": {"around": "here", "if":
+  [{"type": "counter", "counter": "seed", "min": 1}]}, "divide": 2}, "zones": {"groups": ["beds"], "if": [{"type":
+  "counter", "counter": "well", "min": 1}]}}`;
+- con le tessere, `variety` con `tags`: quante etichette dell'elenco ci sono tra le tessere scoperte della scelta, es.
+  quanti colori diversi attorno alla casella: `{"variety": {"around": "here"}, "tags": ["red", "blue", "green"]}`.
 
 ### Misure sulla mappa
 
@@ -2136,7 +2609,8 @@ contatore, anche su mappe grandi.
 ```json
 [
   {"action": "measure", "counter": "walk", "from": {"token": "scout"}, "what": "steps", "first": "side", "if": [{"type": "counter", "counter": "puddle", "max": 0}]},
-  {"action": "measure", "counter": "seen", "from": {"token": "scout"}, "what": "sight"}
+  {"action": "measure", "counter": "seen", "from": {"token": "scout"}, "what": "sight"},
+  {"action": "measure", "counter": "clear", "from": {"token": "scout"}, "what": "sight", "block": [{"type": "counter", "counter": "hedge", "min": 1}]}
 ]
 ```
 
@@ -2144,13 +2618,77 @@ contatore, anche su mappe grandi.
   per i passi conviene `"start": -1`.
 - `from`: un posto o una scelta di caselle.
 - `"what": "steps"` (anche se non si scrive): quanti passi sui collegamenti, 0 nelle caselle di partenza. Con `if` si entra
-  solo nelle caselle dove le condizioni valgono; con `"first": "side"` il primo passo non può essere in diagonale.
+  solo nelle caselle dove le condizioni valgono; con `"first": "side"` il primo passo non può essere in diagonale. Con
+  `"lines": true` i passi sono sulle linee tracciate (`line`, pagina **Il round**) invece che sui collegamenti; con `stop`
+  (condizioni) nelle caselle dove valgono si arriva ma non si va oltre (quelle di partenza non fermano mai): per esempio
+  una rete di strade che non attraversa i villaggi degli altri.
+- `climb` (solo con i passi), es. `{"counter": "level", "up": 1, "down": 2}`: un passo sale al massimo di `up` e scende al
+  massimo di `down` nei valori di quel contatore per casella, per esempio le altezze delle tessere (pagina **Il round**,
+  **Tessere da spostare**). `up` e `down` possono essere valori calcolati, sulla casella da cui parte il passo.
 - `"what": "sight"`: 1 nelle caselle che si vedono da quelle di partenza, che invece restano fuori. Una casella si vede se
   almeno una linea dritta da un suo angolo a un angolo dell'altra non attraversa nessun muro (`walls`, pagina **Il file del
-  gioco e il foglio**); caselle segnate e pedine non fermano lo sguardo.
+  gioco e il foglio**); caselle segnate e pedine non fermano lo sguardo. Con `block` (condizioni) fermano lo sguardo anche le
+  caselle dove valgono, come una siepe o un edificio: una casella non si vede se la linea dritta tra i centri delle due
+  caselle ne attraversa una (sfiorarne il bordo non conta); quelle caselle invece si vedono.
 
 Nell'esempio la pedina `scout` evita le pozzanghere: un tocco con la condizione `{"type": "counter", "counter": "walk",
-"min": 1, "max": 4}` la porta al massimo a quattro passi, e con `seen` almeno a 1 solo dove vede.
+"min": 1, "max": 4}` la porta al massimo a quattro passi, e con `seen` almeno a 1 solo dove vede; `clear` vale 1 solo
+dove in mezzo non c'è una siepe.
+
+**Colpi su una griglia.** Con `"what": "aim"` la misura dice, per ogni casella di una griglia, quanto costa colpirla da una
+casella di partenza e mandarla fino a un'uscita del bordo, come una biglia spinta verso una buca. Serve ai giochi dove
+un tiro è più difficile se è lungo, se ci sono cose in mezzo o se l'angolo è stretto.
+
+```json
+[
+  {"action": "measure", "what": "aim", "counter": "effort", "obstacles": "in_way", "from": {"zones": ["pond_1", "pond_2", "pond_3", "pond_4", "pond_5", "pond_6"], "if": [{"type": "counter", "counter": "frog", "min": 1}]},
+    "zones": {"groups": ["pond"], "if": []}, "block": [{"type": "counter", "counter": "leaf", "min": 1}],
+    "exits": {"pond_1": "nw", "pond_3": "ne", "pond_4": "sw", "pond_6": "se"},
+    "costs": {"before": 2, "after": 1, "exit": 1, "straight": -1, "square": 1, "bank": 1}}
+]
+```
+
+- `from`: la prima casella della scelta è quella che colpisce. `zones`: la griglia (righe e colonne si ricavano dal disegno);
+  un passo va in una delle otto caselle attorno.
+- `block`: le condizioni delle caselle che stanno in mezzo (quella che colpisce non sta mai in mezzo).
+- `exits`: le uscite, ognuna una casella del bordo con la direzione in cui si esce: `n` (in alto), `ne`, `e` (a destra),
+  `se`, `s` (in basso), `sw`, `w` (a sinistra), `nw`. Senza `exits` si misura solo fino alla casella colpita.
+- Il costo di base sono i passi dalla casella che colpisce a quella colpita e da lì all'uscita, per la strada più corta che
+  non esce da una riga o da una colonna per poi tornarci. `costs` aggiunge (o toglie, con un numero negativo): `before`
+  per ogni casella in mezzo nel primo tratto, `after` per ognuna nel secondo (l'uscita compresa), `exit` per l'uscita,
+  `square` se la casella colpita parte a 90° (e allora il primo tratto dev'essere libero), `straight` se le tre sono in
+  fila dritta, di lato o in diagonale, con l'uscita nella stessa direzione e niente in mezzo. La casella colpita non torna
+  mai indietro: la direzione del suo primo passo non fa meno di 90° con quella da cui arriva il colpo.
+- `bank`: vale anche un colpo di sponda, per una strada qualsiasi tra caselle libere, con questo costo in più (senza
+  `square` né `straight`).
+- `clear`: `true` = solo i colpi senza niente in mezzo. Senza, il colpo che costa meno (a pari costo, quello con meno cose
+  in mezzo).
+- `obstacles` (facoltativo): un altro contatore per casella, dove si scrive quante caselle stanno in mezzo nel colpo scelto.
+  Dove non c'è un colpo, i due contatori tornano al loro `start`: per il costo conviene un numero alto, es. `"start": 99`.
+
+Nell'esempio la rana colpisce le altre caselle dello stagno; un tocco con la condizione `{"type": "counter", "counter":
+"effort", "max": 6}` sceglie solo i colpi che costano al massimo 6, e il valore `{"counter": "in_way", "zone": "touched"}`
+dice quante foglie c'erano in mezzo.
+
+### Valori che si avvicinano
+
+L'azione `approach` sposta i valori di uno o più contatori per casella verso un posto, un passo alla volta sui
+collegamenti, per la strada più corta: inseguitori che si avvicinano a chi gioca, acqua che scende verso uno scolo.
+
+```json
+[
+  {"action": "approach", "counters": ["wolf", "crow"], "to": {"token": "scout"}, "steps": 1, "if": [{"type": "counter", "counter": "rock", "max": 0}]}
+]
+```
+
+- `counter` (uno) o `counters` (più d'uno): contatori con `"scope": "zone"`. In ogni casella si sposta ciò che c'è oltre il
+  valore di partenza; arrivando si somma a ciò che c'è già.
+- `to`: un posto o una scelta di caselle (la più vicina). Lì i valori restano.
+- `steps` (un numero o un valore, di base 1): quanti passi fa ogni valore.
+- `if` (facoltativo): si passa solo dalle caselle dove le condizioni valgono; da dove `to` non si raggiunge non si
+  muove niente.
+
+Nell'esempio lupi e corvi fanno un passo verso la pedina `scout`, mai attraverso le caselle con un masso.
 
 ### Linee come una rete
 
@@ -2318,8 +2856,8 @@ Nell'esempio: 1, 3, 6, 10 o 15 punti per 1, 2, 3, 4 o 5 frutti segnati; 5 punti 
 
 - `value`: i punti sono il valore `value` (pagina **Quando si segna una casella**), es. i pezzi rimasti per il loro prezzo.
 - `majority`: `points` a chi ha il valore `value` più alto di tutti (e più di 0); a pari merito i punti si dividono
-  (per difetto), con `"split": false` li prende intero ognuno. Da soli: `points` se il valore arriva ad `alone` (di
-  base 1).
+  (per difetto), con `"split": false` li prende intero ognuno, con `"ties": false` non li prende nessuno. Da soli:
+  `points` se il valore arriva ad `alone` (di base 1).
 
 ```json
 [

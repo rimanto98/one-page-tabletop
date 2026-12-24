@@ -535,7 +535,8 @@ actions and powers**, section **Counters**.
   there loses, `"over"` the game ends and the ranking counts) and `text` (the reason, at the end of the game). They are
   checked at the end of the turn; with `now`: `true` after every action (the turn stops at once). With `who`: `"all"`
   the ending counts for everybody (`"won"` everybody wins together, `"lost"` everybody loses); with `score`: `false`
-  whoever loses scores 0 points (with `"won"`, all the others). Whoever wins is first in the ranking.
+  whoever loses scores 0 points (with `"won"`, all the others). Whoever wins is first in the ranking. With `winners` a
+  team wins (below, **All together: waiting, names and teams**).
 
 The actions: the effect ones (page **Effects, actions and powers**), except `extra_move` and `bonus` which only work in the
 normal round, and these:
@@ -569,10 +570,19 @@ marked boxes; the game ends and whoever gets there loses.
 
 ### Dice
 
-The game's dice go in `dice`, inside `flow`, in groups with a name: each group has `count` six-sided dice, `label` (the name players
-see, by default the group's name) and `color` (optional, the dice color; or `colors`, one color per die, e.g.
-`["#f4efe3", "#f4efe3", "#2b2b2b"]` for two light dice and a dark one). Dice with different jobs (one gives the
-column, the other the row) go in different groups.
+The game's dice go in `dice`, inside `flow`, in groups with a name: each group has `count` dice, `label` (the name players
+see, by default the group's name), `color` (optional, the dice color; or `colors`, one color per die, e.g.
+`["#f4efe3", "#f4efe3", "#2b2b2b"]` for two light dice and a dark one) and `sides` (optional, the faces: 4, 6, 8, 10,
+12 or 20; 6 by default). Dice with different jobs (one gives the column, the other the row) or with different faces go
+in different groups: groups thrown in the same move roll together, even a d4 with a d8 (e.g.
+`"hero": {"count": 1, "sides": 8}` and `"beast": {"count": 1, "sides": 4, "color": "#3f7d3a"}`, thrown one after
+the other with `auto` on the second).
+
+Dice with symbols instead of numbers have `faces`: the six words printed on the faces, from face 1 to face 6, e.g.
+`["Sun", "Sun", "Moon", "Moon", "Star", "Star"]` (two faces for each symbol). If the dice of one group differ from each
+other, `faces` is a list of six words for each die, in the order of the dice. The words show on the dice, in the panel
+and in the history; conditions and values read the face numbers, so faces with the same symbol are best kept next to
+each other: here `{"dice": "fruit", "read": "count", "at_most": 2}` counts the apples.
 
 ```json
 {
@@ -599,7 +609,11 @@ column, the other the row) go in different groups.
   1); **That's enough** stops earlier. `lock` is the list of faces that stay put: a die showing one of them is
   never rerolled. The actions in
   `do` run on every reroll (for example to pay for it). With `max` the reroll is only allowed when the dice to reroll
-  are at most that many (e.g. `1`: a single die). Only with `players` `"turns"`. With `lock_places` (places from 1)
+  are at most that many (e.g. `1`: a single die), with `min` only when they are at least that many; with `must`: `true`
+  the rerolls are compulsory (no **That's enough**; if fewer free dice than `min` are left, the reroll is skipped). E.g.
+  `"min": 2, "max": 2, "must": true`: the others are kept and exactly two are always rerolled. Only with `players`
+  `"min": 2, "max": 2, "must": true`: the others are kept and exactly two are always rerolled; with `keep` the kept dice stay put and, once the rerolls are over, play goes on by itself. Only with `players`
+  `"turns"`. With `lock_places` (places from 1)
   only the dice in those places stay put; with `lock_first`: `true` only the `lock` faces rolled before the first
   reroll. `unlock` lets the player tap, once per action, a locked die showing one of the faces in `faces`, to reroll it
   with the others (with `if`, optional, only when those conditions hold).
@@ -748,6 +762,12 @@ per-box counter (page **Effects, actions and powers**): the value says the color
   `to`: `s` (down, by default), `n` (up), `e` (right) or `w` (left). The lines are the columns (or the rows) of the
   boxes of the groups in `groups`, worked out from the drawing: the starting boxes above a column fall into the column.
   With `counters` (a list) instead of `counter` the values of the other counters travel with the first one.
+- With `steps` (a number or a value, e.g. `{"die": "white"}`) each value slides at most that many steps (still
+  stopping before another full box), like pieces moving forward as far as a die says. With `out` (only with `steps`)
+  the values that would go past the edge leave the line: the box goes back to its starting value and the value is added
+  to the player counter `out` (with `counters`, a list: one counter for each, or `""` for none).
+  E.g. `{"action": "fall", "counter": "stone", "groups": ["well_1"], "to": "s", "steps": {"die": "white"}, "out": "lost"}`:
+  the stones of the first column move down as far as the white die says, and those leaving the bottom go into `lost`.
 - `match` waits for the player to remove a figure: boxes of the grid of `grid` with the same value of `counter` that
   together make one of the shapes in `figures`. The player taps a box: the figure appears veiled; tapping again moves
   to another figure that takes the same box; the button removes it.
@@ -787,6 +807,8 @@ the one where the line ends; tapping the first one again lets it go. The boxes a
   like the trails of a map.
 - `first` (optional): the conditions (as in `playable`) of the box the line starts from, that is the one tapped first;
   the other one can be any.
+- `last` (optional): the conditions of the box where the line ends, the one tapped second (e.g. a path that only goes
+  into a swamp with two dice).
 - `erase` (optional): `true` = it erases instead of drawing: tapping the two ends removes a line that is there.
 - `color` (optional): the color of the line (e.g. `"#3b3632"`), instead of the player's.
 - `do`: the actions after the line; there `"touched"` is the box where the line ends. `skip` (optional): a button to draw nothing, with the actions `skip_do`. Without
@@ -839,13 +861,13 @@ with different numbers are still left, the player picks one.
   the box is not marked and only the target's `conditions` count (to move a piece, page **Pieces**).
 - In texts and actions `{"die": "white"}` is the die being used.
 - `change` (optional): buttons that change the chosen die before using it (`amount`: how much to add, even less than
-  zero; the die stays between 1 and 6), with `if` and `do` to pay.
+  zero; the die stays between 1 and its number of faces), with `if` and `do` to pay.
 - `unused` (optional): the actions for each unused die. `skip` (optional): the text of the button to stop early.
   With `hide`: `true` buttons that are off aren't shown.
 - The action ends when the dice to use run out or none fits anywhere any more. With `"until_skip": true` it waits for the
   `skip` button anyway (for instance because an `anytime` button can give another die).
 - `{"action": "return_die", "dice": "white"}`, among the actions of a used die, puts it back with the dice to use; with
-  `value` it comes back with that value (between 1 and 6). In a button that takes several dice `which` says which one,
+  `value` it comes back with that value (between 1 and the die's number of faces). In a button that takes several dice `which` says which one,
   from `1` in the order they were tapped; the value `{"die": "white", "which": 2}` reads the second one too.
 - `{"action": "add_die", "dice": "white"}` adds a die to the group until the next roll: rolled, or with the given
   `value`. Like `return_die`, it only works in turns (`players` `"turns"`).
@@ -920,6 +942,8 @@ A table gives an entry from a roll; a pile gives an entry drawn at random, which
   there, and its actions are done.
 - In texts `{label}` is the name of the entry that came up and `{value}` the value it came up with (or the die being
   used, with `assign`).
+- In the actions of an entry the value `{"result": true}` is the number it came up with (e.g. `{"action": "set", "counter":
+  "last", "amount": {"result": true}}` writes the roll in a counter, to compare it later).
 
 In the example, every turn a die is rolled for the weather (1 or 2 take away a coin, 6 marks a star) and an entry is
 drawn from the shared chest: three coins and a star, while there are any left.
@@ -958,6 +982,46 @@ group's boxes covered (not which ones are marked) and the counter as **?**.
 
 In the example the bonus stars are secret; every turn the secret stash grows by 1 and, when the next player has at
 least 3, the stashes are revealed.
+
+### All together: waiting, names and teams
+
+When everybody plays together (`players`: `"together"`) everybody does the same actions, each at their own pace. For the
+games where one player does something and the others wait (a vote, a leader who chooses), there is a wait, the players'
+names in texts and the victory of a team.
+
+```json
+{
+  "counters": {"pick": {"label": "Scelta"}, "team": {"label": "Squadra"}, "leader": {"label": "Capo", "scope": "shared"}},
+  "flow": {
+    "players": "together",
+    "setup": [{"action": "if", "if": [{"type": "compare", "value": {"seat": true}, "in": [0, 2]}], "then": [{"action": "set", "counter": "team", "amount": 1}]}],
+    "turn": [
+      {"action": "choose", "text": "Sole o Luna? Il capo è {player:leader}.", "secret": true, "options": [
+        {"label": "Sole", "do": [{"action": "set", "counter": "pick", "amount": 1}]},
+        {"label": "Luna", "do": [{"action": "set", "counter": "pick", "amount": 2}]}]},
+      {"action": "wait", "text": "Aspetta che scelgano tutti."},
+      {"action": "if", "if": [{"type": "counter", "counter": "pick", "min": 1, "max": 1}], "then": [{"action": "add", "counter": "leader", "amount": 0, "log": "ha scelto **Sole**"}]},
+      {"action": "end", "result": "won", "text": "Il Sole sorge", "winners": [{"type": "counter", "counter": "team", "min": 1}]}
+    ]
+  }
+}
+```
+
+- `{"action": "wait"}` (only all together): whoever gets there waits; when everybody has got there (or has finished the
+  actions) everybody goes on together, in the order of the seats at the table. `text` is the **To do** line while waiting
+  (by default **Wait for the others.**). What was done before the wait can no longer be undone once everybody goes on.
+  Going on one after the other, those who come later already see the shared counters changed by those before them: if
+  a counter says who does something (the leader), write the new leader in another counter and copy it after the next
+  wait, so only one player does it.
+- `{player:3}` in texts is the name of whoever sits in seat 3 (from 0, the first); `{player:leader}` the name of whoever
+  sits in the seat given by the counter `leader`. With a button per seat (and `hide`, so only the seats in play show) you
+  choose a player.
+- `winners` in an ending (in `end` or in the `end` action): the conditions that say who wins, checked on each player's
+  sheet; everybody they hold for wins (a team), the others lose. It doesn't go with `who`: `"all"`. All together the game
+  ends at once, without **Confirm**.
+
+In the example whoever sits in seats 0 and 2 is on the Sun team. Everybody chooses in secret, then waits for the others;
+when everybody has chosen, the history says who chose **Sole** and the Sun team wins.
 
 ### Hands of cards
 
@@ -1053,7 +1117,8 @@ with the `lay` action.
   button (with only one it is already chosen), then a cell glowing yellow. The first tile goes in the middle cell; the
   others next to a tile already laid, where all touching sides match. The tile shows faded; tapping it again turns it
   to the next way it fits; the button (`button`, **Place here** by default) lays it and does the `do` actions of its
-  entry. With `skip` a button removes it from the hand without laying it and does `skip_do`. With empty hands the
+  entry. With `skip` a button removes it from the hand without laying it and does `skip_do`; the history says
+  **discards …**, or the sentence of `skip_log` (`""` = no line, for example when `skip_do` has its own). With empty hands the
   action is skipped.
 - `apart` (in `lay`): labels of `tags` that never go in the same region. A tile with that label can't be laid where its part
   would join a region that already has it. A tile without the label can instead join two regions that have it.
@@ -1124,14 +1189,21 @@ tiles only on a table with `at` (**Tiles with lines**).
   `label` the text when it's empty. Places are the game's boxes: conditions, taps and counters name them like those of
   the sheet, by name or by `group` (without one, the group has the place's name). Places of the same group are in a row,
   each linked to the next (for the `distance` condition).
+- `links` (in `table`, optional): how places are linked. `"row"` (the default): those of the same group in a row.
+  `"sides"`: those of the same group that touch along a side, like the squares of a map (for `around`, `distance` and
+  `path`), e.g. a group of 1 × 1 places laid out as a grid. Or a list of pairs of places, like the sheet's `links` (page
+  **The game file and the sheet**, **Links**), across groups too: for a map drawn on a card, with a place over each of
+  its boxes, or to link the first place of a row to the middle of another one. E.g.
+  `"links": [["field_1", "field_2"], ["field_2", "field_5"]]`. A group with one of its places in the list is no longer in
+  a row: only the written links count; the other groups stay in a row.
 - `cards` of a place: the cards there at the start, from the top one: a list of `id`s, or `{"tag": "job"}` for all the
   ones with that label. `shuffle`: `true` = shuffled.
 - How a place looks: `down`: `true` = face down (you see the back and how many there are); `fan`: how many cards show
   at least their edge, one by default; `total`: `true` = with several cards the sum of the values is written; `counted`:
-  `true` = it shows how many cards there are; `private`: `true` = the others only see the backs; `hide_empty`: `true` = the empty place isn't drawn; `hidden`: `true` = never seen (the box of cards out of play, `at` isn't needed).
+  `true` = it shows how many cards there are; `private`: `true` = the others only see the backs; `hide_empty`: `true` = the empty place isn't drawn; `hidden`: `true` = never seen (the box of cards out of play, `at` isn't needed); `spread`: `true` = the cards lie side by side along the longer edge of the place, all of them whole (for example the few dice and tokens put in one spot).
 - `suits`: the suits. `label` is the name, `color` the color, `symbol` the drawing: `spade`, `heart`, `club`,
   `diamond`, `star`, `circle`, `square` or `triangle`.
-- `list`: the cards (at most 300). `id` and `label` are the names; `value` the value used in sums; `text` what's written
+- `list`: the cards (at most 600). `id` and `label` are the names; `value` the value used in sums; `text` what's written
   on it (by default the value); `suit` the suit; `tags` any labels you like; `zone` the box of the sheet with its picture,
   if it has one; `tuck` how many cards it brings underneath when `deal` deals it (none, if the deck doesn't have enough).
 
@@ -1155,7 +1227,7 @@ Spots and selections are written as for counters (page **Effects, actions and po
   `false` that it isn't.
 - The value `{"stack": {"groups": ["row"]}}` reads the piles. `read`: `sum` (the sum of the values, the default), `count` (how
   many cards), `front` (the value of the top card), `lowest` and `highest` (the lowest and highest sum among the piles),
-  `piles` (how many piles have cards), `best` (the highest value of a single card). With `tag` or `suit` only cards like that
+  `piles` (how many piles have cards), `best` (the highest value of a single card), `suits` (how many different suits there are among all the cards; cards without a suit don't count). With `tag` or `suit` only cards like that
   count; with `player` (`next` or `previous`) it looks at the piles of the following or the previous player.
 
 In the example every turn fills the two job places and rolls three dice: a die at least as big as the pile finishes it,
@@ -1209,7 +1281,7 @@ cards of the paragraph above, **Cards on the table**.
 }
 ```
 
-- `faces` (at most 6): the faces, each with any name you like (here `day` and `night`). Each can have its own `label`,
+- `faces` (at most 12): the faces, each with any name you like (here `day` and `night`). Each can have its own `label`,
   `value`, `text`, `suit`, `tags`, `zone` (its picture on the sheet) and `do`. At the start the first one shows.
 - `{"action": "turn_cards", "places": "touched"}`: turns the cards to the next face (after the last one, the first
   again); with `"face": "night"` to that very face, and cards without it stay as they are. With `"what": "front"` it
@@ -1220,7 +1292,10 @@ cards of the paragraph above, **Cards on the table**.
 - `do`, in the card or in a face: the actions it carries, each with a name (here `visit`), with the same actions as
   `turn`. `{"action": "run", "card": "touched", "part": "visit"}` starts them with the top card of that place; if the
   card doesn't have that name, nothing happens.
-- In texts `{card:street_1}` becomes the name of the top card of the place `street_1`.
+- In texts `{card:street_1}` becomes the name of the top card of the place `street_1`; `{card:touched}` that of the top
+  card of the place just touched.
+- In texts `{card:street_1}` becomes the name of the top card of the place `street_1`, and `{card:touched}` the name of the
+  top card of the place just touched (also in the `log` of the touch).
 
 In the example two dice are rolled, one can be rerolled, then a place is visited: if the sum reaches its value the card
 gives its coins. After the visit the card turns over: by night the gate pays more but asks for a higher roll, the well
@@ -1307,6 +1382,8 @@ The table:
 - `at` (in the `table` of `tiles`): `[x, y, width, height]`, where the grid is when there are cards too. Only with `at` can
   tiles and cards (`cards`) be together, on a single table.
 - `colors`: two colors for the cells, alternating like on a checkerboard.
+- `label` (in the `table` of `tiles`): the name of the table cells for the players, as in **What happened** (**Garden, row 2,
+  column 3**); without it, **Table**.
 - `shared`: `true` = the same thing for all players, only when taking turns. It works for the tiles (in `tiles`), for a card
   place and for a counter per box. Without it, everyone has their own table.
 - `private` (of a card place): the others only see the backs. `counted`: shows how many cards there are.
@@ -1413,7 +1490,12 @@ that corner and put something there. And a piece can walk along the drawn roads,
   tile. Once laid, the card is gone; with `skip` it stays where it is, and `skip_do` moves it.
 - More entries of `lay`, with `hands` or with `from`: `conditions` (more conditions on the box), `do` (the actions after
   laying it, with `"touched"` = its box), `auto`: `true` (the tile shows up already tried in the first place where it
-  fits), `must`: `true` (the `skip` button is only there if the tile doesn't fit anywhere).
+  fits), `must`: `true` (the `skip` button is only there if the tile doesn't fit anywhere), `turn` (a value: the tile can
+  only be laid turned this way, in quarter turns clockwise on squares and sixths on hexes; 0 = as drawn).
+- `{"side": "touched", "from": {"token": "walker"}}` (a value, on the table): on which side of the box `from` the other box
+  lies, from 1 = top, then clockwise (up to 4 on squares, 6 on hexes); 0 if they are not next to each other. With `turn`
+  it lays a tile with its bottom side toward whoever arrives: `"turn": {"side": "touched", "from": {"token":
+  "walker"}, "plus": -1}`.
 - `follow` (in the `table` of `tiles`): `true` = when a tile reaches the edge, everything on the grid moves together back to
   the middle, as long as there is room. It doesn't work with `shared`.
 - `picture` (of a piece in `tokens`): a box of the sheet; its drawing goes inside the round piece.
@@ -1479,24 +1561,48 @@ there, like overlapping cards. In each box only what you can see counts: the las
 The tiles and their table:
 
 - `cells` (of a tile in `tiles`, instead of `sides`): the boxes it covers, row by row from the top, each with a word of
-  your choice; `""` = nothing there. The rows all have the same length, 4 × 4 at most. The drawing of the `zone` is split into
+  your choice; `""` = nothing there. The rows all have the same length, 8 × 8 at most. The drawing of the `zone` is split into
+  your choice; `""` = nothing there. The rows all have the same length, 5 × 5 at most. The drawing of the `zone` is split into
   equal parts, one per box. Either all the tiles have `cells` or none, and only on squares.
-- `ratio` (in the `table` of `tiles`, only with squares): how many times a box is as tall as it is wide, from 0.5 to 2 (1 by
+- `ratio` (in the `table` of `tiles`, only with squares): how many times a box is as tall as it is wide, from 0.5 to 4 (1 by
   default). Use it when the tiles are rectangular: then they can only be turned upside down.
 - `turns` (in `tiles`): the allowed turns, in clockwise quarter turns. All of them by default; `[0]` = always upright, `[0, 2]` =
   upright or upside down.
+- `mirror` (of a tile with `cells`): the box of the sheet with the drawing of the other face, as when you turn over a tile
+  printed on both sides (the drawing is mirrored left to right). Then the tile can also be laid on its other face: its boxes
+  are mirrored, and that drawing is shown. Without it, the tile turns but is never turned over.
 
 Laying a tile (the other entries of `lay` work as usual):
 
 - `modes`: how it can be laid, in order; the second way only counts if there is no place with the first. `"cover"` (the default):
   it covers at least one box already covered, and the rest can stick out onto the empty table. `"beside"`: it covers nothing and
-  at least one of its boxes touches, side by side, a box with the same word. The first tile always goes in the middle.
+  at least one of its boxes touches, side by side, a box with the same word. `"free"`: it covers nothing and goes anywhere, even
+  far from the others. The first tile goes in the middle of the table, except with `"free"`.
 - `cover`: what can go on top of what. Each entry says that the words of `put` go on the words of `on`, with `if` only when those
   conditions hold in the covered box. A word goes on another if at least one entry allows it; every covered box must be
   fine.
+- `most` (in an entry of `cover`, optional): the entry counts for at most that many boxes of the same tile, a number or a
+  value (e.g. `{"counter": "patches_left"}`); the boxes another entry without `most` allows don't count. With
+  `{"put": ["rose", "hole"], "on": ["rose", "hole"], "most": 1}` a tile can cover only one word different from its own.
 - `from` can be a list of places: the tile is chosen among the cards of all of them, for example a hand in plain sight.
 
 The player taps a box the tile has to cover; tapping it again moves or turns the tile, until the button is pressed.
+
+A tile printed on both sides (the back is its picture mirrored), drawn from the bag and laid anywhere without covering
+others:
+
+```json
+{
+  "tiles": {
+    "table": {"grid": "square", "columns": 6, "rows": 6, "at": [0, 0, 6, 6]},
+    "list": [{"zone": "grid_c1_r1", "label": "Hook", "mirror": "grid_c2_r1", "cells": [["tile", ""], ["tile", "tile"]]}]
+  },
+  "tables": {"bag": {"label": "Bag", "draw": true, "rows": [{"tile": "grid_c1_r1", "copies": 6}]}},
+  "hands": {"hand": {"label": "Hand", "from": "bag", "max": 1}},
+  "flow": {"players": "turns", "rounds": 6, "turn": [{"action": "table", "table": "bag", "into": "hand"},
+    {"action": "lay", "hands": ["hand"], "modes": ["free"]}]}
+}
+```
 
 Looking at the boxes:
 
@@ -1509,6 +1615,92 @@ In the example you sew a quilt: every turn you choose one of two pieces of cloth
 cover holes, roses only other roses, holes only holes without dust; if that can't be done, the cloth goes beside, and if it
 doesn't fit there either it's thrown away. Each covered box is a point of thread, the holes still in view gather dust, and at
 the end the roses next to each other and the holes count.
+
+### Squares to complete
+
+Tiles with several boxes can also go **beside or partly on top of** the others, as long as one of their things touches a thing
+already in view, and four boxes in a square can make a figure that makes something happen: three signs around a lantern, for
+example, light it.
+
+```json
+{
+  "counters": {
+    "shine": {"label": "Lit lanterns"},
+    "light": {"label": "Light", "scope": "zone", "show": {"look": "circle", "color": "#e0a800"}}
+  },
+  "cards": {
+    "table": {"columns": 9, "rows": 7, "places": [
+      {"id": "deck", "at": [7.2, 0.2, 1.6, 1.6], "label": "Deck", "cards": {"tag": "glass"}, "shuffle": true, "down": true, "counted": true},
+      {"id": "hand", "at": [7.2, 2.2, 1.6, 1.6], "label": "To lay"},
+      {"id": "used", "hidden": true}
+    ]},
+    "list": [
+      {"id": "a", "label": "Moon", "zone": "grid_c1_r1", "tags": ["glass"], "copies": 3},
+      {"id": "b", "label": "Sun", "zone": "grid_c2_r1", "tags": ["glass"], "copies": 3},
+      {"id": "c", "label": "Star", "zone": "grid_c3_r1", "tags": ["glass"], "copies": 3}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 7, "rows": 7, "at": [0, 0, 7, 7], "follow": true},
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Moon", "cells": [["moon_blue", "lamp"], ["lamp", "sun_red"]]},
+      {"zone": "grid_c2_r1", "label": "Sun", "cells": [["sun_blue", "lamp"], ["lamp", "star_green"]]},
+      {"zone": "grid_c3_r1", "label": "Star", "cells": [["star_red", "lamp"], ["lamp", "moon_green"]]}
+    ],
+    "traits": {"moon_blue": ["moon", "blue"], "sun_red": ["sun", "red"], "sun_blue": ["sun", "blue"],
+      "star_green": ["star", "green"], "star_red": ["star", "red"], "moon_green": ["moon", "green"]}
+  },
+  "flow": {"players": "turns", "rounds": 8, "turn": [
+    {"action": "if", "if": [{"type": "compare", "value": {"round": true}, "min": 5, "max": 5}], "then": [
+      {"action": "clear_tiles"},
+      {"action": "set", "counter": "light", "amount": 0, "zones": {"groups": ["table"], "if": [{"type": "counter", "counter": "light", "min": 1}]}},
+      {"action": "move_cards", "from": "used", "to": "deck"},
+      {"action": "shuffle_cards", "place": "deck"}
+    ]},
+    {"action": "deal", "from": "deck", "to": "hand"},
+    {"action": "lay", "from": "hand", "into": "used", "modes": ["any"], "partial": true,
+      "link": {"put": ["moon_blue", "sun_red", "sun_blue", "star_green", "star_red", "moon_green"],
+        "to": ["moon_blue", "sun_red", "sun_blue", "star_green", "star_red", "moon_green"]},
+      "cover": [{"put": ["moon_blue", "sun_red", "sun_blue", "star_green", "star_red", "moon_green", "lamp"],
+        "on": ["moon_blue", "sun_red", "sun_blue", "star_green", "star_red", "moon_green", "lamp"],
+        "if": [{"type": "counter", "counter": "light", "max": 0}]}],
+      "must": true, "skip": "It doesn't fit", "skip_do": [{"action": "move_cards", "from": "touched", "to": "used"}],
+      "do": [
+        {"action": "add", "counter": "shine", "amount": {"zone_count": {"groups": ["table"], "if": [
+          {"type": "tile", "words": ["lamp"], "square": ["moon_blue", "sun_red", "sun_blue", "star_green", "star_red", "moon_green"], "set": true},
+          {"type": "counter", "counter": "light", "max": 0}]}}},
+        {"action": "set", "counter": "light", "amount": 1, "zones": {"groups": ["table"], "if": [
+          {"type": "tile", "words": ["lamp"], "square": ["moon_blue", "sun_red", "sun_blue", "star_green", "star_red", "moon_green"], "set": true},
+          {"type": "counter", "counter": "light", "max": 0}]}}
+      ]}
+  ]},
+  "scoring": [{"type": "counter", "counter": "shine", "points": 1, "label": "Lit lanterns"}]
+}
+```
+
+Laying the tile (on top of what **Tiles with several boxes** says):
+
+- `modes`: `"any"` = the tile may cover or not; what it covers must be allowed by `cover`.
+- `link`: `{"put": [...], "to": [...]}`: a box of the tile with a word of `put` must touch, side by side (not diagonally),
+  a box outside the tile where a word of `to` is in view. It counts in every mode, except for the first tile.
+- `partial`: `true` = the tile can't cover a tile already laid entirely (all of its boxes together): it covers it only in part.
+- `into` (with `from`): the card laid goes into that place (usually hidden) instead of disappearing, so it can be taken back later.
+  With `skip` the chosen card moves in front of the others in its place: `skip_do` moves it with `"count": 1`.
+- `{"action": "clear_tiles"}` removes every tile from the table; the next tile goes in the middle again. Per-box counters stay as
+  they are: reset them with a `set` action.
+
+Looking at the squares:
+
+- `traits` (in `tiles`): the traits of each word, `{"<word>": [<trait>, …]}`, with lists of the same length (e.g. shape and colour).
+- `{"type": "tile", "words": ["lamp"], "square": [...]}`: `lamp` is in view in the box and the box is in a square of 2 × 2
+  boxes where a word of `square` is in view in the other three.
+- `set`: `true` = for every trait of `traits`, those three words are all the same or all different (three moons, or moon, sun and
+  star; and three equal colours or all different).
+
+In the example you lay stained-glass panes: every turn you draw a pane and lay it beside or partly on top of the others, with a
+sign next to a sign already in view; never on a lit lantern. Every lantern closed in a square by three signs all the same or all
+different, in shape and in colour, lights up and is worth a point. At the start of the fifth round the table is cleared and the
+panes go back into the deck.
 
 ### Covered tiles
 
@@ -1591,16 +1783,279 @@ In the example the gardener walks among covered and uncovered beds. Each turn a 
 uncovered and turned as it suits, they walk where the paths go on (each bed with roses is worth a point) or a nearby bed
 is turned over.
 
+### Tiles to move
+
+Multi-box tiles already on the table can be moved during the game, for example two rows of overlapping tiles, where a
+free tile is taken and slid onto the other row. The table's boxes are the places of conditions and per-box counters, so
+you also need `cards` with the table (above, **Cards on the table**), as in the example.
+
+```json
+{
+  "counters": {
+    "level": {"label": "Height", "scope": "zone", "start": -1},
+    "reach": {"label": "Steps", "scope": "zone", "start": -1},
+    "crumbs": {"label": "Crumbs"},
+    "effort": {"label": "Effort"}
+  },
+  "cards": {
+    "table": {"columns": 8, "rows": 6, "places": [
+      {"id": "note", "at": [0.2, 4.3, 1.6, 1.4], "label": "Note", "cards": ["n"]}
+    ]},
+    "list": [{"id": "n", "label": "Note", "zone": "grid_c5_r1"}]
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 8, "rows": 2, "ratio": 2, "at": [0, 0, 8, 4]},
+    "turns": [0],
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Low box", "cells": [["1", "1", "2"]]},
+      {"zone": "grid_c2_r1", "label": "Middle box", "cells": [["2", "3", "2"]]},
+      {"zone": "grid_c3_r1", "label": "Tall box", "cells": [["3", "3c", "1"]]}
+    ]
+  },
+  "tables": {"boxes": {"label": "Boxes", "draw": true, "rows": [{"tile": "grid_c1_r1"}, {"tile": "grid_c2_r1"}, {"tile": "grid_c3_r1"}]}},
+  "hands": {"boxes": {"label": "Boxes", "from": "boxes"}},
+  "tokens": {"mouse": {"label": "Mouse", "color": "#7a5c3a", "size": 0.3}},
+  "flow": {"players": "turns", "rounds": 5,
+    "setup": [
+      {"action": "repeat", "times": 3, "do": [{"action": "table", "table": "boxes", "into": "boxes"}]},
+      {"action": "put_tile", "hand": "boxes", "at": "0_0", "random": true},
+      {"action": "put_tile", "hand": "boxes", "at": "2_0", "random": true},
+      {"action": "put_tile", "hand": "boxes", "at": "4_0", "random": true},
+      {"action": "put_token", "kind": "mouse", "zone": "0_0"}
+    ],
+    "parts": {"levels": [
+      {"action": "set", "counter": "level", "amount": -1, "zones": {"groups": ["table"], "if": [{"type": "tile", "empty": true}]}},
+      {"action": "set", "counter": "level", "amount": 1, "zones": {"groups": ["table"], "if": [{"type": "tile", "words": ["1"]}]}},
+      {"action": "set", "counter": "level", "amount": 2, "zones": {"groups": ["table"], "if": [{"type": "tile", "words": ["2"]}]}},
+      {"action": "set", "counter": "level", "amount": 3, "zones": {"groups": ["table"], "if": [{"type": "tile", "words": ["3", "3c"]}]}},
+      {"action": "measure", "counter": "reach", "from": {"token": "mouse"}, "if": [{"type": "counter", "counter": "level", "min": 1}],
+        "climb": {"counter": "level", "up": 1, "down": 2}}
+    ]},
+    "turn": [
+      {"action": "shift_tile", "rows": [0, 1], "columns": 2, "overlap": true, "button": "Move here", "skip": "Leave it",
+        "conditions": [{"type": "tile", "on_top": true}, {"type": "not", "of": [{"type": "tile", "same": {"token": "mouse"}}]}],
+        "do": [{"action": "add", "counter": "effort", "amount": {"laid": "shifted"}}]},
+      {"action": "run", "part": "levels"},
+      {"action": "touch", "groups": ["table"], "mark": false, "skip": "Stay here",
+        "conditions": [{"type": "counter", "counter": "reach", "min": 1}],
+        "do": [
+          {"action": "move_token", "kind": "mouse", "to": "touched"},
+          {"action": "if", "if": [{"type": "tile", "zone": "touched", "words": ["3c"]}], "then": [{"action": "add", "counter": "crumbs", "amount": 1}]}
+        ]}
+    ]},
+  "scoring": [
+    {"type": "value", "value": {"counter": "crumbs", "times": 3}, "label": "Crumbs"},
+    {"type": "value", "value": {"tile_count": ["0_1", "1_1", "2_1", "3_1", "4_1", "5_1", "6_1", "7_1"]}, "label": "Boxes below"},
+    {"type": "value", "value": {"zone_count": {"groups": ["table"], "if": [{"type": "tile", "depth": 1, "words": ["3c"]}]}, "times": -1}, "label": "Covered crumbs"},
+    {"type": "value", "value": {"counter": "effort", "times": -1}, "label": "Effort"}
+  ]
+}
+```
+
+- `{"action": "put_tile", "hand": "boxes", "at": "0_0", "random": true}`: puts a tile from the hand on the table at once
+  (`hands`, with table rows that give the `tile`), with its top left box on `at`, on top of those already there; the first
+  one in the hand, or a random one with `random`. With an empty hand nothing happens. It is meant for setting up the table.
+- `shift_tile`: the player touches a box showing a tile that no other tile covers and where the `conditions` hold; the
+  tile appears shaded in the first place it can go. Touching it again moves it to the next place, touching another box
+  moves it to the nearest place that covers that box; the button (`button`, **Move here** by default) puts it there, on top
+  of all the others, and does the actions in `do`, with its top left box as `"touched"`. Tiles keep the way they were turned.
+  - `rows`: by how many rows it can move, e.g. `[0, 1]` = on the same row or the one below (default `[0]`); a negative
+    number goes up.
+  - `columns`: by how many columns at most it can move sideways (a value, default 0).
+  - `overlap`: `true` wants the tile to cover at least one box already covered by another tile, if there is one in the row
+    where it goes.
+  - `skip` and `skip_do`: a button to leave it, and the actions it does. If there is nothing to move, the action is skipped.
+  - A tile never goes over the box of a piece.
+- The value `{"laid": "shifted"}`, in the `do` actions of a `shift_tile`, is by how many columns the tile moved.
+- In the `tile` condition: `"on_top": true` wants the tile shown in the box not to be covered by any other in any box
+  (`false` the opposite); `depth` looks at the `words` not in sight but that many tiles further down (1 = the one just
+  below); `same` (a place) wants the box to show the same tile shown in that place.
+- The value `{"tile_count": <choice of boxes>}` is how many tiles cover at least one of those boxes, including tiles
+  covered by others.
+- The `measure` action with `climb` (page **Effects, actions and powers**, **Measures on the map**) makes a piece walk up and
+  down the tiles.
+
+In the example three boxes stand in a row, one on top of the other. Each turn you may slide a free box sideways or into
+the row below (the effort is the columns moved), then the mouse walks where it climbs at most one and goes down at most
+two; crumbs on top are worth 3 points, those left under a box take one away.
+
+### Doors and straight steps
+
+Tiles with more boxes can have **doors** in their edge: a piece leaves a tile only through them. Inside the tile the piece
+goes straight until it bumps into something, like a marble in a maze.
+
+```json
+{
+  "counters": {
+    "seen": {"label": "Already passed", "scope": "zone"},
+    "bones": {"label": "Bones"}
+  },
+  "cards": {
+    "table": {"columns": 9, "rows": 7, "places": [
+      {"id": "pile", "at": [7.2, 0.2, 1.6, 2], "label": "Rooms", "cards": {"tag": "room"}, "shuffle": true, "down": true, "counted": true},
+      {"id": "next", "hidden": true}
+    ]},
+    "list": [
+      {"id": "a", "label": "Kitchen", "zone": "grid_c1_r1", "tags": ["room"]},
+      {"id": "b", "label": "Cellar", "zone": "grid_c2_r1", "tags": ["room"]}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 12, "rows": 12, "at": [0, 0, 7, 7], "follow": true},
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Kitchen", "cells": [["floor", "bone", "floor"], ["crate", "floor", "floor"], ["floor", "floor", "bone"]],
+        "doors": [{"cell": [1, 0], "side": 0}, {"cell": [2, 2], "side": 1, "word": "gate"}]},
+      {"zone": "grid_c2_r1", "label": "Cellar", "cells": [["floor", "floor", "floor"], ["bone", "crate", "floor"], ["floor", "floor", "floor"]],
+        "doors": [{"cell": [0, 2], "side": 3}, {"cell": [2, 0], "side": 0}]}
+    ]
+  },
+  "tokens": {"dog": {"label": "Dog", "size": 0.3}},
+  "flow": {"players": "turns", "rounds": 6,
+    "setup": [
+      {"action": "move_cards", "from": "pile", "to": "next", "count": 1},
+      {"action": "lay", "from": "next", "auto": true, "button": "Let's start"},
+      {"action": "touch", "groups": ["table"], "mark": false, "conditions": [{"type": "door"}],
+        "do": [{"action": "put_token", "kind": "dog", "zone": "touched"}]}
+    ],
+    "turn": [
+      {"action": "move_cards", "from": "pile", "to": "next", "count": 1},
+      {"action": "lay", "from": "next", "must": true, "cover": [{"put": ["floor", "bone", "crate"], "on": ["floor", "bone"]}],
+        "door": {"on": [{"type": "tile", "last": true}], "to": [{"type": "tile", "last": true}]},
+        "skip": "It doesn't fit", "skip_do": [{"action": "end", "result": "lost"}]},
+      {"action": "touch", "groups": ["table"], "mark": false, "skip": "Stay here", "conditions": [{"type": "any", "of": [
+          {"type": "slide", "token": "dog", "stop": [{"type": "tile", "words": ["crate"]}], "if": [{"type": "counter", "counter": "seen", "max": 0}]},
+          {"type": "door", "toward": {"token": "dog"}, "words": [""]}]}],
+        "do": [
+          {"action": "repeat", "while": [{"type": "compare", "value": {"zone_count": {"straight": {"token": "dog"}, "to": "touched"}}, "min": 1}], "do": [
+            {"action": "move_token", "kind": "dog", "to": {"straight": {"token": "dog"}, "to": "touched", "count": 1}, "line": true},
+            {"action": "set", "counter": "seen", "amount": 1, "zone": {"token": "dog"}},
+            {"action": "if", "if": [{"type": "tile", "words": ["bone"], "zone": {"token": "dog"}}], "then": [{"action": "add", "counter": "bones", "amount": 1}]}
+          ]},
+          {"action": "if", "if": [{"type": "compare", "value": {"zone_count": {"straight": {"token": "dog"}, "to": "touched"}}, "max": 0}, {"type": "tile", "last": true, "zone": "touched"}],
+            "then": [{"action": "move_token", "kind": "dog", "to": "touched"}]}
+        ]}
+    ]},
+  "scoring": [{"type": "counter", "counter": "bones", "points": 1, "label": "Bones"}]
+}
+```
+
+The doors:
+
+- `doors` (of a tile in `tiles` with `cells`): the doors of the tile, 16 at most. Each door has `cell`, the box of the
+  tile as [column, row] counted from 0, and `side`, the side it opens on: 0 top, 1 right, 2 bottom, 3 left. The side must
+  be on the edge of the tile. `word` (optional, `""` by default) names the door, to tell different doors apart. Doors
+  turn with the tile; a door covered by another tile is gone.
+- `lay` with `door`: `{"on": [<conditions>], "to": [<conditions>]}`: the tile can only go where at least one of its doors
+  is over a box where the `on` conditions hold and opens onto a box, outside the tile, where the `to` conditions hold. The
+  conditions look at the table before the new tile.
+
+Looking at boxes (conditions of a box of the table):
+
+- `{"type": "door", "toward": <place>, "words": [""]}`: the box shows on its tile and has a door opening onto the place,
+  which must be next to it (for example `{"token": "dog"}`, the box of the piece). Without `toward` any door will do; with
+  `words` the door must have one of those words (`""` = a door without a name). With `"outside": [<conditions>]` the door
+  must open onto a box where those conditions hold.
+- `{"type": "slide", "token": "dog", "stop": [<conditions>], "if": [<conditions>]}`: the piece reaches this box going
+  straight as far as it can, at least one step. It stops before the edge of the tile in view (doors too: to go through
+  them the `door` condition is needed), before a box without a tile, the edge of the table and a box where `stop` holds.
+  Every box crossed, the last one included, must have `if`, otherwise that way is closed. With `"from_door": true` only
+  the way leading away from a door of the starting box counts. With `"passing": true` it holds for every box the piece
+  passes through, not only for the one where it stops: together with `outside` in `door`, a door that opens onto a box
+  of the run (to turn into a door without bumping into anything first).
+
+Two more choices of boxes for actions and values (page **Effects, actions and powers**):
+`{"straight": <place>, "to": <place>}` are the boxes in a straight line between the two places, without the first, up to
+the second included, and `{"outside": <place>}` are the boxes onto which the doors of the box open. With `"count": 1` in `move_token` the piece
+takes one step at a time, so each box it passes can be looked at; with `"to": {"outside": "touched"}` it walks up to the
+box in front of the touched door.
+
+In the example a dog runs through the rooms. Each turn a room is drawn and put on top of the last one, with a door over
+it; then the dog runs straight to a crate or a wall, never passing where it has already been, picking up bones on the way,
+or goes through a door without a name into the new room.
+
+### Everyone's tiles
+
+On the shared table (`shared`) everyone can book a box with a face-down tile and build on it later, with a face-up
+tile: the earlier tile goes back to the hand. Tiles remember who laid them.
+
+```json
+{
+  "cards": {
+    "table": {"columns": 8, "rows": 9, "places": [
+      {"id": "hand", "at": [0.1, 7.1, 6.0, 1.8], "label": "Hand", "fan": 6, "private": true, "cards": {"tag": "plot"}, "shuffle": true}
+    ]},
+    "list": [
+      {"id": "well", "label": "Well", "zone": "grid_c1_r1", "tags": ["plot"]},
+      {"id": "barn", "label": "Barn", "zone": "grid_c2_r1", "tags": ["plot"]},
+      {"id": "mill", "label": "Mill", "zone": "grid_c3_r1", "tags": ["plot"]},
+      {"id": "hut", "label": "Hut", "zone": "grid_c4_r1", "tags": ["plot", "home"]}
+    ]
+  },
+  "tiles": {
+    "table": {"grid": "hex", "columns": 5, "rows": 5, "radius": 2, "at": [0.1, 0.1, 7.8, 6.8]},
+    "shared": true,
+    "turns": [0],
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Well", "sides": ["x", "x", "x", "x", "x", "x"], "back": "grid_c5_r1", "tags": ["water"]},
+      {"zone": "grid_c2_r1", "label": "Barn", "sides": ["x", "x", "x", "x", "x", "x"], "back": "grid_c5_r1", "tags": ["farm"]},
+      {"zone": "grid_c3_r1", "label": "Mill", "sides": ["x", "x", "x", "x", "x", "x"], "back": "grid_c5_r1", "tags": ["farm"],
+        "if": [{"type": "compare", "value": {"zone_count": {"around": "here", "if": [{"type": "tile", "tag": "water"}]}}, "min": 1}]},
+      {"zone": "grid_c4_r1", "label": "Hut", "sides": ["x", "x", "x", "x", "x", "x"], "back": "grid_c5_r1", "tags": ["home"]}
+    ]
+  },
+  "flow": {"players": "turns", "rounds": 6, "turn": [
+    {"action": "choose", "options": [
+      {"id": "plot", "label": "Book a spot", "do": [
+        {"action": "lay", "from": "hand", "down": true, "seen": true, "anywhere": true, "conditions": [{"type": "tile", "empty": true}]}
+      ]},
+      {"id": "build", "label": "Build", "do": [
+        {"action": "lay", "from": "hand", "anywhere": true, "fits": true, "replaced": "hand", "conditions": [{"type": "tile", "mine": true, "down": true}]}
+      ]},
+      {"id": "home", "label": "Build a hut", "do": [
+        {"action": "lay", "from": "hand", "tag": "home", "anywhere": true, "tile_if": false, "conditions": [{"type": "tile", "empty": true}]}
+      ]}
+    ]}
+  ]},
+  "scoring": [
+    {"type": "value", "label": "Huts with company", "value": {"zone_count": {"groups": ["table"], "if": [{"type": "tile", "mine": true, "tag": "home"},
+      {"type": "compare", "value": {"variety": {"around": "here"}, "tags": ["water", "farm", "home"]}, "min": 2}]}}},
+    {"type": "value", "label": "Wells", "value": {"sum": {"zone_count": {"around": "here", "if": [{"type": "tile", "mine": true, "down": false}]}},
+      "zones": {"groups": ["table"], "if": [{"type": "tile", "tag": "water"}]}}},
+    {"type": "majority", "label": "Avenue", "points": 3, "ties": false,
+      "value": {"zone_count": {"line": "2_2", "toward": "2_1", "if": [{"type": "tile", "mine": true, "down": false}]}}}
+  ]
+}
+```
+
+- `radius` (in `table` of `tiles`, only with `hex`): the table is the hexagon of boxes at no more than that many steps from
+  the middle one, instead of the whole rectangle.
+- `back` and `if` (of a tile of `list`): the back of that tile, instead of the one of all tiles, and the conditions of the
+  box where it can be laid face up (as in `playable`; `"here"` is the box).
+- `lay` with `seen`: `true` (together with `down`): the player chooses the tile seeing it, then it goes face down.
+- `lay` with `anywhere`: `true`: the tile goes in any box of the table where the `conditions` hold, even far from the
+  others or in place of one already laid; the one removed goes back, as a card, to the place `replaced` (in front), or
+  leaves the game. A face-up tile goes only where its `if` holds too, except with `"tile_if": false`.
+- `lay` with `fits`: `true`: only the tiles that have a spot can be chosen; if none has one the action is skipped. With
+  `tag` (and `from`) only the cards with that tag can be chosen. With `quick`: `true` (without `auto`) tapping the space lays
+  the tile at once, in the first way it fits, without the button.
+- In the condition `tile`, `mine`: `true` means that the tile was laid by whoever owns the sheet being looked at
+  (`false`: someone else, or the game). Of a face-down tile you can see whose it is.
+
+In the example each turn you book a spot with a face-down card, build on one of your spots (the mill only next to a
+well) or lay a hut wherever you like. A hut is worth one point if there are at least two kinds of tiles around it;
+every well gives one point for each of your tiles next to it; whoever has more tiles on the avenue that goes from the
+middle box northwards takes 3 points, nobody on a tie.
+
 ### A whole game
 
 Alone, on the examples' test sheet (page **Create your game**): roll as long as you dare. Each turn two dice are rolled and their sum goes into the pot; a
-double loses the pot and one breath; stopping, every 5 in the pot moves the sequence on. Out of breath, you lose. Not
+double loses the pot and one stamina point; stopping, every 5 in the pot moves the sequence on. Out of stamina, you lose. Not
 one line of code for this game: it's all here.
 
 ```json
 {
   "counters": {
-    "breath": {"label": "Fiato", "start": 5, "min": 0, "max": 5, "show": {"zones": ["penalty_1", "penalty_2", "penalty_3", "penalty_4", "penalty_5"], "count": "missing", "look": "cross"}},
+    "stamina": {"label": "Fiato", "start": 5, "min": 0, "max": 5, "show": {"zones": ["penalty_1", "penalty_2", "penalty_3", "penalty_4", "penalty_5"], "count": "missing", "look": "cross"}},
     "pot": {"label": "Bottino", "reset": "turn", "show": {"zone": "score_b", "look": "number"}}
   },
   "flow": {
@@ -1612,7 +2067,7 @@ one line of code for this game: it's all here.
         {"action": "roll", "dice": "white"},
         {"action": "if", "if": [{"type": "dice_double"}], "then": [
           {"action": "set", "counter": "pot", "amount": 0},
-          {"action": "add", "counter": "breath", "amount": -1, "log": "Doppio: bottino perso"},
+          {"action": "add", "counter": "stamina", "amount": -1, "log": "Doppio: bottino perso"},
           {"action": "stop"}
         ]},
         {"action": "add", "counter": "pot", "amount": {"dice": "white", "read": "sum"}},
@@ -1623,13 +2078,13 @@ one line of code for this game: it's all here.
       ]},
       {"action": "mark_next", "group": "round"}
     ],
-    "end": [{"if": [{"type": "counter", "counter": "breath", "max": 0}], "result": "lost", "text": "Senza fiato"}]
+    "end": [{"if": [{"type": "counter", "counter": "stamina", "max": 0}], "result": "lost", "text": "Senza fiato"}]
   },
   "scoring": [{"label": "C", "type": "threshold", "group": "sequence", "values": [0, 2, 5, 9, 14, 20, 27, 35]}]
 }
 ```
 
-The pot goes back to 0 every turn (`reset`) and shows written in the box `score_b`; lost breath is crossed out on the
+The pot goes back to 0 every turn (`reset`) and shows written in the box `score_b`; lost stamina is crossed out on the
 `penalty` boxes. The turn repeats roll and choice until a double or **Mi fermo** leaves the repeat (`stop`); then the
 round is marked.
 
@@ -2007,7 +2462,9 @@ pencil.
 
 Counters change with two effect actions: `add` adds `amount` to the counter `counter` (a negative number takes away),
 `set` sets it to `amount`. With `player` (`next` or `previous`, only with `flow`) it changes the counter of the following
-or the previous player. `amount` is a number or a value (page **When a box can be marked**, **Values and counters**). When a counter
+or the previous player; with `"player": "all"` it changes it for every player, and `amount` is worked out on each
+player's own sheet (e.g. `{"action": "add", "counter": "coins", "player": "all", "amount": {"marked": "star"}}`: each
+player gets a coin for every star they have marked). `amount` is a number or a value (page **When a box can be marked**, **Values and counters**). When a counter
 changes, the event `counter_changed` fires, with `counter`; with `at_least` and `at_most` only when the value gets
 there (it wasn't before, it is now).
 
@@ -2088,7 +2545,17 @@ The actions and values that look at the boxes of a map (counters per box, pieces
   spot is not included). With `stop` (conditions) the view ends at the first box where they hold, which is left out; with
   `if` only the boxes where they hold count. Without `stop`, on a grid linked side by side, they are all the other boxes
   of the same row and of the same column;
+- `{"straight": ..., "to": ...}`: the boxes in a straight line between the two spots, in the same row or column, without the
+  first and up to the second included; none if they are not in line. `to` can also be a choice of boxes: then up to the
+  first of them in line. With `count` the first N, starting from the first spot;
+- `{"outside": ...}`: the boxes onto which the doors of the tile in view in the spot open (page **The round: dice, cards
+  and the end of the game**, **Doors and straight steps**);
 - `{"corners": ...}`: the meeting points around a tile (page **The round: dice, cards and the end of the game**, **Tile corners and walking pieces**).
+- `{"corners": ...}`: the meeting points around a tile (page **The round: dice, cards and the end of the game**, **Tile corners and walking pieces**);
+- `{"line": ..., "toward": ...}`: the boxes in a straight line from one edge to the other that go through the spot `line`
+  and its neighbour `toward` (both a spot or a selection, whose first box counts), in order; if the two boxes are not
+  neighbours, only the spot. E.g. the row chosen by the player, marked with a counter per box: `{"line": "middle",
+  "toward": {"groups": ["map"], "if": [{"type": "counter", "counter": "arrow", "min": 1}]}}`.
 
 Every selection written as a dictionary can also have `from` (a value: the box to start from, from 1, then the next
 ones going back to the first) and `count` (a value: only the first that many). The order is: the list is turned with
@@ -2113,7 +2580,13 @@ The values (page **When a box can be marked**, **Values and counters**) that loo
   `{"number": "digit", "zones": ["top_1", "top_2", "top_3"]}`;
 - `lowest` and `highest`: the lowest and the highest value among the boxes of the selection (0 if there are none), e.g. the
   pot with the least water: `{"lowest": "water", "zones": {"groups": ["beds"], "if": [{"type": "counter", "counter": "seed",
-  "min": 1}]}}`.
+  "min": 1}]}}`;
+- `sum` with a selection in `zones`: the sum of a value worked out in every box of the selection, which inside the value is
+  `"here"`. E.g. one point every two marked boxes around each well: `{"sum": {"zone_count": {"around": "here", "if":
+  [{"type": "counter", "counter": "seed", "min": 1}]}, "divide": 2}, "zones": {"groups": ["beds"], "if": [{"type":
+  "counter", "counter": "well", "min": 1}]}}`;
+- with tiles, `variety` with `tags`: how many tags of the list there are among the face-up tiles of the selection, e.g.
+  how many different colours around the box: `{"variety": {"around": "here"}, "tags": ["red", "blue", "green"]}`.
 
 ### Measures on the map
 
@@ -2124,7 +2597,8 @@ on large maps.
 ```json
 [
   {"action": "measure", "counter": "walk", "from": {"token": "scout"}, "what": "steps", "first": "side", "if": [{"type": "counter", "counter": "puddle", "max": 0}]},
-  {"action": "measure", "counter": "seen", "from": {"token": "scout"}, "what": "sight"}
+  {"action": "measure", "counter": "seen", "from": {"token": "scout"}, "what": "sight"},
+  {"action": "measure", "counter": "clear", "from": {"token": "scout"}, "what": "sight", "block": [{"type": "counter", "counter": "hedge", "min": 1}]}
 ]
 ```
 
@@ -2132,13 +2606,77 @@ on large maps.
   for the steps `"start": -1` works best.
 - `from`: a spot or a selection of boxes.
 - `"what": "steps"` (also when left out): how many steps along the links, 0 in the starting boxes. With `if` only the boxes
-  where the conditions hold can be entered; with `"first": "side"` the first step can't be diagonal.
+  where the conditions hold can be entered; with `"first": "side"` the first step can't be diagonal. With `"lines": true` the
+  steps go along the drawn lines (`line`, page **The round**) instead of the links; with `stop` (conditions) the boxes where
+  they hold are reached but not passed (the starting boxes never stop): e.g. a network of roads that doesn't go through
+  the villages of the others.
+- `climb` (only with steps), e.g. `{"counter": "level", "up": 1, "down": 2}`: a step climbs at most `up` and goes down at
+  most `down` in the values of that per-box counter, for example the heights of tiles (page **The round**, **Tiles to
+  move**). `up` and `down` can be computed values, on the box the step starts from.
 - `"what": "sight"`: 1 in the boxes seen from the starting ones, which are left out. A box is seen if at least one straight
   line from one of its corners to a corner of the other crosses no wall (`walls`, page **The game file and the sheet**);
-  marked boxes and pieces don't block the view.
+  marked boxes and pieces don't block the view. With `block` (conditions) the boxes where they hold block the view too, like
+  a hedge or a building: a box is hidden if the straight line between the centres of the two boxes goes through one of
+  them (just grazing its edge doesn't count); the blocking boxes themselves can be seen.
 
 In the example the piece `scout` avoids the puddles: a tap with the condition `{"type": "counter", "counter": "walk",
-"min": 1, "max": 4}` takes it four steps away at most, and with `seen` at least 1 only where it can see.
+"min": 1, "max": 4}` takes it four steps away at most, and with `seen` at least 1 only where it can see; `clear` is 1
+only where no hedge stands in between.
+
+**Shots on a grid.** With `"what": "aim"` the measure says, for every box of a grid, how much it costs to hit it from a
+starting box and send it to an exit on the edge, like a marble pushed towards a hole. It helps in games where a shot is
+harder when it's long, when things are in the way or when the angle is tight.
+
+```json
+[
+  {"action": "measure", "what": "aim", "counter": "effort", "obstacles": "in_way", "from": {"zones": ["pond_1", "pond_2", "pond_3", "pond_4", "pond_5", "pond_6"], "if": [{"type": "counter", "counter": "frog", "min": 1}]},
+    "zones": {"groups": ["pond"], "if": []}, "block": [{"type": "counter", "counter": "leaf", "min": 1}],
+    "exits": {"pond_1": "nw", "pond_3": "ne", "pond_4": "sw", "pond_6": "se"},
+    "costs": {"before": 2, "after": 1, "exit": 1, "straight": -1, "square": 1, "bank": 1}}
+]
+```
+
+- `from`: the first box of the selection is the one that hits. `zones`: the grid (rows and columns come from the drawing);
+  a step goes to one of the eight boxes around.
+- `block`: the conditions of the boxes that are in the way (the box that hits is never in the way).
+- `exits`: the exits, each a box on the edge with the direction it leaves in: `n` (up), `ne`, `e` (right), `se`, `s`
+  (down), `sw`, `w` (left), `nw`. Without `exits` only the way to the box that's hit is measured.
+- The base cost is the steps from the box that hits to the one that's hit and from there to the exit, along the shortest
+  way that doesn't leave a row or a column to come back to it later. `costs` adds (or takes away, with a negative number):
+  `before` for each box in the way on the first part, `after` for each one on the second (the exit included), `exit` for
+  the exit, `square` if the box that's hit leaves at 90° (and then the first part must be free), `straight` if the three
+  are in a straight row, sideways or diagonal, with the exit in the same direction and nothing in the way. The box that's
+  hit never goes back: the direction of its first step makes at least 90° with the direction the shot comes from.
+- `bank`: a bank shot counts too, along any way between free boxes, with this extra cost (without `square` or
+  `straight`).
+- `clear`: `true` = only shots with nothing in the way. Without it, the cheapest shot (at the same cost, the one with
+  fewer things in the way).
+- `obstacles` (optional): another counter per box, where the number of boxes in the way of the chosen shot is written.
+  Where there's no shot, both counters go back to their `start`: for the cost a high number works best, e.g. `"start": 99`.
+
+In the example the frog hits the other boxes of the pond; a tap with the condition `{"type": "counter", "counter":
+"effort", "max": 6}` only picks shots that cost 6 at most, and the value `{"counter": "in_way", "zone": "touched"}`
+says how many leaves were in the way.
+
+### Values that come closer
+
+The action `approach` moves the values of one or more counters per box towards a spot, one step at a time along the
+links, by the shortest way: chasers coming closer to the player, water flowing down to a drain.
+
+```json
+[
+  {"action": "approach", "counters": ["wolf", "crow"], "to": {"token": "scout"}, "steps": 1, "if": [{"type": "counter", "counter": "rock", "max": 0}]}
+]
+```
+
+- `counter` (one) or `counters` (more than one): counters with `"scope": "zone"`. In each box what is above the starting
+  value moves; when it arrives it adds to what is already there.
+- `to`: a spot or a selection of boxes (the nearest one). There the values stay.
+- `steps` (a number or a value, 1 by default): how many steps each value takes.
+- `if` (optional): only the boxes where the conditions hold can be crossed; from where `to` can't be reached nothing
+  moves.
+
+In the example wolves and crows take a step towards the piece `scout`, never through the boxes with a rock.
 
 ### Lines as a network
 
@@ -2306,8 +2844,8 @@ fruit, wood and stone.
 
 - `value`: the points are the value `value` (page **When a box can be marked**), e.g. the pieces left times their price.
 - `majority`: `points` to whoever has the highest value `value` of all (and more than 0); on a tie the points are
-  split (rounded down), with `"split": false` each one takes them whole. Alone: `points` if the value reaches `alone`
-  (1 by default).
+  split (rounded down), with `"split": false` each one takes them whole, with `"ties": false` nobody takes them. Alone:
+  `points` if the value reaches `alone` (1 by default).
 
 ```json
 [
