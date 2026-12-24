@@ -584,7 +584,7 @@ l'altro con `auto` sul secondo).
 Dadi con dei simboli al posto dei numeri hanno `faces`: le sei scritte stampate sulle facce, dalla faccia 1 alla 6, es.
 `["Sole", "Sole", "Luna", "Luna", "Stella", "Stella"]` (due facce per simbolo). Se i dadi dello stesso gruppo sono diversi tra
 loro, `faces` è un elenco di sei scritte per ogni dado, nell'ordine dei dadi. Le scritte si vedono sui dadi, nel pannello e
-nella cronologia; le condizioni e i valori leggono i numeri delle facce, quindi conviene mettere vicine le facce con lo
+nella cronologia (con `\n` una scritta va a capo sul dado, es. `"Stella\n3"`; nelle frasi resta su una riga, **Stella 3**); le condizioni e i valori leggono i numeri delle facce, quindi conviene mettere vicine le facce con lo
 stesso simbolo: qui `{"dice": "fruit", "read": "count", "at_most": 2}` conta le mele.
 
 ```json
@@ -3126,7 +3126,7 @@ pagina del gioco, con il pulsante **Impara a giocare**.
 
 Ogni passo è un fumetto con una frase. Se il passo chiede una mossa (lanciare, segnare una casella, confermare,
 scegliere), si va avanti quando chi gioca la fa; se è solo da leggere, si va avanti con **Avanti**. La casella, il dado
-o il pulsante da toccare hanno un bordo giallo che respira; un dado uguale, con lo stesso numero e lo stesso colore, va
+o il pulsante da toccare hanno un bordo giallo che respira; un dado uguale, con lo stesso numero (o la stessa scritta in vista) e lo stesso colore, va
 bene lo stesso. Durante la partita
 guidata si può fare solo la mossa del passo, e i dadi danno sempre i numeri che hai scritto tu: così le frasi
 corrispondono sempre a ciò che si vede. L'ultimo passo è da leggere, e con **Fine** si torna al menu del gioco. La
@@ -3182,11 +3182,15 @@ una scelta che non c'è). Un buon tutorial fa giocare un turno intero, al massim
 senza ripetere ciò che ha già fatto vedere; i casi rari si raccontano in un paio di fumetti alla fine, dicendo come si
 vince. **Controlla** avvisa se il tutorial fa giocare anche il terzo turno. Un fumetto deve stare sullo schermo di un
 telefono accanto a ciò che indica, senza coprirlo: se è troppo lungo, dividilo in due fumetti. Di' sempre che cosa toccare con le parole che si vedono: il nome del pulsante tra
-`**`, il numero del dado (e il colore, se ce ne sono due con lo stesso numero ma di colore diverso). **Controlla** avvisa
+`**`, il numero del dado, o la scritta della sua faccia se i dadi hanno `faces` (e il colore, se ce ne sono due con lo stesso numero ma di colore diverso). **Controlla** avvisa
 se, con più pulsanti accesi, la frase non nomina quello giusto.
 
-Scrivi per chi non ha mai visto il gioco e legge su un telefono:
+Scrivi per chi non ha mai visto il gioco e legge su un telefono. Alla fine del tutorial deve poter giocare senza
+leggere il regolamento e senza essere confuso: accompagnalo passo per passo, e meglio un fumetto in più che una parola
+o una regola data per scontata.
 
+- ogni parola del gioco, regola o numero che serve si spiega la prima volta che compare, con parole semplici: che
+  cos'è, a che cosa serve e perché lo si fa adesso;
 - punteggiatura usata bene e congiunzioni, così il discorso scorre e non si spezza in tanti punti; niente incisi che
   rendono la frase ambigua;
 - un fumetto per ogni parte dello schermo di cui parli, con la freccia su quella parte (i dadi, poi il foglio);
@@ -3194,6 +3198,9 @@ Scrivi per chi non ha mai visto il gioco e legge su un telefono:
 - le cose si chiamano sempre con la parola stampata sul foglio, sulle carte o sulle tessere, nella lingua in cui è
   stampata, anche se il resto del testo è in un'altra lingua: così chi legge la trova sul foglio e nel regolamento; la
   prima volta di' che cos'è (**I dadi blu sono le tue GUARDS.**);
+- solo i nomi stampati restano nella loro lingua: le parole comuni che sul foglio e sulle carte non ci sono (mano, mazzo,
+  turno, soldi) si scrivono nella lingua del tutorial, anche se il regolamento le dice in un'altra (**hai tre carte in
+  mano**, non **hai tre carte nella HAND**);
 - i numeri dicono da dove vengono (**è uscito 3 sul dado nero**, non **colonna 3**);
 - niente parole di tempo o di contesto che il gioco non usa (**oggi** in un gioco senza giorni);
 - niente parole che si capiscono in due modi né giri di frase che nessuno direbbe a voce.

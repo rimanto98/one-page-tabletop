@@ -9,7 +9,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../img/icon-192.png">
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
-<link rel="stylesheet" href="../../site.css?v=20261224T133815">
+<link rel="stylesheet" href="../../site.css?v=20261224T173858">
 <link rel="alternate" hreflang="it" href="../../crea/round.html">
 </head>
 <body data-copy="Copy" data-copy-message="Copy the message" data-copied="Copied">
@@ -125,7 +125,7 @@
 <p>In the example, one line per action: a coin is added while there are at most 3; the sequence is marked until it has 4 marked boxes; the game ends and whoever gets there loses.</p>
 <h3 id="dice">Dice</h3>
 <p>The game's dice go in <code>dice</code>, inside <code>flow</code>, in groups with a name: each group has <code>count</code> dice, <code>label</code> (the name players see, by default the group's name), <code>color</code> (optional, the dice color; or <code>colors</code>, one color per die, e.g. <code>[&quot;#f4efe3&quot;, &quot;#f4efe3&quot;, &quot;#2b2b2b&quot;]</code> for two light dice and a dark one) and <code>sides</code> (optional, the faces: 4, 6, 8, 10, 12 or 20; 6 by default). Dice with different jobs (one gives the column, the other the row) or with different faces go in different groups: groups thrown in the same move roll together, even a d4 with a d8 (e.g. <code>&quot;hero&quot;: {&quot;count&quot;: 1, &quot;sides&quot;: 8}</code> and <code>&quot;beast&quot;: {&quot;count&quot;: 1, &quot;sides&quot;: 4, &quot;color&quot;: &quot;#3f7d3a&quot;}</code>, thrown one after the other with <code>auto</code> on the second).</p>
-<p>Dice with symbols instead of numbers have <code>faces</code>: the six words printed on the faces, from face 1 to face 6, e.g. <code>[&quot;Sun&quot;, &quot;Sun&quot;, &quot;Moon&quot;, &quot;Moon&quot;, &quot;Star&quot;, &quot;Star&quot;]</code> (two faces for each symbol). If the dice of one group differ from each other, <code>faces</code> is a list of six words for each die, in the order of the dice. The words show on the dice, in the panel and in the history; conditions and values read the face numbers, so faces with the same symbol are best kept next to each other: here <code>{&quot;dice&quot;: &quot;fruit&quot;, &quot;read&quot;: &quot;count&quot;, &quot;at_most&quot;: 2}</code> counts the apples.</p>
+<p>Dice with symbols instead of numbers have <code>faces</code>: the six words printed on the faces, from face 1 to face 6, e.g. <code>[&quot;Sun&quot;, &quot;Sun&quot;, &quot;Moon&quot;, &quot;Moon&quot;, &quot;Star&quot;, &quot;Star&quot;]</code> (two faces for each symbol). If the dice of one group differ from each other, <code>faces</code> is a list of six words for each die, in the order of the dice. The words show on the dice, in the panel and in the history (with <code>\n</code> a word breaks onto a second line on the die, e.g. <code>&quot;Star\n3&quot;</code>; in sentences it stays on one line, <b>Star 3</b>); conditions and values read the face numbers, so faces with the same symbol are best kept next to each other: here <code>{&quot;dice&quot;: &quot;fruit&quot;, &quot;read&quot;: &quot;count&quot;, &quot;at_most&quot;: 2}</code> counts the apples.</p>
 <pre><code class="language-json">{
   &quot;flow&quot;: {
     &quot;dice&quot;: {&quot;white&quot;: {&quot;count&quot;: 3, &quot;label&quot;: &quot;Bianchi&quot;}, &quot;red&quot;: {&quot;count&quot;: 1, &quot;label&quot;: &quot;Rosso&quot;, &quot;color&quot;: &quot;#c0392b&quot;}},
@@ -950,7 +950,7 @@
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../../licenze.txt">Licences</a></footer>
 </main>
-<script src="../../site.js?v=20261224T133815"></script>
+<script src="../../site.js?v=20261224T173858"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

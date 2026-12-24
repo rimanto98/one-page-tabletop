@@ -581,7 +581,7 @@ the other with `auto` on the second).
 Dice with symbols instead of numbers have `faces`: the six words printed on the faces, from face 1 to face 6, e.g.
 `["Sun", "Sun", "Moon", "Moon", "Star", "Star"]` (two faces for each symbol). If the dice of one group differ from each
 other, `faces` is a list of six words for each die, in the order of the dice. The words show on the dice, in the panel
-and in the history; conditions and values read the face numbers, so faces with the same symbol are best kept next to
+and in the history (with `\n` a word breaks onto a second line on the die, e.g. `"Star\n3"`; in sentences it stays on one line, **Star 3**); conditions and values read the face numbers, so faces with the same symbol are best kept next to
 each other: here `{"dice": "fruit", "read": "count", "at_most": 2}` counts the apples.
 
 ```json
@@ -3118,7 +3118,7 @@ the game's page, with the **Learn to play** button.
 
 Each step is a speech bubble with a sentence. If the step asks for a move (roll, mark a box, confirm, choose), the game
 goes on when the player makes it; if it is just to read, it goes on with **Next**. The box, the die or the button to tap
-has a pulsing yellow outline; an equal die, with the same number and the same colour, works too. During the guided game only the step's
+has a pulsing yellow outline; an equal die, with the same number (or the same word showing) and the same colour, works too. During the guided game only the step's
 move is allowed, and the dice always show the numbers you wrote: this way the sentences always match what is on the
 screen. The last step is to read, and **Done** goes back to the game's menu. The guided game is not saved and does not
 count in the best scores.
@@ -3172,12 +3172,16 @@ choice that isn't there). A good tutorial plays one whole turn, two at most, wit
 without repeating what it has already shown; rare cases are told in a couple of bubbles at the end, along with how to
 win. **Check** warns if the tutorial also plays the third turn. A bubble must fit on a phone screen next to what it
 points at, without covering it: if it is too long, split it into two bubbles.
-Always say what to tap with the words on the screen: the button's name between `**`, the die's number (and its colour, if
+Always say what to tap with the words on the screen: the button's name between `**`, the die's number, or the word on its face if the dice have `faces` (and its colour, if
 two dice show the same number in different colours). **Check** warns if, with more than one button lit, the sentence
 doesn't name the right one.
 
-Write for someone who has never seen the game and reads on a phone:
+Write for someone who has never seen the game and reads on a phone. At the end of the tutorial they must be able to
+play without reading the rulebook and without being confused: guide them step by step, and one more bubble is better
+than a word or a rule taken for granted.
 
+- every game word, rule or number they need is explained the first time it appears, in simple words: what it is, what
+  it is for and why it happens now;
 - punctuation used well and conjunctions, so the text flows instead of breaking into many full stops; no asides that
   make a sentence ambiguous;
 - one bubble for each part of the screen you talk about, with the arrow on that part (the dice, then the sheet);
@@ -3185,6 +3189,9 @@ Write for someone who has never seen the game and reads on a phone:
 - things are always called by the word printed on the sheet, the cards or the tiles, in the language it is printed in,
   even if the rest of the text is in another language: that way the reader finds it on the sheet and in the rulebook;
   the first time, say what it is (**The blue dice are your GUARDIE.**);
+- only printed names stay in their language: common words that are not on the sheet or the cards (hand, deck, turn,
+  money) are written in the tutorial's language, even if the rulebook uses another one (**you have three cards in
+  hand**, not **you have three cards in your MANO**);
 - numbers say where they come from (**the black die shows 3**, not **column 3**);
 - no words of time or context the game doesn't use (**today** in a game without days);
 - no words that can be read two ways and no turns of phrase nobody would say out loud.

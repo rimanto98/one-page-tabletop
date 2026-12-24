@@ -1,23 +1,44 @@
 {
-	"version": "2026.12.24-1436",
+	"version": "2026.12.24-1836",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1436/One-Page-Tabletop.exe",
-			"bytes": 116900704,
-			"sha256": "047e6444c3955e1a222ac891387168d525ee44c0129dd9a7e073276dbaae9244"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1836/One-Page-Tabletop.exe",
+			"bytes": 116904352,
+			"sha256": "09dfd485811bc3d2c04f13670390d15e0347bb8d2224237b26e64ed34e87c2ba"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1436/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1836/One-Page-Tabletop.apk",
 			"bytes": 33394707,
-			"sha256": "6fef0c4dcbf13771bdcd7a3ac50fd85da22d75ef294f4011497b021257c01189"
+			"sha256": "63638e409cad9877223a0c7bf50df145139cdd0366866d27477a2dd3df1f2cee"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1436/One-Page-Tabletop-Creator.exe",
-			"bytes": 115874216,
-			"sha256": "aa6c030f4f771143ad8ce09bc4fb783f782f97bb104a1a1d41535b1cea0e6920"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1836/One-Page-Tabletop-Creator.exe",
+			"bytes": 115880136,
+			"sha256": "d06f9b81e764dde21f8c2e0bcc43e011c2f0bdeea0bdf2f2fb7cb8e69001144b"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.24-1836",
+			"it": [
+				"Nella cronologia i dadi con le scritte si chiamano con la faccia uscita.",
+				"Su Windows c'è **Esci** in alto a destra, con la conferma.",
+				"Tornare dalla partita al menu è molto più veloce.",
+				"Si importano anche i giochi con le regole molto lunghe e annidate, da soli o in uno zip.",
+				"Dopo **Sostituisci** l'importazione mostra a che punto è.",
+				"**Aggiorna** dalla finestra all'avvio mostra tutta la sezione **Aggiornamenti**.",
+				"Nei tutorial un doppio tocco veloce su **Avanti** non torna più indietro."
+			],
+			"en": [
+				"In the history, dice with words are named by the face rolled.",
+				"On Windows there is **Quit** at the top right, with a confirmation.",
+				"Going back from a game to the menu is much faster.",
+				"Games with very long, deeply nested rules now import too, alone or in a zip.",
+				"After **Replace**, importing shows how far along it is.",
+				"**Update** from the startup window shows the whole **Updates** section.",
+				"In tutorials a quick double tap on **Next** no longer goes back."
+			]
+		},
 		{
 			"version": "2026.12.24-1436",
 			"it": [
@@ -177,17 +198,6 @@
 				"The dice roll in the middle of the screen.",
 				"In **What happened** boxes have names you can understand, like **Row, box 3**.",
 				"The game page fits long, narrow phones better."
-			]
-		},
-		{
-			"version": "2026.12.21-1950",
-			"it": [
-				"Due tocchi di fila su **Annulla** annullano una mossa sola, e una notifica dice che cosa è tornato vuoto.",
-				"In **Cosa è successo** ogni mossa annullata dice quali caselle ha tolto."
-			],
-			"en": [
-				"Two quick taps on **Undo** undo a single move, and a notice tells you what was cleared.",
-				"In **What happened** every undone move says which boxes it cleared."
 			]
 		}
 	]

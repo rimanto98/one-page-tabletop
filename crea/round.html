@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261224T133815">
+<link rel="stylesheet" href="../site.css?v=20261224T173858">
 <link rel="alternate" hreflang="en" href="../en/create/round.html">
 </head>
 <body data-copy="Copia" data-copy-message="Copia il messaggio" data-copied="Copiato">
@@ -125,7 +125,7 @@
 <p>Nell'esempio, una riga per azione: si aggiunge una moneta finché sono al massimo 3; si segna la sequenza finché ha 4 caselle segnate; la partita finisce e chi ci arriva perde.</p>
 <h3 id="i-dadi">I dadi</h3>
 <p>I dadi del gioco stanno in <code>dice</code>, dentro <code>flow</code>, a gruppi con un nome: ogni gruppo ha <code>count</code> dadi, <code>label</code> (il nome per chi gioca, di base il nome del gruppo), <code>color</code> (facoltativo, il colore dei dadi; oppure <code>colors</code>, un colore per dado, es. <code>[&quot;#f4efe3&quot;, &quot;#f4efe3&quot;, &quot;#2b2b2b&quot;]</code> per due dadi chiari e uno scuro) e <code>sides</code> (facoltativo, le facce: 4, 6, 8, 10, 12 o 20; di base 6). Dadi con compiti diversi (uno dà la colonna, l'altro la riga) o con facce diverse vanno in gruppi diversi: i gruppi tirati nella stessa mossa rotolano insieme, anche un d4 con un d8 (es. <code>&quot;hero&quot;: {&quot;count&quot;: 1, &quot;sides&quot;: 8}</code> e <code>&quot;beast&quot;: {&quot;count&quot;: 1, &quot;sides&quot;: 4, &quot;color&quot;: &quot;#3f7d3a&quot;}</code>, tirati uno dopo l'altro con <code>auto</code> sul secondo).</p>
-<p>Dadi con dei simboli al posto dei numeri hanno <code>faces</code>: le sei scritte stampate sulle facce, dalla faccia 1 alla 6, es. <code>[&quot;Sole&quot;, &quot;Sole&quot;, &quot;Luna&quot;, &quot;Luna&quot;, &quot;Stella&quot;, &quot;Stella&quot;]</code> (due facce per simbolo). Se i dadi dello stesso gruppo sono diversi tra loro, <code>faces</code> è un elenco di sei scritte per ogni dado, nell'ordine dei dadi. Le scritte si vedono sui dadi, nel pannello e nella cronologia; le condizioni e i valori leggono i numeri delle facce, quindi conviene mettere vicine le facce con lo stesso simbolo: qui <code>{&quot;dice&quot;: &quot;fruit&quot;, &quot;read&quot;: &quot;count&quot;, &quot;at_most&quot;: 2}</code> conta le mele.</p>
+<p>Dadi con dei simboli al posto dei numeri hanno <code>faces</code>: le sei scritte stampate sulle facce, dalla faccia 1 alla 6, es. <code>[&quot;Sole&quot;, &quot;Sole&quot;, &quot;Luna&quot;, &quot;Luna&quot;, &quot;Stella&quot;, &quot;Stella&quot;]</code> (due facce per simbolo). Se i dadi dello stesso gruppo sono diversi tra loro, <code>faces</code> è un elenco di sei scritte per ogni dado, nell'ordine dei dadi. Le scritte si vedono sui dadi, nel pannello e nella cronologia (con <code>\n</code> una scritta va a capo sul dado, es. <code>&quot;Stella\n3&quot;</code>; nelle frasi resta su una riga, <b>Stella 3</b>); le condizioni e i valori leggono i numeri delle facce, quindi conviene mettere vicine le facce con lo stesso simbolo: qui <code>{&quot;dice&quot;: &quot;fruit&quot;, &quot;read&quot;: &quot;count&quot;, &quot;at_most&quot;: 2}</code> conta le mele.</p>
 <pre><code class="language-json">{
   &quot;flow&quot;: {
     &quot;dice&quot;: {&quot;white&quot;: {&quot;count&quot;: 3, &quot;label&quot;: &quot;Bianchi&quot;}, &quot;red&quot;: {&quot;count&quot;: 1, &quot;label&quot;: &quot;Rosso&quot;, &quot;color&quot;: &quot;#c0392b&quot;}},
@@ -950,7 +950,7 @@
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licenze</a></footer>
 </main>
-<script src="../site.js?v=20261224T133815"></script>
+<script src="../site.js?v=20261224T173858"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
