@@ -973,7 +973,9 @@ group's boxes covered (not which ones are marked) and the counter as **?**.
 - `player` (in the `counter`, `compare`, `marked`, `any`, `not`, `group_complete`, `group_open`, `min_marked`
   conditions, and in the `counter`, `marked` and `stack` values) looks at someone else's sheet: `next` the next player,
   `previous` the previous one; only in conditions also `any_other` (at least one of the others) and `all_others` (all
-  the others). Playing alone there is nobody else and the condition doesn't hold.
+  the others). Playing alone there is nobody else and the condition doesn't hold. In values `player` can also be a
+  number or a value: the seat of the player to look at, from 0 (the current player too), for example
+  `{"counter": "gems", "player": {"counter": "turn_of"}}`.
 - `secret`: `true` on `choose`, `touch`, `assign` or `play` keeps its history line secret: the others only read
   **Anna has chosen.** until the next round.
 - In **Here, taking turns** games, whoever looks at the screen is the player whose turn it is (when it changes, the **Pass to
@@ -1218,6 +1220,11 @@ Card actions happen by themselves:
 - `{"action": "line_up", "places": {"groups": ["row"]}}`: closes the gaps by moving the piles towards the first place; `order`
   sorts them by value, `high` from the highest or `low` from the lowest (`keep`, the default, leaves the order).
 - `{"action": "shuffle_cards", "place": "stock"}`: shuffles a place.
+- `player` in `deal` and `move_cards`: the cards go to another player's places (their `private` cards, like a hand):
+  `next`, `previous` or a value, the seat from 0. For example `{"action": "deal", "from": "stock", "to": {"groups":
+  ["hand"], "if": [{"type": "card", "empty": true}], "count": 1}, "player": {"counter": "turn_of"}}` gives a card to the
+  player sitting at the seat in the `turn_of` counter; with a `repeat` that increases the counter, cards are given out in
+  turn to everybody, skipping full hands.
 
 Spots and selections are written as for counters (page **Effects, actions and powers**, **Spots and box selections**):
 `"touched"` is the place just tapped.
@@ -1228,7 +1235,8 @@ Spots and selections are written as for counters (page **Effects, actions and po
 - The value `{"stack": {"groups": ["row"]}}` reads the piles. `read`: `sum` (the sum of the values, the default), `count` (how
   many cards), `front` (the value of the top card), `lowest` and `highest` (the lowest and highest sum among the piles),
   `piles` (how many piles have cards), `best` (the highest value of a single card), `suits` (how many different suits there are among all the cards; cards without a suit don't count). With `tag` or `suit` only cards like that
-  count; with `player` (`next` or `previous`) it looks at the piles of the following or the previous player.
+  count; with `player` (`next`, `previous` or a seat) it looks at the piles of the following or the previous player, or of the
+  player in that seat.
 
 In the example every turn fills the two job places and rolls three dice: a die at least as big as the pile finishes it,
 a smaller one sends it back to the bottom of the deck. The barn brings another card underneath, so its pile is worth the

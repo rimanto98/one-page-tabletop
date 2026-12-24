@@ -973,7 +973,8 @@ tutte coperte (non quali sono segnate) e il contatore come **?**.
 - `player` (nelle condizioni `counter`, `compare`, `marked`, `any`, `not`, `group_complete`, `group_open`,
   `min_marked`, e nei valori `counter`, `marked` e `stack`) guarda il foglio di un altro: `next` chi segue, `previous` chi
   precede; solo nelle condizioni anche `any_other` (almeno uno degli altri) e `all_others` (tutti gli altri). Da soli
-  non c'è nessun altro e la condizione non vale.
+  non c'è nessun altro e la condizione non vale. Nei valori `player` può essere anche un numero o un valore: il posto al
+  tavolo di chi si guarda, da 0 (anche chi gioca), per esempio `{"counter": "gems", "player": {"counter": "turn_of"}}`.
 - `secret`: `true` su `choose`, `touch`, `assign` o `play` tiene segreta la sua riga della cronologia: gli altri leggono
   solo **Anna ha scelto.** fino al round dopo.
 - Nelle partite **Qui, a turno**, chi guarda lo schermo è chi ha il turno (quando cambia, la pagina **Passa a X** copre tutto finché
@@ -1222,6 +1223,11 @@ Le azioni delle carte si fanno da sole:
 - `{"action": "line_up", "places": {"groups": ["row"]}}`: toglie i buchi spostando le pile verso il primo posto; con `order` le
   riordina per valore, `high` dal più alto o `low` dal più basso (`keep`, di base, lascia l'ordine).
 - `{"action": "shuffle_cards", "place": "stock"}`: mescola un posto.
+- `player` in `deal` e `move_cards`: le carte vanno nei posti di un altro giocatore (le sue carte `private`, come una
+  mano): `next`, `previous` o un valore, il posto al tavolo da 0. Per esempio `{"action": "deal", "from": "stock", "to":
+  {"groups": ["hand"], "if": [{"type": "card", "empty": true}], "count": 1}, "player": {"counter": "turn_of"}}` dà una carta
+  a chi siede al posto del contatore `turn_of`; con un `repeat` che fa crescere il contatore si danno carte a turno a
+  tutti, saltando chi ha la mano piena.
 
 Posti e scelte si scrivono come per i contatori (pagina **Effetti, azioni e poteri**, **Posti e scelte di caselle**):
 `"touched"` è il posto appena toccato.
@@ -1232,7 +1238,7 @@ Posti e scelte si scrivono come per i contatori (pagina **Effetti, azioni e pote
 - Il valore `{"stack": {"groups": ["row"]}}` legge le pile. `read`: `sum` (la somma dei valori, di base), `count` (quante carte),
   `front` (il valore della carta davanti), `lowest` e `highest` (la somma più bassa e più alta tra le pile), `piles`
   (quante pile hanno carte), `best` (il valore più alto di una carta sola), `suits` (quanti semi diversi ci sono tra tutte le carte; quelle senza seme non contano). Con `tag` o `suit` conta solo le carte così;
-  con `player` (`next` o `previous`) guarda le pile di chi segue o di chi precede.
+  con `player` (`next`, `previous` o il posto al tavolo) guarda le pile di chi segue, di chi precede o di chi siede lì.
 
 Nell'esempio ogni turno riempie i due posti dei lavori e tira tre dadi: un dado grande almeno quanto la pila la finisce,
 uno più piccolo la rimanda in fondo al mazzo. Il fienile si porta sotto un'altra carta, quindi la sua pila vale la somma
