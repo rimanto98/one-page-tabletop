@@ -532,7 +532,8 @@ actions and powers**, section **Counters**.
 - `turn`: the actions of a turn, in order.
 - `parts` (optional): named lists of actions, to use in several places with `run`.
 - `end`: the endings. Each has `if` (the conditions), `result` (`"won"` whoever gets there wins, `"lost"` whoever gets
-  there loses, `"over"` the game ends and the ranking counts) and `text` (the reason, at the end of the game). They are
+  there loses, `"over"` the game ends and the ranking counts, `"draw"` the game ends in a draw and nobody wins, for
+  example a solo game with a half victory) and `text` (the reason, at the end of the game). They are
   checked at the end of the turn; with `now`: `true` after every action (the turn stops at once). With `who`: `"all"`
   the ending counts for everybody (`"won"` everybody wins together, `"lost"` everybody loses); with `score`: `false`
   whoever loses scores 0 points (with `"won"`, all the others). Whoever wins is first in the ranking. With `winners` a
@@ -699,9 +700,9 @@ they can tap one of the two `bonus_star` boxes without marking it, paying a coin
 ### Whole shapes
 
 `place` waits for the player to put a whole shape on a grid of boxes: they tap the grid and the shape appears veiled in
-the place most centred on the tap; tapping it again moves it to the next place; the button draws it. The shape is
-moved, never rotated or flipped, and goes only on free boxes. The grid's rows and columns come from the sheet's
-drawing.
+the place most centred on the tap; tapping it again moves it to the next place; the button draws it. The shape is moved
+(rotated and flipped only with `turn` and `mirror`) and goes only on free boxes. The grid's rows and columns come from
+the sheet's drawing.
 
 ```json
 {
@@ -723,6 +724,8 @@ drawing.
   list matching the value (1 = the first), for example the die.
 - `touching` (optional): `marked` = joined on a side to a marked box of the grid (anywhere if there is none); or a
   `copy` shape of the same grid = joined to that patch.
+- `turn`, `mirror` (optional, `true`): the shape can also be turned a quarter at a time, or flipped. Tapping the same
+  box again tries first the other ways round of the shape there, then the other places.
 - `button` (optional): the button's text, **Draw here** by default.
 - Named shapes go in the `flow`'s `shapes`: in `shape` and `touching` the name is enough.
 - The drawn boxes are marked with their effects. If the shape has no room, the action is skipped. The `fits` condition
@@ -773,7 +776,10 @@ per-box counter (page **Effects, actions and powers**): the value says the color
   to another figure that takes the same box; the button removes it.
 - In `figures` each shape has `shape` (cells `[column, row]`, or the name of a shape in `shapes` of the `flow`), `turn`
   (`true` = also turned by a quarter) and `mirror` (with `turn`: also flipped), `label` (the name in the history) and
-  `do` (the actions when it is removed).
+  `do` (the actions when it is removed). With `need` (a list of `{"cell": [column, row], "if": [conditions]}`) a cell of
+  the shape must lie on a box where those conditions hold, turned and flipped together with the shape. E.g. an L with
+  its corner on a well: `{"shape": [[0, 0], [0, 1], [1, 1]], "turn": true, "need": [{"cell": [0, 1], "if": [{"type":
+  "tile", "words": ["well"]}]}]}`.
 - Once a figure is removed, its boxes go back to the starting value; `into` (a player counter) takes the value they
   had; then the actions `do` of the action are done, then those of the figure.
 - `zones` (optional, a selection of boxes, page **Effects, actions and powers**): only those boxes can be part of a figure (e.g. not
@@ -861,7 +867,8 @@ with different numbers are still left, the player picks one.
   the box is not marked and only the target's `conditions` count (to move a piece, page **Pieces**).
 - In texts and actions `{"die": "white"}` is the die being used.
 - `change` (optional): buttons that change the chosen die before using it (`amount`: how much to add, even less than
-  zero; the die stays between 1 and its number of faces), with `if` and `do` to pay.
+zero; the die stays between 1 and its number of faces), with `if` and `do` to pay. With `"wrap": true` the faces loop
+around: on a six-sided die a 6 with +1 becomes 1, a 1 with -1 becomes 6.
 - `unused` (optional): the actions for each unused die. `skip` (optional): the text of the button to stop early.
   With `hide`: `true` buttons that are off aren't shown.
 - The action ends when the dice to use run out or none fits anywhere any more. With `"until_skip": true` it waits for the
@@ -1295,6 +1302,10 @@ cards of the paragraph above, **Cards on the table**.
   again); with `"face": "night"` to that very face, and cards without it stay as they are. With `"what": "front"` it
   only turns the top card. Turning shows something new, so the move can't be undone; with `"known": true` it can (the
   player already knows the other side, for example because the cards can be looked through at any time).
+- `turn_cards` with `"tile": <spot>` instead of `places` (with tiles, when a face has the `zone` of a tile): turns the
+  card whose tile is shown in that spot of the table (the first card with that picture, in the order of the places) and
+  swaps the tile for the one of the new face, in the same spot. E.g. `{"action": "turn_cards", "tile": "touched", "face":
+  "ripe", "known": true}`: the touched tile turns to its `ripe` side.
 - The condition `{"type": "card", "face": "night"}` holds if the top card shows that face. `card` recognizes the card
   whichever way it is turned.
 - `do`, in the card or in a face: the actions it carries, each with a name (here `visit`), with the same actions as
@@ -1499,7 +1510,10 @@ that corner and put something there. And a piece can walk along the drawn roads,
 - More entries of `lay`, with `hands` or with `from`: `conditions` (more conditions on the box), `do` (the actions after
   laying it, with `"touched"` = its box), `auto`: `true` (the tile shows up already tried in the first place where it
   fits), `must`: `true` (the `skip` button is only there if the tile doesn't fit anywhere), `turn` (a value: the tile can
-  only be laid turned this way, in quarter turns clockwise on squares and sixths on hexes; 0 = as drawn).
+  only be laid turned this way, in quarter turns clockwise on squares and sixths on hexes; 0 = as drawn), `now`: `true`
+  (with `auto`: the tile goes straight to the first place where it fits, with no taps or button; if it fits nowhere the
+  action moves on and the card stays where it is). E.g. a row of cards laid one next to the other:
+  `{"action": "lay", "from": "hand", "into": "row", "auto": true, "now": true}`.
 - `{"side": "touched", "from": {"token": "walker"}}` (a value, on the table): on which side of the box `from` the other box
   lies, from 1 = top, then clockwise (up to 4 on squares, 6 on hexes); 0 if they are not next to each other. With `turn`
   it lays a tile with its bottom side toward whoever arrives: `"turn": {"side": "touched", "from": {"token":
@@ -1705,10 +1719,10 @@ Looking at the squares:
 - `set`: `true` = for every trait of `traits`, those three words are all the same or all different (three moons, or moon, sun and
   star; and three equal colours or all different).
 
-In the example you lay stained-glass panes: every turn you draw a pane and lay it beside or partly on top of the others, with a
+In the example you lay tiles: every turn you draw a tile and lay it beside or partly on top of the others, with a
 sign next to a sign already in view; never on a lit lantern. Every lantern closed in a square by three signs all the same or all
 different, in shape and in colour, lights up and is worth a point. At the start of the fifth round the table is cleared and the
-panes go back into the deck.
+tiles go back into the deck.
 
 ### Covered tiles
 
@@ -1981,6 +1995,95 @@ In the example a dog runs through the rooms. Each turn a room is drawn and put o
 it; then the dog runs straight to a crate or a wall, never passing where it has already been, picking up bones on the way,
 or goes through a door without a name into the new room.
 
+### Markers on tiles
+
+Players can put one of their markers on a piece of the tile they have just laid (a stream, a grove, a meadow), if there
+is no marker yet in the region of that piece. When the region is closed, whoever has the most markers in it takes the
+points and the markers go back to the supply. You need **Tiles** (above) and a counter for each player with their supply
+of markers.
+
+```json
+{
+  "counters": {
+    "flags": {"label": "Flags", "start": 4, "min": 0},
+    "points": {"label": "Points"}
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 9, "rows": 9},
+    "shared": true,
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Stream", "sides": ["water", "grass", "water", "grass"], "parts": [
+        {"spots": [0, 2], "tags": ["stream"], "label": "Stream"},
+        {"spots": [1], "tags": ["grass"], "label": "Meadow"},
+        {"spots": [3], "tags": ["grass"], "label": "Meadow"}
+      ]},
+      {"zone": "grid_c2_r1", "label": "Grove", "sides": ["wood", "grass", "grass", "grass"], "parts": [
+        {"spots": [0], "tags": ["grove", "fruit"], "label": "Grove", "at": [0.5, 0.2]},
+        {"spots": [1, 2, 3], "tags": ["grass"], "label": "Meadow", "touches": [0]}
+      ]},
+      {"zone": "grid_c3_r1", "label": "Well", "sides": ["grass", "grass", "grass", "grass"], "parts": [
+        {"spots": [], "around": true, "tags": ["well"], "label": "Well"},
+        {"spots": [0, 1, 2, 3], "tags": ["grass"], "label": "Meadow"}
+      ]}
+    ]
+  },
+  "tables": {"bag": {"label": "Bag", "draw": true, "scope": "shared", "rows": [
+    {"tile": "grid_c1_r1", "copies": 6},
+    {"tile": "grid_c2_r1", "copies": 6},
+    {"tile": "grid_c3_r1", "copies": 2}
+  ]}},
+  "hands": {"hand": {"label": "Tile", "from": "bag", "max": 1, "public": true}},
+  "flow": {"players": "turns", "rounds": 6, "turn": [
+    {"action": "table", "table": "bag", "into": "hand"},
+    {"action": "lay", "hands": ["hand"], "must": true, "skip": "Does not fit", "do": [
+      {"action": "claim", "tags": ["stream", "grove", "well", "grass"], "supply": "flags", "skip": "No flag"},
+      {"action": "settle", "tag": "stream", "counter": "points", "supply": "flags"},
+      {"action": "settle", "tag": "grove", "points": 2, "bonus": {"fruit": 1}, "counter": "points", "supply": "flags"},
+      {"action": "settle", "tag": "well", "counter": "points", "supply": "flags"}
+    ]}
+  ]},
+  "scoring": [
+    {"type": "counter", "counter": "points", "points": 1, "label": "Closed regions"},
+    {"type": "value", "value": {"claims": "stream", "closed": false}, "label": "Open streams"},
+    {"type": "value", "value": {"claims": "grove", "closed": false, "bonus": {"fruit": 1}}, "label": "Open groves"},
+    {"type": "value", "value": {"claims": "well", "closed": false}, "label": "Open wells"},
+    {"type": "value", "value": {"claims": "grass", "touching": "grove", "points": 3}, "label": "Meadows"}
+  ]
+}
+```
+
+- More entries of the pieces in `parts` (written as `{"spots": [...], "tags": [...]}`):
+  - `label`: the name of the piece for players (in the **To do** line and in the history); without it, the first label of `tags`.
+  - `at`: `[x, y]`, where the marker sits on the upright tile, from 0 to 1 (`[0.5, 0.5]` = in the middle); without it,
+    near the side points of the piece. The marker turns with the tile.
+  - `around`: `true` for a piece with an empty `spots`, which sits in the middle of the tile and does not continue onto
+    the neighbours: it is a region on its own, it includes the tiles around it (diagonals too on squares) and it is
+    closed when every cell around it has a tile.
+  - `touches`: the pieces of the same tile that the piece touches (their number in `parts`, from 0), for `touching`.
+- `{"action": "claim", "tags": [...], "supply": "flags"}` (in the `do` actions of a `lay`): if the player's `supply`
+  counter is at least 1 and the tile just laid has a piece with a label from `tags` whose region has no markers, the
+  marker appears on the first of those pieces; tapping the tile moves it to the next piece, and the button (`button`,
+  **Place here** by default) puts it there and takes 1 from `supply`. `skip` is the button for not putting it. If there
+  is no free piece, or the supply is empty, the action is skipped. Markers have the colour of whoever put them.
+- `{"action": "settle", "tag": "stream", "counter": "points"}` happens by itself: every closed region with a piece
+  labelled `tag` and at least one marker gives its points to whoever has the most markers in it (on a tie to all those
+  tied), in their `counter`; then the markers of the region go back to their owners, in the `supply` counter.
+  - The points of a region: `points` (1 by default) for each of its tiles, plus `bonus` (`{"fruit": 1}`) for each piece
+    of the region with that label. With `touching` (only in the value), instead, `points` for each closed region with that
+    label that the region touches, through the `touches` of its pieces.
+- The value `{"claims": "stream"}` is the points, counted the same way, of the regions with that label where the player
+  has the most markers (`closed`: `true` only closed ones, `false` only open ones); it goes in the scoring entries for the
+  regions still holding markers at the end of the game.
+- `public` (in `hands`): `true` = the cards or tiles in the hand are not a secret, so when several people play on the
+  same device the screen is not passed covered (**Pass to …**).
+- `put_tile` (further down, **Tiles to move**) also puts a normal tile in a cell of the table: use it for the starting
+  tile.
+
+In the example, each turn you draw a tile and lay it; then you can put a flag on the stream, the grove, the well or a
+meadow of the tile. A closed stream is worth one point per tile, a closed grove two plus one per fruit, a well nine when
+it has tiles all around. At the end of the game the regions still open with flags count too, and each meadow is worth 3
+points for each closed grove it touches.
+
 ### Everyone's tiles
 
 On the shared table (`shared`) everyone can book a box with a face-down tile and build on it later, with a face-up
@@ -2246,9 +2349,9 @@ attached boxes as any die says; marking costs 2 coins from the row `coins`.
 - `draw`: a move draws in the box the symbol of a die (the face's label) or of a card. With `cross` the symbol is the
   one of another die (one die says where, the other what). With `setup` (a list of symbols) in the setup round you
   choose among those symbols, each once.
-- `fits`: a whole shape has room, with `grid`, `shape` and `touching` as in the `place` action (page **The round**). It doesn't
-  look at a box: it's fine in the `flow`'s buttons and `if`s, for example to choose only a die whose shape has room:
-  `{"type": "fits", "grid": "yard", "shape": "sprout", "touching": "marked"}`.
+- `fits`: a whole shape has room, with `grid`, `shape`, `touching`, `turn` and `mirror` as in the `place` action (page
+  **The round**). It doesn't look at a box: it's fine in the `flow`'s buttons and `if`s, for example to choose only a
+  die whose shape has room: `{"type": "fits", "grid": "yard", "shape": "sprout", "touching": "marked"}`.
 - `step`: the box is one step away from the box marked last among those of the `from` groups (by default those of
   `grid`), like a token that leaves a trail. `grid`: the groups of the grid (rows and columns from the drawing);
   `directions` (optional): the directions, among `"n"`, `"e"`, `"s"`, `"w"` (all by default); `distance` (optional, a
@@ -2556,6 +2659,9 @@ The actions and values that look at the boxes of a map (counters per box, pieces
 - `{"straight": ..., "to": ...}`: the boxes in a straight line between the two spots, in the same row or column, without the
   first and up to the second included; none if they are not in line. `to` can also be a choice of boxes: then up to the
   first of them in line. With `count` the first N, starting from the first spot;
+- `{"box": ..., "columns": N, "rows": M}`: the boxes of the spot's grid at most N columns and M rows away from it, row
+  by row, the spot included (with `if`, only those where they hold). `"columns": 1, "rows": 1` = the spot and the eight
+  around it, diagonals too; `"columns": 99, "rows": 0` = its whole row;
 - `{"outside": ...}`: the boxes onto which the doors of the tile in view in the spot open (page **The round: dice, cards
   and the end of the game**, **Doors and straight steps**);
 - `{"corners": ...}`: the meeting points around a tile (page **The round: dice, cards and the end of the game**, **Tile corners and walking pieces**).

@@ -1,23 +1,34 @@
 {
-	"version": "2026.12.24-1836",
+	"version": "2026.12.24-1916",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1836/One-Page-Tabletop.exe",
-			"bytes": 116904352,
-			"sha256": "09dfd485811bc3d2c04f13670390d15e0347bb8d2224237b26e64ed34e87c2ba"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1916/One-Page-Tabletop.exe",
+			"bytes": 116928584,
+			"sha256": "79b52e6824bc6827dfb120e9e775bd1e7451bc9a9c6ad5d388bebb3a58b4b144"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1836/One-Page-Tabletop.apk",
-			"bytes": 33394707,
-			"sha256": "63638e409cad9877223a0c7bf50df145139cdd0366866d27477a2dd3df1f2cee"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1916/One-Page-Tabletop.apk",
+			"bytes": 33427972,
+			"sha256": "4cd28c81bc1c99ea829d0bb9369f81ce610a8e3d1a037f240046cc1d49176089"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1836/One-Page-Tabletop-Creator.exe",
-			"bytes": 115880136,
-			"sha256": "d06f9b81e764dde21f8c2e0bcc43e011c2f0bdeea0bdf2f2fb7cb8e69001144b"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.24-1916/One-Page-Tabletop-Creator.exe",
+			"bytes": 115922744,
+			"sha256": "6c5aa43f40c3a25e310ac3a5541b227851e78e2a2b1cc71bc0efdf34f96066d2"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.24-1916",
+			"it": [
+				"Per chi crea: segnalini sulle parti delle tessere, forme da girare e capovolgere, fine in pareggio e facce dei dadi che ricominciano.",
+				"Le partite online vogliono l'ultima versione dell'app."
+			],
+			"en": [
+				"For creators: markers on tile parts, shapes that turn and flip, games that end in a draw and die faces that wrap around.",
+				"Online games need the latest version of the app."
+			]
+		},
 		{
 			"version": "2026.12.24-1836",
 			"it": [
@@ -181,23 +192,6 @@
 			"en": [
 				"Games with tiles can now place tiles face down and reveal them later, turning them the way you like.",
 				"For creators: face-down tiles, rerolls that keep dice in place and roads that must continue on both sides (manual, page **The round: dice, cards and the end of the game**)."
-			]
-		},
-		{
-			"version": "2026.12.22-0047",
-			"it": [
-				"Con il telefono in orizzontale **Lancia i dadi** e **Confermo** restano sempre in vista: se le scelte non ci stanno, la colonna scorre.",
-				"Sul telefono in verticale le scelte hanno una riga loro, sotto **Da fare**.",
-				"Il lancio dei dadi è al centro dello schermo.",
-				"In **Cosa è successo** le caselle hanno nomi che si capiscono, come **Fila, casella 3**.",
-				"La pagina del gioco si adatta meglio ai telefoni lunghi e stretti."
-			],
-			"en": [
-				"With the phone sideways, **Roll the dice** and **Confirm** always stay in view: if the choices don't fit, the column scrolls.",
-				"On an upright phone the choices get a row of their own, under **To do**.",
-				"The dice roll in the middle of the screen.",
-				"In **What happened** boxes have names you can understand, like **Row, box 3**.",
-				"The game page fits long, narrow phones better."
 			]
 		}
 	]

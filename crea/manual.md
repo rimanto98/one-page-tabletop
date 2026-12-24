@@ -535,7 +535,8 @@ pagina **Effetti, azioni e poteri**, sezione **Contatori**.
 - `turn`: le azioni di un turno, in ordine.
 - `parts` (facoltativo): elenchi di azioni con un nome, da usare in più posti con `run`.
 - `end`: le fini. Ognuna ha `if` (le condizioni), `result` (`"won"` vince chi ci arriva, `"lost"` perde chi ci arriva,
-  `"over"` la partita finisce e vale la classifica) e `text` (il motivo, a fine partita). Si guardano a fine turno; con
+  `"over"` la partita finisce e vale la classifica, `"draw"` la partita finisce in pareggio e nessuno vince, per esempio
+  un solitario con una vittoria a metà) e `text` (il motivo, a fine partita). Si guardano a fine turno; con
   `now`: `true` dopo ogni azione (il turno si ferma subito). Con `who`: `"all"` la fine vale per tutti (`"won"`
   vincono tutti insieme, `"lost"` perdono tutti); con `score`: `false` chi perde fa 0 punti (con `"won"`, tutti gli
   altri). Chi vince è primo in classifica. Con `winners` vince una squadra (sotto, **Tutti insieme: aspettare, nomi e
@@ -702,8 +703,8 @@ una delle due caselle `bonus_star` senza segnarla, pagando una moneta, oppure **
 
 `place` aspetta che chi gioca metta una forma intera su una griglia di caselle: tocca la griglia e la forma compare
 velata nel posto più centrato sul tocco; toccandola ancora passa al posto dopo; il pulsante la disegna. La forma si
-sposta, mai girata né capovolta, e va solo su caselle libere. Righe e colonne della griglia vengono dal disegno del
-foglio.
+sposta (girata e capovolta solo con `turn` e `mirror`) e va solo su caselle libere. Righe e colonne della griglia
+vengono dal disegno del foglio.
 
 ```json
 {
@@ -725,6 +726,8 @@ foglio.
   `list`: la forma della lista che corrisponde al valore (1 = la prima), per esempio il dado.
 - `touching` (facoltativo): `marked` = attaccata di lato a una casella segnata della griglia (ovunque se non ce n'è);
   oppure una forma `copy` della stessa griglia = attaccata a quella macchia.
+- `turn`, `mirror` (facoltativi, `true`): la forma si può anche girare di un quarto alla volta, o capovolgere.
+  Toccando di nuovo la stessa casella si provano prima gli altri versi della forma lì, poi gli altri posti.
 - `button` (facoltativo): la scritta del pulsante, di base **Disegna qui**.
 - Le forme con un nome stanno in `shapes` del `flow`: in `shape` e `touching` basta il nome.
 - Le caselle disegnate si segnano con i loro effetti. Se la forma non ha posto, l'azione si salta. La condizione `fits`
@@ -775,7 +778,10 @@ un contatore per casella (pagina **Effetti, azioni e poteri**): il valore dice i
   ancora passa a un'altra figura che prende la stessa casella; il pulsante la toglie.
 - In `figures` ogni forma ha `shape` (celle `[colonna, riga]`, o il nome di una forma di `shapes` del `flow`), `turn`
   (`true` = anche girata di un quarto) e `mirror` (con `turn`: anche capovolta), `label` (il nome nella cronologia) e
-  `do` (le azioni quando si toglie).
+  `do` (le azioni quando si toglie). Con `need` (un elenco di `{"cell": [colonna, riga], "if": [condizioni]}`) una cella
+  della forma deve stare su una casella dove valgono quelle condizioni, girata e capovolta insieme alla forma. Es. una L
+  con l'angolo su un pozzo: `{"shape": [[0, 0], [0, 1], [1, 1]], "turn": true, "need": [{"cell": [0, 1], "if": [{"type":
+  "tile", "words": ["well"]}]}]}`.
 - Tolta una figura, le sue caselle tornano al valore di partenza; `into` (un contatore del giocatore) prende il valore
   che avevano; poi si fanno le azioni `do` dell'azione, poi quelle della figura.
 - `zones` (facoltativo, una scelta di caselle, pagina **Effetti, azioni e poteri**): solo quelle caselle possono far parte di
@@ -863,7 +869,8 @@ anche così restano dadi con numeri diversi, va scelto.
   casella non si segna e contano solo le `conditions` del bersaglio (per spostare una pedina, pagina **Pedine**).
 - Nei testi e nelle azioni `{"die": "white"}` vale il dado che si sta usando.
 - `change` (facoltativo): pulsanti che cambiano il dado scelto prima di usarlo (`amount`: quanto aggiungere, anche
-  meno; il dado resta tra 1 e le sue facce), con `if` e `do` per pagare.
+meno; il dado resta tra 1 e le sue facce), con `if` e `do` per pagare. Con `"wrap": true` le facce girano: con un dado
+a sei facce un 6 con +1 diventa 1, un 1 con -1 diventa 6.
 - `unused` (facoltativo): le azioni per ogni dado non usato. `skip` (facoltativo): la scritta del pulsante per smettere
   prima. Con `hide`: `true` i pulsanti spenti non si vedono.
 - L'azione finisce quando i dadi da usare sono finiti o nessuno va più bene da nessuna parte. Con `"until_skip": true`
@@ -1297,6 +1304,10 @@ carte del paragrafo prima, **Carte sul tavolo**.
   `"face": "night"` proprio su quella, e le carte che non l'hanno restano come sono. Con `"what": "front"` gira solo la
   carta davanti. Girando si vede qualcosa di nuovo, quindi la mossa non si annulla; con `"known": true` sì (chi gioca
   conosce già l'altro lato, per esempio perché le carte si possono guardare quando si vuole).
+- `turn_cards` con `"tile": <posto>` al posto di `places` (con le tessere, se una faccia ha la `zone` di una tessera):
+  gira la carta di cui si vede la tessera in quel posto del tavolo (la prima carta con quel disegno, nell'ordine dei
+  posti) e cambia la tessera con quella della faccia nuova, nello stesso posto. Es. `{"action": "turn_cards", "tile":
+  "touched", "face": "ripe", "known": true}`: la tessera toccata si gira sul lato `ripe`.
 - La condizione `{"type": "card", "face": "night"}` vale se la carta davanti mostra quella faccia. `card` riconosce la
   carta comunque sia girata.
 - `do`, nella carta o in una faccia: le azioni che porta con sé, ognuna con un nome (qui `visit`), con le stesse azioni
@@ -1505,7 +1516,10 @@ tessera alla vicina.
 - Altre voci di `lay`, con `hands` o con `from`: `conditions` (altre condizioni sulla casella), `do` (le azioni dopo averla
   messa, con `"touched"` = la sua casella), `auto`: `true` (la tessera compare già provata nel primo posto dove va), `must`:
   `true` (il pulsante `skip` c'è solo se la tessera non va da nessuna parte), `turn` (un valore: la tessera va solo girata
-  così, in quarti di giro in senso orario sui quadrati e in sesti sugli esagoni; 0 = come è disegnata).
+  così, in quarti di giro in senso orario sui quadrati e in sesti sugli esagoni; 0 = come è disegnata), `now`: `true`
+  (con `auto`: la tessera va subito nel primo posto dove va, senza tocchi né pulsante; se non va da nessuna parte l'azione
+  passa oltre e la carta resta dov'è). Es. una fila di carte da mettere una accanto all'altra:
+  `{"action": "lay", "from": "hand", "into": "row", "auto": true, "now": true}`.
 - `{"side": "touched", "from": {"token": "walker"}}` (un valore, sul tavolo): da che lato della casella `from` sta l'altra,
   da 1 = in alto, poi in senso orario (fino a 4 sui quadrati, a 6 sugli esagoni); 0 se non sono vicine. Con `turn` fa
   mettere una tessera con il suo lato di sotto verso chi arriva: `"turn": {"side": "touched", "from": {"token":
@@ -1712,9 +1726,9 @@ Guardare i quadrati:
 - `set`: `true` = quelle tre parole, per ogni tratto di `traits`, sono tutte uguali o tutte diverse (tre lune, o luna, sole e
   stella; e tre colori uguali o tutti diversi).
 
-Nell'esempio si posano vetrate: ogni turno si pesca una vetrata e la si mette accanto o in parte sopra alle altre, con un segno
+Nell'esempio si posano tessere: ogni turno si pesca una tessera e la si mette accanto o in parte sopra alle altre, con un segno
 accanto a un segno già in vista; mai su una lanterna accesa. Ogni lanterna chiusa in un quadrato da tre segni tutti uguali o tutti
-diversi, per forma e per colore, si accende e vale un punto. All'inizio del quinto round il tavolo si vuota e le vetrate tornano
+diversi, per forma e per colore, si accende e vale un punto. All'inizio del quinto round il tavolo si vuota e le tessere tornano
 nel mazzo.
 
 ### Tessere coperte
@@ -1988,6 +2002,94 @@ Nell'esempio un cane corre tra le stanze. A ogni turno si pesca una stanza e la 
 sopra di lei; poi il cane corre dritto fino a una scatola o a un muro, senza ripassare dove è già stato, raccogliendo gli
 ossi per strada, oppure passa da una porta senza nome nella stanza nuova.
 
+### Segnalini sulle tessere
+
+Chi gioca può mettere un suo segnalino su un pezzo della tessera appena messa (un ruscello, un boschetto, un prato), se
+nella regione di quel pezzo non ce n'è già uno. Quando la regione si chiude, chi ci ha più segnalini prende i punti e i
+segnalini tornano nella scorta. Servono le **Tessere** (più su) e un contatore per giocatore con la scorta dei segnalini.
+
+```json
+{
+  "counters": {
+    "flags": {"label": "Bandierine", "start": 4, "min": 0},
+    "points": {"label": "Punti"}
+  },
+  "tiles": {
+    "table": {"grid": "square", "columns": 9, "rows": 9},
+    "shared": true,
+    "list": [
+      {"zone": "grid_c1_r1", "label": "Ruscello", "sides": ["water", "grass", "water", "grass"], "parts": [
+        {"spots": [0, 2], "tags": ["stream"], "label": "Ruscello"},
+        {"spots": [1], "tags": ["grass"], "label": "Prato"},
+        {"spots": [3], "tags": ["grass"], "label": "Prato"}
+      ]},
+      {"zone": "grid_c2_r1", "label": "Boschetto", "sides": ["wood", "grass", "grass", "grass"], "parts": [
+        {"spots": [0], "tags": ["grove", "fruit"], "label": "Boschetto", "at": [0.5, 0.2]},
+        {"spots": [1, 2, 3], "tags": ["grass"], "label": "Prato", "touches": [0]}
+      ]},
+      {"zone": "grid_c3_r1", "label": "Pozzo", "sides": ["grass", "grass", "grass", "grass"], "parts": [
+        {"spots": [], "around": true, "tags": ["well"], "label": "Pozzo"},
+        {"spots": [0, 1, 2, 3], "tags": ["grass"], "label": "Prato"}
+      ]}
+    ]
+  },
+  "tables": {"bag": {"label": "Sacchetto", "draw": true, "scope": "shared", "rows": [
+    {"tile": "grid_c1_r1", "copies": 6},
+    {"tile": "grid_c2_r1", "copies": 6},
+    {"tile": "grid_c3_r1", "copies": 2}
+  ]}},
+  "hands": {"hand": {"label": "Tessera", "from": "bag", "max": 1, "public": true}},
+  "flow": {"players": "turns", "rounds": 6, "turn": [
+    {"action": "table", "table": "bag", "into": "hand"},
+    {"action": "lay", "hands": ["hand"], "must": true, "skip": "Non ci sta", "do": [
+      {"action": "claim", "tags": ["stream", "grove", "well", "grass"], "supply": "flags", "skip": "Niente bandierina"},
+      {"action": "settle", "tag": "stream", "counter": "points", "supply": "flags"},
+      {"action": "settle", "tag": "grove", "points": 2, "bonus": {"fruit": 1}, "counter": "points", "supply": "flags"},
+      {"action": "settle", "tag": "well", "counter": "points", "supply": "flags"}
+    ]}
+  ]},
+  "scoring": [
+    {"type": "counter", "counter": "points", "points": 1, "label": "Regioni chiuse"},
+    {"type": "value", "value": {"claims": "stream", "closed": false}, "label": "Ruscelli aperti"},
+    {"type": "value", "value": {"claims": "grove", "closed": false, "bonus": {"fruit": 1}}, "label": "Boschetti aperti"},
+    {"type": "value", "value": {"claims": "well", "closed": false}, "label": "Pozzi aperti"},
+    {"type": "value", "value": {"claims": "grass", "touching": "grove", "points": 3}, "label": "Prati"}
+  ]
+}
+```
+
+- Voci in più dei pezzi di `parts` (scritti come `{"spots": [...], "tags": [...]}`):
+  - `label`: il nome del pezzo per chi gioca (nella riga **Da fare** e nella cronologia); senza, la prima etichetta di `tags`.
+  - `at`: `[x, y]`, dove sta il segnalino nella tessera dritta, da 0 a 1 (`[0.5, 0.5]` = in mezzo); senza, vicino ai
+    punti dei lati del pezzo. Il segnalino gira con la tessera.
+  - `around`: `true` per un pezzo con `spots` vuoto, che sta in mezzo alla tessera e non continua sulle vicine: è una
+    regione da solo, comprende le tessere attorno (anche in diagonale sui quadrati) ed è chiusa quando tutte le caselle
+    attorno hanno una tessera.
+  - `touches`: i pezzi della stessa tessera che il pezzo tocca (il loro numero in `parts`, da 0), per `touching`.
+- `{"action": "claim", "tags": [...], "supply": "flags"}` (nelle azioni `do` di un `lay`): se il contatore `supply` di
+  chi gioca è almeno 1 e la tessera appena messa ha un pezzo con un'etichetta di `tags` nella cui regione non ci sono
+  segnalini, il segnalino compare sul primo di quei pezzi; toccando la tessera passa al pezzo dopo, il pulsante
+  (`button`, di base **Metti qui**) lo mette e toglie 1 da `supply`. `skip` è il pulsante per non metterlo. Se non c'è un
+  pezzo libero, o la scorta è vuota, l'azione si salta. I segnalini hanno il colore di chi li ha messi.
+- `{"action": "settle", "tag": "stream", "counter": "points"}` si fa da sola: ogni regione chiusa con un pezzo con
+  l'etichetta `tag` e almeno un segnalino dà i suoi punti a chi ci ha più segnalini (a parità a tutti quelli pari), nel
+  loro contatore `counter`; poi i segnalini della regione tornano a chi li aveva, nel contatore `supply`.
+  - I punti di una regione: `points` (di base 1) per ogni sua tessera, più `bonus` (`{"fruit": 1}`) per ogni pezzo della
+    regione con quell'etichetta. Con `touching` (solo nel valore) invece `points` per ogni regione chiusa con
+    quell'etichetta che la regione tocca, attraverso i `touches` dei suoi pezzi.
+- Il valore `{"claims": "stream"}` sono i punti, contati allo stesso modo, delle regioni con quell'etichetta dove chi
+  gioca ha più segnalini (`closed`: `true` solo le chiuse, `false` solo le aperte); va nelle voci di punteggio per le
+  regioni rimaste con i segnalini a fine partita.
+- `public` (in `hands`): `true` = le carte o le tessere della mano non sono un segreto, quindi giocando in più sullo stesso
+  dispositivo non si passa lo schermo coperto (**Passa a …**).
+- `put_tile` (più giù, **Tessere da spostare**) mette anche una tessera normale in una casella del tavolo: serve per la
+  tessera di partenza.
+
+Nell'esempio a ogni turno si pesca una tessera e la si mette; poi si può mettere una bandierina sul ruscello, sul
+boschetto, sul pozzo o su un prato della tessera. Un ruscello chiuso vale un punto per tessera, un boschetto chiuso due
+più uno per frutto, un pozzo nove quando ha tessere tutto attorno. A fine partita contano anche le regioni ancora aperte
+con le bandierine, e ogni prato vale 3 punti per ogni boschetto chiuso che tocca.
+
 ### Tessere di ognuno
 
 Sul tavolo in comune (`shared`) ognuno può prenotare una casella con una tessera coperta e costruirci sopra dopo, con
@@ -2255,9 +2357,9 @@ caselle attaccate quante ne dice un dado qualsiasi; segnare costa 2 monete della
 - `draw`: una mossa disegna nella casella il simbolo di un dado (la scritta della faccia) o di una carta. Con `cross`
   il simbolo è quello di un altro dado (un dado dice dove, l'altro cosa). Con `setup` (un elenco di simboli) nel round
   di preparazione si sceglie tra quei simboli, ognuno una volta.
-- `fits`: una forma intera ha posto, con `grid`, `shape` e `touching` come nell'azione `place` (pagina **Il round**). Non
-  guarda una casella: va bene nei pulsanti e negli `if` del `flow`, per esempio per scegliere solo un dado la cui forma
-  ha posto: `{"type": "fits", "grid": "yard", "shape": "sprout", "touching": "marked"}`.
+- `fits`: una forma intera ha posto, con `grid`, `shape`, `touching`, `turn` e `mirror` come nell'azione `place` (pagina
+  **Il round**). Non guarda una casella: va bene nei pulsanti e negli `if` del `flow`, per esempio per scegliere solo un
+  dado la cui forma ha posto: `{"type": "fits", "grid": "yard", "shape": "sprout", "touching": "marked"}`.
 - `step`: la casella è a un passo dalla casella segnata per ultima tra quelle dei gruppi `from` (di base quelli di
   `grid`), come un segnalino che lascia la traccia. `grid`: i gruppi della griglia (righe e colonne dal disegno);
   `directions` (facoltativo): le direzioni, tra `"n"`, `"e"`, `"s"`, `"w"` (di base tutte); `distance` (facoltativo,
@@ -2566,6 +2668,9 @@ ordine:
 - `{"straight": ..., "to": ...}`: le caselle in linea retta tra i due posti, nella stessa riga o colonna, senza il primo e
   fino al secondo compreso; nessuna se non sono in linea. `to` può essere anche una scelta di caselle: allora fino alla
   prima di loro che sta in linea. Con `count` le prime N, a partire dal primo posto;
+- `{"box": ..., "columns": N, "rows": M}`: le caselle della griglia del posto a non più di N colonne e M righe da lui,
+  riga per riga, il posto compreso (con `if`, solo quelle dove valgono). `"columns": 1, "rows": 1` = il posto e le otto
+  attorno, anche in diagonale; `"columns": 99, "rows": 0` = tutta la sua riga;
 - `{"outside": ...}`: le caselle su cui danno le porte della tessera in vista nel posto (pagina **Il round: dadi, carte e
   fine della partita**, **Porte e passi dritti**);
 - `{"corners": ...}`: i punti d'incontro attorno a una tessera (pagina **Il round: dadi, carte e fine della partita**, **Angoli delle tessere e pedine in
