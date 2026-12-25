@@ -1,23 +1,32 @@
 {
-	"version": "2026.12.25-1359",
+	"version": "2026.12.25-1417",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1359/One-Page-Tabletop.exe",
-			"bytes": 116954880,
-			"sha256": "637b0f3b3fc051037e9c6f29b3d6ab53747ee18b5b959b594ece700f440b934d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1417/One-Page-Tabletop.exe",
+			"bytes": 116956056,
+			"sha256": "e1bc8423d1998a713cfec496d6c890ddf01891dc040ca6e8451571faec08a5f2"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1359/One-Page-Tabletop.apk",
-			"bytes": 33449295,
-			"sha256": "8744702a76780d545e442eaa9271924ac16960c1c776b47824681c069e68062c"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1417/One-Page-Tabletop.apk",
+			"bytes": 33449464,
+			"sha256": "e255f962ade5272d27c1c4ddde4b60430524d0ab86f0f874394fca04b6a84927"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1359/One-Page-Tabletop-Creator.exe",
-			"bytes": 115954352,
-			"sha256": "416b1951f36042f6d828b70108f0760e37402f6b336b58dc8fdb8fbf9e40152a"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1417/One-Page-Tabletop-Creator.exe",
+			"bytes": 115955520,
+			"sha256": "33185ea4f7749edfb4f7cf3eede9ebbbc65905b5defd9a502df6b61289d36204"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.25-1417",
+			"it": [
+				"Sul telefono il gesto per tornare alla schermata Home non apre più giochi e non tocca pulsanti."
+			],
+			"en": [
+				"On the phone the gesture to go back to the Home screen no longer opens games or presses buttons."
+			]
+		},
 		{
 			"version": "2026.12.25-1359",
 			"it": [
@@ -141,15 +150,6 @@
 			],
 			"en": [
 				"In the library the **Players** and **Type** filters match the games page: from 1 player to 5 or more, and each choice shows how many games you will find."
-			]
-		},
-		{
-			"version": "2026.12.23-2015",
-			"it": [
-				"Nella libreria il filtro per quante persone dice **Un giocatore** o **Più giocatori**."
-			],
-			"en": [
-				"In the library the players filter now says **One player** or **Several players**."
 			]
 		}
 	]
