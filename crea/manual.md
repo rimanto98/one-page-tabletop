@@ -3558,7 +3558,7 @@ scrivere il `tutorial`.
       {"text": "Nella griglia ogni colonna ha un numero.", "show": ["grid_c3"]},
       {"text": "Tocca i dadi per lanciarli.", "do": "roll", "dice": [3, 5]},
       {"text": "È uscito un 3: segna la prima casella della colonna 3.", "do": "mark", "zone": "grid_c3_r1"},
-      {"text": "Conferma per chiudere il round.", "do": "confirm"},
+      {"text": "Tocca **Confermo** per chiudere il round.", "do": "confirm"},
       {"text": "Qui vedi i tuoi punti, voce per voce.", "at": "score"},
       {"text": "Ora sai giocare: tocca **Fine** e comincia una partita vera."}
     ]
@@ -3576,7 +3576,8 @@ scrivere il `tutorial`.
 
 Ogni passo:
 
-- `text`: la frase del fumetto. I pulsanti e i nomi citati vanno in grassetto, tra `**`.
+- `text`: la frase del fumetto. I pulsanti e i nomi citati vanno in grassetto, tra `**`, con le stesse
+  parole dell'app: il pulsante di conferma si chiama **Confermo** (**Confirm** nell'app in inglese).
 - `do`: cosa deve fare chi gioca: `""` o niente (solo da leggere), `"roll"` (lanciare), `"mark"` (segnare),
   `"confirm"` (confermare), `"choose"` (premere un pulsante di scelta, nel corso della partita).
 - `dice`: con `"roll"`, i valori dei dadi (altrimenti dal seme).
@@ -3624,6 +3625,11 @@ o una regola data per scontata.
 - niente parole di tempo o di contesto che il gioco non usa (**oggi** in un gioco senza giorni);
 - niente parole che si capiscono in due modi né giri di frase che nessuno direbbe a voce.
 
+Prima di finire rileggi il regolamento con il tutorial accanto e aggiungi un fumetto dove manca qualcosa: tutti i modi in
+cui la partita finisce, si vince o si perde; a che cosa serve ogni risorsa e come si ottiene; che cosa fa ogni posto del
+foglio che il turno guidato non usa; come si recupera ciò che si perde. Se il gioco pesca un obiettivo, di' qual è uscito e
+che cosa chiede.
+
 I testi del tutorial, come i nomi dei gruppi, restano nella lingua in cui li scrivi.
 
 
@@ -3635,6 +3641,10 @@ incolli nel programma.
 
 Se invece hai un'IA che apre i tuoi file e avvia i programmi, come Claude Code, può creare tutto il gioco: i passi sono
 nella pagina **Un'IA che crea il gioco da sola**.
+
+Prima prova il modo più semplice: in una chat che usa i file allegati, come ChatGPT o Claude, l'IA può creare tutto il gioco
+da sola se le alleghi il kit, il foglio e il regolamento. I passi sono nella pagina **Crea un gioco** del sito. Questa pagina
+serve quando la chat non può avviare programmi.
 
 ## Cosa ti serve e dove si trova
 
@@ -3809,8 +3819,10 @@ partita arrivi alla fine.
 Un'IA che lavora sul tuo computer può creare tutto il gioco al posto tuo, dal foglio al file `.optgame`. Tu le mandi un
 messaggio e rispondi alle sue domande: al resto pensa lei.
 
-Ti serve un computer Windows con un'IA che apre i file e avvia i programmi, come Claude Code. Una finestra di chat non
-basta, nemmeno se l'IA è installata sul tuo computer: con una chat segui la pagina **Scrivere le regole con un'IA**.
+Ti serve un computer Windows con un'IA che apre i file e avvia i programmi, come Claude Code. Hai solo una chat, come
+ChatGPT o Claude, anche sul telefono? Allora segui i passi con il kit nella pagina **Crea un gioco** del sito: alleghi il kit,
+il foglio e il regolamento, e l'IA fa tutto. Se la chat non può avviare programmi, segui la pagina **Scrivere le regole
+con un'IA**.
 
 ## Che cosa fai tu
 
@@ -3886,7 +3898,10 @@ altrimenti esce con 1 e scrive i problemi nelle righe che cominciano con `ERRORE
 
 ### Come lavorare
 
-1. Leggi il regolamento e guarda il foglio. Se una regola non è chiara, chiedila prima di cominciare.
+1. Leggi il regolamento e guarda il foglio. Se una regola non è chiara, chiedila prima di cominciare. I simboli piccoli
+   (pallini dei dadi, numeri, icone accanto alle caselle) non leggerli dal foglio intero: ritaglia e ingrandisci ogni parte,
+   scrivi in una tabella ciò che leggi e ricontrolla ogni riga sui ritagli. Le regole fatte su un numero sbagliato passano
+   check ma fanno un altro gioco.
 2. Crea il gioco con `new`, poi guarda l'immagine numerata: il numero di una casella è il suo posto nell'elenco del
    gruppo. La ricerca trova le caselle chiuse da un bordo e ripetute: mancano quelle isolate o senza bordo, e qualche
    disegno può sembrare una casella.

@@ -1,23 +1,41 @@
 {
-	"version": "2026.12.25-2136",
+	"version": "2026.12.26-0032",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-2136/One-Page-Tabletop.exe",
-			"bytes": 117014944,
-			"sha256": "bd3394a43c4cca273e3718ba50b62584d65b8a0b68a7554a0c0c77710e8d599d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-0032/One-Page-Tabletop.exe",
+			"bytes": 117016064,
+			"sha256": "664ca378056948e04303aeeb193521d2f0ae8a8f9ed2dafcb82886ce98ea6ad8"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-2136/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-0032/One-Page-Tabletop.apk",
 			"bytes": 33504559,
-			"sha256": "56af8e1c30848e23b2e2b2af5fe8e007690d0d0523702a519ed4c2471c341d4a"
+			"sha256": "a6fbf31f9c44775d50543a3842a404b909b4ef224af117414e01907712e1f19b"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-2136/One-Page-Tabletop-Creator.exe",
-			"bytes": 116066128,
-			"sha256": "4f8a297b2f081c3cddd67426c6f1f03c1ad4d01715661b706f8d99b041d421ff"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-0032/One-Page-Tabletop-Creator.exe",
+			"bytes": 116070384,
+			"sha256": "65e8d0bfd430ea2a72ad00ccb4cc46a485dcdb09c85497f111b7b8963351997d"
+		},
+		"kit": {
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-0032/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30606816,
+			"sha256": "c2fb124d6294bb612beb346abc61a2c0e1c3d6438de52e318e6782a95375f8f6"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.26-0032",
+			"it": [
+				"Creare un gioco è più semplice: dal sito scarichi il kit, lo alleghi a una chat con un'IA insieme al foglio e al regolamento, e l'IA prepara il file del gioco. Meglio con un abbonamento.",
+				"Nel programma per creare, **Crea con una chat** spiega come farlo.",
+				"In **Impara a giocare** il fumetto non copre più i dadi con il telefono in orizzontale."
+			],
+			"en": [
+				"Creating a game is easier: download the kit from the site, attach it to a chat with an AI together with the sheet and the rulebook, and the AI prepares the game file. Best with a paid plan.",
+				"In the creator program, **Create with a chat** explains how to do it.",
+				"In **Learn to play** the bubble no longer covers the dice when the phone is in landscape."
+			]
+		},
 		{
 			"version": "2026.12.25-2136",
 			"it": [
@@ -147,15 +165,6 @@
 				"After **Replace**, importing shows how far along it is.",
 				"**Update** from the startup window shows the whole **Updates** section.",
 				"In tutorials a quick double tap on **Next** no longer goes back."
-			]
-		},
-		{
-			"version": "2026.12.24-1436",
-			"it": [
-				"L'app sa giocare giochi di carte in cui le carte passano ai posti degli altri giocatori."
-			],
-			"en": [
-				"The app can play card games where cards move to the other players' places."
 			]
 		}
 	]

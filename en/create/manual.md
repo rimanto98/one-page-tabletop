@@ -3550,7 +3550,7 @@ part of the manual…** (creator program, **Rules** tab), paste it into the chat
       {"text": "In the grid each column has a number.", "show": ["grid_c3"]},
       {"text": "Tap the dice to roll them.", "do": "roll", "dice": [3, 5]},
       {"text": "You rolled a 3: mark the first box of column 3.", "do": "mark", "zone": "grid_c3_r1"},
-      {"text": "Confirm to close the round.", "do": "confirm"},
+      {"text": "Tap **Confirm** to close the round.", "do": "confirm"},
       {"text": "Here you see your points, entry by entry.", "at": "score"},
       {"text": "Now you know how to play: tap **Done** and start a real game."}
     ]
@@ -3567,7 +3567,8 @@ part of the manual…** (creator program, **Rules** tab), paste it into the chat
 
 Each step:
 
-- `text`: the bubble's sentence. Buttons and names quoted go in bold, between `**`.
+- `text`: the bubble's sentence. Buttons and names quoted go in bold, between `**`, with the app's own words:
+  the button that confirms is **Confirm** (**Confermo** in the Italian app).
 - `do`: what the player must do: `""` or nothing (just to read), `"roll"` (roll), `"mark"` (mark), `"confirm"`
   (confirm), `"choose"` (press a choice button, in the course of the game).
 - `dice`: with `"roll"`, the dice values (otherwise from the seed).
@@ -3616,6 +3617,11 @@ than a word or a rule taken for granted.
 - no words of time or context the game doesn't use (**today** in a game without days);
 - no words that can be read two ways and no turns of phrase nobody would say out loud.
 
+Before you finish, read the rulebook again with the tutorial next to it and add a bubble where something is missing: every
+way the game ends, is won or is lost; what each resource is for and how you get it; what each place on the sheet does that
+the guided turn doesn't use; how you get back what you lose. If the game draws a goal, say which one came up and what it
+asks for.
+
 The tutorial's texts, like the group names, stay in the language you write them in.
 
 
@@ -3627,6 +3633,10 @@ the program.
 
 If instead you have an AI that opens your files and runs programs, like Claude Code, it can create the whole game: the steps
 are on the page **An AI that creates the game on its own**.
+
+Try the simplest way first: in a chat that uses attached files, such as ChatGPT or Claude, the AI can create the whole game
+on its own if you attach the kit, the sheet and the rulebook. The steps are on the website's **Create a game** page. This page
+is for when the chat can't run programs.
 
 ## What you need and where to find it
 
@@ -3798,8 +3808,10 @@ reaches its end.
 An AI that works on your computer can create the whole game for you, from the sheet to the `.optgame` file. You send it a
 message and answer its questions: it takes care of the rest.
 
-You need a Windows computer with an AI that opens files and runs programs, such as Claude Code. A chat window is not
-enough, not even if the AI is installed on your computer: with a chat, follow the page **Writing the rules with an AI**.
+You need a Windows computer with an AI that opens files and runs programs, such as Claude Code. Do you only have a chat,
+such as ChatGPT or Claude, even on your phone? Then follow the steps with the kit on the website's **Create a game** page:
+you attach the kit, the sheet and the rulebook, and the AI does everything. If the chat can't run programs, follow the page
+**Writing the rules with an AI**.
 
 ## What you do
 
@@ -3872,7 +3884,9 @@ From PowerShell add `| Out-String` at the end, otherwise it doesn't wait for the
 
 ### How to work
 
-1. Read the rulebook and look at the sheet. If a rule is unclear, ask about it before starting.
+1. Read the rulebook and look at the sheet. If a rule is unclear, ask about it before starting. Don't read small symbols
+   (pips on dice, numbers, icons next to boxes) from the whole sheet: crop and enlarge each part, write down what you read in
+   a table and check every line again on the crops. Rules built on a wrong number pass `check` but make a different game.
 2. Create the game with `new`, then look at the numbered image: a box's number is its place in the group's list. The
    search finds boxes closed by a border and repeated: isolated or borderless ones are missing, and some drawing may
    look like a box.
