@@ -1,23 +1,40 @@
 {
-	"version": "2026.12.25-1504",
+	"version": "2026.12.25-2022",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1504/One-Page-Tabletop.exe",
-			"bytes": 116955976,
-			"sha256": "0a27c5e38679b0d4dd69b22d990916399a71cec117d180ca45f48bbc14e1f19e"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-2022/One-Page-Tabletop.exe",
+			"bytes": 116999296,
+			"sha256": "1fb99feaf524ad8536005ceead6a2b3b944af047afb8503ca41377338bec72ab"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1504/One-Page-Tabletop.apk",
-			"bytes": 33449464,
-			"sha256": "ddb63ff6664bc4a828c1fc320d2a1d438019baabb6cf406bab1edc4e478b14ed"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-2022/One-Page-Tabletop.apk",
+			"bytes": 33487672,
+			"sha256": "7bc9f2655e6254326a2022bdff9587b77ad497d5c8fc2c4c11f3c76eb968acfb"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1504/One-Page-Tabletop-Creator.exe",
-			"bytes": 115955440,
-			"sha256": "b6873eb4f5847c682d7537ad3b41d758ed8fdb9d16661bd8954f2b24663e4da8"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-2022/One-Page-Tabletop-Creator.exe",
+			"bytes": 116044144,
+			"sha256": "58c03034a3d11fb14e19d886cea22a7f0a15b3445c7d8783f8e1ff672c085950"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.25-2022",
+			"it": [
+				"Nei giochi a turno il round in alto conta i giri del tavolo, non i turni di ognuno.",
+				"In orizzontale sul telefono i pulsanti di fine partita restano sempre in vista.",
+				"Da soli la fine dice quanti punti hai fatto, senza un vincitore.",
+				"Online serve la stessa versione dell'app per tutti: aggiornatela prima di giocare insieme.",
+				"Per chi crea: opzioni da scegliere prima della partita, giudizi in base ai punti e regole più corte da scrivere. Sono spiegate nel manuale."
+			],
+			"en": [
+				"In turn-based games the round at the top counts laps of the table, not each player's turns.",
+				"On a phone in landscape the end-of-game buttons always stay in view.",
+				"When you play alone, the ending tells you how many points you scored, without a winner.",
+				"Online, everyone needs the same version of the app: update it before playing together.",
+				"For creators: options to choose before the game, ratings based on points, and shorter rules to write. The manual explains them."
+			]
+		},
 		{
 			"version": "2026.12.25-1504",
 			"it": [
@@ -135,21 +152,6 @@
 			"en": [
 				"In games where you keep your score low, the lowest score wins, also in **Best scores**.",
 				"A game lost without points no longer enters **Best scores**."
-			]
-		},
-		{
-			"version": "2026.12.24-0106",
-			"it": [
-				"L'app sa giocare tanti tipi di giochi nuovi: tessere che si spostano, si capovolgono o hanno le porte, carte collegate sulla mappa, dadi con altre facce e misure sulla mappa.",
-				"Per giocare online serve la stessa versione dell'app: aggiornatela tutti.",
-				"**Importa** apre gli zip di giochi di qualsiasi peso, anche sul telefono, dice a che punto è e si ferma con **Annulla**.",
-				"Per eliminare tanti giochi insieme: **⋯** di un gioco, **Seleziona più giochi**, scegli i giochi ed **Elimina**."
-			],
-			"en": [
-				"The app can play many new kinds of games: tiles that slide, flip over or have doors, cards linked on the map, dice with other faces and measures on the map.",
-				"To play online everyone needs the same app version: update it on every device.",
-				"**Import** opens game zips of any size, on phones too, shows how far along it is and stops with **Cancel**.",
-				"To delete many games at once: a game's **⋯**, **Select several games**, pick the games and **Delete**."
 			]
 		}
 	]
