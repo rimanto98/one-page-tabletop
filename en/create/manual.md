@@ -3318,6 +3318,8 @@ Write for someone who has never seen the game and reads on a phone. At the end o
 play without reading the rulebook and without being confused: guide them step by step, and one more bubble is better
 than a word or a rule taken for granted.
 
+- the first bubble says what the game is about and how you win (or lose), the second how a turn or a round goes, so
+  the reader knows where they are heading before tapping anything;
 - every game word, rule or number they need is explained the first time it appears, in simple words: what it is, what
   it is for and why it happens now;
 - punctuation used well and conjunctions, so the text flows instead of breaking into many full stops; no asides that
@@ -3330,7 +3332,10 @@ than a word or a rule taken for granted.
 - only printed names stay in their language: common words that are not on the sheet or the cards (hand, deck, turn,
   money) are written in the tutorial's language, even if the rulebook uses another one (**you have three cards in
   hand**, not **you have three cards in your MANO**);
-- numbers say where they come from (**the black die shows 3**, not **column 3**);
+- numbers say where they come from (**the black die shows 3**, not **column 3**), and points come with an example
+  (**each marked box is worth 1 and a full row 5 more**);
+- the same rules apply to the words the tutorial shows: names of groups, buttons and powers use the printed words where
+  there are some, and common words in the game's language for the rest;
 - no words of time or context the game doesn't use (**today** in a game without days);
 - no words that can be read two ways and no turns of phrase nobody would say out loud.
 
@@ -3599,6 +3604,7 @@ From PowerShell add `| Out-String` at the end, otherwise it doesn't wait for the
 4. Read the manual with `manual` and write `rules`. Give the groups a `label`.
 5. Fix things until `check` has no errors and the rules in sentences say what the rulebook says.
 6. Read two or three games with `play` and work out the points by hand: it proves that the rules do what they should.
-7. Write **Learn to play** (`tutorial`), add the rulebook with `rulebook` and finish with `pack`: the file goes next
-   to the sheet, unless the creator said where.
+7. Write **Learn to play** (`tutorial`) following the manual's **Learn to play** page: whoever finishes it must be
+   able to play without reading the rulebook, so every game word is explained the first time it appears. Then add the
+   rulebook with `rulebook` and finish with `pack`: the file goes next to the sheet, unless the creator said where.
 8. Tell the creator how you translated each rule and what the manual does not allow.

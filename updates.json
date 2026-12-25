@@ -1,23 +1,32 @@
 {
-	"version": "2026.12.25-0052",
+	"version": "2026.12.25-0419",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-0052/One-Page-Tabletop.exe",
-			"bytes": 116939472,
-			"sha256": "2a0e0018af4a8887dcd43a2e7cc20f30530cfb7faa2ce69419dcd3fddecbb0f6"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-0419/One-Page-Tabletop.exe",
+			"bytes": 116939520,
+			"sha256": "f1e877774a65b695d3a0610ad777078a22d9afcaac5c15c34b3bc9f64c99a6c1"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-0052/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-0419/One-Page-Tabletop.apk",
 			"bytes": 33432408,
-			"sha256": "ef47f7c08d7277c0e50e0bfb55a660ae5fe5a6f99a9fcccefe28b253c7ec651a"
+			"sha256": "938ffe9923523e77cc362ef9b36da344d4d24e0a172b2df64f5665bd90a31035"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-0052/One-Page-Tabletop-Creator.exe",
-			"bytes": 115937376,
-			"sha256": "6b3f89d6ec3543fdb9f6890d695e033053579698617a4ad55566b1bf99a06b82"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-0419/One-Page-Tabletop-Creator.exe",
+			"bytes": 115938768,
+			"sha256": "599f1eeba01faeaed2e1212e20e3f7e69eab9fdd100493f7e9abacc5cab6f4fa"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.25-0419",
+			"it": [
+				"Il manuale spiega meglio come scrivere **Impara a giocare**: lo scopo e il turno nei primi fumetti, ogni parola del gioco spiegata la prima volta, i punti con un esempio."
+			],
+			"en": [
+				"The manual explains better how to write **Learn to play**: the goal and the turn in the first bubbles, every game word explained the first time, points with an example."
+			]
+		},
 		{
 			"version": "2026.12.25-0052",
 			"it": [
@@ -149,43 +158,6 @@
 			"en": [
 				"A game without its own music keeps the menu music, without stopping.",
 				"The creator manual explains how to write **Learn to play** bubbles that are clear at first reading."
-			]
-		},
-		{
-			"version": "2026.12.23-0953",
-			"it": [
-				"Nel regolamento ingrandito la pagina scorre anche in su e in giù.",
-				"Il tasto **Indietro** del telefono dalla pagina di un gioco torna alla libreria.",
-				"Sul PC il clic destro sul foglio lo mostra da vicino; sul tavolo vuoto attorno a carte e tessere la lente non si apre.",
-				"In **Cosa è successo** il resto di una forma o delle caselle vicine non si chiama più **segno in omaggio**.",
-				"Tornare al menu da una partita è molto più veloce, e la musica parte quando la pagina si è girata.",
-				"In **I tuoi dati** **Rimetti una copia** ora si chiama **Carica una copia**; nel menu di un gioco **Condividi** si chiama **Scarica**.",
-				"La libreria non ha più le schede: le **Impostazioni** si aprono dalla loro icona in alto a destra, e l'intestazione resta ferma mentre la pagina scorre.",
-				"Nella libreria la stella di un gioco lo mette tra i **Preferiti**, in cima; con tanti giochi si filtrano per tipo, complessità e tema e si ordinano per **Nome**, **Voto** o **Complessità**.",
-				"Accanto a **Importa** c'è l'aiuto per aggiungere un gioco; mentre lo aggiunge l'app lo dice, e alla fine ricorda che il file scaricato si può cancellare.",
-				"Quando esce una versione nuova, aprendo l'app una finestra la annuncia con le novità: **Aggiorna** o **Più tardi**.",
-				"Nella pagina di un gioco la freccia per tornare indietro resta ferma in alto mentre la pagina scorre.",
-				"**Importa** accetta anche un file .zip con tanti giochi dentro, e li aggiunge tutti insieme.",
-				"I giochi che si vincono o si perdono, senza punti, finiscono con **Vittoria** o **Sconfitta**: niente punti né migliori punteggi.",
-				"A fine partita **Rigioca** ricomincia subito con gli stessi giocatori e le stesse opzioni; **Nuova partita** torna alla preparazione.",
-				"Su Windows l'app parte a schermo intero; in **Impostazioni** → **Schermo** si sceglie tra **Schermo intero**, **Finestra a tutto schermo** e **Finestra**."
-			],
-			"en": [
-				"In the enlarged rulebook the page also scrolls up and down.",
-				"The phone's **Back** button on a game's page goes back to the library.",
-				"On a PC, right-clicking the sheet shows it up close; the empty table around cards and tiles no longer opens the close-up view.",
-				"In **What happened** the rest of a shape or of the nearby boxes is no longer called a **free mark**.",
-				"Going back to the menu from a game is much faster, and the music starts once the page has turned.",
-				"In **Your data**, **Restore a copy** is now called **Load a copy**; in a game's menu **Share** is now called **Download**.",
-				"The library no longer has tabs: **Settings** open from the gear at the top right, and the header stays still while the page scrolls.",
-				"In the library a game's star puts it among the **Favorites**, at the top; with many games you can filter them by type, complexity and theme and sort them by **Name**, **Rating** or **Complexity**.",
-				"Next to **Import** there is help on adding a game; while adding it the app says so, and at the end it reminds you that the downloaded file can be deleted.",
-				"When a new version comes out, a window announces it with the news when you open the app: **Update** or **Later**.",
-				"On a game's page the back arrow stays at the top while the page scrolls.",
-				"**Import** also accepts a .zip file with many games inside, and adds them all at once.",
-				"Games you just win or lose, without points, end with **Victory** or **Defeat**: no points and no best scores.",
-				"At the end of a game **Play again** starts over right away with the same players and options; **New game** goes back to the setup.",
-				"On Windows the app starts in full screen; in **Settings** → **Screen** you choose between **Full screen**, **Maximized window** and **Window**."
 			]
 		}
 	]

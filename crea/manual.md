@@ -3326,6 +3326,8 @@ Scrivi per chi non ha mai visto il gioco e legge su un telefono. Alla fine del t
 leggere il regolamento e senza essere confuso: accompagnalo passo per passo, e meglio un fumetto in più che una parola
 o una regola data per scontata.
 
+- il primo fumetto dice lo scopo del gioco e come si vince (o come si perde), il secondo com'è fatto un turno o un
+  round, così chi legge sa dove sta andando prima di toccare qualcosa;
 - ogni parola del gioco, regola o numero che serve si spiega la prima volta che compare, con parole semplici: che
   cos'è, a che cosa serve e perché lo si fa adesso;
 - punteggiatura usata bene e congiunzioni, così il discorso scorre e non si spezza in tanti punti; niente incisi che
@@ -3338,7 +3340,10 @@ o una regola data per scontata.
 - solo i nomi stampati restano nella loro lingua: le parole comuni che sul foglio e sulle carte non ci sono (mano, mazzo,
   turno, soldi) si scrivono nella lingua del tutorial, anche se il regolamento le dice in un'altra (**hai tre carte in
   mano**, non **hai tre carte nella HAND**);
-- i numeri dicono da dove vengono (**è uscito 3 sul dado nero**, non **colonna 3**);
+- i numeri dicono da dove vengono (**è uscito 3 sul dado nero**, non **colonna 3**), e i punti con un esempio
+  (**ogni casella segnata vale 1 e una fila completa 5 in più**);
+- le stesse regole valgono per le scritte che il tutorial fa vedere: i nomi dei gruppi, dei pulsanti e dei poteri usano
+  le parole stampate dove ci sono, e per il resto parole comuni nella lingua del gioco;
 - niente parole di tempo o di contesto che il gioco non usa (**oggi** in un gioco senza giorni);
 - niente parole che si capiscono in due modi né giri di frase che nessuno direbbe a voce.
 
@@ -3613,6 +3618,8 @@ altrimenti esce con 1 e scrive i problemi nelle righe che cominciano con `ERRORE
 4. Leggi il manuale con `manual` e scrivi `rules`. Dai un `label` ai gruppi.
 5. Correggi finché `check` non ha errori e le regole in frasi dicono quello che dice il regolamento.
 6. Leggi due o tre partite con `play` e ricalcola i punti a mano: è la prova che le regole fanno ciò che devono.
-7. Scrivi **Impara a giocare** (`tutorial`), aggiungi il regolamento con `rulebook` e chiudi con `pack`: il file va accanto
-   al foglio, se chi crea non ha detto dove.
+7. Scrivi **Impara a giocare** (`tutorial`) seguendo la pagina **Impara a giocare** del manuale: chi lo finisce deve
+   poter giocare senza leggere il regolamento, quindi ogni parola del gioco si spiega la prima volta che compare. Poi
+   aggiungi il regolamento con `rulebook` e chiudi con `pack`: il file va accanto al foglio, se chi crea non ha detto
+   dove.
 8. Racconta a chi crea come hai tradotto ogni regola e cosa il manuale non permette di fare.
