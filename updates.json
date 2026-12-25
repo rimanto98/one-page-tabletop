@@ -1,23 +1,34 @@
 {
-	"version": "2026.12.25-1307",
+	"version": "2026.12.25-1359",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1307/One-Page-Tabletop.exe",
-			"bytes": 116939952,
-			"sha256": "53d04abefa37ebb7eb47cc5dd3afddb40efc3ef897fc0f0b790992aaa24c477b"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1359/One-Page-Tabletop.exe",
+			"bytes": 116954880,
+			"sha256": "637b0f3b3fc051037e9c6f29b3d6ab53747ee18b5b959b594ece700f440b934d"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1307/One-Page-Tabletop.apk",
-			"bytes": 33432408,
-			"sha256": "21f8060e9121ca2d932cbbdc9c1d662ce5a84626237765ba19c78bb6694f710e"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1359/One-Page-Tabletop.apk",
+			"bytes": 33449295,
+			"sha256": "8744702a76780d545e442eaa9271924ac16960c1c776b47824681c069e68062c"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1307/One-Page-Tabletop-Creator.exe",
-			"bytes": 115939200,
-			"sha256": "0dfa7d3fc17dc957ca866700b11666a7730016ae188c5a19be3938c95d6c5db8"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1359/One-Page-Tabletop-Creator.exe",
+			"bytes": 115954352,
+			"sha256": "416b1951f36042f6d828b70108f0760e37402f6b336b58dc8fdb8fbf9e40152a"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.25-1359",
+			"it": [
+				"Su Android **Installa** apre direttamente l'installazione del telefono, senza chiedere con quale app aprire il file.",
+				"Carte, tessere e pedine si muovono sul tavolo come pezzi veri; nelle **Impostazioni**, in **Schermo**, la voce **Aspetto** ha l'aspetto **Scuro**, comodo di sera e sugli schermi OLED."
+			],
+			"en": [
+				"On Android **Install** opens the phone's installer directly, without asking which app should open the file.",
+				"Cards, tiles and pawns move on the table like real pieces; in **Settings**, under **Screen**, **Appearance** has a **Dark** look, easy on the eyes at night and on OLED screens."
+			]
+		},
 		{
 			"version": "2026.12.25-1307",
 			"it": [
@@ -139,23 +150,6 @@
 			],
 			"en": [
 				"In the library the players filter now says **One player** or **Several players**."
-			]
-		},
-		{
-			"version": "2026.12.23-1734",
-			"it": [
-				"Nella libreria i filtri sono due, per quante persone e per tipo (**Dadi**, **Carte**, **Tessere**…), e compaiono quando servono a dividere i tuoi giochi.",
-				"Il tipo di un gioco lo ricava l'app dalle sue regole.",
-				"I **Giocati di recente** ci sono anche con pochi giochi.",
-				"**Importa** e il suo aiuto restano sempre sulla stessa riga.",
-				"Nelle partite online chi ospita dà un posto solo per collegamento e accorcia i nomi troppo lunghi."
-			],
-			"en": [
-				"The library has two filters, by number of players and by kind (**Dice**, **Cards**, **Tiles**…), shown when they help to split your games.",
-				"The app works out a game's kind from its rules.",
-				"**Recently played** shows up even with a few games.",
-				"**Import** and its help always stay on the same row.",
-				"In online games the host gives one seat per connection and shortens names that are too long."
 			]
 		}
 	]
