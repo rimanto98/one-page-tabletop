@@ -1,23 +1,32 @@
 {
-	"version": "2026.12.25-1417",
+	"version": "2026.12.25-1504",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1417/One-Page-Tabletop.exe",
-			"bytes": 116956056,
-			"sha256": "e1bc8423d1998a713cfec496d6c890ddf01891dc040ca6e8451571faec08a5f2"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1504/One-Page-Tabletop.exe",
+			"bytes": 116955976,
+			"sha256": "0a27c5e38679b0d4dd69b22d990916399a71cec117d180ca45f48bbc14e1f19e"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1417/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1504/One-Page-Tabletop.apk",
 			"bytes": 33449464,
-			"sha256": "e255f962ade5272d27c1c4ddde4b60430524d0ab86f0f874394fca04b6a84927"
+			"sha256": "ddb63ff6664bc4a828c1fc320d2a1d438019baabb6cf406bab1edc4e478b14ed"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1417/One-Page-Tabletop-Creator.exe",
-			"bytes": 115955520,
-			"sha256": "33185ea4f7749edfb4f7cf3eede9ebbbc65905b5defd9a502df6b61289d36204"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1504/One-Page-Tabletop-Creator.exe",
+			"bytes": 115955440,
+			"sha256": "b6873eb4f5847c682d7537ad3b41d758ed8fdb9d16661bd8954f2b24663e4da8"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.25-1504",
+			"it": [
+				"**Giocati di recente** mostra solo i giochi in cui hai cominciato una partita, non quelli di cui hai solo aperto la pagina."
+			],
+			"en": [
+				"**Recently played** shows only the games where you started a match, not those whose page you just opened."
+			]
+		},
 		{
 			"version": "2026.12.25-1417",
 			"it": [
@@ -141,15 +150,6 @@
 				"To play online everyone needs the same app version: update it on every device.",
 				"**Import** opens game zips of any size, on phones too, shows how far along it is and stops with **Cancel**.",
 				"To delete many games at once: a game's **⋯**, **Select several games**, pick the games and **Delete**."
-			]
-		},
-		{
-			"version": "2026.12.23-1956",
-			"it": [
-				"Nella libreria i filtri **Giocatori** e **Tipo** sono come nella pagina dei giochi: da 1 giocatore a 5 o più, e accanto a ogni voce quanti giochi trovi."
-			],
-			"en": [
-				"In the library the **Players** and **Type** filters match the games page: from 1 player to 5 or more, and each choice shows how many games you will find."
 			]
 		}
 	]
