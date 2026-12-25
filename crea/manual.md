@@ -221,13 +221,21 @@ music/01_theme.ogg
 - `rulebook`, `aid`, `music`: le pagine e i brani, con il percorso dentro la cartella.
 - `tutorial`: la partita guidata (pagina **Impara a giocare**).
 - `about`: una voce delle versioni di prima, che l'app ignora: se c'è, si può togliere.
+- `themes` (facoltativa): di che cosa parla il gioco, al massimo tre parole di questo elenco, es.
+  `["sea", "adventure"]`. Serve al filtro **Tema** della libreria. Le parole: `abstract` (astratto),
+  `adventure` (avventura), `animals` (animali), `art` (arte), `bluffing` (bluff), `holidays` (feste),
+  `cinema` (cinema), `city` (città), `cooking` (cucina), `espionage` (spionaggio), `fan_game` (fan game),
+  `fantasy` (fantasy), `halloween` (halloween), `history` (storia), `horror` (horror), `medicine` (medicina),
+  `mythology` (mitologia), `nature` (natura), `party` (party), `politics` (politica), `puzzle` (rompicapo),
+  `sci_fi` (fantascienza), `sea` (mare), `sport` (sport), `survival` (sopravvivenza), `trade` (commercio),
+  `trains` (treni), `war` (guerra), `western` (western).
 - `updates` (facoltativa): l'indirizzo dell'elenco dei tuoi giochi pubblicati, per le versioni nuove (sotto,
   **Versioni nuove del gioco**).
 
 Il tipo del gioco (**Dadi**, **Carte**, **Tessere**…), con cui chi gioca filtra la libreria, non si scrive: l'app lo
 ricava dalle regole.
 
-Le voci `name`, `version`, `rulebook`, `aid`, `music`, `tutorial` e `updates` non cambiano il modo di giocare:
+Le voci `name`, `version`, `rulebook`, `aid`, `music`, `tutorial`, `themes` e `updates` non cambiano il modo di giocare:
 cambiandole, chi ha già il gioco può ancora giocare online con chi ha la versione nuova.
 
 ## Versioni nuove del gioco
@@ -624,7 +632,10 @@ round normale, e queste:
 
 - `if`: se valgono le condizioni `if` fa le azioni `then`, altrimenti quelle di `else` (facoltativo).
 - `repeat`: fa le azioni `do` per `times` volte (un numero o un valore), oppure finché valgono le condizioni `while`,
-  oppure, senza le due, finché un `stop` la ferma.
+  oppure, senza le due, finché un `stop` la ferma. Ogni giro deve cambiare qualcosa: un giro di un `repeat` con `while`
+  (o senza limiti) che non aspetta chi gioca e lascia la partita com'era si ripeterebbe uguale per sempre, quindi il
+  motore lo ferma alla fine di quel giro e va avanti con le azioni dopo il `repeat`. **Controlla** avvisa quando `do` non
+  ha azioni da ripetere, e la partita del computer (comandi `check` e `play`) dice quale `repeat` si è fermato.
 - `stop`: esce dal `repeat` (o dal giro di `each`) in cui si trova; fuori da un `repeat` finisce il turno.
 - `run`: fa le azioni della parte `part`; con `card` quelle di una carta (**Carte che si girano**). Con `at` (un posto:
   una casella, `"touched"`, `"here"` o `{"token": …}`) dentro la parte il posto `"here"` è quello: la stessa parte vale
@@ -659,6 +670,14 @@ Viale in Tavolo, riga 2, colonna 3** per una tessera; toccando un posto delle ca
 
 Nell'esempio, una riga per azione: si aggiunge una moneta finché sono al massimo 3; si segna la sequenza finché ha 4
 caselle segnate; la partita finisce e chi ci arriva perde.
+
+```json
+{"action": "repeat", "while": [{"type": "counter", "counter": "coins", "max": 3}], "do": [{"action": "if", "if": [{"type": "counter", "counter": "bag", "min": 1}], "then": [{"action": "add", "counter": "coins", "amount": 1}, {"action": "add", "counter": "bag", "amount": -1}], "else": [{"action": "stop"}]}]}
+```
+
+Nell'esempio, si prende una moneta dal sacchetto (`bag`) finché se ne hanno al massimo 3; con il sacchetto vuoto lo
+`stop` dell'`else` esce dal `repeat`. Senza `else`, con il sacchetto vuoto un giro non cambierebbe niente e il motore
+lo fermerebbe.
 
 ```json
 {"action": "case", "value": {"counter": "phase"}, "cases": {"1": [{"action": "add", "counter": "coins", "amount": 1}], "2": [{"action": "mark_next", "group": "star"}]}, "else": [{"action": "set", "counter": "phase", "amount": 1}]}

@@ -218,13 +218,20 @@ music/01_theme.ogg
 - `rulebook`, `aid`, `music`: the pages and the tracks, with their path inside the folder.
 - `tutorial`: the guided game (page **Learn to play**).
 - `about`: an entry from earlier versions, which the app ignores: if it is there, it can be removed.
+- `themes` (optional): what the game is about, at most three words from this list, e.g. `["sea", "adventure"]`. The
+  **Theme** filter of the library uses it. The words: `abstract` (abstract), `adventure` (adventure),
+  `animals` (animals), `art` (art), `bluffing` (bluffing), `holidays` (holidays), `cinema` (cinema), `city` (city),
+  `cooking` (cooking), `espionage` (espionage), `fan_game` (fan game), `fantasy` (fantasy), `halloween` (halloween),
+  `history` (history), `horror` (horror), `medicine` (medicine), `mythology` (mythology), `nature` (nature),
+  `party` (party), `politics` (politics), `puzzle` (puzzle), `sci_fi` (science fiction), `sea` (sea), `sport` (sport),
+  `survival` (survival), `trade` (trade), `trains` (trains), `war` (war), `western` (western).
 - `updates` (optional): the address of the list of your published games, for new versions (below, **New versions of
   the game**).
 
 The kind of game (**Dice**, **Cards**, **Tiles**…), which players use to filter the library, is not written: the app
 works it out from the rules.
 
-The entries `name`, `version`, `rulebook`, `aid`, `music`, `tutorial` and `updates` do not change how the game is
+The entries `name`, `version`, `rulebook`, `aid`, `music`, `tutorial`, `themes` and `updates` do not change how the game is
 played: after changing them, whoever has the game can still play online with whoever has the new version.
 
 ## New versions of the game
@@ -621,7 +628,10 @@ normal round, and these:
 
 - `if`: if the conditions `if` hold, does the actions `then`, otherwise those of `else` (optional).
 - `repeat`: does the actions `do` `times` times (a number or a value), or while the conditions `while` hold, or,
-  without either, until a `stop` ends it.
+  without either, until a `stop` ends it. Every round must change something: a round of a `repeat` with `while` (or
+  without limits) that does not wait for a player and leaves the game as it was would repeat itself forever, so the
+  engine stops it at the end of that round and goes on with the actions after the `repeat`. **Check** warns when `do` has no
+  actions to repeat, and the computer's game (the `check` and `play` commands) says which `repeat` stopped.
 - `stop`: leaves the `repeat` (or the round of `each`) it is in; outside a `repeat` it ends the turn.
 - `run`: does the actions of the part `part`; with `card` those of a card (**Cards that turn over**). With `at` (a place:
   a box, `"touched"`, `"here"` or `{"token": …}`) inside the part the place `"here"` is that one: the same part works for
@@ -656,6 +666,14 @@ and `end` only those that don't look at a box work: `dice_double`, `group_comple
 
 In the example, one line per action: a coin is added while there are at most 3; the sequence is marked until it has 4
 marked boxes; the game ends and whoever gets there loses.
+
+```json
+{"action": "repeat", "while": [{"type": "counter", "counter": "coins", "max": 3}], "do": [{"action": "if", "if": [{"type": "counter", "counter": "bag", "min": 1}], "then": [{"action": "add", "counter": "coins", "amount": 1}, {"action": "add", "counter": "bag", "amount": -1}], "else": [{"action": "stop"}]}]}
+```
+
+In the example, a coin is taken from the bag (`bag`) while there are at most 3; with the bag empty, the `stop` of
+`else` leaves the `repeat`. Without `else`, with the bag empty a round would change nothing and the engine would stop
+it.
 
 ```json
 {"action": "case", "value": {"counter": "phase"}, "cases": {"1": [{"action": "add", "counter": "coins", "amount": 1}], "2": [{"action": "mark_next", "group": "star"}]}, "else": [{"action": "set", "counter": "phase", "amount": 1}]}

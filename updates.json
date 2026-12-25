@@ -1,23 +1,38 @@
 {
-	"version": "2026.12.25-2022",
+	"version": "2026.12.25-2136",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-2022/One-Page-Tabletop.exe",
-			"bytes": 116999296,
-			"sha256": "1fb99feaf524ad8536005ceead6a2b3b944af047afb8503ca41377338bec72ab"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-2136/One-Page-Tabletop.exe",
+			"bytes": 117014944,
+			"sha256": "bd3394a43c4cca273e3718ba50b62584d65b8a0b68a7554a0c0c77710e8d599d"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-2022/One-Page-Tabletop.apk",
-			"bytes": 33487672,
-			"sha256": "7bc9f2655e6254326a2022bdff9587b77ad497d5c8fc2c4c11f3c76eb968acfb"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-2136/One-Page-Tabletop.apk",
+			"bytes": 33504559,
+			"sha256": "56af8e1c30848e23b2e2b2af5fe8e007690d0d0523702a519ed4c2471c341d4a"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-2022/One-Page-Tabletop-Creator.exe",
-			"bytes": 116044144,
-			"sha256": "58c03034a3d11fb14e19d886cea22a7f0a15b3445c7d8783f8e1ff672c085950"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-2136/One-Page-Tabletop-Creator.exe",
+			"bytes": 116066128,
+			"sha256": "4f8a297b2f081c3cddd67426c6f1f03c1ad4d01715661b706f8d99b041d421ff"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.25-2136",
+			"it": [
+				"Aspetto **OLED**: sfondo nero pieno e foglio un po' meno luminoso, per consumare meno batteria. **Scuro** resta con il legno.",
+				"Gli slider hanno i pulsanti per aumentare e diminuire agli estremi: tenendoli premuti il valore continua a cambiare.",
+				"Nella libreria il filtro **Tema** (i giochi scaricati prima vanno aggiornati per averlo).",
+				"I giochi con tante carte e tessere rispondono più in fretta."
+			],
+			"en": [
+				"**OLED** look: a fully black background and a slightly dimmer sheet, to use less battery. **Dark** keeps the wood.",
+				"Sliders have buttons to increase and decrease at their ends: hold one down and the value keeps changing.",
+				"The library has a **Theme** filter (update the games you downloaded earlier to get it).",
+				"Games with many cards and tiles respond faster."
+			]
+		},
 		{
 			"version": "2026.12.25-2022",
 			"it": [
@@ -141,17 +156,6 @@
 			],
 			"en": [
 				"The app can play card games where cards move to the other players' places."
-			]
-		},
-		{
-			"version": "2026.12.24-1410",
-			"it": [
-				"Nei giochi in cui conta tenere basso il punteggio vince chi ne fa meno, anche nei **Migliori punteggi**.",
-				"Una partita persa senza punti non entra più nei **Migliori punteggi**."
-			],
-			"en": [
-				"In games where you keep your score low, the lowest score wins, also in **Best scores**.",
-				"A game lost without points no longer enters **Best scores**."
 			]
 		}
 	]
