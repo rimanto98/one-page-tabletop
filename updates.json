@@ -1,23 +1,32 @@
 {
-	"version": "2026.12.25-0419",
+	"version": "2026.12.25-1307",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-0419/One-Page-Tabletop.exe",
-			"bytes": 116939520,
-			"sha256": "f1e877774a65b695d3a0610ad777078a22d9afcaac5c15c34b3bc9f64c99a6c1"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1307/One-Page-Tabletop.exe",
+			"bytes": 116939952,
+			"sha256": "53d04abefa37ebb7eb47cc5dd3afddb40efc3ef897fc0f0b790992aaa24c477b"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-0419/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1307/One-Page-Tabletop.apk",
 			"bytes": 33432408,
-			"sha256": "938ffe9923523e77cc362ef9b36da344d4d24e0a172b2df64f5665bd90a31035"
+			"sha256": "21f8060e9121ca2d932cbbdc9c1d662ce5a84626237765ba19c78bb6694f710e"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-0419/One-Page-Tabletop-Creator.exe",
-			"bytes": 115938768,
-			"sha256": "599f1eeba01faeaed2e1212e20e3f7e69eab9fdd100493f7e9abacc5cab6f4fa"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.25-1307/One-Page-Tabletop-Creator.exe",
+			"bytes": 115939200,
+			"sha256": "0dfa7d3fc17dc957ca866700b11666a7730016ae188c5a19be3938c95d6c5db8"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.25-1307",
+			"it": [
+				"Sul telefono la scritta dell'attesa mentre importi i giochi va a capo e resta dentro lo schermo."
+			],
+			"en": [
+				"On the phone the waiting text while you import games wraps and stays inside the screen."
+			]
+		},
 		{
 			"version": "2026.12.25-0419",
 			"it": [
@@ -147,17 +156,6 @@
 				"**Recently played** shows up even with a few games.",
 				"**Import** and its help always stay on the same row.",
 				"In online games the host gives one seat per connection and shortens names that are too long."
-			]
-		},
-		{
-			"version": "2026.12.23-1146",
-			"it": [
-				"Un gioco senza musica sua tiene quella del menu, senza fermarla.",
-				"Il manuale per chi crea spiega come scrivere i fumetti di **Impara a giocare** perché si capiscano al primo colpo."
-			],
-			"en": [
-				"A game without its own music keeps the menu music, without stopping.",
-				"The creator manual explains how to write **Learn to play** bubbles that are clear at first reading."
 			]
 		}
 	]
