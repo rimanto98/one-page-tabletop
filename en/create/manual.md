@@ -395,6 +395,26 @@ a `set` of the `flow` setup, or in a `case`), and the best scores have a ranking
 too. The automatic player of **Try** picks them at random; **Learn to play** uses its own (`options` of the tutorial,
 page **Learn to play**).
 
+## Resources in sight
+
+In `rules`, `resources` lists what the player has and must be able to check at any time: coins, lives, keys, cards left in the
+deck. The game panel shows them all when **Points** is tapped (the box is called **Resources** if the game has no points). Those
+needed at every move also stay always in sight, at the top of the panel. Each resource has:
+
+- `label`: the name, with the same word printed on the sheet or on the cards.
+- `value`: how much of it they have, a value (page **When a box can be marked**, section **Values and counters**), for example
+  `{"counter": "coins"}` or `{"stack": "deck", "read": "count"}`.
+- `max` (optional): how many they can have, a number or a value. It reads **3/10**.
+- `always` (optional): with `true` it stays always in sight. At most 5, with short names.
+
+```json
+{"counters": {"coins": {"label": "Coins", "max": 10}, "lives": {"label": "Lives", "start": 3}}, "resources": [{"label": "Coins", "value": {"counter": "coins"}, "max": 10, "always": true}, {"label": "Lives", "value": {"counter": "lives"}}]}
+```
+
+Rule: if players need to know how much of something they have to decide a move, that thing goes in the resources. It gets `always`
+if it is needed almost every turn. Everyone can look at the others' resources: a `hidden` counter can't be listed, nor can what
+face-down cards must keep secret. A bubble of **Learn to play** points at them with `"at": "resources"`.
+
 
 # The round: dice, cards and the end of the game
 
@@ -1260,8 +1280,9 @@ with the `lay` action.
 - A table entry with `tile` (the `zone` of a tile) is that tile; its name, if `label` is missing, is the tile's.
 - `{"action": "lay", "hands": ["hand"]}` waits for the player to lay a tile from those hands: they tap the tile's
   button (with only one it is already chosen), then a cell glowing yellow. The first tile goes in the middle cell; the
-  others next to a tile already laid, where all touching sides match. The tile shows faded; tapping it again turns it
-  to the next way it fits; the button (`button`, **Place here** by default) lays it and does the `do` actions of its
+  others next to a tile already laid, where all touching sides match. The tile being tried has an amber
+  border; tapping it again turns it to the next way it fits, and two buttons with an arrow turn it one way or the other
+  (they appear only if something changes); the button (`button`, **Place here** by default) lays it and does the `do` actions of its
   entry. With `skip` a button removes it from the hand without laying it and does `skip_do`; the history says
   **discards …**, or the sentence of `skip_log` (`""` = no line, for example when `skip_do` has its own). With empty hands the
   action is skipped.
@@ -1807,9 +1828,12 @@ Laying a tile (the other entries of `lay` work as usual):
 - `most` (in an entry of `cover`, optional): the entry counts for at most that many boxes of the same tile, a number or a
   value (e.g. `{"counter": "patches_left"}`); the boxes another entry without `most` allows don't count. With
   `{"put": ["rose", "hole"], "on": ["rose", "hole"], "most": 1}` a tile can cover only one word different from its own.
-- `from` can be a list of places: the tile is chosen among the cards of all of them, for example a hand in plain sight.
+- `from` can be a list of places: the tile is chosen among the cards of all of them, for example a hand in plain sight. The
+  player taps the card itself on the table, or its button.
 
 The player taps a box the tile has to cover; tapping it again moves or turns the tile, until the button is pressed.
+The tile being tried lies on top of the others; the bottom right corner of each box shows in small what it covers, with its
+die if there is one.
 
 A tile printed on both sides (the back is its picture mirrored), drawn from the bag and laid anywhere without covering
 others:
@@ -3595,8 +3619,9 @@ tucked between two commas. It cannot tell whether the tutorial is understood: th
 **The tutorial replaces the rulebook.** Whoever finishes it plays a whole game without reading anything else and without doubts.
 If a rule is missing or can be read two ways, the game is not finished. Never send the reader to the rulebook.
 
-**Everything is explained well, rare cases too.** A rare case has its own bubbles: when it happens, what you see on the screen,
-what you can do and what changes. There is no maximum number of bubbles.
+**Everything is explained well, rare cases too.** The tutorial teaches what is always true. What concerns one
+specific card, a rare case or games with several players is explained by the game when it is needed (**Explanations at the right
+moment**, below). A rule that is in neither place is missing.
 
 The order:
 
@@ -3606,8 +3631,8 @@ The order:
 - then one whole turn is played, two at most. Each thing is explained when it appears on the screen. If the game has two kinds of
   turn or encounter, let the player play both: what you do is remembered, what you only read is not;
 - then a bubble says that this is enough for a first game and what is still to be seen;
-- then everything the played turn did not show: the other buttons, the other places on the sheet, every resource, every power,
-  every rare case;
+- then what the played turn did not show and every game needs: the other buttons, the other places on the sheet, every
+  resource. Never one card after the other: say where to read what a card does when it arrives;
 - at the end how the game ends, every way to win and to lose and, if there are points, how they are counted with an
   example.
 
@@ -3643,13 +3668,51 @@ How to write a bubble:
 - simple sentences that flow, as you would say them to a friend. No words that can be read two ways and no words of context the
   game doesn't use (**today** in a game without days).
 
+## Explanations at the right moment
+
+A beginner cannot remember thirty cards they have not seen yet. So three things stay out of the tutorial: what **one specific
+card** does, a **rare case**, a rule that only matters **with several players**. They go in the `hints` entry of `game.json`, next to
+`tutorial`. Each explanation is a bubble that appears the first time it is needed, during a real game. The player taps **Got it**
+and that one never comes back. In the game menu, under **Explanations**, they can read them all again, turn them off or make them
+appear again.
+
+```json
+{
+  "hints": [
+    {"title": "Four stars", "text": "You have marked four stars. With all the stars you get the prize of the row.",
+     "if": [{"type": "marked", "group": "star", "min": 4}], "show": ["star"]},
+    {"title": "Playing with others", "text": "Everyone marks their own sheet. Tap a name to look at someone else's sheet.",
+     "if": [{"type": "compare", "value": {"players": true}, "min": 2}], "at": "players"}
+  ]
+}
+```
+
+- `title`: the name of the explanation, different from the others. It is shown at the top of the bubble and in the menu.
+- `text`: the sentence, written with the same rules as the tutorial bubbles.
+- `if`: when it appears. It is a list of conditions that do not look at a box (page **When a box can be marked**). All of them must
+  hold.
+- `choice`: in the course of the game, the `id` of a button. The explanation appears the first time it can be pressed. At least one of
+  `if` and `choice` is needed. If both are there, they must hold together.
+- `show` and `at`: what the bubble points at, as in the tutorial steps.
+
+Where each thing goes:
+
+- how you win, how a turn works, costs, resources, places on the sheet, symbols: in the tutorial;
+- how to read a card: in the tutorial, early, by having the player do it on a real card;
+- what one specific card or icon does: in `hints`, when that card arrives;
+- a rare case: in `hints`, when it happens. The text says what happened, why and what can be done;
+- a rule that only matters with two or more players: in `hints`, with the condition on the number of players.
+
+**Never take anything for granted.** Something leaves the tutorial only if the game explains it on its own, completely, when it is
+needed. Write the explanation in `hints` first, then remove the bubble.
+
 ## The test before you finish
 
 First make the list of the rules. Read the rulebook again and write one line for each rule, resource, symbol, button, place on the
-sheet, rare case and way the game ends. Next to each line write the number of the bubble that explains it. A line without a
-number is a bubble to add.
+sheet, rare case and way the game ends. Next to each line write the number of the bubble or the title of the
+explanation that contains it. An empty line is a text to add.
 
-Then let someone who doesn't know the game read **only the bubbles**: a person, or another AI in a new conversation, without the
+Then let someone who doesn't know the game read **only the bubbles and the explanations**: a person, or another AI in a new conversation, without the
 rulebook. They must answer these questions:
 
 - who you are, who is against you and what it does;

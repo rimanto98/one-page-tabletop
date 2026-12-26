@@ -401,6 +401,26 @@ in un `set` della preparazione del `flow`, o in un `case`), e i migliori puntegg
 opzioni valgono anche fuori dal `flow`. Il giocatore automatico di **Prova** le sceglie a caso; **Impara a giocare** usa
 le sue (`options` del tutorial, pagina **Impara a giocare**).
 
+## Risorse in vista
+
+In `rules`, `resources` elenca ciò che chi gioca ha e deve poter controllare quando vuole: monete, vite, chiavi, carte rimaste
+nel mazzo. Il pannello della partita le mostra tutte toccando **Punti** (il riquadro si chiama **Risorse** se il gioco non ha
+punti). Quelle che servono a ogni mossa restano anche sempre in vista, in alto nel pannello. Ogni risorsa ha:
+
+- `label`: il nome, con la stessa parola che si legge sul foglio o sulle carte.
+- `value`: quanto se ne ha, un valore (pagina **Quando si segna una casella**, sezione **Valori e contatori**), per esempio
+  `{"counter": "coins"}` o `{"stack": "deck", "read": "count"}`.
+- `max` (facoltativo): quante se ne possono avere, un numero o un valore. Si legge **3/10**.
+- `always` (facoltativo): con `true` resta sempre in vista. Al massimo 5, con nomi corti.
+
+```json
+{"counters": {"coins": {"label": "Monete", "max": 10}, "lives": {"label": "Vite", "start": 3}}, "resources": [{"label": "Monete", "value": {"counter": "coins"}, "max": 10, "always": true}, {"label": "Vite", "value": {"counter": "lives"}}]}
+```
+
+Regola: se per decidere una mossa serve sapere quanto si ha di qualcosa, quella cosa va tra le risorse. Va con `always` se serve
+quasi a ogni turno. Tutti possono guardare le risorse degli altri: un contatore `hidden` non si può mettere, e nemmeno ciò che le
+carte coperte devono tenere segreto. Un fumetto di **Impara a giocare** le indica con `"at": "resources"`.
+
 
 # Il round: dadi, carte e fine della partita
 
@@ -1261,9 +1281,9 @@ in `tiles`, accanto a `flow` (valgono solo con il `flow`); arrivano dalle voci d
   della tessera.
 - `{"action": "lay", "hands": ["hand"]}` aspetta che chi gioca metta una tessera di quelle mani: tocca il pulsante della
   tessera (con una sola è già scelta), poi una casella che respira in giallo. La prima tessera va nella casella al
-  centro; le altre accanto a una tessera già messa, dove tutti i lati che si toccano combaciano. La tessera compare
-  velata; toccandola ancora gira al modo successivo in cui ci sta; il pulsante (`button`, di base **Metti qui**) la
-  mette e fa le azioni `do` della sua voce. Con `skip` un pulsante la toglie dalla mano senza metterla e fa `skip_do`;
+  centro; le altre accanto a una tessera già messa, dove tutti i lati che si toccano combaciano. La tessera provata ha il
+  bordo ambra; toccandola ancora gira al modo successivo in cui ci sta, e due pulsanti con una freccia la girano in un
+  verso o nell'altro (ci sono solo se cambia qualcosa); il pulsante (`button`, di base **Metti qui**) la mette e fa le azioni `do` della sua voce. Con `skip` un pulsante la toglie dalla mano senza metterla e fa `skip_do`;
   la cronologia dice **scarta …**, oppure la frase di `skip_log` (`""` = nessuna riga, per esempio quando `skip_do` ha la sua).
   Con le mani vuote l'azione si salta.
 - `apart` (in `lay`): etichette di `tags` che non vanno mai nella stessa regione. Una tessera con quell'etichetta non si
@@ -1812,9 +1832,12 @@ Mettere una tessera (le altre voci di `lay` valgono come sempre):
 - `most` (in una voce di `cover`, facoltativo): la voce vale al massimo per tante caselle della stessa tessera, un numero o un
   valore (es. `{"counter": "patches_left"}`); le caselle che un'altra voce senza `most` permette non contano. Con
   `{"put": ["rose", "hole"], "on": ["rose", "hole"], "most": 1}` una tessera può coprire una sola parola diversa dalla sua.
-- `from` può essere un elenco di posti: la tessera si sceglie tra le carte di tutti, per esempio una mano in vista.
+- `from` può essere un elenco di posti: la tessera si sceglie tra le carte di tutti, per esempio una mano in vista. Chi gioca
+  tocca direttamente la carta sul tavolo, o il suo pulsante.
 
-Chi gioca tocca una casella che la tessera deve coprire; toccandola ancora la tessera si sposta o gira, fino al pulsante.
+Chi gioca tocca una casella che la tessera deve coprire; toccandola ancora la tessera si sposta o gira, fino al
+pulsante. La tessera provata sta sopra le altre; nell'angolo in basso a destra di ogni casella si vede in piccolo che cosa
+copre, con il suo dado se c'è.
 
 Una tessera stampata sui due lati (il retro è il suo disegno allo specchio), pescata dal sacchetto e messa dove si vuole senza
 coprirne altre:
@@ -3604,8 +3627,9 @@ due virgole. Non può dire se il tutorial si capisce: per quello c'è la prova a
 **Il tutorial sostituisce il regolamento.** Chi lo finisce gioca una partita intera senza leggere altro e senza dubbi. Se una
 regola manca o si può capire in due modi, il gioco non è finito. Non rimandare mai al regolamento.
 
-**Tutto va spiegato bene, anche i casi rari.** Un caso raro ha i suoi fumetti: quando succede, che cosa si vede sullo schermo,
-che cosa si può fare e che cosa cambia. Non c'è un numero massimo di fumetti.
+**Tutto va spiegato bene, anche i casi rari.** Il tutorial insegna ciò che vale sempre. Ciò che riguarda una carta precisa, un caso
+raro o le partite in tanti lo spiega il gioco nel momento in cui serve (**Le spiegazioni al momento giusto**, più sotto). Una
+regola che non sta né qui né lì manca.
 
 L'ordine:
 
@@ -3615,8 +3639,8 @@ L'ordine:
 - poi si gioca un turno intero, al massimo due. Ogni cosa si spiega quando compare sullo schermo. Se il gioco ha due tipi di turno
   o di incontro, falli giocare tutti e due: quello che si fa con le mani si ricorda, quello che si legge soltanto no;
 - poi un fumetto dice che per la prima partita si sa quello che serve e che cosa resta da vedere;
-- poi tutto quello che il turno giocato non ha mostrato: gli altri pulsanti, gli altri posti del foglio, ogni risorsa, ogni
-  potere, ogni caso raro;
+- poi quello che il turno giocato non ha mostrato e che serve in ogni partita: gli altri pulsanti, gli altri posti del foglio,
+  ogni risorsa. Mai una carta dopo l'altra: di' dove si legge che cosa fa una carta, quando arriva;
 - alla fine come finisce la partita, tutti i modi di vincere e di perdere e, se ci sono, come si contano i punti con un
   esempio.
 
@@ -3652,13 +3676,51 @@ Come si scrive un fumetto:
 - frasi semplici che scorrono, come le diresti a voce a un amico. Niente parole che si capiscono in due modi e niente parole di
   contesto che il gioco non usa (**oggi** in un gioco senza giorni).
 
+## Le spiegazioni al momento giusto
+
+Chi comincia non può ricordare trenta carte che non ha ancora visto. Tre cose stanno quindi fuori dal tutorial: ciò che fa **una
+carta precisa**, un **caso raro**, una regola che vale **solo in tanti**. Si scrivono nella voce `hints` del `game.json`, accanto a
+`tutorial`. Ogni spiegazione è un fumetto che compare la prima volta che serve, durante una partita vera. Chi gioca tocca **Ho
+capito** e quella non torna più. Dal menu della partita, alla voce **Spiegazioni**, le rilegge tutte, le spegne o le fa comparire
+di nuovo.
+
+```json
+{
+  "hints": [
+    {"title": "Quattro stelle", "text": "Hai segnato quattro stelle. Con tutte le stelle prendi il premio della fila.",
+     "if": [{"type": "marked", "group": "star", "min": 4}], "show": ["star"]},
+    {"title": "Si gioca in tanti", "text": "Ognuno segna sul suo foglio. Tocca un nome per guardare il foglio di un altro.",
+     "if": [{"type": "compare", "value": {"players": true}, "min": 2}], "at": "players"}
+  ]
+}
+```
+
+- `title`: il nome della spiegazione, diverso da quello delle altre. Si legge in cima al fumetto e nel menu.
+- `text`: la frase, scritta con le stesse regole dei fumetti del tutorial.
+- `if`: quando compare. È un elenco di condizioni che non guardano una casella (pagina **Quando si segna una casella**). Devono
+  valere tutte.
+- `choice`: nel corso della partita, l'`id` di un pulsante. La spiegazione compare la prima volta che si può premere. Serve almeno
+  una voce tra `if` e `choice`. Se ci sono tutte e due, devono valere insieme.
+- `show` e `at`: che cosa indica il fumetto, come nei passi del tutorial.
+
+Dove va ogni cosa:
+
+- come si vince, com'è fatto un turno, costi, risorse, posti del foglio, simboli: nel tutorial;
+- come si legge una carta: nel tutorial, presto, facendolo fare su una carta vera;
+- che cosa fa una carta precisa o un'icona: in `hints`, quando quella carta arriva;
+- un caso raro: in `hints`, quando succede. Il testo dice che cosa è successo, perché e che cosa si può fare;
+- una regola che vale solo in due o in tanti: in `hints`, con la condizione sul numero di giocatori.
+
+**Mai dare per scontato.** Un'informazione esce dal tutorial solo se il gioco la spiega da solo, completa, nel momento in cui
+serve. Prima scrivi la spiegazione in `hints`, poi togli il fumetto.
+
 ## La prova prima di finire
 
 Prima fai l'elenco delle regole. Rileggi il regolamento e scrivi una riga per ogni regola, risorsa, simbolo, pulsante, posto del
-foglio, caso raro e modo in cui la partita finisce. Accanto a ogni riga scrivi il numero del fumetto che la spiega. Una riga
-senza numero è un fumetto da aggiungere.
+foglio, caso raro e modo in cui la partita finisce. Accanto a ogni riga scrivi il numero del fumetto o il titolo della
+spiegazione che la contiene. Una riga vuota è un testo da aggiungere.
 
-Poi fai leggere **solo i fumetti** a chi non conosce il gioco: una persona, o un'altra IA in una conversazione nuova, senza
+Poi fai leggere **solo i fumetti e le spiegazioni** a chi non conosce il gioco: una persona, o un'altra IA in una conversazione nuova, senza
 regolamento. Deve rispondere a queste domande:
 
 - chi sei, chi hai contro e che cosa fa;

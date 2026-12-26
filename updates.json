@@ -1,28 +1,47 @@
 {
-	"version": "2026.12.26-1330",
+	"version": "2026.12.26-1445",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1330/One-Page-Tabletop.exe",
-			"bytes": 117017328,
-			"sha256": "042307d22175c6125e4fd21e1b6fbe69308af7086f27ec26f5187289aaaf2fef"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1445/One-Page-Tabletop.exe",
+			"bytes": 117046432,
+			"sha256": "2303fec684ac527683eb12fecc871d11a0b22db54a385acf1535d3d2b5d08cfe"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1330/One-Page-Tabletop.apk",
-			"bytes": 33504559,
-			"sha256": "5fd6993e630c4064ab65d380f82cbc4c7852afdb9f90dae19741a19feee1ad61"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1445/One-Page-Tabletop.apk",
+			"bytes": 33542590,
+			"sha256": "36e56460f2961cf40f980934c7ba7177751ce1d01a39965748fff3d7a2055ab3"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1330/One-Page-Tabletop-Creator.exe",
-			"bytes": 116080432,
-			"sha256": "b9c8e7d2d5da005e85d770ef6bf12d5a6ae9e3afbc5cc4e3352086e6932c5d24"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1445/One-Page-Tabletop-Creator.exe",
+			"bytes": 116118720,
+			"sha256": "25f7d6de5ac48648eef3ab8950dd9385fab2f40b984c7d6616ed7ee436556685"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1330/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30614154,
-			"sha256": "c4f8765233ce63963271a7efa905c86fcd33091f7c28e5525bde4f691a4c4de0"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1445/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30643570,
+			"sha256": "3c5e1caa4a31eec75e25a8c8011b21ca0526b502c44c29dd78247fa4ec796cf9"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.26-1445",
+			"it": [
+				"I giochi spiegano una carta o un caso raro la prima volta che succede. Le spiegazioni si rileggono dal menu, alla voce **Spiegazioni**.",
+				"Le risorse che servono restano sempre in vista nel pannello della partita. Le altre sono in **Punti**.",
+				"Nella libreria ricerca, filtri e pulsanti occupano tre righe. Uscendo da un gioco torni dove eri nell'elenco.",
+				"Le carte e le tessere da posare si scelgono toccandole. Mentre le posi si vede che cosa sta sopra e le giri nel verso che vuoi.",
+				"Tante scelte non lasciano più poco spazio al foglio. **Indietro** nel tutorial non cambia più lo zoom.",
+				"Nel programma per creare puoi scrivere le spiegazioni e le risorse in vista: il manuale dice come."
+			],
+			"en": [
+				"Games explain a card or a rare case the first time it happens. You can read the explanations again from the menu, under **Explanations**.",
+				"The resources you need are always in sight in the game panel. The others are in **Points**.",
+				"In the library, search, filters and buttons take three rows. When you leave a game you go back to where you were in the list.",
+				"Cards and tiles to place are chosen by tapping them. While placing you see what is on top and you turn them the way you want.",
+				"Many choices no longer leave little room for the sheet. **Back** in the tutorial no longer changes the zoom.",
+				"In the creator program you can write explanations and resources in sight: the manual says how."
+			]
+		},
 		{
 			"version": "2026.12.26-1330",
 			"it": [
@@ -146,17 +165,6 @@
 			"en": [
 				"If a game has a new version, its page says so: **Update** downloads it and keeps your scores.",
 				"For creators: the **updates** entry of the game.json, with the address of the list of your games."
-			]
-		},
-		{
-			"version": "2026.12.24-1916",
-			"it": [
-				"Per chi crea: segnalini sulle parti delle tessere, forme da girare e capovolgere, fine in pareggio e facce dei dadi che ricominciano.",
-				"Le partite online vogliono l'ultima versione dell'app."
-			],
-			"en": [
-				"For creators: markers on tile parts, shapes that turn and flip, games that end in a draw and die faces that wrap around.",
-				"Online games need the latest version of the app."
 			]
 		}
 	]
