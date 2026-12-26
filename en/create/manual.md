@@ -3128,6 +3128,8 @@ entry by entry during the game (**Points**) and at the end.
 **A game without points** has no `scoring` entry: you just win or lose (with the end of the game flow, section **The course of the game** of the
 page **The round: dice, cards and the end of the game**, or with the goal of the pieces). Then the app shows neither **Points** nor best scores, and the end says
 **Victory** or **Defeat**. Don't add points the rulebook doesn't have.
+If only bigger groups score points, every entry has `"if": [{"type": "compare", "value": {"players": true}, "min": 2}]`: alone, the
+game shows no points and ends with **Victory** or **Defeat**.
 
 ```json
 {
@@ -3584,43 +3586,82 @@ Each step:
   points), `menu` (the menu), `players` (the players), `choices` (the choice buttons).
 
 **Check** plays the steps one by one and lists those that don't work (a box that cannot be marked with those dice, a
-choice that isn't there). A good tutorial plays one whole turn, two at most, with as many steps as that takes and
-without repeating what it has already shown; rare cases are told in a couple of bubbles at the end, along with how to
-win. **Check** warns if the tutorial also plays the third turn. A bubble must fit on a phone screen next to what it
-points at, without covering it: if it is too long, split it into two bubbles.
-Always say what to tap with the words on the screen: the button's name between `**`, the die's number, or the word on its face if the dice have `faces` (and its colour, if
-two dice show the same number in different colours). **Check** warns if, with more than one button lit, the sentence
-doesn't name the right one.
+choice that isn't there). It also warns if the tutorial is missing, if it plays a third turn, if with more than one button lit
+the sentence doesn't name the right one, if a button or a place on the sheet is never explained and if an explanation is
+tucked between two commas. It cannot tell whether the tutorial is understood: that is what the test at the end of this page is for.
 
-Write for someone who has never seen the game and reads on a phone. At the end of the tutorial they must be able to
-play without reading the rulebook and without being confused: guide them step by step, and one more bubble is better
-than a word or a rule taken for granted.
+## A complete and clear tutorial
 
-- the first bubble says what the game is about and how you win (or lose), the second how a turn or a round goes, so
-  the reader knows where they are heading before tapping anything;
-- every game word, rule or number they need is explained the first time it appears, in simple words: what it is, what
-  it is for and why it happens now;
-- punctuation used well and conjunctions, so the text flows instead of breaking into many full stops; no asides that
-  make a sentence ambiguous;
-- one bubble for each part of the screen you talk about, with the arrow on that part (the dice, then the sheet);
-- each bubble makes sense on its own, without remembering the one before;
-- things are always called by the word printed on the sheet, the cards or the tiles, in the language it is printed in,
-  even if the rest of the text is in another language: that way the reader finds it on the sheet and in the rulebook;
-  the first time, say what it is (**The blue dice are your GUARDIE.**);
-- only printed names stay in their language: common words that are not on the sheet or the cards (hand, deck, turn,
-  money) are written in the tutorial's language, even if the rulebook uses another one (**you have three cards in
-  hand**, not **you have three cards in your MANO**);
-- numbers say where they come from (**the black die shows 3**, not **column 3**), and points come with an example
+**The tutorial replaces the rulebook.** Whoever finishes it plays a whole game without reading anything else and without doubts.
+If a rule is missing or can be read two ways, the game is not finished. Never send the reader to the rulebook.
+
+**Everything is explained well, rare cases too.** A rare case has its own bubbles: when it happens, what you see on the screen,
+what you can do and what changes. There is no maximum number of bubbles.
+
+The order:
+
+- first of all who you are, what you want to achieve and who is against you. If there is a dummy opponent, say that nobody
+  controls it, which pieces belong to it, what it does and how it gets in your way;
+- then how a turn goes, in a few words;
+- then one whole turn is played, two at most. Each thing is explained when it appears on the screen. If the game has two kinds of
+  turn or encounter, let the player play both: what you do is remembered, what you only read is not;
+- then a bubble says that this is enough for a first game and what is still to be seen;
+- then everything the played turn did not show: the other buttons, the other places on the sheet, every resource, every power,
+  every rare case;
+- at the end how the game ends, every way to win and to lose and, if there are points, how they are counted with an
+  example.
+
+How to write a bubble:
+
+- **one idea only**, about one part of the screen, with the arrow there. Two ideas are two bubbles. It must fit on a phone screen
+  next to what it points at, without covering it;
+- **the idea first, then the name**. Describe the thing in common words and give it its name in a sentence of its own. Yes: **The grey
+  pieces belong to a dummy opponent. It is called Rival.** No: **The grey pieces belong to the Rival, a dummy opponent, and stay still.**;
+- **no asides**: never an explanation between two commas, in brackets or between two dashes. If a word needs explaining, write one
+  more sentence;
+- **every game word is explained before it is used**: what it is, what it is for, how you get it and how you lose it. The same goes
+  for icons and printed numbers;
+- **every move has a reason**: what changes if you make it, what you lose if you choose something else, why it is good here. After
+  the move, a bubble shows what changed on the screen;
+- **say where everything ends up**: is a leftover resource kept or lost? And when? Also say who or what it can be used on and what
+  happens if it can't;
+- **one thing, one name**: the same name in the bubbles, on the buttons and in the player aid. If a printed word means two things,
+  say so and call the second one something else;
+- **many icons need an aid page**: picture, printed name and what it does, one line per icon. The tutorial explains them once and
+  says which button opens the aid;
+- **say what is really on the screen**: if in the app you choose between two buttons, don't say to turn a card. If two frames are
+  the same card, say so;
+- always say what to tap with the words on the screen: the button's name between `**`, the die's number, or the word on its
+  face if the dice have `faces` (and its colour, if two dice show the same number);
+- numbers say where they come from (**the black die shows 3**, not **column 3**), and points have an example
   (**each marked box is worth 1 and a full row 5 more**);
-- the same rules apply to the words the tutorial shows: names of groups, buttons and powers use the printed words where
-  there are some, and common words in the game's language for the rest;
-- no words of time or context the game doesn't use (**today** in a game without days);
-- no words that can be read two ways and no turns of phrase nobody would say out loud.
+- each bubble makes sense on its own, without remembering the one before;
+- things are always called by the word printed on the sheet, the cards or the tiles, in the language it is printed in, so the
+  reader finds it. Only those: common words that are not printed (hand, deck, turn, money) are written in the tutorial's
+  language (**you have three cards in hand**, not **you have three cards in your MANO**);
+- the same rules apply to the words the tutorial shows: names of groups, buttons and powers;
+- simple sentences that flow, as you would say them to a friend. No words that can be read two ways and no words of context the
+  game doesn't use (**today** in a game without days).
 
-Before you finish, read the rulebook again with the tutorial next to it and add a bubble where something is missing: every
-way the game ends, is won or is lost; what each resource is for and how you get it; what each place on the sheet does that
-the guided turn doesn't use; how you get back what you lose. If the game draws a goal, say which one came up and what it
-asks for.
+## The test before you finish
+
+First make the list of the rules. Read the rulebook again and write one line for each rule, resource, symbol, button, place on the
+sheet, rare case and way the game ends. Next to each line write the number of the bubble that explains it. A line without a
+number is a bubble to add.
+
+Then let someone who doesn't know the game read **only the bubbles**: a person, or another AI in a new conversation, without the
+rulebook. They must answer these questions:
+
+- who you are, who is against you and what it does;
+- how you win and in which ways you lose;
+- what you do in a turn, step by step;
+- what each thing on the screen is for, how you get it and how you lose it;
+- why each move of the guided turn is a good one;
+- what happens in each rare case on the list;
+- which words or sentences are not clear.
+
+Compare the answers with the rulebook. Where an answer is wrong, unsure or missing, rewrite the bubble and repeat the test with a
+new reader. The tutorial is finished when no doubt is left.
 
 The tutorial's texts, like the group names, stay in the language you write them in.
 
@@ -3895,7 +3936,8 @@ From PowerShell add `| Out-String` at the end, otherwise it doesn't wait for the
 4. Read the manual with `manual` and write `rules`. Give the groups a `label`.
 5. Fix things until `check` has no errors and the rules in sentences say what the rulebook says.
 6. Read two or three games with `play` and work out the points by hand: it proves that the rules do what they should.
-7. Write **Learn to play** (`tutorial`) following the manual's **Learn to play** page: whoever finishes it must be
-   able to play without reading the rulebook, so every game word is explained the first time it appears. Then add the
+7. Write **Learn to play** (`tutorial`) following the manual's **Learn to play** page: it is
+   required and replaces the rulebook, so it explains everything well, rare cases too. Do the test at the end of that page
+   (list of the rules and a reader who doesn't know the game) and fix it until no doubt is left. Then add the
    rulebook with `rulebook` and finish with `pack`: the file goes next to the sheet, unless the creator said where.
 8. Tell the creator how you translated each rule and what the manual does not allow.

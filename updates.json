@@ -1,28 +1,41 @@
 {
-	"version": "2026.12.26-0032",
+	"version": "2026.12.26-1330",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-0032/One-Page-Tabletop.exe",
-			"bytes": 117016064,
-			"sha256": "664ca378056948e04303aeeb193521d2f0ae8a8f9ed2dafcb82886ce98ea6ad8"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1330/One-Page-Tabletop.exe",
+			"bytes": 117017328,
+			"sha256": "042307d22175c6125e4fd21e1b6fbe69308af7086f27ec26f5187289aaaf2fef"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-0032/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1330/One-Page-Tabletop.apk",
 			"bytes": 33504559,
-			"sha256": "a6fbf31f9c44775d50543a3842a404b909b4ef224af117414e01907712e1f19b"
+			"sha256": "5fd6993e630c4064ab65d380f82cbc4c7852afdb9f90dae19741a19feee1ad61"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-0032/One-Page-Tabletop-Creator.exe",
-			"bytes": 116070384,
-			"sha256": "65e8d0bfd430ea2a72ad00ccb4cc46a485dcdb09c85497f111b7b8963351997d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1330/One-Page-Tabletop-Creator.exe",
+			"bytes": 116080432,
+			"sha256": "b9c8e7d2d5da005e85d770ef6bf12d5a6ae9e3afbc5cc4e3352086e6932c5d24"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-0032/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30606816,
-			"sha256": "c2fb124d6294bb612beb346abc61a2c0e1c3d6438de52e318e6782a95375f8f6"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1330/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30614154,
+			"sha256": "c4f8765233ce63963271a7efa905c86fcd33091f7c28e5525bde4f691a4c4de0"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.26-1330",
+			"it": [
+				"Nel programma per creare, **Controlla** avvisa se **Impara a giocare** manca o non spiega un pulsante o un posto del foglio.",
+				"Il manuale spiega come scrivere un tutorial completo, che insegna a giocare senza leggere il regolamento.",
+				"Nei giochi che contano i punti solo in tanti, da soli la fine dice soltanto **Vittoria** o **Sconfitta**."
+			],
+			"en": [
+				"In the creator program, **Check** warns if **Learn to play** is missing or doesn't explain a button or a place on the sheet.",
+				"The manual explains how to write a complete tutorial that teaches the game without reading the rulebook.",
+				"In games that count points only with more players, a solo game ends with just **Victory** or **Defeat**."
+			]
+		},
 		{
 			"version": "2026.12.26-0032",
 			"it": [
@@ -144,27 +157,6 @@
 			"en": [
 				"For creators: markers on tile parts, shapes that turn and flip, games that end in a draw and die faces that wrap around.",
 				"Online games need the latest version of the app."
-			]
-		},
-		{
-			"version": "2026.12.24-1836",
-			"it": [
-				"Nella cronologia i dadi con le scritte si chiamano con la faccia uscita.",
-				"Su Windows c'è **Esci** in alto a destra, con la conferma.",
-				"Tornare dalla partita al menu è molto più veloce.",
-				"Si importano anche i giochi con le regole molto lunghe e annidate, da soli o in uno zip.",
-				"Dopo **Sostituisci** l'importazione mostra a che punto è.",
-				"**Aggiorna** dalla finestra all'avvio mostra tutta la sezione **Aggiornamenti**.",
-				"Nei tutorial un doppio tocco veloce su **Avanti** non torna più indietro."
-			],
-			"en": [
-				"In the history, dice with words are named by the face rolled.",
-				"On Windows there is **Quit** at the top right, with a confirmation.",
-				"Going back from a game to the menu is much faster.",
-				"Games with very long, deeply nested rules now import too, alone or in a zip.",
-				"After **Replace**, importing shows how far along it is.",
-				"**Update** from the startup window shows the whole **Updates** section.",
-				"In tutorials a quick double tap on **Next** no longer goes back."
 			]
 		}
 	]

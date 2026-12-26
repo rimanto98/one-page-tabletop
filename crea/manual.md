@@ -3136,6 +3136,8 @@ suo tipo. I punti si vedono durante la partita voce per voce (**Punti**) e a fin
 **Un gioco senza punti** non ha la voce `scoring`: si vince o si perde e basta (con la fine del corso della partita,
 sezione **Il corso della partita** della pagina **Il round: dadi, carte e fine della partita**, o con l'obiettivo delle pedine). Allora l'app non mostra **Punti** né i migliori
 punteggi, e la fine dice **Vittoria** o **Sconfitta**. Non aggiungere punti che il regolamento non ha.
+Se i punti ci sono solo in tanti, ogni voce ha `"if": [{"type": "compare", "value": {"players": true}, "min": 2}]`: da soli il
+gioco non mostra punti e finisce con **Vittoria** o **Sconfitta**.
 
 ```json
 {
@@ -3593,42 +3595,82 @@ Ogni passo:
   punti), `menu` (il menu), `players` (i giocatori), `choices` (i pulsanti delle scelte).
 
 **Controlla** gioca i passi uno per uno e dice quelli che non vanno (una casella che non si può segnare con quei dadi,
-una scelta che non c'è). Un buon tutorial fa giocare un turno intero, al massimo due, con tanti passi quanti ne servono e
-senza ripetere ciò che ha già fatto vedere; i casi rari si raccontano in un paio di fumetti alla fine, dicendo come si
-vince. **Controlla** avvisa se il tutorial fa giocare anche il terzo turno. Un fumetto deve stare sullo schermo di un
-telefono accanto a ciò che indica, senza coprirlo: se è troppo lungo, dividilo in due fumetti. Di' sempre che cosa toccare con le parole che si vedono: il nome del pulsante tra
-`**`, il numero del dado, o la scritta della sua faccia se i dadi hanno `faces` (e il colore, se ce ne sono due con lo stesso numero ma di colore diverso). **Controlla** avvisa
-se, con più pulsanti accesi, la frase non nomina quello giusto.
+una scelta che non c'è). Avvisa anche se il tutorial manca, se fa giocare un terzo turno, se con più pulsanti accesi la
+frase non nomina quello giusto, se un pulsante o un posto del foglio non è mai spiegato e se una spiegazione è infilata tra
+due virgole. Non può dire se il tutorial si capisce: per quello c'è la prova alla fine di questa pagina.
 
-Scrivi per chi non ha mai visto il gioco e legge su un telefono. Alla fine del tutorial deve poter giocare senza
-leggere il regolamento e senza essere confuso: accompagnalo passo per passo, e meglio un fumetto in più che una parola
-o una regola data per scontata.
+## Un tutorial completo e chiaro
 
-- il primo fumetto dice lo scopo del gioco e come si vince (o come si perde), il secondo com'è fatto un turno o un
-  round, così chi legge sa dove sta andando prima di toccare qualcosa;
-- ogni parola del gioco, regola o numero che serve si spiega la prima volta che compare, con parole semplici: che
-  cos'è, a che cosa serve e perché lo si fa adesso;
-- punteggiatura usata bene e congiunzioni, così il discorso scorre e non si spezza in tanti punti; niente incisi che
-  rendono la frase ambigua;
-- un fumetto per ogni parte dello schermo di cui parli, con la freccia su quella parte (i dadi, poi il foglio);
+**Il tutorial sostituisce il regolamento.** Chi lo finisce gioca una partita intera senza leggere altro e senza dubbi. Se una
+regola manca o si può capire in due modi, il gioco non è finito. Non rimandare mai al regolamento.
+
+**Tutto va spiegato bene, anche i casi rari.** Un caso raro ha i suoi fumetti: quando succede, che cosa si vede sullo schermo,
+che cosa si può fare e che cosa cambia. Non c'è un numero massimo di fumetti.
+
+L'ordine:
+
+- prima di tutto chi sei, che cosa vuoi ottenere e chi hai contro. Se c'è un avversario finto, di' che nessuno lo comanda, quali
+  pezzi sono suoi, che cosa fa e come ti ostacola;
+- poi com'è fatto un turno, in poche parole;
+- poi si gioca un turno intero, al massimo due. Ogni cosa si spiega quando compare sullo schermo. Se il gioco ha due tipi di turno
+  o di incontro, falli giocare tutti e due: quello che si fa con le mani si ricorda, quello che si legge soltanto no;
+- poi un fumetto dice che per la prima partita si sa quello che serve e che cosa resta da vedere;
+- poi tutto quello che il turno giocato non ha mostrato: gli altri pulsanti, gli altri posti del foglio, ogni risorsa, ogni
+  potere, ogni caso raro;
+- alla fine come finisce la partita, tutti i modi di vincere e di perdere e, se ci sono, come si contano i punti con un
+  esempio.
+
+Come si scrive un fumetto:
+
+- **una sola idea**, su una sola parte dello schermo, con la freccia lì. Due idee sono due fumetti. Deve stare sullo schermo di un
+  telefono accanto a ciò che indica, senza coprirlo;
+- **prima l'idea, poi il nome**. Descrivi la cosa con parole comuni e dalle il nome in una frase sua. Sì: **I pezzi grigi sono di
+  un avversario finto. Si chiama Rivale.** No: **I pezzi grigi sono del Rivale, un avversario finto, e restano fermi.**;
+- **niente incisi**: mai una spiegazione tra due virgole, tra parentesi o tra due trattini. Se serve spiegare una parola, fai una frase
+  in più;
+- **ogni parola del gioco si spiega prima di usarla**: che cos'è, a che cosa serve, come si ottiene e come si perde. Vale anche per
+  le icone e per i numeri stampati;
+- **ogni mossa ha un perché**: che cosa cambia se la fai, che cosa perdi se scegli altro, perché qui conviene. Dopo la mossa, un
+  fumetto mostra che cosa è cambiato sullo schermo;
+- **di' dove finisce ogni cosa**: una risorsa che avanza resta o si perde? E quando? Di' anche su chi o su che cosa si può usare e che
+  cosa succede se non si può;
+- **una cosa, un nome solo**: lo stesso nome nei fumetti, sui pulsanti e nell'aiuto. Se una parola stampata vuol dire due cose,
+  dillo e chiama la seconda in un altro modo;
+- **tante icone chiedono una pagina di aiuto**: disegno, nome stampato e che cosa fa, una riga per icona. Il tutorial le spiega una
+  volta e dice quale pulsante apre l'aiuto;
+- **di' che cosa si vede davvero**: se nell'app si sceglie tra due pulsanti, non dire di girare una carta. Se due riquadri sono
+  la stessa carta, dillo;
+- di' sempre che cosa toccare con le parole che si vedono: il nome del pulsante tra `**`, il numero del dado, o la scritta della
+  sua faccia se i dadi hanno `faces` (e il colore, se due dadi hanno lo stesso numero);
+- i numeri dicono da dove vengono (**è uscito 3 sul dado nero**, non **colonna 3**), e i punti hanno un esempio
+  (**ogni casella segnata vale 1 e una fila completa 5 in più**);
 - ogni fumetto si capisce da solo, senza ricordare quello prima;
 - le cose si chiamano sempre con la parola stampata sul foglio, sulle carte o sulle tessere, nella lingua in cui è
-  stampata, anche se il resto del testo è in un'altra lingua: così chi legge la trova sul foglio e nel regolamento; la
-  prima volta di' che cos'è (**I dadi blu sono le tue GUARDS.**);
-- solo i nomi stampati restano nella loro lingua: le parole comuni che sul foglio e sulle carte non ci sono (mano, mazzo,
-  turno, soldi) si scrivono nella lingua del tutorial, anche se il regolamento le dice in un'altra (**hai tre carte in
-  mano**, non **hai tre carte nella HAND**);
-- i numeri dicono da dove vengono (**è uscito 3 sul dado nero**, non **colonna 3**), e i punti con un esempio
-  (**ogni casella segnata vale 1 e una fila completa 5 in più**);
-- le stesse regole valgono per le scritte che il tutorial fa vedere: i nomi dei gruppi, dei pulsanti e dei poteri usano
-  le parole stampate dove ci sono, e per il resto parole comuni nella lingua del gioco;
-- niente parole di tempo o di contesto che il gioco non usa (**oggi** in un gioco senza giorni);
-- niente parole che si capiscono in due modi né giri di frase che nessuno direbbe a voce.
+  stampata, così chi legge la trova. Solo quelle: le parole comuni che non sono stampate (mano, mazzo, turno, soldi) si scrivono
+  nella lingua del tutorial (**hai tre carte in mano**, non **hai tre carte nella HAND**);
+- le stesse regole valgono per le scritte che il tutorial fa vedere: nomi dei gruppi, dei pulsanti e dei poteri;
+- frasi semplici che scorrono, come le diresti a voce a un amico. Niente parole che si capiscono in due modi e niente parole di
+  contesto che il gioco non usa (**oggi** in un gioco senza giorni).
 
-Prima di finire rileggi il regolamento con il tutorial accanto e aggiungi un fumetto dove manca qualcosa: tutti i modi in
-cui la partita finisce, si vince o si perde; a che cosa serve ogni risorsa e come si ottiene; che cosa fa ogni posto del
-foglio che il turno guidato non usa; come si recupera ciò che si perde. Se il gioco pesca un obiettivo, di' qual è uscito e
-che cosa chiede.
+## La prova prima di finire
+
+Prima fai l'elenco delle regole. Rileggi il regolamento e scrivi una riga per ogni regola, risorsa, simbolo, pulsante, posto del
+foglio, caso raro e modo in cui la partita finisce. Accanto a ogni riga scrivi il numero del fumetto che la spiega. Una riga
+senza numero è un fumetto da aggiungere.
+
+Poi fai leggere **solo i fumetti** a chi non conosce il gioco: una persona, o un'altra IA in una conversazione nuova, senza
+regolamento. Deve rispondere a queste domande:
+
+- chi sei, chi hai contro e che cosa fa;
+- come si vince e in quali modi si perde;
+- che cosa si fa in un turno, passo per passo;
+- a che cosa serve ogni cosa che si vede sullo schermo, come si ottiene e come si perde;
+- perché ogni mossa del turno guidato conviene;
+- che cosa succede in ogni caso raro dell'elenco;
+- quali parole o frasi non sono chiare.
+
+Confronta le risposte con il regolamento. Dove la risposta è sbagliata, incerta o manca, riscrivi il fumetto e rifai la prova
+con un lettore nuovo. Il tutorial è finito quando non resta nessun dubbio.
 
 I testi del tutorial, come i nomi dei gruppi, restano nella lingua in cui li scrivi.
 
@@ -3910,8 +3952,9 @@ altrimenti esce con 1 e scrive i problemi nelle righe che cominciano con `ERRORE
 4. Leggi il manuale con `manual` e scrivi `rules`. Dai un `label` ai gruppi.
 5. Correggi finché `check` non ha errori e le regole in frasi dicono quello che dice il regolamento.
 6. Leggi due o tre partite con `play` e ricalcola i punti a mano: è la prova che le regole fanno ciò che devono.
-7. Scrivi **Impara a giocare** (`tutorial`) seguendo la pagina **Impara a giocare** del manuale: chi lo finisce deve
-   poter giocare senza leggere il regolamento, quindi ogni parola del gioco si spiega la prima volta che compare. Poi
+7. Scrivi **Impara a giocare** (`tutorial`) seguendo la pagina **Impara a giocare** del manuale: è
+   obbligatorio e sostituisce il regolamento, quindi spiega bene tutto, anche i casi rari. Fai la prova che sta in fondo a
+   quella pagina (elenco delle regole e lettore che non conosce il gioco) e correggi finché non resta nessun dubbio. Poi
    aggiungi il regolamento con `rulebook` e chiudi con `pack`: il file va accanto al foglio, se chi crea non ha detto
    dove.
 8. Racconta a chi crea come hai tradotto ogni regola e cosa il manuale non permette di fare.
