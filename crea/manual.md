@@ -848,6 +848,10 @@ si segna una stella.
   scelta per **Impara a giocare** (passo `choose` con `choice`); di base è il numero del pulsante, da `1`.
 - `again`: `true` = dopo una scelta si torna ai pulsanti, finché si sceglie un pulsante con `done`: `true` (un mercato:
   si compra più volte, poi **Esci**). Senza, si sceglie una volta e si va avanti.
+- `back`: `true` in un pulsante che torna soltanto indietro (si è scelta una carta e se ne vuole un'altra): lo fa già
+  **Annulla**, quindi il pulsante si vede solo quando **Annulla** non c'è o quando è l'unico acceso (allora toccarlo
+  annulla l'ultima mossa). Es.
+  `{"label": "Scegli un'altra carta", "id": "back", "back": true}`. Senza, chi gioca vede due modi di fare la stessa cosa.
 - `chosen` in un pulsante: le condizioni che lo fanno diventare verde, perché quella voce è già scelta. Serve quando si
   scelgono più cose insieme e si può cambiare idea. Es. con un contatore che vale 1 se la voce è scelta:
   `"chosen": [{"type": "counter", "counter": "cloak", "min": 1}]`. Nel `do` un `if` con la stessa condizione riporta il

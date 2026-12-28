@@ -843,6 +843,10 @@ marked.
   play** (a `choose` step with `choice`); by default it's the button's number, from `1`.
 - `again`: `true` = after a choice the buttons come back, until a button with `done`: `true` is chosen (a market: buy
   several times, then **Leave**). Without it, one choice and the game goes on.
+- `back`: `true` in a button that only goes back (a card was picked and the player wants another one): **Undo** already
+  does it, so the button shows only when there is no **Undo** or when it's the only one that is on (then tapping it
+  undoes the last move). E.g.
+  `{"label": "Pick another card", "id": "back", "back": true}`. Without it, players see two ways to do the same thing.
 - `chosen` in a button: the conditions that turn it green, because that entry is already chosen. Use it when several things
   are chosen together and players may change their mind. E.g. with a counter that is 1 when the entry is chosen:
   `"chosen": [{"type": "counter", "counter": "cloak", "min": 1}]`. In `do` an `if` with the same condition sets the counter

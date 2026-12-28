@@ -1,40 +1,55 @@
 {
-	"version": "2026.12.28-2259",
+	"version": "2026.12.28-2345",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2259/One-Page-Tabletop.exe",
-			"bytes": 117260016,
-			"sha256": "d6a2b7fc1b594e9922b6a2e429b68767779c2dced5180ab2c32a192e63e8a692"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2345/One-Page-Tabletop.exe",
+			"bytes": 117262984,
+			"sha256": "c43254ef70e9374489d12e21a6f1049f60e0000c9814b6b1a100bf6ad117f7b9"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2259/One-Page-Tabletop.apk",
-			"bytes": 33748996,
-			"sha256": "2f161a421ffc6dfad1f7f31f02dd37e23b37f37b02d1e978ca8b6d6084f103b5"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2345/One-Page-Tabletop.apk",
+			"bytes": 33749155,
+			"sha256": "881ab36933122dcb3d332f454072390a5c500a95c17e292f427c176948eec150"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2259/One-Page-Tabletop-Creator.exe",
-			"bytes": 116419448,
-			"sha256": "7b8120d7c1a13e056558c588f00cbae1ea57d9312da8fc057de327a33bc1b8aa"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2345/One-Page-Tabletop-Creator.exe",
+			"bytes": 116423280,
+			"sha256": "bfb2b6a0a2c2db55c16be5d5e3ce49335d94312827007e3bf48c8d003a768885"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2259/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30875832,
-			"sha256": "047e531ce6626155596e6e180f3d30a1ea8a234fdb3b6bf3eec843555feb05c0"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2345/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30878115,
+			"sha256": "704383f07a6411f3d7570ef0848969faf6574b022681a431848360ba0247ae2a"
 		},
 		"pack_windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2259/One-Page-Tabletop-Windows.pck",
-			"bytes": 8061152,
-			"sha256": "b0f03fd3014fa910fb6c2504c71d0716fa3ec7bfeb9464a30b1e28b713a7586f",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2345/One-Page-Tabletop-Windows.pck",
+			"bytes": 8064120,
+			"sha256": "54d8d21a11267ed8f8b657c35ff25c4da270c5e391d6f4cce010c07d4fc88fa1",
 			"shell": "d1e966d3f4e810e6b50f0ea3d7a87fc8"
 		},
 		"pack_android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2259/One-Page-Tabletop-Android.pck",
-			"bytes": 4005236,
-			"sha256": "b44c8cacdd4a94c1418460b08119604f75ea00298ff708ff3d43aae08dc73855",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2345/One-Page-Tabletop-Android.pck",
+			"bytes": 4008204,
+			"sha256": "40a042ad00496db812ba6bedc1ed733477d37f4c0db6094a8eea1189571c25d1",
 			"shell": "4c33e34ee2f58ced058f543eee5530ef"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-2345",
+			"it": [
+				"L'obiettivo ridotto a una riga è più piccolo e mostra tutti i suoi progressi. Anche l'elenco degli obiettivi occupa meno posto.",
+				"Le linguette di obiettivi e aiuto stanno sempre sul bordo del foglio: se coprono qualcosa, trascinale lungo il bordo.",
+				"Per cambiare idea basta la freccia **Annulla**: non c'è più un secondo pulsante che fa la stessa cosa.",
+				"Per chi crea: `back` in un pulsante che torna soltanto indietro."
+			],
+			"en": [
+				"The goal kept in one line is smaller and shows all its progress. The goal list takes less room too.",
+				"The tabs for goals and player aid always sit on the edge of the sheet: if they cover something, drag them along the edge.",
+				"To change your mind just use the **Undo** arrow: there is no second button doing the same thing.",
+				"For creators: `back` in a button that only goes back."
+			]
+		},
 		{
 			"version": "2026.12.28-2259",
 			"it": [
@@ -158,15 +173,6 @@
 			"en": [
 				"When you choose several things from a list, **To do** always says which ones you chose.",
 				"Scrolling a list with your finger, even sideways, no longer presses a button by mistake."
-			]
-		},
-		{
-			"version": "2026.12.28-1829",
-			"it": [
-				"Nella pagina di un gioco regolamento e migliori punteggi sono due icone semplici, accanto al numero dei giocatori."
-			],
-			"en": [
-				"On a game's page the rulebook and best scores are two simple icons next to the number of players."
 			]
 		}
 	]
