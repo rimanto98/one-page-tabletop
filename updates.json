@@ -1,28 +1,39 @@
 {
-	"version": "2026.12.28-2057",
+	"version": "2026.12.28-2127",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2057/One-Page-Tabletop.exe",
-			"bytes": 117243384,
-			"sha256": "d8dcc64c063a4ed722ec364f764b494f7a01e2a49e89d47dada7c03e3eb8071d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2127/One-Page-Tabletop.exe",
+			"bytes": 117247888,
+			"sha256": "a92d609b45207b5c36ef6cd2fccc497b98911db9e2614a10ad75760c7c14c5ac"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2057/One-Page-Tabletop.apk",
-			"bytes": 33727414,
-			"sha256": "5c49dd24872a79d0122ade00d67558d74ef2e4228b7f9e6da88ac8cdd273e9e9"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2127/One-Page-Tabletop.apk",
+			"bytes": 33731842,
+			"sha256": "1343f39fa56e754ecc91f66fa9133891a022e65b6c150728b910e048418ec4d5"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2057/One-Page-Tabletop-Creator.exe",
-			"bytes": 116402728,
-			"sha256": "a35a324f37bcb65f1fe3ce6d03ef7203be9bd717d431f57c5a5da6ebf6e5c158"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2127/One-Page-Tabletop-Creator.exe",
+			"bytes": 116407312,
+			"sha256": "73ebebfc0cf919696c7beb7cd08360b5da543d93faba3eff1762e0dd1ce530c5"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2057/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30861384,
-			"sha256": "180bd22b5bbfa52521140b198e25d73e4475c476bec6fd332ef85eb650f75767"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2127/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30865414,
+			"sha256": "d1e569edde32c0856095593c7dcb6e5cf78b35619046375a989d3ae66e34391c"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-2127",
+			"it": [
+				"Gli obiettivi stanno in un cassetto accanto al foglio, come l'aiuto: lo apri e lo chiudi quando vuoi, su ogni schermo. Con **Tieni sempre in vista** resta accanto al foglio.",
+				"Chiudendo un cassetto lo vedi rientrare nella sua linguetta, che ti dice sempre a che punto è l'obiettivo che segui."
+			],
+			"en": [
+				"Goals now sit in a drawer next to the sheet, like the player aid: open and close it whenever you like, on any screen. **Keep it always in view** keeps it next to the sheet.",
+				"When you close a drawer you see it go back into its tab, which always tells you how far along the goal you follow is."
+			]
+		},
 		{
 			"version": "2026.12.28-2057",
 			"it": [
@@ -142,15 +153,6 @@
 				"Progress also travels with **Your data**.",
 				"The **Update all games** button no longer has its icon over the text.",
 				"For creators: a counter with **keep** is remembered from one game to the next."
-			]
-		},
-		{
-			"version": "2026.12.28-1804",
-			"it": [
-				"In partita, **Spiegazioni** mostra solo i titoli: toccane uno per leggerlo, toccalo ancora per chiuderlo."
-			],
-			"en": [
-				"During a game, **Explanations** shows only the titles: tap one to read it, tap it again to close it."
 			]
 		}
 	]

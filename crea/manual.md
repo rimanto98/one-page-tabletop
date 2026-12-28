@@ -425,8 +425,9 @@ carte coperte devono tenere segreto. Un fumetto di **Impara a giocare** le indic
 
 ## Obiettivi in vista
 
-In `rules`, `goals` elenca ciò a cui si può puntare: come si vince, i premi, i traguardi facoltativi. Una
-tendina accanto al foglio (o un pulsante piccolo nel pannello, se il foglio riempie lo schermo) ne tiene uno sempre in vista e dice a che punto si è. Toccandola si apre l'elenco di tutti e si sceglie quale seguire. Si
+In `rules`, `goals` elenca ciò a cui si può puntare: come si vince, i premi, i traguardi facoltativi. Stanno
+in un cassetto accanto al foglio, come l'aiuto per i giocatori: la sua linguetta dice sempre a che punto è quello che si segue; aperto,
+mostra l'elenco di tutti e si sceglie quale seguire. Chi gioca può anche fissarlo, e allora resta in vista accanto al foglio. Si
 rivedono a fine partita, così chi perde capisce che cosa gli è mancato. Ogni obiettivo ha:
 
 - `label`: il nome.
@@ -450,7 +451,7 @@ riparano, quindi il meglio a cui si può arrivare è il numero di adesso.
 Regola: `reach` non deve mai essere troppo pessimista. Se il conto esatto è difficile, usa un numero più generoso del vero: è peggio
 dire che un obiettivo è perso quando non lo è. Gli obiettivi non cambiano le regole: premi e fine della partita si scrivono dove si
 scrivono di solito. Come per le risorse, un contatore `hidden` non si può mettere. Un fumetto di **Impara a
-giocare** indica la riga con `"at": "goals"`.
+giocare** indica la linguetta con `"at": "goals"`.
 
 
 # Il round: dadi, carte e fine della partita
@@ -4146,7 +4147,7 @@ Ogni passo:
 - `show`: caselle o gruppi da far vedere sul foglio.
 - `at`: dove punta il fumetto fuori dal foglio: `dice` (i dadi), `confirm` (il pulsante di conferma), `score` (i
   punti), `menu` (il menu), `players` (i giocatori), `choices` (i pulsanti delle scelte),
-  `resources` (le risorse), `goals` (la tendina degli obiettivi).
+  `resources` (le risorse), `goals` (la linguetta degli obiettivi).
 
 **Controlla** gioca i passi uno per uno e dice quelli che non vanno (una casella che non si può segnare con quei dadi,
 una scelta che non c'è). Avvisa anche se il tutorial manca, se fa giocare un terzo turno, se con più pulsanti accesi la

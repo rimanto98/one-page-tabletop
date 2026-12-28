@@ -420,9 +420,9 @@ face-down cards must keep secret. A bubble of **Learn to play** points at them w
 
 ## Goals in view
 
-In `rules`, `goals` lists what players can aim for: how to win, the rewards, the optional achievements. A drop-down
-next to the sheet (or a small button in the panel, if the sheet fills the screen) always keeps one in sight and says how far you are. Tapping it opens the list of all of them, where you choose which one to
-follow. They appear again at the end of the game, so a player who loses understands what was missing. Each goal has:
+In `rules`, `goals` lists what players can aim for: how to win, the rewards, the optional achievements. They sit
+in a drawer next to the sheet, like the player aid: its tab always says how far along the followed one is; opened, it
+lists all of them and players choose which one to follow. They can also pin it, and then it stays in sight next to the sheet. They appear again at the end of the game, so a player who loses understands what was missing. Each goal has:
 
 - `label`: the name.
 - `steps`: from 1 to 6 things you need, all together. Each has `label` (the name), `value` (how much you have now, a value) and
@@ -444,7 +444,7 @@ best you can get to is the current number.
 
 Rule: `reach` must never be too pessimistic. If the exact count is hard, use a number more generous than the truth: it is worse to say a
 goal is lost when it isn't. Goals don't change the rules: rewards and the end of the game are written where they usually are. As with
-resources, a `hidden` counter can't be listed. A bubble of **Learn to play** points at the line with `"at": "goals"`.
+resources, a `hidden` counter can't be listed. A bubble of **Learn to play** points at the tab with `"at": "goals"`.
 
 
 # The round: dice, cards and the end of the game
@@ -4141,7 +4141,7 @@ Each step:
 - `show`: boxes or groups to show on the sheet.
 - `at`: where the bubble points outside the sheet: `dice` (the dice), `confirm` (the confirm button), `score` (the
   points), `menu` (the menu), `players` (the players), `choices` (the choice buttons),
-  `resources` (the resources), `goals` (the drop-down of the goals).
+  `resources` (the resources), `goals` (the tab of the goals).
 
 **Check** plays the steps one by one and lists those that don't work (a box that cannot be marked with those dice, a
 choice that isn't there). It also warns if the tutorial is missing, if it plays a third turn, if with more than one button lit
