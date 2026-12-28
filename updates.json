@@ -1,28 +1,37 @@
 {
-	"version": "2026.12.28-1751",
+	"version": "2026.12.28-1758",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1751/One-Page-Tabletop.exe",
-			"bytes": 117167456,
-			"sha256": "4643b123408edda430941ecea61d418dff0b077886ab2edac1b87adc31701981"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1758/One-Page-Tabletop.exe",
+			"bytes": 117175304,
+			"sha256": "017d4a09fc00c6786d055e4ae12454f3cfcb70a4aec21ecd977dfc4862b1992e"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1751/One-Page-Tabletop.apk",
-			"bytes": 33655908,
-			"sha256": "8e85be6b341b8d54cc8e2725986479d97583da88374602eb8cea06df0c76ed16"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1758/One-Page-Tabletop.apk",
+			"bytes": 33656254,
+			"sha256": "465f488ad8b8b89ae7f701a019a821ec32f0244c5426cddab2f03fe41a47b185"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1751/One-Page-Tabletop-Creator.exe",
-			"bytes": 116317168,
-			"sha256": "2aba6defb31a6ea939e3a28b642b0815294e9eaebea7d3364f71f299c89a7df7"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1758/One-Page-Tabletop-Creator.exe",
+			"bytes": 116325032,
+			"sha256": "651d9a72e5589918c1e02af9b8ffc0ce42f36abcf95ed3c865edb8c90b35c6c3"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1751/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30787735,
-			"sha256": "ef37c7dafaf8acf17811d355b217383c75a1a729a8dfbfe920d39ca1754d057d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1758/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30794540,
+			"sha256": "9f4b5b9ed986dd8a5ffb1fcb9addcf0f2b3971d1a3a3cce1772fe631fe65d44c"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-1758",
+			"it": [
+				"**Aggiorna tutti i giochi**: in **Impostazioni**, **Aggiornamenti**, un pulsante solo per tutti i giochi con una versione nuova. Compare quando ce n'è almeno uno."
+			],
+			"en": [
+				"**Update all games**: in **Settings**, **Updates**, one button for every game with a new version. It appears when there is at least one."
+			]
+		},
 		{
 			"version": "2026.12.28-1751",
 			"it": [
@@ -180,17 +189,6 @@
 			],
 			"en": [
 				"On the phone the gesture to go back to the Home screen no longer opens games or presses buttons."
-			]
-		},
-		{
-			"version": "2026.12.25-1359",
-			"it": [
-				"Su Android **Installa** apre direttamente l'installazione del telefono, senza chiedere con quale app aprire il file.",
-				"Carte, tessere e pedine si muovono sul tavolo come pezzi veri; nelle **Impostazioni**, in **Schermo**, la voce **Aspetto** ha l'aspetto **Scuro**, comodo di sera e sugli schermi OLED."
-			],
-			"en": [
-				"On Android **Install** opens the phone's installer directly, without asking which app should open the file.",
-				"Cards, tiles and pawns move on the table like real pieces; in **Settings**, under **Screen**, **Appearance** has a **Dark** look, easy on the eyes at night and on OLED screens."
 			]
 		}
 	]
