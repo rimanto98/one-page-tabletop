@@ -1,28 +1,37 @@
 {
-	"version": "2026.12.28-1819",
+	"version": "2026.12.28-1825",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1819/One-Page-Tabletop.exe",
-			"bytes": 117182152,
-			"sha256": "0ebd21022dbe6324b9fb49156c7a86a1373a6bee42522c0df98e10bf9e4535a2"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1825/One-Page-Tabletop.exe",
+			"bytes": 117182584,
+			"sha256": "4232b075444ac8828aef6a2beac0262ff9b31aa893a9b55b21aa945ad34ef067"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1819/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1825/One-Page-Tabletop.apk",
 			"bytes": 33660682,
-			"sha256": "01372fc08285d2e640f0eb7ac6aad7097776977e5afd58ec1343c565b1852f99"
+			"sha256": "5173b571394b3e8a5c316d26de8432401f8e043130619240e07c2f5181d8480b"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1819/One-Page-Tabletop-Creator.exe",
-			"bytes": 116334936,
-			"sha256": "d26242346644b14feca290c96a6c5d605fddfbd738b55852b48006b9ec506e8e"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1825/One-Page-Tabletop-Creator.exe",
+			"bytes": 116335368,
+			"sha256": "280501f14ae72bafe373f8add5a20776e8c493784e86268fa27c707362e81bc1"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1819/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30801537,
-			"sha256": "4cfa691566067ffe7adaee3b396c70b689dc8a8093fb7c412e42545a83189318"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1825/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30801908,
+			"sha256": "e17c14e423b5c3fb4cc9ec67c9c50926a1f1447738cc6eec48f2040b2a8b1f59"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-1825",
+			"it": [
+				"Nelle mappe a esagoni **Cosa è successo** conta righe e colonne come si contano guardando il foglio."
+			],
+			"en": [
+				"On hex maps **What happened** counts rows and columns the way you count them on the sheet."
+			]
+		},
 		{
 			"version": "2026.12.28-1819",
 			"it": [
@@ -178,23 +187,6 @@
 				"Sliders have buttons to increase and decrease at their ends: hold one down and the value keeps changing.",
 				"The library has a **Theme** filter (update the games you downloaded earlier to get it).",
 				"Games with many cards and tiles respond faster."
-			]
-		},
-		{
-			"version": "2026.12.25-2022",
-			"it": [
-				"Nei giochi a turno il round in alto conta i giri del tavolo, non i turni di ognuno.",
-				"In orizzontale sul telefono i pulsanti di fine partita restano sempre in vista.",
-				"Da soli la fine dice quanti punti hai fatto, senza un vincitore.",
-				"Online serve la stessa versione dell'app per tutti: aggiornatela prima di giocare insieme.",
-				"Per chi crea: opzioni da scegliere prima della partita, giudizi in base ai punti e regole più corte da scrivere. Sono spiegate nel manuale."
-			],
-			"en": [
-				"In turn-based games the round at the top counts laps of the table, not each player's turns.",
-				"On a phone in landscape the end-of-game buttons always stay in view.",
-				"When you play alone, the ending tells you how many points you scored, without a winner.",
-				"Online, everyone needs the same version of the app: update it before playing together.",
-				"For creators: options to choose before the game, ratings based on points, and shorter rules to write. The manual explains them."
 			]
 		}
 	]
