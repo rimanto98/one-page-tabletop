@@ -3240,6 +3240,8 @@ pencil.
   below, in **Counters per box**.
 - `reset` (optional, only with `flow`): `"turn"` or `"round"`, the counter goes back to `start` at the beginning of
   every turn or round (values that last one turn), without firing `counter_changed`.
+- `keep` (optional, only with `"scope": "shared"` and without `reset`): `true` = the game remembers the value from one game
+  to the next. It is explained below, in **Remembering from one game to the next**.
 
 Counters change with two effect actions: `add` adds `amount` to the counter `counter` (a negative number takes away),
 `set` sets it to `amount`. With `player` (only with `flow`) it changes another player's counter (page **The round: dice, cards and the end of the
@@ -3263,6 +3265,29 @@ reach 9 the next box of the sequence is marked.
 Counters also work in conditions (`counter`, `compare`) and in points (entry `counter`). Resources can be
 kept in two ways: with a row of boxes to mark and cross out (condition `cost`) or with a counter. Choose the first if the
 sheet has that row, the second if a number is enough.
+
+### Remembering from one game to the next
+
+It is for campaigns and for rewards to unlock: which chapter you are playing, a key you found, the treasure you saved.
+With `"keep": true` a new game starts from the value the previous one ended with. `start` only counts the first time.
+
+```json
+{
+  "counters": {
+    "chapter": {"label": "Chapter", "scope": "shared", "start": 1, "min": 1, "max": 5, "keep": true},
+    "silver_key": {"label": "Silver key", "scope": "shared", "min": 0, "max": 1, "keep": true}
+  }
+}
+```
+
+- The value is remembered when the game **ends**, even if you lose. A game left halfway changes nothing. Raise the
+  counter before the `end` action.
+- For something you either have or don't, use a counter from 0 to 1, like the key. The `counter` conditions and the `add`
+  and `set` actions are the usual ones: in the `setup` an `if` checks what is already unlocked.
+- Everyone has their own progress on their own device. Online, the host's progress counts.
+- **Learn to play** and the tests of **Check** always start from `start`.
+- Players don't have to write anything down. When something is remembered, the game page shows **Reset progress**, which
+  lists the counters' `label`: write names that make sense on their own.
 
 ### Counters per box
 

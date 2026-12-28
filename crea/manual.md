@@ -3241,6 +3241,8 @@ segnerebbe a matita.
   in **Contatori per casella**.
 - `reset` (facoltativo, solo con `flow`): `"turn"` o `"round"`, il contatore torna a `start` all'inizio di ogni turno
   o di ogni round (valori che durano un turno), senza far scattare `counter_changed`.
+- `keep` (facoltativo, solo con `"scope": "shared"` e senza `reset`): `true` = il gioco ricorda il valore da una partita
+  all'altra. È spiegato sotto, in **Ricordare da una partita all'altra**.
 
 I contatori cambiano con due azioni degli effetti: `add` aggiunge `amount` al contatore `counter` (un numero negativo
 toglie), `set` lo porta ad `amount`. Con `player` (solo con `flow`) cambia il contatore di un altro giocatore (pagina **Il round: dadi, carte e fine della partita**, **Un altro
@@ -3264,6 +3266,29 @@ arrivano a 9 si segna la prossima casella della sequenza.
 I contatori valgono anche nelle condizioni (`counter`, `compare`) e nei punti (voce `counter`). Le risorse si
 possono tenere in due modi: con una fila di caselle da segnare e barrare (condizione `cost`) o con un contatore. Scegli il
 primo se sul foglio c'è quella fila, il secondo se basta un numero.
+
+### Ricordare da una partita all'altra
+
+Serve per le campagne e per i premi che si sbloccano: quale capitolo si gioca, una chiave trovata, il tesoro messo da parte.
+Con `"keep": true` una partita nuova comincia dal valore con cui è finita quella prima. `start` vale solo la prima volta.
+
+```json
+{
+  "counters": {
+    "chapter": {"label": "Capitolo", "scope": "shared", "start": 1, "min": 1, "max": 5, "keep": true},
+    "silver_key": {"label": "Chiave d'argento", "scope": "shared", "min": 0, "max": 1, "keep": true}
+  }
+}
+```
+
+- Il valore si ricorda quando la partita **finisce**, anche se si perde. Una partita lasciata a metà non cambia niente.
+  Aumenta il contatore prima dell'azione `end`.
+- Per ciò che si ha o non si ha usa un contatore da 0 a 1, come la chiave. Le condizioni `counter` e le azioni `add` e `set`
+  sono le solite: nella preparazione (`setup`) un `if` guarda che cosa è già sbloccato.
+- Ognuno ha i suoi progressi sul proprio dispositivo. Online valgono quelli di chi ospita la partita.
+- **Impara a giocare** e le prove di **Controlla** partono sempre da `start`.
+- Chi gioca non deve segnare niente. Quando c'è qualcosa di ricordato, nella pagina del gioco compare **Azzera i progressi**,
+  che elenca i `label` dei contatori: scrivi nomi che si capiscono da soli.
 
 ### Contatori per casella
 
