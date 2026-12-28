@@ -1,28 +1,41 @@
 {
-	"version": "2026.12.28-1838",
+	"version": "2026.12.28-1859",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1838/One-Page-Tabletop.exe",
-			"bytes": 117184264,
-			"sha256": "f191dc70d583c22659fbaad4c5efa1a39b66071b3d30a195c59035a20e4c983c"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1859/One-Page-Tabletop.exe",
+			"bytes": 117216824,
+			"sha256": "99a45ab7c81f8d87b313647d18b2aa3ff788ce03dbb3678f9559b284b416e09f"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1838/One-Page-Tabletop.apk",
-			"bytes": 33660682,
-			"sha256": "8b5e6de1fa451bffeb4cfa525c9e7c4c1fa811f5bb239441ae8357e51ba2701f"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1859/One-Page-Tabletop.apk",
+			"bytes": 33693837,
+			"sha256": "dcb1fcd6db828d9efb022dbec137f580909f282f1f8a007788e6a1359adfdff5"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1838/One-Page-Tabletop-Creator.exe",
-			"bytes": 116337304,
-			"sha256": "70a02ec6204bc6f101f8905c6bbf0852a36f6a361fbdd65a105d3f50042aac2c"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1859/One-Page-Tabletop-Creator.exe",
+			"bytes": 116369848,
+			"sha256": "ce05049c63135d3b086e76a3a74f5d865728a87a18584d0ed25be08c343f23c5"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1838/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30803487,
-			"sha256": "b60cdf1f4bcff46641d0ffaf70e2859e689d06d3d9518ad7b35bbce2edf84e75"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1859/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30835297,
+			"sha256": "fb3d48f54161d716a851831e8b50fcd664df4f1dc32b597702965abd42d6189b"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-1859",
+			"it": [
+				"I numeri scritti sul foglio si leggono bene: 1, 6 e 9 non sono più spezzati.",
+				"**Aggiorna** resta nella schermata dove sei: un riquadro al centro dice a che punto è lo scaricamento.",
+				"**Annulla** durante lo scaricamento risponde subito, anche se la connessione si è fermata."
+			],
+			"en": [
+				"Numbers written on the sheet are easy to read: 1, 6 and 9 no longer look broken.",
+				"**Update** keeps you on the screen where you are: a box in the middle shows how far the download has got.",
+				"**Cancel** during the download answers at once, even if the connection has stalled."
+			]
+		},
 		{
 			"version": "2026.12.28-1838",
 			"it": [
@@ -166,19 +179,6 @@
 				"Cards and tiles to place are chosen by tapping them. While placing you see what is on top and you turn them the way you want.",
 				"Many choices no longer leave little room for the sheet. **Back** in the tutorial no longer changes the zoom.",
 				"In the creator program you can write explanations and resources in sight: the manual says how."
-			]
-		},
-		{
-			"version": "2026.12.26-1330",
-			"it": [
-				"Nel programma per creare, **Controlla** avvisa se **Impara a giocare** manca o non spiega un pulsante o un posto del foglio.",
-				"Il manuale spiega come scrivere un tutorial completo, che insegna a giocare senza leggere il regolamento.",
-				"Nei giochi che contano i punti solo in tanti, da soli la fine dice soltanto **Vittoria** o **Sconfitta**."
-			],
-			"en": [
-				"In the creator program, **Check** warns if **Learn to play** is missing or doesn't explain a button or a place on the sheet.",
-				"The manual explains how to write a complete tutorial that teaches the game without reading the rulebook.",
-				"In games that count points only with more players, a solo game ends with just **Victory** or **Defeat**."
 			]
 		}
 	]
