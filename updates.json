@@ -1,28 +1,37 @@
 {
-	"version": "2026.12.28-1825",
+	"version": "2026.12.28-1829",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1825/One-Page-Tabletop.exe",
-			"bytes": 117182584,
-			"sha256": "4232b075444ac8828aef6a2beac0262ff9b31aa893a9b55b21aa945ad34ef067"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1829/One-Page-Tabletop.exe",
+			"bytes": 117182520,
+			"sha256": "ea6dd4e9b04c38485fd617c92dd136dd124d30e2cb03beea64593ab926cf9f70"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1825/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1829/One-Page-Tabletop.apk",
 			"bytes": 33660682,
-			"sha256": "5173b571394b3e8a5c316d26de8432401f8e043130619240e07c2f5181d8480b"
+			"sha256": "d3cfdb68e9c9d98a5786be83080283665427eba4d96711effa30c947df792493"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1825/One-Page-Tabletop-Creator.exe",
-			"bytes": 116335368,
-			"sha256": "280501f14ae72bafe373f8add5a20776e8c493784e86268fa27c707362e81bc1"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1829/One-Page-Tabletop-Creator.exe",
+			"bytes": 116335304,
+			"sha256": "a569989518fd00c3c57c6b57e52669701b27daca6039ee4ab30c6ccf6cae570d"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1825/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30801908,
-			"sha256": "e17c14e423b5c3fb4cc9ec67c9c50926a1f1447738cc6eec48f2040b2a8b1f59"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1829/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30801864,
+			"sha256": "8f6ba44344b957ae06ce15027776fad8015d71c24c217ed818ff91e9f104b89f"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-1829",
+			"it": [
+				"Nella pagina di un gioco regolamento e migliori punteggi sono due icone semplici, accanto al numero dei giocatori."
+			],
+			"en": [
+				"On a game's page the rulebook and best scores are two simple icons next to the number of players."
+			]
+		},
 		{
 			"version": "2026.12.28-1825",
 			"it": [
@@ -172,21 +181,6 @@
 				"Creating a game is easier: download the kit from the site, attach it to a chat with an AI together with the sheet and the rulebook, and the AI prepares the game file. Best with a paid plan.",
 				"In the creator program, **Create with a chat** explains how to do it.",
 				"In **Learn to play** the bubble no longer covers the dice when the phone is in landscape."
-			]
-		},
-		{
-			"version": "2026.12.25-2136",
-			"it": [
-				"Aspetto **OLED**: sfondo nero pieno e foglio un po' meno luminoso, per consumare meno batteria. **Scuro** resta con il legno.",
-				"Gli slider hanno i pulsanti per aumentare e diminuire agli estremi: tenendoli premuti il valore continua a cambiare.",
-				"Nella libreria il filtro **Tema** (i giochi scaricati prima vanno aggiornati per averlo).",
-				"I giochi con tante carte e tessere rispondono più in fretta."
-			],
-			"en": [
-				"**OLED** look: a fully black background and a slightly dimmer sheet, to use less battery. **Dark** keeps the wood.",
-				"Sliders have buttons to increase and decrease at their ends: hold one down and the value keeps changing.",
-				"The library has a **Theme** filter (update the games you downloaded earlier to get it).",
-				"Games with many cards and tiles respond faster."
 			]
 		}
 	]
