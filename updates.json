@@ -1,28 +1,39 @@
 {
-	"version": "2026.12.28-2127",
+	"version": "2026.12.28-2151",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2127/One-Page-Tabletop.exe",
-			"bytes": 117247888,
-			"sha256": "a92d609b45207b5c36ef6cd2fccc497b98911db9e2614a10ad75760c7c14c5ac"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2151/One-Page-Tabletop.exe",
+			"bytes": 117255320,
+			"sha256": "8ae25436e535a57540958c5bb431a02a3832e7e125a961977468f71a009d492b"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2127/One-Page-Tabletop.apk",
-			"bytes": 33731842,
-			"sha256": "1343f39fa56e754ecc91f66fa9133891a022e65b6c150728b910e048418ec4d5"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2151/One-Page-Tabletop.apk",
+			"bytes": 33732003,
+			"sha256": "cafd01b4c573aae2c8207352672a04e73806e6f55e56ddb4e5af1894728291a5"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2127/One-Page-Tabletop-Creator.exe",
-			"bytes": 116407312,
-			"sha256": "73ebebfc0cf919696c7beb7cd08360b5da543d93faba3eff1762e0dd1ce530c5"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2151/One-Page-Tabletop-Creator.exe",
+			"bytes": 116414824,
+			"sha256": "ba18542aec94e211b31d2f2526329f04356ad12ab8e8a308e585f6b697a9f1af"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2127/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30865414,
-			"sha256": "d1e569edde32c0856095593c7dcb6e5cf78b35619046375a989d3ae66e34391c"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2151/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30873221,
+			"sha256": "7594f761568e7ff18e90f9e92bf0e0535ed3ab5c89ffac08c210573e662e7b72"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-2151",
+			"it": [
+				"Con **Tieni sempre in vista**, accanto al foglio resta solo l'obiettivo che segui: il foglio rimane grande. Toccalo per rivedere tutto l'elenco.",
+				"Le linguette di obiettivi e aiuto hanno una freccia, e il nome dove c'è posto: si vede subito che si aprono."
+			],
+			"en": [
+				"With **Keep it always in view**, only the goal you follow stays next to the sheet, so the sheet stays large. Tap it to see the whole list again.",
+				"The goals and player aid tabs now have an arrow, and their name where there is room, so you can tell they open."
+			]
+		},
 		{
 			"version": "2026.12.28-2127",
 			"it": [
@@ -138,21 +149,6 @@
 			],
 			"en": [
 				"On hex maps **What happened** counts rows and columns the way you count them on the sheet."
-			]
-		},
-		{
-			"version": "2026.12.28-1819",
-			"it": [
-				"Alcuni giochi ora ricordano che cosa hai guadagnato nelle partite finite, come le reliquie di una campagna. Nella pagina del gioco puoi azzerare tutto con **Azzera i progressi**.",
-				"I progressi viaggiano anche con **I tuoi dati**.",
-				"Il pulsante **Aggiorna tutti i giochi** non ha più l'icona sopra la scritta.",
-				"Per chi crea: un contatore con **keep** si ricorda da una partita all'altra."
-			],
-			"en": [
-				"Some games now remember what you earned in finished games, like the relics of a campaign. On the game page you can clear everything with **Reset progress**.",
-				"Progress also travels with **Your data**.",
-				"The **Update all games** button no longer has its icon over the text.",
-				"For creators: a counter with **keep** is remembered from one game to the next."
 			]
 		}
 	]

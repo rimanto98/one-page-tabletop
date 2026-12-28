@@ -427,7 +427,8 @@ carte coperte devono tenere segreto. Un fumetto di **Impara a giocare** le indic
 
 In `rules`, `goals` elenca ciò a cui si può puntare: come si vince, i premi, i traguardi facoltativi. Stanno
 in un cassetto accanto al foglio, come l'aiuto per i giocatori: la sua linguetta dice sempre a che punto è quello che si segue; aperto,
-mostra l'elenco di tutti e si sceglie quale seguire. Chi gioca può anche fissarlo, e allora resta in vista accanto al foglio. Si
+mostra l'elenco di tutti e si sceglie quale seguire. Chi gioca può anche fissarlo: allora accanto al foglio
+resta solo l'obiettivo seguito, in poco spazio. Si
 rivedono a fine partita, così chi perde capisce che cosa gli è mancato. Ogni obiettivo ha:
 
 - `label`: il nome.

@@ -422,7 +422,7 @@ face-down cards must keep secret. A bubble of **Learn to play** points at them w
 
 In `rules`, `goals` lists what players can aim for: how to win, the rewards, the optional achievements. They sit
 in a drawer next to the sheet, like the player aid: its tab always says how far along the followed one is; opened, it
-lists all of them and players choose which one to follow. They can also pin it, and then it stays in sight next to the sheet. They appear again at the end of the game, so a player who loses understands what was missing. Each goal has:
+lists all of them and players choose which one to follow. They can also pin it: then only the followed goal stays next to the sheet, in little space. They appear again at the end of the game, so a player who loses understands what was missing. Each goal has:
 
 - `label`: the name.
 - `steps`: from 1 to 6 things you need, all together. Each has `label` (the name), `value` (how much you have now, a value) and
