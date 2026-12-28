@@ -1,28 +1,39 @@
 {
-	"version": "2026.12.28-2000",
+	"version": "2026.12.28-2019",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2000/One-Page-Tabletop.exe",
-			"bytes": 117234336,
-			"sha256": "cb37899b189e836e016d559c23081968621b4d44c90324285f8aa0687628ba0d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2019/One-Page-Tabletop.exe",
+			"bytes": 117235728,
+			"sha256": "410a00d552f7c6a741ad37c28821cf8652357b863022c4cbf6f00be52f708669"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2000/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2019/One-Page-Tabletop.apk",
 			"bytes": 33710865,
-			"sha256": "65e7102dc2007553cd62883b70f84ea793247de8ba6cfbb3b02f73f380d44b7a"
+			"sha256": "dd792d36c48c8ff82c675fc2d26cde38ed69a96cbccae30e29c34b3a315c46dd"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2000/One-Page-Tabletop-Creator.exe",
-			"bytes": 116392832,
-			"sha256": "b8a5cf05e1fc0e6c71aa5212ccc12999e5257d1470b6f9c65d532f484e8f2f00"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2019/One-Page-Tabletop-Creator.exe",
+			"bytes": 116394288,
+			"sha256": "b0935f76b7d626b6794d503c10feb2663bade95abf9adfe5a77b03d4eab1bc5d"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2000/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30853056,
-			"sha256": "fc396e5f961b0320a3ac14ad7d9f527472056c39fb3b2da3e6df12d85f7799a7"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2019/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30854600,
+			"sha256": "1508573ad97e11124c6c32a327a7e5248b2f5afbd86722a1ee6f08bf1f308a2b"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-2019",
+			"it": [
+				"L'obiettivo da seguire è una tendina accanto al foglio, dove c'è spazio libero: il pannello resta più corto.",
+				"I punti stanno accanto alle risorse. **Info** apre il dettaglio voce per voce."
+			],
+			"en": [
+				"The goal you follow is a drop-down next to the sheet, where there is free space: the panel stays shorter.",
+				"Points sit next to your resources. **Info** opens the details, entry by entry."
+			]
+		},
 		{
 			"version": "2026.12.28-2000",
 			"it": [
@@ -138,25 +149,6 @@
 			],
 			"en": [
 				"The startup animation lasts only as long as needed: you're in as soon as your games are ready."
-			]
-		},
-		{
-			"version": "2026.12.28-1739",
-			"it": [
-				"All'avvio l'icona si anima: il dado rotola e segna una casella mentre l'app legge i tuoi giochi (Windows e Android).",
-				"In partita le risorse accanto al round sono staccate e si leggono una per una.",
-				"**Annulla** resta in vista anche a metà turno, tra una scelta e l'altra.",
-				"L'elenco delle scelte scorre col dito e resta dov'era dopo un tocco.",
-				"Nella pagina del gioco il nome ha tutta la larghezza. Regolamento e migliori punteggi sono due pulsanti sulla riga dei giocatori.",
-				"Chi crea può fare scelte che si mettono e si tolgono toccandole."
-			],
-			"en": [
-				"The icon now comes alive at startup: the die rolls and marks a box while the app reads your games (Windows and Android).",
-				"During a game the resources next to the round are spaced out, so you can read them one by one.",
-				"**Undo** stays in sight in the middle of a turn too, between one choice and the next.",
-				"The list of choices scrolls with your finger and stays where it was after a tap.",
-				"On the game page the name has the full width. Rulebook and best scores are two buttons on the players row.",
-				"Creators can make choices that are switched on and off with a tap."
 			]
 		}
 	]

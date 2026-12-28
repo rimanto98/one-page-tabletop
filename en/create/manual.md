@@ -418,8 +418,8 @@ face-down cards must keep secret. A bubble of **Learn to play** points at them w
 
 ## Goals in view
 
-In `rules`, `goals` lists what players can aim for: how to win, the rewards, the optional achievements. A line of the
-panel always keeps one in sight and says how far you are. Tapping it opens the list of all of them, where you choose which one to
+In `rules`, `goals` lists what players can aim for: how to win, the rewards, the optional achievements. A drop-down
+next to the sheet always keeps one in sight and says how far you are. Tapping it opens the list of all of them, where you choose which one to
 follow. They appear again at the end of the game, so a player who loses understands what was missing. Each goal has:
 
 - `label`: the name.
@@ -4139,7 +4139,7 @@ Each step:
 - `show`: boxes or groups to show on the sheet.
 - `at`: where the bubble points outside the sheet: `dice` (the dice), `confirm` (the confirm button), `score` (the
   points), `menu` (the menu), `players` (the players), `choices` (the choice buttons),
-  `resources` (the resources), `goals` (the line of the goals).
+  `resources` (the resources), `goals` (the drop-down of the goals).
 
 **Check** plays the steps one by one and lists those that don't work (a box that cannot be marked with those dice, a
 choice that isn't there). It also warns if the tutorial is missing, if it plays a third turn, if with more than one button lit

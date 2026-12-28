@@ -423,8 +423,8 @@ carte coperte devono tenere segreto. Un fumetto di **Impara a giocare** le indic
 
 ## Obiettivi in vista
 
-In `rules`, `goals` elenca ciò a cui si può puntare: come si vince, i premi, i traguardi facoltativi. Una riga del
-pannello ne tiene uno sempre in vista e dice a che punto si è. Toccandola si apre l'elenco di tutti e si sceglie quale seguire. Si
+In `rules`, `goals` elenca ciò a cui si può puntare: come si vince, i premi, i traguardi facoltativi. Una
+tendina accanto al foglio ne tiene uno sempre in vista e dice a che punto si è. Toccandola si apre l'elenco di tutti e si sceglie quale seguire. Si
 rivedono a fine partita, così chi perde capisce che cosa gli è mancato. Ogni obiettivo ha:
 
 - `label`: il nome.
@@ -4144,7 +4144,7 @@ Ogni passo:
 - `show`: caselle o gruppi da far vedere sul foglio.
 - `at`: dove punta il fumetto fuori dal foglio: `dice` (i dadi), `confirm` (il pulsante di conferma), `score` (i
   punti), `menu` (il menu), `players` (i giocatori), `choices` (i pulsanti delle scelte),
-  `resources` (le risorse), `goals` (la riga degli obiettivi).
+  `resources` (le risorse), `goals` (la tendina degli obiettivi).
 
 **Controlla** gioca i passi uno per uno e dice quelli che non vanno (una casella che non si può segnare con quei dadi,
 una scelta che non c'è). Avvisa anche se il tutorial manca, se fa giocare un terzo turno, se con più pulsanti accesi la

@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261228T190301">
+<link rel="stylesheet" href="../site.css?v=20261228T192118">
 <link rel="alternate" hreflang="en" href="../en/create/package.html">
 </head>
 <body data-copy="Copia" data-copy-message="Copia il messaggio" data-copied="Copiato">
@@ -118,7 +118,7 @@ music/01_theme.ogg</code></pre>
 <pre><code class="language-json">{&quot;counters&quot;: {&quot;coins&quot;: {&quot;label&quot;: &quot;Monete&quot;, &quot;max&quot;: 10}, &quot;lives&quot;: {&quot;label&quot;: &quot;Vite&quot;, &quot;start&quot;: 3}}, &quot;resources&quot;: [{&quot;label&quot;: &quot;Monete&quot;, &quot;value&quot;: {&quot;counter&quot;: &quot;coins&quot;}, &quot;max&quot;: 10, &quot;always&quot;: true}, {&quot;label&quot;: &quot;Vite&quot;, &quot;value&quot;: {&quot;counter&quot;: &quot;lives&quot;}}]}</code></pre>
 <p>Regola: se per decidere una mossa serve sapere quanto si ha di qualcosa, quella cosa va tra le risorse. Va con <code>always</code> se serve quasi a ogni turno. Tutti possono guardare le risorse degli altri: un contatore <code>hidden</code> non si può mettere, e nemmeno ciò che le carte coperte devono tenere segreto. Un fumetto di <b><a href="tutorial.html">Impara a giocare</a></b> le indica con <code>&quot;at&quot;: &quot;resources&quot;</code>.</p>
 <h2 id="obiettivi-in-vista">Obiettivi in vista</h2>
-<p>In <code>rules</code>, <code>goals</code> elenca ciò a cui si può puntare: come si vince, i premi, i traguardi facoltativi. Una riga del pannello ne tiene uno sempre in vista e dice a che punto si è. Toccandola si apre l'elenco di tutti e si sceglie quale seguire. Si rivedono a fine partita, così chi perde capisce che cosa gli è mancato. Ogni obiettivo ha:</p>
+<p>In <code>rules</code>, <code>goals</code> elenca ciò a cui si può puntare: come si vince, i premi, i traguardi facoltativi. Una tendina accanto al foglio ne tiene uno sempre in vista e dice a che punto si è. Toccandola si apre l'elenco di tutti e si sceglie quale seguire. Si rivedono a fine partita, così chi perde capisce che cosa gli è mancato. Ogni obiettivo ha:</p>
 <ul><li><code>label</code>: il nome.</li><li><code>steps</code>: da 1 a 6 cose che servono, tutte insieme. Ognuna ha <code>label</code> (il nome), <code>value</code> (quanto se ne ha adesso, un valore) e <code>at_least</code> (alla fine ne servono almeno tante) oppure <code>at_most</code> (al massimo tante).</li><li><code>reach</code> in un passo (facoltativo): il meglio a cui quel valore può ancora arrivare da qui alla fine. Se non basta, l'obiettivo si spegne. Senza <code>reach</code> resta acceso fino alla fine.</li><li><code>halves</code> in un passo (facoltativo): con <code>true</code> il valore conta delle metà, e 25 si legge 12,5.</li><li><code>main</code> (facoltativo): con <code>true</code> sta sempre in cima ed è quello in vista all'inizio. È per l'obiettivo che fa vincere.</li><li><code>note</code> (facoltativo): una frase breve, per esempio il premio.</li><li><code>if</code> (facoltativo): condizioni senza casella. L'obiettivo si vede solo quando valgono, per esempio a un certo livello di difficoltà.</li><li><code>earned</code> (facoltativo): condizioni che dicono che è già stato guadagnato in una partita precedente.</li></ul>
 <pre><code class="language-json">{&quot;counters&quot;: {&quot;coins&quot;: {&quot;label&quot;: &quot;Monete&quot;}, &quot;broken&quot;: {&quot;label&quot;: &quot;Vasi rotti&quot;}, &quot;days&quot;: {&quot;label&quot;: &quot;Giorni rimasti&quot;, &quot;start&quot;: 7}}, &quot;goals&quot;: [{&quot;label&quot;: &quot;Mercato pieno&quot;, &quot;main&quot;: true, &quot;note&quot;: &quot;Così si vince.&quot;, &quot;steps&quot;: [{&quot;label&quot;: &quot;Monete&quot;, &quot;value&quot;: {&quot;counter&quot;: &quot;coins&quot;}, &quot;at_least&quot;: 20, &quot;reach&quot;: {&quot;counter&quot;: &quot;days&quot;, &quot;times&quot;: 5, &quot;plus&quot;: {&quot;counter&quot;: &quot;coins&quot;}}}]}, {&quot;label&quot;: &quot;Mani leggere&quot;, &quot;steps&quot;: [{&quot;label&quot;: &quot;Vasi rotti&quot;, &quot;value&quot;: {&quot;counter&quot;: &quot;broken&quot;}, &quot;at_most&quot;: 1, &quot;reach&quot;: {&quot;counter&quot;: &quot;broken&quot;}}]}]}</code></pre>
 <p>Nell'esempio si guadagnano al massimo 5 monete al giorno, quindi <code>reach</code> somma le monete e 5 per ogni giorno rimasto. I vasi rotti non si riparano, quindi il meglio a cui si può arrivare è il numero di adesso.</p>
@@ -129,7 +129,7 @@ music/01_theme.ogg</code></pre>
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licenze</a></footer>
 </main>
-<script src="../site.js?v=20261228T190301"></script>
+<script src="../site.js?v=20261228T192118"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

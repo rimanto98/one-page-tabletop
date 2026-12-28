@@ -9,7 +9,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../img/icon-192.png">
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
-<link rel="stylesheet" href="../../site.css?v=20261228T190301">
+<link rel="stylesheet" href="../../site.css?v=20261228T192118">
 <link rel="alternate" hreflang="it" href="../../crea/package.html">
 </head>
 <body data-copy="Copy" data-copy-message="Copy the message" data-copied="Copied">
@@ -118,7 +118,7 @@ music/01_theme.ogg</code></pre>
 <pre><code class="language-json">{&quot;counters&quot;: {&quot;coins&quot;: {&quot;label&quot;: &quot;Coins&quot;, &quot;max&quot;: 10}, &quot;lives&quot;: {&quot;label&quot;: &quot;Lives&quot;, &quot;start&quot;: 3}}, &quot;resources&quot;: [{&quot;label&quot;: &quot;Coins&quot;, &quot;value&quot;: {&quot;counter&quot;: &quot;coins&quot;}, &quot;max&quot;: 10, &quot;always&quot;: true}, {&quot;label&quot;: &quot;Lives&quot;, &quot;value&quot;: {&quot;counter&quot;: &quot;lives&quot;}}]}</code></pre>
 <p>Rule: if players need to know how much of something they have to decide a move, that thing goes in the resources. It gets <code>always</code> if it is needed almost every turn. Everyone can look at the others' resources: a <code>hidden</code> counter can't be listed, nor can what face-down cards must keep secret. A bubble of <b><a href="tutorial.html">Learn to play</a></b> points at them with <code>&quot;at&quot;: &quot;resources&quot;</code>.</p>
 <h2 id="goals-in-view">Goals in view</h2>
-<p>In <code>rules</code>, <code>goals</code> lists what players can aim for: how to win, the rewards, the optional achievements. A line of the panel always keeps one in sight and says how far you are. Tapping it opens the list of all of them, where you choose which one to follow. They appear again at the end of the game, so a player who loses understands what was missing. Each goal has:</p>
+<p>In <code>rules</code>, <code>goals</code> lists what players can aim for: how to win, the rewards, the optional achievements. A drop-down next to the sheet always keeps one in sight and says how far you are. Tapping it opens the list of all of them, where you choose which one to follow. They appear again at the end of the game, so a player who loses understands what was missing. Each goal has:</p>
 <ul><li><code>label</code>: the name.</li><li><code>steps</code>: from 1 to 6 things you need, all together. Each has <code>label</code> (the name), <code>value</code> (how much you have now, a value) and <code>at_least</code> (you need at least that many at the end) or <code>at_most</code> (at most that many).</li><li><code>reach</code> in a step (optional): the best that value can still get to by the end. If it isn't enough, the goal is dimmed. Without <code>reach</code> it stays lit until the end.</li><li><code>halves</code> in a step (optional): with <code>true</code> the value counts halves, and 25 reads 12.5.</li><li><code>main</code> (optional): with <code>true</code> it always stays at the top and is the one in sight at the start. It is for the goal that wins the game.</li><li><code>note</code> (optional): a short sentence, for example the reward.</li><li><code>if</code> (optional): conditions without a space. The goal shows only when they hold, for example at a certain difficulty.</li><li><code>earned</code> (optional): conditions that say it was already earned in an earlier game.</li></ul>
 <pre><code class="language-json">{&quot;counters&quot;: {&quot;coins&quot;: {&quot;label&quot;: &quot;Coins&quot;}, &quot;broken&quot;: {&quot;label&quot;: &quot;Broken vases&quot;}, &quot;days&quot;: {&quot;label&quot;: &quot;Days left&quot;, &quot;start&quot;: 7}}, &quot;goals&quot;: [{&quot;label&quot;: &quot;Full market&quot;, &quot;main&quot;: true, &quot;note&quot;: &quot;This wins the game.&quot;, &quot;steps&quot;: [{&quot;label&quot;: &quot;Coins&quot;, &quot;value&quot;: {&quot;counter&quot;: &quot;coins&quot;}, &quot;at_least&quot;: 20, &quot;reach&quot;: {&quot;counter&quot;: &quot;days&quot;, &quot;times&quot;: 5, &quot;plus&quot;: {&quot;counter&quot;: &quot;coins&quot;}}}]}, {&quot;label&quot;: &quot;Light hands&quot;, &quot;steps&quot;: [{&quot;label&quot;: &quot;Broken vases&quot;, &quot;value&quot;: {&quot;counter&quot;: &quot;broken&quot;}, &quot;at_most&quot;: 1, &quot;reach&quot;: {&quot;counter&quot;: &quot;broken&quot;}}]}]}</code></pre>
 <p>In the example you earn at most 5 coins a day, so <code>reach</code> adds the coins and 5 for each day left. Broken vases can't be repaired, so the best you can get to is the current number.</p>
@@ -129,7 +129,7 @@ music/01_theme.ogg</code></pre>
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../../licenze.txt">Licences</a></footer>
 </main>
-<script src="../../site.js?v=20261228T190301"></script>
+<script src="../../site.js?v=20261228T192118"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
