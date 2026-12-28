@@ -1,28 +1,39 @@
 {
-	"version": "2026.12.28-2042",
+	"version": "2026.12.28-2057",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2042/One-Page-Tabletop.exe",
-			"bytes": 117238224,
-			"sha256": "817c1baac2dbf0a6b10168507657cbf690593769b67cc85ca595771f164f215b"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2057/One-Page-Tabletop.exe",
+			"bytes": 117243384,
+			"sha256": "d8dcc64c063a4ed722ec364f764b494f7a01e2a49e89d47dada7c03e3eb8071d"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2042/One-Page-Tabletop.apk",
-			"bytes": 33727249,
-			"sha256": "5c048c8d72e21d55c94880347db25b7fdd1d7f43202c47f13dbd5154b05be135"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2057/One-Page-Tabletop.apk",
+			"bytes": 33727414,
+			"sha256": "5c49dd24872a79d0122ade00d67558d74ef2e4228b7f9e6da88ac8cdd273e9e9"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2042/One-Page-Tabletop-Creator.exe",
-			"bytes": 116396912,
-			"sha256": "bd3f9af2190454f4185eb099276de1b0ab33410078c1b53e12dbd18597060cf7"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2057/One-Page-Tabletop-Creator.exe",
+			"bytes": 116402728,
+			"sha256": "a35a324f37bcb65f1fe3ce6d03ef7203be9bd717d431f57c5a5da6ebf6e5c158"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2042/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30856940,
-			"sha256": "1cc470b31ef92ed32854b0abe872c98462f90cfbee548ddc5ccb072b34ac83ec"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2057/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30861384,
+			"sha256": "180bd22b5bbfa52521140b198e25d73e4475c476bec6fd332ef85eb650f75767"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-2057",
+			"it": [
+				"Il pannello tiene in vista al massimo tre voci tra risorse e punti: toccane una e il foglio ti mostra dov'è. Con **Info** le vedi tutte.",
+				"Quando una risorsa cambia, il suo numero si accende per un attimo."
+			],
+			"en": [
+				"The panel keeps at most three items in sight, resources and points: tap one and the sheet shows you where it is. **Info** lists them all.",
+				"When a resource changes, its number lights up for a moment."
+			]
+		},
 		{
 			"version": "2026.12.28-2042",
 			"it": [
@@ -140,15 +151,6 @@
 			],
 			"en": [
 				"During a game, **Explanations** shows only the titles: tap one to read it, tap it again to close it."
-			]
-		},
-		{
-			"version": "2026.12.28-1758",
-			"it": [
-				"**Aggiorna tutti i giochi**: in **Impostazioni**, **Aggiornamenti**, un pulsante solo per tutti i giochi con una versione nuova. Compare quando ce n'è almeno uno."
-			],
-			"en": [
-				"**Update all games**: in **Settings**, **Updates**, one button for every game with a new version. It appears when there is at least one."
 			]
 		}
 	]

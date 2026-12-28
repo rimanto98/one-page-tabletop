@@ -403,17 +403,19 @@ needed at every move also stay always in sight, at the top of the panel. Each re
 
 - `label`: the name, with the same word printed on the sheet or on the cards.
 - `value`: how much of it they have, a value (page **When a box can be marked**, section **Values and counters**), for example
-  `{"counter": "coins"}` or `{"stack": "deck", "read": "count"}`.
+  `{"counter": "coins"}` or `{"stack": "deck", "read": "count"}`. When it is tapped in the panel, the sheet shows where it is: this
+  works if the counter has `show`, or if it is a place for cards.
 - `max` (optional): how many they can have, a number or a value. It reads **3/10**.
-- `always` (optional): with `true` it stays in sight next to the round, if there is room. At most 5, with short names and the most important
-  first: a narrow screen shows only the first ones, and all of them stay in the points box.
+- `always` (optional): with `true` it always stays in sight in the panel. At most 3 in the whole game, with short names and the most important
+  first: if there are more, only the first 3 are seen. With fewer than 3, the points take the free place.
 
 ```json
 {"counters": {"coins": {"label": "Coins", "max": 10}, "lives": {"label": "Lives", "start": 3}}, "resources": [{"label": "Coins", "value": {"counter": "coins"}, "max": 10, "always": true}, {"label": "Lives", "value": {"counter": "lives"}}]}
 ```
 
-Rule: if players need to know how much of something they have to decide a move, that thing goes in the resources. It gets `always`
-if it is needed almost every turn. Everyone can look at the others' resources: a `hidden` counter can't be listed, nor can what
+Rule: if players need to know how much of something they have to decide a move, that thing goes in the resources. Each one also
+has its place on the sheet, written with the `show` of its counter: the sheet is where players look first. Only what is spent or may run
+out almost every turn gets `always`; the rest is read on the sheet and in **Info**. Everyone can look at the others' resources: a `hidden` counter can't be listed, nor can what
 face-down cards must keep secret. A bubble of **Learn to play** points at them with `"at": "resources"`.
 
 ## Goals in view

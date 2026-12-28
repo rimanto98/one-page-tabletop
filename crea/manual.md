@@ -408,17 +408,19 @@ nel mazzo. Il pannello della partita le mostra tutte toccando **Info**. Quelle c
 
 - `label`: il nome, con la stessa parola che si legge sul foglio o sulle carte.
 - `value`: quanto se ne ha, un valore (pagina **Quando si segna una casella**, sezione **Valori e contatori**), per esempio
-  `{"counter": "coins"}` o `{"stack": "deck", "read": "count"}`.
+  `{"counter": "coins"}` o `{"stack": "deck", "read": "count"}`. Toccandola nel pannello, il foglio mostra dov'è: funziona se il
+  contatore ha `show`, o se è un posto di carte.
 - `max` (facoltativo): quante se ne possono avere, un numero o un valore. Si legge **3/10**.
-- `always` (facoltativo): con `true` sta in vista accanto al round, se c'è posto. Al massimo 5, con nomi corti e le più importanti per prime:
-  su uno schermo stretto si vedono solo le prime, e tutte restano nel riquadro dei punti.
+- `always` (facoltativo): con `true` sta sempre in vista nel pannello. Al massimo 3 in tutto il gioco, con nomi corti e le più importanti per
+  prime: se sono di più si vedono solo le prime 3. Se ne metti meno di 3, il posto libero lo prendono i punti.
 
 ```json
 {"counters": {"coins": {"label": "Monete", "max": 10}, "lives": {"label": "Vite", "start": 3}}, "resources": [{"label": "Monete", "value": {"counter": "coins"}, "max": 10, "always": true}, {"label": "Vite", "value": {"counter": "lives"}}]}
 ```
 
-Regola: se per decidere una mossa serve sapere quanto si ha di qualcosa, quella cosa va tra le risorse. Va con `always` se serve
-quasi a ogni turno. Tutti possono guardare le risorse degli altri: un contatore `hidden` non si può mettere, e nemmeno ciò che le
+Regola: se per decidere una mossa serve sapere quanto si ha di qualcosa, quella cosa va tra le risorse. Ognuna ha il suo
+posto anche sul foglio, scritto con `show` del contatore: il foglio è il posto dove si guarda per primo. Va con `always` solo ciò che si
+spende o rischia di finire quasi a ogni turno; il resto si legge sul foglio e in **Info**. Tutti possono guardare le risorse degli altri: un contatore `hidden` non si può mettere, e nemmeno ciò che le
 carte coperte devono tenere segreto. Un fumetto di **Impara a giocare** le indica con `"at": "resources"`.
 
 ## Obiettivi in vista
