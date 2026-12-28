@@ -1,28 +1,37 @@
 {
-	"version": "2026.12.28-1923",
+	"version": "2026.12.28-1936",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1923/One-Page-Tabletop.exe",
-			"bytes": 117229000,
-			"sha256": "54d3921c4ff4a56472ffc9028ff2cca0e0347d521e5e112d636d18b001501081"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1936/One-Page-Tabletop.exe",
+			"bytes": 117228136,
+			"sha256": "9d78a75c30962de67c36bb2fe01ed8da0c2eeb41ef6e4348585fa8449bda6082"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1923/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1936/One-Page-Tabletop.apk",
 			"bytes": 33710708,
-			"sha256": "5cea1580477c56194eb86d4909f4e7d1b1a161d2229ef5660d7503b376dcd30a"
+			"sha256": "c71acbaccbf861a4dc8df2ba216dd3e7ed6c1161b237ff5faaa457f99e19fcf7"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1923/One-Page-Tabletop-Creator.exe",
-			"bytes": 116387432,
-			"sha256": "dc189de1d5d5e3f3c95dad4adaeb8c9df84448a2e3d0e63b70268bb17d483c9c"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1936/One-Page-Tabletop-Creator.exe",
+			"bytes": 116386456,
+			"sha256": "b9ea827ae60b7d9454e7c7a64f9fa28b6e93471f03accf9c98aa14d7d58a2161"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1923/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30847583,
-			"sha256": "306c298312d739019606dbf9f35351851f1a20e39d54f8003a0f95b47f2984d6"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1936/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30847081,
+			"sha256": "1536699bae88c033c94cd9b457f34684e6ed2dd2f07a91847199c3fa4870362a"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-1936",
+			"it": [
+				"Gli **Obiettivi** si leggono a colpo d'occhio: accesi quelli che puoi ancora ottenere, spenti gli altri."
+			],
+			"en": [
+				"**Goals** are clear at a glance: the ones you can still get are lit, the others are dimmed."
+			]
+		},
 		{
 			"version": "2026.12.28-1923",
 			"it": [
@@ -154,25 +163,6 @@
 				"Creators can make much richer games: auctions, trades and answers during someone else's turn, cards that count while they are in play, prizes by rank, costs paid with other resources, eliminated players.",
 				"The manual explains every new rule with an example to copy.",
 				"To play online together, everyone needs this version of the app."
-			]
-		},
-		{
-			"version": "2026.12.28-1651",
-			"it": [
-				"Quando una scelta ha tanti pulsanti, quello per continuare resta sempre in vista. Una freccia dice dove si può scorrere.",
-				"Regolamento e migliori punteggi sono due icone accanto al nome del gioco.",
-				"Le risorse stanno accanto al round e lasciano più spazio al foglio.",
-				"I numeri dei dadi hanno lo stesso carattere dei menu.",
-				"Il bordo giallo di ciò che si può toccare è più sottile e non copre più le scritte.",
-				"Aprendo una finestra si sente un suono solo, non due insieme."
-			],
-			"en": [
-				"When a choice has many buttons, the one to go on always stays in sight. An arrow shows where you can scroll.",
-				"Rulebook and best scores are two icons next to the game's name.",
-				"Resources sit next to the round and leave more room for the sheet.",
-				"Dice numbers use the same font as the menus.",
-				"The yellow border of what you can tap is thinner and no longer covers the text.",
-				"Opening a window plays one sound, not two at once."
 			]
 		}
 	]

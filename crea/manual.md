@@ -431,8 +431,8 @@ quanto serve e se si può ancora ottenere, così chi perde capisce che cosa gli 
 - `label`: il nome.
 - `steps`: da 1 a 6 cose che servono, tutte insieme. Ognuna ha `label` (il nome), `value` (quanto se ne ha adesso, un valore) e
   `at_least` (alla fine ne servono almeno tante) oppure `at_most` (al massimo tante).
-- `reach` in un passo (facoltativo): il meglio a cui quel valore può ancora arrivare da qui alla fine. Se non basta, il gioco scrive
-  **Non più possibile in questa partita**. Senza `reach` l'obiettivo resta possibile fino alla fine.
+- `reach` in un passo (facoltativo): il meglio a cui quel valore può ancora arrivare da qui alla fine. Se non basta, l'obiettivo si
+  spegne. Senza `reach` resta acceso fino alla fine.
 - `halves` in un passo (facoltativo): con `true` il valore conta delle metà, e 25 si legge 12,5.
 - `main` (facoltativo): con `true` sta sempre in cima. È per l'obiettivo che fa vincere.
 - `note` (facoltativo): una frase breve, per esempio il premio.

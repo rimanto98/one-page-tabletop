@@ -425,8 +425,8 @@ whether you can still get it, so a player who loses understands what was missing
 - `label`: the name.
 - `steps`: from 1 to 6 things you need, all together. Each has `label` (the name), `value` (how much you have now, a value) and
   `at_least` (you need at least that many at the end) or `at_most` (at most that many).
-- `reach` in a step (optional): the best that value can still get to by the end. If it isn't enough, the game writes
-  **No longer possible in this game**. Without `reach` the goal stays possible until the end.
+- `reach` in a step (optional): the best that value can still get to by the end. If it isn't enough, the goal is
+  dimmed. Without `reach` it stays lit until the end.
 - `halves` in a step (optional): with `true` the value counts halves, and 25 reads 12.5.
 - `main` (optional): with `true` it always stays at the top. It is for the goal that wins the game.
 - `note` (optional): a short sentence, for example the reward.
