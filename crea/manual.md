@@ -411,7 +411,8 @@ punti). Quelle che servono a ogni mossa restano anche sempre in vista, in alto n
 - `value`: quanto se ne ha, un valore (pagina **Quando si segna una casella**, sezione **Valori e contatori**), per esempio
   `{"counter": "coins"}` o `{"stack": "deck", "read": "count"}`.
 - `max` (facoltativo): quante se ne possono avere, un numero o un valore. Si legge **3/10**.
-- `always` (facoltativo): con `true` resta sempre in vista. Al massimo 5, con nomi corti.
+- `always` (facoltativo): con `true` sta in vista accanto al round, se c'è posto. Al massimo 5, con nomi corti e le più importanti per prime:
+  su uno schermo stretto si vedono solo le prime, e tutte restano nel riquadro dei punti.
 
 ```json
 {"counters": {"coins": {"label": "Monete", "max": 10}, "lives": {"label": "Vite", "start": 3}}, "resources": [{"label": "Monete", "value": {"counter": "coins"}, "max": 10, "always": true}, {"label": "Vite", "value": {"counter": "lives"}}]}

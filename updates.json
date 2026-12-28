@@ -1,28 +1,47 @@
 {
-	"version": "2026.12.26-1445",
+	"version": "2026.12.28-1651",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1445/One-Page-Tabletop.exe",
-			"bytes": 117046432,
-			"sha256": "2303fec684ac527683eb12fecc871d11a0b22db54a385acf1535d3d2b5d08cfe"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1651/One-Page-Tabletop.exe",
+			"bytes": 117050104,
+			"sha256": "446d3ef0614600a672027eaf4ab01cafb61a63f8b53681b3a7761c763a1a80da"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1445/One-Page-Tabletop.apk",
-			"bytes": 33542590,
-			"sha256": "36e56460f2961cf40f980934c7ba7177751ce1d01a39965748fff3d7a2055ab3"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1651/One-Page-Tabletop.apk",
+			"bytes": 33542753,
+			"sha256": "efea025aed849fb41bda6367bd2271c035900716e19bc8e2028eb4c9b6e82730"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1445/One-Page-Tabletop-Creator.exe",
-			"bytes": 116118720,
-			"sha256": "25f7d6de5ac48648eef3ab8950dd9385fab2f40b984c7d6616ed7ee436556685"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1651/One-Page-Tabletop-Creator.exe",
+			"bytes": 116122696,
+			"sha256": "52540b7dd513cf42fdfb0c012c74a91cf7e28675c5daef5f530c57f42d60515a"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.26-1445/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30643570,
-			"sha256": "3c5e1caa4a31eec75e25a8c8011b21ca0526b502c44c29dd78247fa4ec796cf9"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1651/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30646487,
+			"sha256": "fb7d1467c5649695fbd3b673f34b0bc20215bcfb51fcf76682aa1e4ff571a324"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-1651",
+			"it": [
+				"Quando una scelta ha tanti pulsanti, quello per continuare resta sempre in vista. Una freccia dice dove si può scorrere.",
+				"Regolamento e migliori punteggi sono due icone accanto al nome del gioco.",
+				"Le risorse stanno accanto al round e lasciano più spazio al foglio.",
+				"I numeri dei dadi hanno lo stesso carattere dei menu.",
+				"Il bordo giallo di ciò che si può toccare è più sottile e non copre più le scritte.",
+				"Aprendo una finestra si sente un suono solo, non due insieme."
+			],
+			"en": [
+				"When a choice has many buttons, the one to go on always stays in sight. An arrow shows where you can scroll.",
+				"Rulebook and best scores are two icons next to the game's name.",
+				"Resources sit next to the round and leave more room for the sheet.",
+				"Dice numbers use the same font as the menus.",
+				"The yellow border of what you can tap is thinner and no longer covers the text.",
+				"Opening a window plays one sound, not two at once."
+			]
+		},
 		{
 			"version": "2026.12.26-1445",
 			"it": [
@@ -154,17 +173,6 @@
 			],
 			"en": [
 				"While a game update downloads or many games are imported, a bar shows how far along it is."
-			]
-		},
-		{
-			"version": "2026.12.24-2227",
-			"it": [
-				"Se un gioco ha una versione nuova, la sua pagina lo dice: **Aggiorna** la scarica e tiene i punteggi.",
-				"Per chi crea: la voce **updates** del game.json, con l'indirizzo dell'elenco dei propri giochi."
-			],
-			"en": [
-				"If a game has a new version, its page says so: **Update** downloads it and keeps your scores.",
-				"For creators: the **updates** entry of the game.json, with the address of the list of your games."
 			]
 		}
 	]

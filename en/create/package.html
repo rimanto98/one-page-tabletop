@@ -9,7 +9,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../img/icon-192.png">
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
-<link rel="stylesheet" href="../../site.css?v=20261226T134731">
+<link rel="stylesheet" href="../../site.css?v=20261228T155411">
 <link rel="alternate" hreflang="it" href="../../crea/package.html">
 </head>
 <body data-copy="Copy" data-copy-message="Copy the message" data-copied="Copied">
@@ -114,7 +114,7 @@ music/01_theme.ogg</code></pre>
 <p>In the example players choose <b>Facile</b> or <b>Normale</b>; the rules read 3 or 5 with <code>{&quot;option&quot;: &quot;level&quot;}</code> (for example in a <code>set</code> of the <code>flow</code> setup, or in a <code>case</code>), and the best scores have a ranking for each. Options work outside the <code>flow</code> too. The automatic player of <b>Try</b> picks them at random; <b><a href="tutorial.html">Learn to play</a></b> uses its own (<code>options</code> of the tutorial, page <b><a href="tutorial.html">Learn to play</a></b>).</p>
 <h2 id="resources-in-sight">Resources in sight</h2>
 <p>In <code>rules</code>, <code>resources</code> lists what the player has and must be able to check at any time: coins, lives, keys, cards left in the deck. The game panel shows them all when <b><a href="scoring.html">Points</a></b> is tapped (the box is called <b>Resources</b> if the game has no points). Those needed at every move also stay always in sight, at the top of the panel. Each resource has:</p>
-<ul><li><code>label</code>: the name, with the same word printed on the sheet or on the cards.</li><li><code>value</code>: how much of it they have, a value (page <b><a href="conditions.html">When a box can be marked</a></b>, section <b><a href="conditions.html#values-and-counters">Values and counters</a></b>), for example <code>{&quot;counter&quot;: &quot;coins&quot;}</code> or <code>{&quot;stack&quot;: &quot;deck&quot;, &quot;read&quot;: &quot;count&quot;}</code>.</li><li><code>max</code> (optional): how many they can have, a number or a value. It reads <b>3/10</b>.</li><li><code>always</code> (optional): with <code>true</code> it stays always in sight. At most 5, with short names.</li></ul>
+<ul><li><code>label</code>: the name, with the same word printed on the sheet or on the cards.</li><li><code>value</code>: how much of it they have, a value (page <b><a href="conditions.html">When a box can be marked</a></b>, section <b><a href="conditions.html#values-and-counters">Values and counters</a></b>), for example <code>{&quot;counter&quot;: &quot;coins&quot;}</code> or <code>{&quot;stack&quot;: &quot;deck&quot;, &quot;read&quot;: &quot;count&quot;}</code>.</li><li><code>max</code> (optional): how many they can have, a number or a value. It reads <b>3/10</b>.</li><li><code>always</code> (optional): with <code>true</code> it stays in sight next to the round, if there is room. At most 5, with short names and the most important first: a narrow screen shows only the first ones, and all of them stay in the points box.</li></ul>
 <pre><code class="language-json">{&quot;counters&quot;: {&quot;coins&quot;: {&quot;label&quot;: &quot;Coins&quot;, &quot;max&quot;: 10}, &quot;lives&quot;: {&quot;label&quot;: &quot;Lives&quot;, &quot;start&quot;: 3}}, &quot;resources&quot;: [{&quot;label&quot;: &quot;Coins&quot;, &quot;value&quot;: {&quot;counter&quot;: &quot;coins&quot;}, &quot;max&quot;: 10, &quot;always&quot;: true}, {&quot;label&quot;: &quot;Lives&quot;, &quot;value&quot;: {&quot;counter&quot;: &quot;lives&quot;}}]}</code></pre>
 <p>Rule: if players need to know how much of something they have to decide a move, that thing goes in the resources. It gets <code>always</code> if it is needed almost every turn. Everyone can look at the others' resources: a <code>hidden</code> counter can't be listed, nor can what face-down cards must keep secret. A bubble of <b><a href="tutorial.html">Learn to play</a></b> points at them with <code>&quot;at&quot;: &quot;resources&quot;</code>.</p>
 			<nav class="pager" aria-label="Manual pages"><a class="key previous" href="start.html" rel="prev" title="Previous page"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Create your game</span></a><a class="key next" href="round.html" rel="next" title="Next page"><span>The round: dice, cards and the end of the game</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
@@ -123,7 +123,7 @@ music/01_theme.ogg</code></pre>
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../../licenze.txt">Licences</a></footer>
 </main>
-<script src="../../site.js?v=20261226T134731"></script>
+<script src="../../site.js?v=20261228T155411"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

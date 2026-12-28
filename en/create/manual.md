@@ -405,7 +405,8 @@ needed at every move also stay always in sight, at the top of the panel. Each re
 - `value`: how much of it they have, a value (page **When a box can be marked**, section **Values and counters**), for example
   `{"counter": "coins"}` or `{"stack": "deck", "read": "count"}`.
 - `max` (optional): how many they can have, a number or a value. It reads **3/10**.
-- `always` (optional): with `true` it stays always in sight. At most 5, with short names.
+- `always` (optional): with `true` it stays in sight next to the round, if there is room. At most 5, with short names and the most important
+  first: a narrow screen shows only the first ones, and all of them stay in the points box.
 
 ```json
 {"counters": {"coins": {"label": "Coins", "max": 10}, "lives": {"label": "Lives", "start": 3}}, "resources": [{"label": "Coins", "value": {"counter": "coins"}, "max": 10, "always": true}, {"label": "Lives", "value": {"counter": "lives"}}]}

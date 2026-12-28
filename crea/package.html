@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261226T134731">
+<link rel="stylesheet" href="../site.css?v=20261228T155411">
 <link rel="alternate" hreflang="en" href="../en/create/package.html">
 </head>
 <body data-copy="Copia" data-copy-message="Copia il messaggio" data-copied="Copiato">
@@ -114,7 +114,7 @@ music/01_theme.ogg</code></pre>
 <p>Nell'esempio chi gioca sceglie <b>Facile</b> o <b>Normale</b>; le regole leggono 3 o 5 con <code>{&quot;option&quot;: &quot;level&quot;}</code> (per esempio in un <code>set</code> della preparazione del <code>flow</code>, o in un <code>case</code>), e i migliori punteggi hanno una classifica per ognuna. Le opzioni valgono anche fuori dal <code>flow</code>. Il giocatore automatico di <b>Prova</b> le sceglie a caso; <b><a href="tutorial.html">Impara a giocare</a></b> usa le sue (<code>options</code> del tutorial, pagina <b><a href="tutorial.html">Impara a giocare</a></b>).</p>
 <h2 id="risorse-in-vista">Risorse in vista</h2>
 <p>In <code>rules</code>, <code>resources</code> elenca ciò che chi gioca ha e deve poter controllare quando vuole: monete, vite, chiavi, carte rimaste nel mazzo. Il pannello della partita le mostra tutte toccando <b>Punti</b> (il riquadro si chiama <b>Risorse</b> se il gioco non ha punti). Quelle che servono a ogni mossa restano anche sempre in vista, in alto nel pannello. Ogni risorsa ha:</p>
-<ul><li><code>label</code>: il nome, con la stessa parola che si legge sul foglio o sulle carte.</li><li><code>value</code>: quanto se ne ha, un valore (pagina <b><a href="conditions.html">Quando si segna una casella</a></b>, sezione <b><a href="conditions.html#valori-e-contatori">Valori e contatori</a></b>), per esempio <code>{&quot;counter&quot;: &quot;coins&quot;}</code> o <code>{&quot;stack&quot;: &quot;deck&quot;, &quot;read&quot;: &quot;count&quot;}</code>.</li><li><code>max</code> (facoltativo): quante se ne possono avere, un numero o un valore. Si legge <b>3/10</b>.</li><li><code>always</code> (facoltativo): con <code>true</code> resta sempre in vista. Al massimo 5, con nomi corti.</li></ul>
+<ul><li><code>label</code>: il nome, con la stessa parola che si legge sul foglio o sulle carte.</li><li><code>value</code>: quanto se ne ha, un valore (pagina <b><a href="conditions.html">Quando si segna una casella</a></b>, sezione <b><a href="conditions.html#valori-e-contatori">Valori e contatori</a></b>), per esempio <code>{&quot;counter&quot;: &quot;coins&quot;}</code> o <code>{&quot;stack&quot;: &quot;deck&quot;, &quot;read&quot;: &quot;count&quot;}</code>.</li><li><code>max</code> (facoltativo): quante se ne possono avere, un numero o un valore. Si legge <b>3/10</b>.</li><li><code>always</code> (facoltativo): con <code>true</code> sta in vista accanto al round, se c'è posto. Al massimo 5, con nomi corti e le più importanti per prime: su uno schermo stretto si vedono solo le prime, e tutte restano nel riquadro dei punti.</li></ul>
 <pre><code class="language-json">{&quot;counters&quot;: {&quot;coins&quot;: {&quot;label&quot;: &quot;Monete&quot;, &quot;max&quot;: 10}, &quot;lives&quot;: {&quot;label&quot;: &quot;Vite&quot;, &quot;start&quot;: 3}}, &quot;resources&quot;: [{&quot;label&quot;: &quot;Monete&quot;, &quot;value&quot;: {&quot;counter&quot;: &quot;coins&quot;}, &quot;max&quot;: 10, &quot;always&quot;: true}, {&quot;label&quot;: &quot;Vite&quot;, &quot;value&quot;: {&quot;counter&quot;: &quot;lives&quot;}}]}</code></pre>
 <p>Regola: se per decidere una mossa serve sapere quanto si ha di qualcosa, quella cosa va tra le risorse. Va con <code>always</code> se serve quasi a ogni turno. Tutti possono guardare le risorse degli altri: un contatore <code>hidden</code> non si può mettere, e nemmeno ciò che le carte coperte devono tenere segreto. Un fumetto di <b><a href="tutorial.html">Impara a giocare</a></b> le indica con <code>&quot;at&quot;: &quot;resources&quot;</code>.</p>
 			<nav class="pager" aria-label="Pagine del manuale"><a class="key previous" href="start.html" rel="prev" title="Pagina prima"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Crea il tuo gioco</span></a><a class="key next" href="round.html" rel="next" title="Pagina dopo"><span>Il round: dadi, carte e fine della partita</span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></a></nav>
@@ -123,7 +123,7 @@ music/01_theme.ogg</code></pre>
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licenze</a></footer>
 </main>
-<script src="../site.js?v=20261226T134731"></script>
+<script src="../site.js?v=20261228T155411"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
