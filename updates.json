@@ -1,28 +1,39 @@
 {
-	"version": "2026.12.28-1936",
+	"version": "2026.12.28-2000",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1936/One-Page-Tabletop.exe",
-			"bytes": 117228136,
-			"sha256": "9d78a75c30962de67c36bb2fe01ed8da0c2eeb41ef6e4348585fa8449bda6082"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2000/One-Page-Tabletop.exe",
+			"bytes": 117234336,
+			"sha256": "cb37899b189e836e016d559c23081968621b4d44c90324285f8aa0687628ba0d"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1936/One-Page-Tabletop.apk",
-			"bytes": 33710708,
-			"sha256": "c71acbaccbf861a4dc8df2ba216dd3e7ed6c1161b237ff5faaa457f99e19fcf7"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2000/One-Page-Tabletop.apk",
+			"bytes": 33710865,
+			"sha256": "65e7102dc2007553cd62883b70f84ea793247de8ba6cfbb3b02f73f380d44b7a"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1936/One-Page-Tabletop-Creator.exe",
-			"bytes": 116386456,
-			"sha256": "b9ea827ae60b7d9454e7c7a64f9fa28b6e93471f03accf9c98aa14d7d58a2161"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2000/One-Page-Tabletop-Creator.exe",
+			"bytes": 116392832,
+			"sha256": "b8a5cf05e1fc0e6c71aa5212ccc12999e5257d1470b6f9c65d532f484e8f2f00"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1936/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30847081,
-			"sha256": "1536699bae88c033c94cd9b457f34684e6ed2dd2f07a91847199c3fa4870362a"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2000/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30853056,
+			"sha256": "fc396e5f961b0320a3ac14ad7d9f527472056c39fb3b2da3e6df12d85f7799a7"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-2000",
+			"it": [
+				"Un obiettivo resta sempre in vista durante la partita e dice a che punto sei. Toccalo per vederli tutti e scegliere quale seguire.",
+				"Il riquadro **Punti** ora si chiama **Info**: ci trovi le risorse e i punti voce per voce."
+			],
+			"en": [
+				"One goal always stays in sight during the game and says how far you are. Tap it to see them all and choose which one to follow.",
+				"The **Points** box is now called **Info**: it holds your resources and your points, entry by entry."
+			]
+		},
 		{
 			"version": "2026.12.28-1936",
 			"it": [
@@ -146,23 +157,6 @@
 				"The list of choices scrolls with your finger and stays where it was after a tap.",
 				"On the game page the name has the full width. Rulebook and best scores are two buttons on the players row.",
 				"Creators can make choices that are switched on and off with a tap."
-			]
-		},
-		{
-			"version": "2026.12.28-1716",
-			"it": [
-				"All'avvio l'app mostra la sua icona su sfondo scuro, al posto del logo di Godot.",
-				"**Annulla** funziona anche dopo aver mescolato un mazzo coperto: si ferma solo quando hai visto qualcosa di nuovo.",
-				"Chi crea può fare giochi molto più ricchi: aste, scambi e risposte nel turno di un altro, carte che valgono finché sono in gioco, premi per posto, costi pagabili con altre risorse, giocatori eliminati.",
-				"Il manuale spiega ogni regola nuova con un esempio da copiare.",
-				"Per giocare online insieme serve a tutti questa versione dell'app."
-			],
-			"en": [
-				"The app now opens with its own icon on a dark background, instead of the Godot logo.",
-				"**Undo** also works after shuffling a face-down deck: it stops only when you have seen something new.",
-				"Creators can make much richer games: auctions, trades and answers during someone else's turn, cards that count while they are in play, prizes by rank, costs paid with other resources, eliminated players.",
-				"The manual explains every new rule with an example to copy.",
-				"To play online together, everyone needs this version of the app."
 			]
 		}
 	]

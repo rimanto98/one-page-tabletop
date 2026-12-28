@@ -9,7 +9,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../img/icon-192.png">
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
-<link rel="stylesheet" href="../../site.css?v=20261228T183918">
+<link rel="stylesheet" href="../../site.css?v=20261228T190301">
 <link rel="alternate" hreflang="it" href="../../crea/scoring.html">
 </head>
 <body data-copy="Copy" data-copy-message="Copy the message" data-copied="Copied">
@@ -32,8 +32,8 @@
 		<article class="card manual-page">
 <h1 id="points">Points</h1>
 <blockquote><p>This page explains the <code>scoring</code>, <code>tiebreak</code> and <code>lowest_wins</code> entries. A game's rules go in the <code>rules</code> section of the <code>game.json</code>, the file the creator program prepares for you (page <b><a href="package.html">The game file and the sheet</a></b>).</p><p><b>Is an AI writing the rules?</b> This page is already in the text you copy with <b>Copy for the AI</b>: you don't have to give it separately. All the steps are on the page <b><a href="ai.html">Writing the rules with an AI</a></b>.</p></blockquote>
-<p>The <code>scoring</code> entry is the list of score entries: a player's points are their sum. Each entry has a <code>type</code>, a <code>label</code> (the entry's name in the score box, usually the letter printed on the sheet) and the data of its type. Points are shown entry by entry during the game (<b>Points</b>) and at the end.</p>
-<p><b>A game without points</b> has no <code>scoring</code> entry: you just win or lose (with the end of the game flow, section <b>The course of the game</b> of the page <b><a href="round.html">The round: dice, cards and the end of the game</a></b>, or with the goal of the pieces). Then the app shows neither <b>Points</b> nor best scores, and the end says <b>Victory</b> or <b>Defeat</b>. Don't add points the rulebook doesn't have. If only bigger groups score points, every entry has <code>&quot;if&quot;: [{&quot;type&quot;: &quot;compare&quot;, &quot;value&quot;: {&quot;players&quot;: true}, &quot;min&quot;: 2}]</code>: alone, the game shows no points and ends with <b>Victory</b> or <b>Defeat</b>.</p>
+<p>The <code>scoring</code> entry is the list of score entries: a player's points are their sum. Each entry has a <code>type</code>, a <code>label</code> (the entry's name in the score box, usually the letter printed on the sheet) and the data of its type. Points are shown entry by entry during the game (<b>Info</b>) and at the end.</p>
+<p><b>A game without points</b> has no <code>scoring</code> entry: you just win or lose (with the end of the game flow, section <b>The course of the game</b> of the page <b><a href="round.html">The round: dice, cards and the end of the game</a></b>, or with the goal of the pieces). Then the app shows neither points nor best scores, and the end says <b>Victory</b> or <b>Defeat</b>. Don't add points the rulebook doesn't have. If only bigger groups score points, every entry has <code>&quot;if&quot;: [{&quot;type&quot;: &quot;compare&quot;, &quot;value&quot;: {&quot;players&quot;: true}, &quot;min&quot;: 2}]</code>: alone, the game shows no points and ends with <b>Victory</b> or <b>Defeat</b>.</p>
 <pre><code class="language-json">{
   &quot;scoring&quot;: [
     {&quot;label&quot;: &quot;B&quot;, &quot;type&quot;: &quot;per_complete_group&quot;, &quot;groups&quot;: [&quot;grid_c1&quot;, &quot;grid_c2&quot;], &quot;points&quot;: 3},
@@ -110,7 +110,7 @@
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../../licenze.txt">Licences</a></footer>
 </main>
-<script src="../../site.js?v=20261228T183918"></script>
+<script src="../../site.js?v=20261228T190301"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

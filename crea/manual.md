@@ -404,8 +404,7 @@ le sue (`options` del tutorial, pagina **Impara a giocare**).
 ## Risorse in vista
 
 In `rules`, `resources` elenca ciò che chi gioca ha e deve poter controllare quando vuole: monete, vite, chiavi, carte rimaste
-nel mazzo. Il pannello della partita le mostra tutte toccando **Punti** (il riquadro si chiama **Risorse** se il gioco non ha
-punti). Quelle che servono a ogni mossa restano anche sempre in vista, in alto nel pannello. Ogni risorsa ha:
+nel mazzo. Il pannello della partita le mostra tutte toccando **Info**. Quelle che servono a ogni mossa restano anche sempre in vista, in alto nel pannello. Ogni risorsa ha:
 
 - `label`: il nome, con la stessa parola che si legge sul foglio o sulle carte.
 - `value`: quanto se ne ha, un valore (pagina **Quando si segna una casella**, sezione **Valori e contatori**), per esempio
@@ -424,9 +423,9 @@ carte coperte devono tenere segreto. Un fumetto di **Impara a giocare** le indic
 
 ## Obiettivi in vista
 
-In `rules`, `goals` elenca ciò a cui si può puntare: come si vince, i premi, i traguardi facoltativi. Il gioco li mostra nel
-riquadro **Punti**, nel menu della partita alla voce **Obiettivi** e nella schermata di fine partita. Per ognuno dice quanto si ha,
-quanto serve e se si può ancora ottenere, così chi perde capisce che cosa gli è mancato. Ogni obiettivo ha:
+In `rules`, `goals` elenca ciò a cui si può puntare: come si vince, i premi, i traguardi facoltativi. Una riga del
+pannello ne tiene uno sempre in vista e dice a che punto si è. Toccandola si apre l'elenco di tutti e si sceglie quale seguire. Si
+rivedono a fine partita, così chi perde capisce che cosa gli è mancato. Ogni obiettivo ha:
 
 - `label`: il nome.
 - `steps`: da 1 a 6 cose che servono, tutte insieme. Ognuna ha `label` (il nome), `value` (quanto se ne ha adesso, un valore) e
@@ -434,7 +433,7 @@ quanto serve e se si può ancora ottenere, così chi perde capisce che cosa gli 
 - `reach` in un passo (facoltativo): il meglio a cui quel valore può ancora arrivare da qui alla fine. Se non basta, l'obiettivo si
   spegne. Senza `reach` resta acceso fino alla fine.
 - `halves` in un passo (facoltativo): con `true` il valore conta delle metà, e 25 si legge 12,5.
-- `main` (facoltativo): con `true` sta sempre in cima. È per l'obiettivo che fa vincere.
+- `main` (facoltativo): con `true` sta sempre in cima ed è quello in vista all'inizio. È per l'obiettivo che fa vincere.
 - `note` (facoltativo): una frase breve, per esempio il premio.
 - `if` (facoltativo): condizioni senza casella. L'obiettivo si vede solo quando valgono, per esempio a un certo livello di difficoltà.
 - `earned` (facoltativo): condizioni che dicono che è già stato guadagnato in una partita precedente.
@@ -448,7 +447,8 @@ riparano, quindi il meglio a cui si può arrivare è il numero di adesso.
 
 Regola: `reach` non deve mai essere troppo pessimista. Se il conto esatto è difficile, usa un numero più generoso del vero: è peggio
 dire che un obiettivo è perso quando non lo è. Gli obiettivi non cambiano le regole: premi e fine della partita si scrivono dove si
-scrivono di solito. Come per le risorse, un contatore `hidden` non si può mettere.
+scrivono di solito. Come per le risorse, un contatore `hidden` non si può mettere. Un fumetto di **Impara a
+giocare** indica la riga con `"at": "goals"`.
 
 
 # Il round: dadi, carte e fine della partita
@@ -3679,10 +3679,10 @@ In partita i poteri disponibili sono pulsanti accanto alle azioni.
 
 La voce `scoring` è l'elenco delle voci di punteggio: i punti di un giocatore sono la loro somma. Ogni voce ha un
 `type`, un `label` (il nome della voce nel riquadro dei punti, di solito la lettera stampata sul foglio) e i dati del
-suo tipo. I punti si vedono durante la partita voce per voce (**Punti**) e a fine partita.
+suo tipo. I punti si vedono durante la partita voce per voce (**Info**) e a fine partita.
 
 **Un gioco senza punti** non ha la voce `scoring`: si vince o si perde e basta (con la fine del corso della partita,
-sezione **Il corso della partita** della pagina **Il round: dadi, carte e fine della partita**, o con l'obiettivo delle pedine). Allora l'app non mostra **Punti** né i migliori
+sezione **Il corso della partita** della pagina **Il round: dadi, carte e fine della partita**, o con l'obiettivo delle pedine). Allora l'app non mostra punti né i migliori
 punteggi, e la fine dice **Vittoria** o **Sconfitta**. Non aggiungere punti che il regolamento non ha.
 Se i punti ci sono solo in tanti, ogni voce ha `"if": [{"type": "compare", "value": {"players": true}, "min": 2}]`: da soli il
 gioco non mostra punti e finisce con **Vittoria** o **Sconfitta**.
@@ -4143,7 +4143,8 @@ Ogni passo:
 - `player`: il giocatore che fa la mossa o di cui si guarda il foglio (di base 0, il primo).
 - `show`: caselle o gruppi da far vedere sul foglio.
 - `at`: dove punta il fumetto fuori dal foglio: `dice` (i dadi), `confirm` (il pulsante di conferma), `score` (i
-  punti), `menu` (il menu), `players` (i giocatori), `choices` (i pulsanti delle scelte).
+  punti), `menu` (il menu), `players` (i giocatori), `choices` (i pulsanti delle scelte),
+  `resources` (le risorse), `goals` (la riga degli obiettivi).
 
 **Controlla** gioca i passi uno per uno e dice quelli che non vanno (una casella che non si può segnare con quei dadi,
 una scelta che non c'è). Avvisa anche se il tutorial manca, se fa giocare un terzo turno, se con più pulsanti accesi la

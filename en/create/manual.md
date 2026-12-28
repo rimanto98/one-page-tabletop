@@ -398,7 +398,7 @@ page **Learn to play**).
 ## Resources in sight
 
 In `rules`, `resources` lists what the player has and must be able to check at any time: coins, lives, keys, cards left in the
-deck. The game panel shows them all when **Points** is tapped (the box is called **Resources** if the game has no points). Those
+deck. The game panel shows them all when **Info** is tapped. Those
 needed at every move also stay always in sight, at the top of the panel. Each resource has:
 
 - `label`: the name, with the same word printed on the sheet or on the cards.
@@ -418,9 +418,9 @@ face-down cards must keep secret. A bubble of **Learn to play** points at them w
 
 ## Goals in view
 
-In `rules`, `goals` lists what players can aim for: how to win, the rewards, the optional achievements. The game shows them in
-the **Points** box, in the game menu under **Goals** and on the end screen. For each one it says how much you have, how much you need and
-whether you can still get it, so a player who loses understands what was missing. Each goal has:
+In `rules`, `goals` lists what players can aim for: how to win, the rewards, the optional achievements. A line of the
+panel always keeps one in sight and says how far you are. Tapping it opens the list of all of them, where you choose which one to
+follow. They appear again at the end of the game, so a player who loses understands what was missing. Each goal has:
 
 - `label`: the name.
 - `steps`: from 1 to 6 things you need, all together. Each has `label` (the name), `value` (how much you have now, a value) and
@@ -428,7 +428,7 @@ whether you can still get it, so a player who loses understands what was missing
 - `reach` in a step (optional): the best that value can still get to by the end. If it isn't enough, the goal is
   dimmed. Without `reach` it stays lit until the end.
 - `halves` in a step (optional): with `true` the value counts halves, and 25 reads 12.5.
-- `main` (optional): with `true` it always stays at the top. It is for the goal that wins the game.
+- `main` (optional): with `true` it always stays at the top and is the one in sight at the start. It is for the goal that wins the game.
 - `note` (optional): a short sentence, for example the reward.
 - `if` (optional): conditions without a space. The goal shows only when they hold, for example at a certain difficulty.
 - `earned` (optional): conditions that say it was already earned in an earlier game.
@@ -442,7 +442,7 @@ best you can get to is the current number.
 
 Rule: `reach` must never be too pessimistic. If the exact count is hard, use a number more generous than the truth: it is worse to say a
 goal is lost when it isn't. Goals don't change the rules: rewards and the end of the game are written where they usually are. As with
-resources, a `hidden` counter can't be listed.
+resources, a `hidden` counter can't be listed. A bubble of **Learn to play** points at the line with `"at": "goals"`.
 
 
 # The round: dice, cards and the end of the game
@@ -3675,10 +3675,10 @@ During the game the available powers are buttons next to the actions.
 
 The `scoring` entry is the list of score entries: a player's points are their sum. Each entry has a `type`, a `label`
 (the entry's name in the score box, usually the letter printed on the sheet) and the data of its type. Points are shown
-entry by entry during the game (**Points**) and at the end.
+entry by entry during the game (**Info**) and at the end.
 
 **A game without points** has no `scoring` entry: you just win or lose (with the end of the game flow, section **The course of the game** of the
-page **The round: dice, cards and the end of the game**, or with the goal of the pieces). Then the app shows neither **Points** nor best scores, and the end says
+page **The round: dice, cards and the end of the game**, or with the goal of the pieces). Then the app shows neither points nor best scores, and the end says
 **Victory** or **Defeat**. Don't add points the rulebook doesn't have.
 If only bigger groups score points, every entry has `"if": [{"type": "compare", "value": {"players": true}, "min": 2}]`: alone, the
 game shows no points and ends with **Victory** or **Defeat**.
@@ -4138,7 +4138,8 @@ Each step:
 - `player`: the player who makes the move or whose sheet is shown (default 0, the first).
 - `show`: boxes or groups to show on the sheet.
 - `at`: where the bubble points outside the sheet: `dice` (the dice), `confirm` (the confirm button), `score` (the
-  points), `menu` (the menu), `players` (the players), `choices` (the choice buttons).
+  points), `menu` (the menu), `players` (the players), `choices` (the choice buttons),
+  `resources` (the resources), `goals` (the line of the goals).
 
 **Check** plays the steps one by one and lists those that don't work (a box that cannot be marked with those dice, a
 choice that isn't there). It also warns if the tutorial is missing, if it plays a third turn, if with more than one button lit
