@@ -820,6 +820,7 @@ si segna una stella.
   scelgono più cose insieme e si può cambiare idea. Es. con un contatore che vale 1 se la voce è scelta:
   `"chosen": [{"type": "counter", "counter": "cloak", "min": 1}]`. Nel `do` un `if` con la stessa condizione riporta il
   contatore a 0 se c'è già e se no lo mette a 1. Servono anche `again` e un pulsante `done` per andare avanti.
+  Il riepilogo lo scrive l'app: prima del tuo `text` dice quali voci sono scelte, quindi nel `text` basta dire che cosa fare.
 - `hide`: `true` = i pulsanti spenti non si vedono (un menu lungo di cui servono poche voci). Senza, restano in vista
   spenti.
 - Se nessun pulsante è acceso la scelta si salta. Nella cronologia resta il pulsante scelto.

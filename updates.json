@@ -1,28 +1,39 @@
 {
-	"version": "2026.12.28-1829",
+	"version": "2026.12.28-1838",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1829/One-Page-Tabletop.exe",
-			"bytes": 117182520,
-			"sha256": "ea6dd4e9b04c38485fd617c92dd136dd124d30e2cb03beea64593ab926cf9f70"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1838/One-Page-Tabletop.exe",
+			"bytes": 117184264,
+			"sha256": "f191dc70d583c22659fbaad4c5efa1a39b66071b3d30a195c59035a20e4c983c"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1829/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1838/One-Page-Tabletop.apk",
 			"bytes": 33660682,
-			"sha256": "d3cfdb68e9c9d98a5786be83080283665427eba4d96711effa30c947df792493"
+			"sha256": "8b5e6de1fa451bffeb4cfa525c9e7c4c1fa811f5bb239441ae8357e51ba2701f"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1829/One-Page-Tabletop-Creator.exe",
-			"bytes": 116335304,
-			"sha256": "a569989518fd00c3c57c6b57e52669701b27daca6039ee4ab30c6ccf6cae570d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1838/One-Page-Tabletop-Creator.exe",
+			"bytes": 116337304,
+			"sha256": "70a02ec6204bc6f101f8905c6bbf0852a36f6a361fbdd65a105d3f50042aac2c"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1829/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30801864,
-			"sha256": "8f6ba44344b957ae06ce15027776fad8015d71c24c217ed818ff91e9f104b89f"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1838/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30803487,
+			"sha256": "b60cdf1f4bcff46641d0ffaf70e2859e689d06d3d9518ad7b35bbce2edf84e75"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-1838",
+			"it": [
+				"Quando scegli più cose da un elenco, **Da fare** dice sempre quali hai scelto.",
+				"Scorrendo un elenco col dito, anche di lato, non si preme più un pulsante per sbaglio."
+			],
+			"en": [
+				"When you choose several things from a list, **To do** always says which ones you chose.",
+				"Scrolling a list with your finger, even sideways, no longer presses a button by mistake."
+			]
+		},
 		{
 			"version": "2026.12.28-1829",
 			"it": [
@@ -168,19 +179,6 @@
 				"In the creator program, **Check** warns if **Learn to play** is missing or doesn't explain a button or a place on the sheet.",
 				"The manual explains how to write a complete tutorial that teaches the game without reading the rulebook.",
 				"In games that count points only with more players, a solo game ends with just **Victory** or **Defeat**."
-			]
-		},
-		{
-			"version": "2026.12.26-0032",
-			"it": [
-				"Creare un gioco è più semplice: dal sito scarichi il kit, lo alleghi a una chat con un'IA insieme al foglio e al regolamento, e l'IA prepara il file del gioco. Meglio con un abbonamento.",
-				"Nel programma per creare, **Crea con una chat** spiega come farlo.",
-				"In **Impara a giocare** il fumetto non copre più i dadi con il telefono in orizzontale."
-			],
-			"en": [
-				"Creating a game is easier: download the kit from the site, attach it to a chat with an AI together with the sheet and the rulebook, and the AI prepares the game file. Best with a paid plan.",
-				"In the creator program, **Create with a chat** explains how to do it.",
-				"In **Learn to play** the bubble no longer covers the dice when the phone is in landscape."
 			]
 		}
 	]
