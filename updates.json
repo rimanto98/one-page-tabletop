@@ -1,28 +1,45 @@
 {
-	"version": "2026.12.28-1651",
+	"version": "2026.12.28-1716",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1651/One-Page-Tabletop.exe",
-			"bytes": 117050104,
-			"sha256": "446d3ef0614600a672027eaf4ab01cafb61a63f8b53681b3a7761c763a1a80da"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1716/One-Page-Tabletop.exe",
+			"bytes": 117157872,
+			"sha256": "65f3d6fbbf894679cb513b928d7136f4f17fd252f586a6802bff702526effb9a"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1651/One-Page-Tabletop.apk",
-			"bytes": 33542753,
-			"sha256": "efea025aed849fb41bda6367bd2271c035900716e19bc8e2028eb4c9b6e82730"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1716/One-Page-Tabletop.apk",
+			"bytes": 33639357,
+			"sha256": "4981c7ceff58d8c0027c8f88d5deda92aad499be1d3bd2087f0c988c5e04f102"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1651/One-Page-Tabletop-Creator.exe",
-			"bytes": 116122696,
-			"sha256": "52540b7dd513cf42fdfb0c012c74a91cf7e28675c5daef5f530c57f42d60515a"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1716/One-Page-Tabletop-Creator.exe",
+			"bytes": 116306624,
+			"sha256": "188b5c38ee0ca32f95be660cc9f8548141a5d3b43a6c64f97eda32d0c42c1f45"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1651/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30646487,
-			"sha256": "fb7d1467c5649695fbd3b673f34b0bc20215bcfb51fcf76682aa1e4ff571a324"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1716/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30778304,
+			"sha256": "25da897d06315549396e319a50e497eed36b5d59b18c317514263292c8e7d25f"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-1716",
+			"it": [
+				"All'avvio l'app mostra la sua icona su sfondo scuro, al posto del logo di Godot.",
+				"**Annulla** funziona anche dopo aver mescolato un mazzo coperto: si ferma solo quando hai visto qualcosa di nuovo.",
+				"Chi crea può fare giochi molto più ricchi: aste, scambi e risposte nel turno di un altro, carte che valgono finché sono in gioco, premi per posto, costi pagabili con altre risorse, giocatori eliminati.",
+				"Il manuale spiega ogni regola nuova con un esempio da copiare.",
+				"Per giocare online insieme serve a tutti questa versione dell'app."
+			],
+			"en": [
+				"The app now opens with its own icon on a dark background, instead of the Godot logo.",
+				"**Undo** also works after shuffling a face-down deck: it stops only when you have seen something new.",
+				"Creators can make much richer games: auctions, trades and answers during someone else's turn, cards that count while they are in play, prizes by rank, costs paid with other resources, eliminated players.",
+				"The manual explains every new rule with an example to copy.",
+				"To play online together, everyone needs this version of the app."
+			]
+		},
 		{
 			"version": "2026.12.28-1651",
 			"it": [
@@ -164,15 +181,6 @@
 			],
 			"en": [
 				"The manual explains better how to write **Learn to play**: the goal and the turn in the first bubbles, every game word explained the first time, points with an example."
-			]
-		},
-		{
-			"version": "2026.12.25-0052",
-			"it": [
-				"Mentre si scarica un aggiornamento di un gioco o si importano tanti giochi, una barra dice a che punto si è."
-			],
-			"en": [
-				"While a game update downloads or many games are imported, a bar shows how far along it is."
 			]
 		}
 	]

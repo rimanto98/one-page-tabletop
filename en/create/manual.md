@@ -595,8 +595,9 @@ centre.
 With `flow` the game doesn't use the normal round: each turn does, one after the other, the actions written here.
 `playable`, `effects`, `counters` and `scoring` work as always. Actions run by themselves, except dice rolls (below,
 **Dice**), choices (**Choices**) and taps (**Boxes to tap**), which wait for the player; the turn ends with **Confirm**
-when the actions are over. Before confirming, **↶ Undo** takes back the last tap or choice; anything that leaves
-something to chance (a roll, a table, a drawn card) can't be undone, and neither can what came before it. The
+when the actions are over. Before confirming, **↶ Undo** takes back the last tap or choice; anything that shows
+something decided by chance (a roll, a table, a drawn card) can't be undone, and neither can what came before it.
+Shuffling a face-down deck shows nothing, so it can be undone. The
 examples use counters, numbers each player has (like the coins, `coins`): they are explained on the page **Effects,
 actions and powers**, section **Counters**.
 
@@ -618,7 +619,7 @@ actions and powers**, section **Counters**.
 ```
 
 - `players`: `"turns"` (default: taking turns; alone, just one) or `"together"` (everyone together, each on their own
-  sheet).
+  sheet); with `"table"` the round belongs to the whole table (below, **Asking the others**).
 - `rounds`: after that many rounds the game ends (optional: without it, it ends only with an ending). Taking turns, a
   round is one turn of each player: the `round` value counts rounds this way, and so do the panel and the history.
 - `setup`: each player's actions at the start of the game, once.
@@ -665,8 +666,8 @@ normal round, and these:
 - `each`: does the actions `do` once for each box of the choice `zones` (a choice of boxes as in `set` and `add`, page
   **Effects, actions and powers**, **Spots and selections of boxes**, decided at the start, at most 1000 boxes), in order; inside the round `"here"` is the box of
   that round, also in `{zone:here}`. The actions can wait for the player (a `choose`, a `touch`), and `stop` leaves the
-  round. With `"players": "all"` instead of `zones` it does the actions at once, once for each player, from the first, on
-  their sheet: only effects, `if` and `case`, and the values are theirs.
+  round. With `players` instead of `zones` it does the actions on other players'
+  sheets (below, **Another player**).
 
 Every action can have `log`: the history line (**What happened**) when it happens; with `"log": ""` the action writes
 nothing (useful for bookkeeping rolls and choices). The `log` of an `if` tells its `then`: it is written only when the conditions hold. A button of `choose` or `anytime` can have its own `log` too, in
@@ -1133,12 +1134,7 @@ group's boxes covered (not which ones are marked) and the counter as **?**.
 
 - The `reveal` action reveals a hidden group (`group`) or counter (`counter`) to everybody; with a hand (`hand`) the
   history says the cards each player is holding. At the end of the game everything can be seen.
-- `player` (in the `counter`, `compare`, `marked`, `any`, `not`, `group_complete`, `group_open`, `min_marked`
-  conditions, and in the `counter`, `marked` and `stack` values) looks at someone else's sheet: `next` the next player,
-  `previous` the previous one; only in conditions also `any_other` (at least one of the others) and `all_others` (all
-  the others). Playing alone there is nobody else and the condition doesn't hold. In values `player` can also be a
-  number or a value: the seat of the player to look at, from 0 (the current player too), for example
-  `{"counter": "gems", "player": {"counter": "turn_of"}}`.
+- `player` in conditions and values looks at someone else's sheet (below, **Another player**).
 - `secret`: `true` on `choose`, `touch`, `assign` or `play` keeps its history line secret: the others only read
   **Anna has chosen.** until the next round.
 - In **Here, taking turns** games, whoever looks at the screen is the player whose turn it is (when it changes, the **Pass to
@@ -1179,14 +1175,239 @@ names in texts and the victory of a team.
   a counter says who does something (the leader), write the new leader in another counter and copy it after the next
   wait, so only one player does it.
 - `{player:3}` in texts is the name of whoever sits in seat 3 (from 0, the first); `{player:leader}` the name of whoever
-  sits in the seat given by the counter `leader`. With a button per seat (and `hide`, so only the seats in play show) you
-  choose a player.
+  sits in the seat given by the counter `leader`. To choose a player there is `choose` with
+  `players` (below, **Another player**).
 - `winners` in an ending (in `end` or in the `end` action): the conditions that say who wins, checked on each player's
   sheet; everybody they hold for wins (a team), the others lose. It doesn't go with `who`: `"all"`. All together the game
   ends at once, without **Confirm**.
+- The points of a team: one more `scoring` entry with the partner's points, so both have the same total and the same
+  place. With four players, with whoever sits opposite: `{"type": "value", "label": "Partner", "value": {"counter": "coins", "player":
+  {"seat": true, "plus": 2, "mod": 4}}}`.
 
 In the example whoever sits in seats 0 and 2 is on the Sun team. Everybody chooses in secret, then waits for the others;
 when everybody has chosen, the history says who chose **Sole** and the Sun team wins.
+
+### Asking the others
+
+With `ask` the player whose turn it is stops and the others answer: an auction, a reaction to an attack, a trade, a secret
+vote, a lap where everybody does one thing until all have passed. Whoever answers does the `do` actions on their own sheet;
+then the asker's turn goes on. It works with `players` `"turns"` and `"table"`, not with `"together"`.
+
+```json
+{
+  "counters": {"coins": {"label": "Monete", "start": 4}, "offer": {"label": "Offerta", "scope": "shared"}, "best": {"label": "Migliore", "scope": "shared"}},
+  "flow": {
+    "players": "table",
+    "rounds": 3,
+    "turn": [
+      {"action": "ask", "players": "all", "until": "passed", "do": [
+        {"action": "choose", "text": "Che cosa fai?", "options": [
+          {"label": "Lavora", "note": "1 moneta", "do": [{"action": "add", "counter": "coins", "amount": 1}, {"action": "pass"}]},
+          {"label": "Compra una stella", "note": "2 monete", "if": [{"type": "counter", "counter": "coins", "min": 2}], "do": [{"action": "add", "counter": "coins", "amount": -2}, {"action": "mark_next", "group": "star"}]},
+          {"label": "Passo", "do": [{"action": "pass"}]}]}]},
+      {"action": "set", "counter": "offer", "amount": 0},
+      {"action": "ask", "players": "all", "until": "one_left", "do": [
+        {"action": "choose", "text": "Offerta: {counter:offer}", "options": [
+          {"label": "Rilancia di 1", "if": [{"type": "compare", "value": {"counter": "coins"}, "min": {"counter": "offer", "plus": 1}}], "do": [{"action": "add", "counter": "offer", "amount": 1}, {"action": "set", "counter": "best", "amount": {"seat": true}}]},
+          {"label": "Lascio", "do": [{"action": "pass"}]}]}]},
+      {"action": "ask", "players": {"counter": "best"}, "if": [{"type": "counter", "counter": "offer", "min": 1}], "do": [
+        {"action": "add", "counter": "coins", "amount": {"counter": "offer", "times": -1}}, {"action": "mark_next", "group": "star"}]}
+    ]
+  }
+}
+```
+
+In the example the round belongs to the whole table. First, one at a time, everybody buys stars until they work or pass;
+then there is an auction, until only one is left; at the end the highest bidder pays and marks a star.
+
+- `players` of the `flow`: `"table"`: a round belongs to the whole table, it isn't one player's turn. The `turn` actions are
+  done by whoever starts (the next round starts with the following player, or with the one `next` says), who asks the others
+  with `ask`; the round ends by itself, without **Confirm**, when the actions are over. Several `ask` in a row are the phases
+  of the round. Everybody does `setup` before the first round, and counters with `reset` `"turn"` start again for everybody
+  every round.
+- `ask`: `players` says who answers: `"all_others"` (default), `"all"` (the asker too, who starts), `"next"`, `"previous"` or
+  a value (one player's seat at the table, from 0). They answer one at a time, in order from the seat after the asker; `from`
+  (a value) starts from another seat.
+- `if` in an `ask`: the conditions checked on each player's sheet when it's their go; if they don't hold, they aren't asked.
+- `until`: keep going round. `"passed"`: until everybody has passed, and whoever passes is out; `"one_left"`: until one is
+  left; `"quiet"`: until everybody passes one after the other, and whoever passed can come back in. Without `until` there is
+  a single lap.
+- `{"action": "pass"}`: whoever answers is done and, with `until`, passes. Players with nothing to do must be able to pass:
+  a button with `pass` is needed.
+- `stop` in an answer (outside a `repeat`) closes the whole lap: the others aren't asked any more.
+- `together`: `true`: everybody answers at the same time, each on their own sheet. It doesn't go with `until`, nor with dice
+  in the answers.
+- `confirm`: `true`: whoever answers closes with **Confirm**, and can undo before that. Without it, after the last choice the
+  answer is given.
+- `at` (a place): in the answers `"here"` is that space.
+- The value `{"asker": true}` is the seat at the table of whoever asked.
+
+An answer can contain another `ask`. Whoever leaves the game or runs out of time passes.
+
+```json
+{"action": "ask", "players": "all_others", "if": [{"type": "counter", "counter": "shields", "min": 1}], "do": [
+  {"action": "choose", "text": "{player:turn_of} attacca: usi uno scudo?", "options": [
+    {"label": "Para", "do": [{"action": "add", "counter": "shields", "amount": -1}, {"action": "set", "counter": "blocked", "amount": 1}, {"action": "stop"}]},
+    {"label": "Niente", "do": []}]}]}
+```
+
+```json
+{"action": "ask", "players": "all", "together": true, "confirm": true, "do": [
+  {"action": "choose", "text": "Vota in segreto", "secret": true, "options": [
+    {"label": "Sì", "do": [{"action": "set", "counter": "vote", "amount": 1}]},
+    {"label": "No", "do": [{"action": "set", "counter": "vote", "amount": 2}]}]}]}
+```
+
+In the first example (an action of the attacker, with `turn_of` a shared counter) only players with a shield are asked, and the first who blocks closes the lap. In the
+second everybody votes at the same time, in secret.
+
+### Another player
+
+Stealing, giving, hitting, trading, counting the others' pieces: many entries have `player`, which says whose sheet it is.
+
+```json
+{
+  "players": {"min": 2, "max": 4},
+  "counters": {"coins": {"label": "Monete", "start": 3, "min": 0}, "wood": {"label": "Legno", "start": 1, "min": 0}, "hits": {"label": "Colpi", "max": 3}},
+  "effects": [{"when": "counter_changed", "counter": "hits", "at_least": 3, "do": [{"action": "mark_next", "group": "round"}]}],
+  "flow": {
+    "rounds": 4,
+    "turn": [
+      {"action": "add", "counter": "wood", "amount": 1},
+      {"action": "choose", "text": "Che cosa fai?", "options": [
+        {"label": "Prendi monete", "note": "una", "do": [{"action": "add", "counter": "coins", "amount": 1}]},
+        {"label": "Ruba", "do": [
+          {"action": "choose", "players": "all_others", "text": "A chi rubi 2 monete?", "skip": "A nessuno", "if": [{"type": "counter", "counter": "coins", "min": 2}], "do": [
+            {"action": "add", "counter": "coins", "amount": -2, "player": {"picked": true}},
+            {"action": "add", "counter": "coins", "amount": 2, "log": "ruba 2 monete a {player:picked}"}]}]},
+        {"label": "Proponi uno scambio", "note": "1 moneta per 1 legno", "if": [{"type": "counter", "counter": "coins", "min": 1}], "do": [
+          {"action": "choose", "players": "all_others", "text": "A chi?", "skip": "Lascia stare", "if": [{"type": "counter", "counter": "wood", "min": 1}], "do": [
+            {"action": "ask", "players": {"picked": true}, "do": [
+              {"action": "choose", "text": "{player:asker} ti dà 1 moneta per 1 legno.", "options": [
+                {"label": "Accetta", "do": [{"action": "each", "players": {"picked": true}, "do": [{"action": "add", "counter": "wood", "amount": -1}, {"action": "add", "counter": "coins", "amount": 1}]},
+                  {"action": "each", "players": {"asker": true}, "do": [{"action": "add", "counter": "wood", "amount": 1}, {"action": "add", "counter": "coins", "amount": -1}]}]},
+                {"label": "Rifiuta", "do": []}]}]}]}]},
+        {"label": "Colpisci", "do": [
+          {"action": "choose", "players": "all_others", "text": "Chi colpisci?", "do": [
+            {"action": "each", "players": {"picked": true}, "do": [{"action": "add", "counter": "hits", "amount": 1}]}]}]}]},
+      {"action": "if", "if": [{"type": "compare", "value": {"counter": "coins"}, "min": {"counter": "coins", "player": "all_others", "plus": 1}}], "then": [{"action": "mark_next", "group": "star"}]}
+    ]
+  }
+}
+```
+
+In the example every turn you take one wood, then choose: one coin, stealing 2 from someone who has at least 2, offering a
+trade to someone with wood, or hitting someone (at the third hit they mark a space). Whoever has more coins than all the
+others together marks a star.
+
+- `player` is a word or a value. The words: `next` (the next player), `previous` (the previous one), `all_others` (all the
+  others), `all` (everybody) and, only in conditions, `any_other` (at least one of the others). A value is the seat at the
+  table, from 0: a number, a counter, `{"picked": true}` (the chosen player), `{"asker": true}` (whoever asked).
+- In conditions `player` goes with `counter`, `compare`, `marked`, `token`, `card`, `payable`, `any`, `all`, `not`,
+  `group_complete`, `group_open` and `min_marked`; with `all_others` and `all` they must hold for each of them. Playing alone there is nobody
+  else and the condition doesn't hold.
+- In values it goes with those read from a sheet (`counter`, `marked`, `available`, `stack`, `tokens`, `written`, `score`,
+  `zone_count`, `total`…); with `all_others` and `all` it's the sum.
+- In `add` and `set` it changes the others' counter (those per space too): `amount` is worked out for the current player,
+  with `"all"` for each one on their own sheet. The effects of their sheet don't fire: use `each` for those.
+- `{"action": "each", "players": …, "do": […]}` does the actions on those players' sheets (the same words or a seat), as if
+  they did them: values and effects are theirs, and `{"asker": true}` is whoever started them. Only actions that don't
+  wait; if they have to choose something, use `ask`.
+- `{"action": "choose", "players": "all_others", "do": […]}` shows a button with each player's name (`"all"`: your own too).
+  `if` is checked on each one's sheet, with `{"asker": true}` = whoever is choosing; `skip` is the text of an extra button to
+  choose nobody, with the actions `skip_do`. Without `skip`, if nobody fits the choice is skipped.
+- In texts `{player:picked}` is the name of the chosen player and `{player:asker}` that of whoever asked.
+
+### A player out of the game
+
+Whoever runs out of lives, goes bankrupt or is captured leaves and the others go on. It is said by `out`, an entry of `flow`:
+
+```json
+{
+  "players": {"min": 2, "max": 4},
+  "counters": {"life": {"label": "Vita", "start": 5, "min": 0}},
+  "flow": {
+    "turn": [
+      {"action": "choose", "players": "all_others", "text": "Chi colpisci?", "do": [{"action": "add", "counter": "life", "amount": -2, "player": {"picked": true}}]}
+    ],
+    "out": {"if": [{"type": "counter", "counter": "life", "max": 0}], "last_wins": true, "text": "è affondato"}
+  }
+}
+```
+
+- `if`: the conditions looked at on each player's sheet after every action; as soon as they hold that player is out;
+- `do` (optional): the actions on their sheet while they leave (cards to the discards, pieces removed): only those that don't wait;
+- `text` (optional): the line of the history, by default **is out of the game**;
+- `last_wins` with `true`: when only one is left the game ends and they win; if everybody leaves at once it is a draw;
+- `score` with `true`: in the standings whoever is out counts with their points; by default they come after the others, first whoever left later.
+
+Whoever is out has no more turns, `ask` and `choose` with `players` skip them, and the words of `player` (`next`, `all_others`, `all`…) and `rank`
+don't count them. If they leave during their own turn, their actions stop. If nobody is left the game is lost for everyone. The value
+`{"players": "in"}` is how many are still in the game, and `{"out": true}` is worth 1 for whoever is out (with `player` another one is looked at).
+
+In the example every turn takes 2 lives from someone; whoever reaches 0 has sunk, and the last one afloat wins.
+
+### Paying a cost
+
+A price made of several things (2 wood and 1 stone), sometimes payable in another way (a wild, three coins for a stone), goes in
+`costs`, an entry of the rules like `counters`, with a name. The `pay` action pays it; the `payable` condition says whether it can be
+paid, to light up a button or a card.
+
+```json
+{
+  "counters": {
+    "wood": {"label": "Legno", "start": 2}, "stone": {"label": "Pietra", "start": 1},
+    "wild": {"label": "Jolly", "start": 1}, "coins": {"label": "Monete", "start": 3}, "sheds": {"label": "Capanne"}
+  },
+  "costs": {
+    "shed": {
+      "cost": {"wood": 2, "stone": 1},
+      "swaps": [
+        {"give": {"wild": 1}, "for": ["wood", "stone"]},
+        {"label": "3 monete per 1 Pietra", "give": {"coins": 3}, "for": ["stone"], "max": 1}
+      ]
+    }
+  },
+  "flow": {"rounds": 5, "turn": [
+    {"action": "add", "counter": "wood", "amount": 1},
+    {"action": "choose", "options": [
+      {"label": "Costruisci", "if": [{"type": "payable", "cost": "shed"}], "do": [
+        {"action": "pay", "cost": "shed", "do": [{"action": "add", "counter": "sheds", "amount": 1}]}]},
+      {"label": "Passa"}
+    ]}
+  ]}
+}
+```
+
+In the example you build by paying 2 wood and 1 stone, and a wild or 3 coins can take the place of one piece. What can be paid in only
+one way pays itself; where there is a choice, there is one button for each way that leaves the rest payable.
+
+A cost has:
+
+- `cost`: what is paid. Either the counters with how many (`{"wood": 2}`), or a list of entries with `of` (counters to choose from) and
+  `amount`: `{"of": ["wood", "stone"], "amount": 3}` is three pieces, wood or stone. Amounts can be values, so also the price written
+  on the card (`{"data": "price"}`) or a formula with the discounts. A counter is spent down to its `min` (0 if there is none);
+  counters per box do not work here;
+- `swaps` (optional): the substitutes. Each gives the counters in `give` and covers `worth` pieces (1 by default; extra ones are
+  lost) of an entry of `cost` that is paid with one of the counters in `for`. Optional: `label` (the text of the button), `max` (how many times per
+  payment; required without `give`), `if` (it only works then) and `do` (other effects, every time it is used);
+- `own_first` with `true`: as long as the requested resources are enough they are used, without offering the substitutes;
+- `keep` (optional): the counters you only need to have, which do not go down, like a production. Each piece counts once per payment.
+
+The `pay` action has `cost` (the name), `do` (the actions after paying), `else` (the actions if it cannot be paid: nothing is
+spent) and `skip` (the text of a button for not paying, which leads to `else`; after the first expense it is gone).
+
+```json
+{"costs": {"mill": {
+  "cost": [{"of": ["wood", "stone"], "amount": 3}, {"of": ["coins"], "amount": {"formula": "price"}}],
+  "keep": ["wood", "stone"],
+  "swaps": [{"label": "Compra dal vicino", "give": {"coins": 2}, "for": ["wood"], "max": {"counter": "wood", "player": "next"},
+    "do": [{"action": "add", "counter": "coins", "amount": 2, "player": "next"}]}]
+}}}
+```
+
+In the second example you need three pieces among wood and stone, which stay with their owner, plus the coins of the `price` formula. A
+missing wood is bought from the neighbour for 2 coins, at most as many as they have, and the coins go to them.
 
 ### Hands of cards
 
@@ -1361,7 +1582,8 @@ tiles only on a table with `at` (**Tiles with lines**).
 
 - `table`: the table, `columns` × `rows` cells (at most 40 × 40), used to say where the places are.
 - `places`: where cards go (at most 200). `id` is the name; `at` where it is (`[x, y, width, height]` in table cells, decimals too);
-  `label` the text when it's empty. Places are the game's boxes: conditions, taps and counters name them like those of
+  `label` the text when it's empty and, in **What happened**, the name of the place (with its number, if other places of the group
+  have the same text). Places are the game's boxes: conditions, taps and counters name them like those of
   the sheet, by name or by `group` (without one, the group has the place's name). Places of the same group are in a row,
   each linked to the next (for the `distance` condition).
 - `links` (in `table`, optional): how places are linked. `"row"` (the default): those of the same group in a row.
@@ -1378,7 +1600,7 @@ tiles only on a table with `at` (**Tiles with lines**).
   `true` = it shows how many cards there are; `private`: `true` = the others only see the backs; `hide_empty`: `true` = the empty place isn't drawn; `hidden`: `true` = never seen (the box of cards out of play, `at` isn't needed); `spread`: `true` = the cards lie side by side along the longer edge of the place, all of them whole (for example the few dice and tokens put in one spot, or a hand). `refill`: another place, which makes this one again when it doesn't have enough cards (section **Cards in hand and drafting**).
 - `suits`: the suits. `label` is the name, `color` the color, `symbol` the drawing: `spade`, `heart`, `club`,
   `diamond`, `star`, `circle`, `square` or `triangle`.
-- `list`: the cards (at most 600). `id` and `label` are the names; `value` the value used in sums; `text` what's written
+- `list`: the cards (at most 1000). `id` and `label` are the names; `value` the value used in sums; `text` what's written
   on it (by default the value); `suit` the suit; `tags` any labels you like; `zone` the box of the sheet with its picture,
   if it has one; `tuck` how many cards it brings underneath when `deal` deals it (none, if the deck doesn't have enough);
   `data` other fixed numbers of the card, e.g. `{"cost": 3, "power": 2}`, read with `{"data": "cost", "card": <place>}`
@@ -1542,6 +1764,148 @@ of that section remain for table entries and for tiles.
 In the example, everybody together: at the start each player takes three cards from their deck; every turn they sow one
 in the garden (the bean and the corn also give food), pass the others to the next player and draw one. The garden is
 worth the sum of its cards.
+
+### Choosing cards by what they are
+
+Buying what you can afford, following suit, searching the deck for a card of some type, counting the symbols on revealed
+cards: the actions and values of cards can look at one card at a time and take only the ones that fit.
+
+```json
+{
+  "cards": {
+    "table": {"columns": 9, "rows": 5, "places": [
+      {"id": "nursery", "at": [0.1, 0.1, 1.5, 2], "label": "Nursery", "cards": {"tag": "plant"}, "shuffle": true, "down": true, "shared": true},
+      {"id": "bench_1", "group": "bench", "at": [1.8, 0.1, 1.5, 2], "label": "Bench", "shared": true},
+      {"id": "bench_2", "group": "bench", "at": [3.4, 0.1, 1.5, 2], "shared": true},
+      {"id": "bench_3", "group": "bench", "at": [5, 0.1, 1.5, 2], "shared": true},
+      {"id": "mine", "at": [0.1, 2.5, 8, 2], "label": "My plants", "spread": true}
+    ]},
+    "list": [
+      {"id": "fern", "copies": 6, "label": "Fern", "tags": ["plant", "shade"], "data": {"cost": 1, "water": 2}},
+      {"id": "cactus", "copies": 4, "label": "Cactus", "tags": ["plant"], "data": {"cost": 2, "water": 0}},
+      {"id": "palm", "copies": 3, "label": "Palm", "tags": ["plant", "tall"], "data": {"cost": 4, "water": 3},
+        "do": {"bought": [{"action": "add", "counter": "coins", "amount": 1}]}}
+    ]
+  },
+  "counters": {"coins": {"label": "Coins", "min": 0}},
+  "flow": {
+    "rounds": 6,
+    "turn": [
+      {"action": "deal", "from": "nursery", "to": {"groups": ["bench"]}, "log": ""},
+      {"action": "add", "counter": "coins", "amount": 2},
+      {"action": "play", "place": {"groups": ["bench"]}, "to": "mine", "part": "bought", "text": "Which plant do you buy?",
+        "note": "Costs {data:cost}", "log": "buys the plant {label} for {data:cost}", "skip": "Buy nothing",
+        "if": [{"type": "compare", "value": {"counter": "coins"}, "min": {"data": "cost"}}],
+        "do": [{"action": "add", "counter": "coins", "amount": {"data": "cost", "times": -1}}]}
+    ]
+  },
+  "scoring": [{"type": "value", "value": {"stack": "mine", "data": "water", "if": [{"type": "card", "tag": "tall"}]}, "label": "Water of the tall plants"},
+    {"type": "value", "value": {"stack": "mine", "read": "count"}, "label": "Plants"}]
+}
+```
+
+In the example every turn fills the bench, gives two coins and lets you buy a plant you can pay for (the button says what
+it costs). The palm gives a coin back at once.
+
+- `if` is a list of conditions checked on each card: inside it, `"here"` is that card. `{"data": "cost"}` is its number
+  (the same as `{"data": "cost", "card": "here"}`) and `{"type": "card", "tag": "tall"}` checks what it is like. Everything
+  else belongs to the player: counters, discounts (`{"data": "cost", "plus": {"counter": "discount", "times": -1}}`), other
+  cards. `if` works in `play`, `discard`, `move_cards`, in the `stack` value and in `each` with `cards`, together with `tag`
+  and `suit`.
+- In `play` and `discard` the place `place` can be a choice of several places (`{"groups": ["bench"]}`), `shared` ones too, or
+  a deck to search. There is a button for every card that fits; only one for equal copies in the same place. If none
+  fits, the game goes on.
+- `note` is the smaller line under the card's name; `{data:cost}` in texts becomes the card's number. `skip` is the label
+  of a button for not choosing, with the actions `skip_do`.
+- `to` is the place where the card goes, another player's too with `player`; in `play` it can be left out: the card stays
+  where it is. First comes `part`, then the actions in `do`. There `"here"` is still the chosen card, wherever it went: to
+  move it again, `{"action": "move_cards", "from": "here", "to": "discard", "card": "here"}`. Whoever answers an `ask` made
+  there knows it too.
+- `{"action": "each", "cards": "mine", "do": […]}` does the actions once for every card in the place (or places) that
+  fits; `{"action": "run", "card": "here", "part": "…"}` does the ones the card carries.
+- `data` in `stack` reads that number instead of the value: `{"stack": "mine", "data": "water"}` is the total water, with
+  `"read": "best"` the highest.
+- `copies` of a card: how many there are, all equal. In the lists of places and in `card` its `id` means all of them; from
+  the second on they are called `fern#2`, `fern#3`…
+
+### Cards that count while they are in play
+
+A discount while you own a card, a coin every time you build, a tax when someone else builds, an event that changes the
+rules for everyone while it is face up: these cards don't do something when they are played, but as long as they are in a
+certain place. The place says so with `active`; the card says what it changes with `changes` and what it reacts to with
+`effects`.
+
+```json
+{
+  "players": {"min": 1, "max": 4},
+  "cards": {
+    "table": {"columns": 9, "rows": 7, "places": [
+      {"id": "sky", "at": [0.1, 0.1, 1.5, 2], "label": "Sky", "cards": {"tag": "weather"}, "shuffle": true, "shared": true, "active": "front"},
+      {"id": "depot", "at": [1.8, 0.1, 1.5, 2], "label": "Depot", "cards": {"tag": "building"}, "shuffle": true, "down": true, "shared": true},
+      {"id": "lot_1", "group": "lot", "at": [3.5, 0.1, 1.5, 2], "label": "Building sites", "shared": true},
+      {"id": "lot_2", "group": "lot", "at": [5.1, 0.1, 1.5, 2], "shared": true},
+      {"id": "lot_3", "group": "lot", "at": [6.7, 0.1, 1.5, 2], "shared": true},
+      {"id": "sky_used", "at": [0, 0, 1, 1], "hidden": true, "shared": true},
+      {"id": "street", "at": [0.1, 2.5, 8.5, 2], "label": "My street", "spread": true, "active": true}
+    ]},
+    "list": [
+      {"id": "sun", "label": "Sun", "tags": ["weather"], "copies": 3},
+      {"id": "rain", "label": "Rain", "tags": ["weather"], "copies": 2, "changes": {"price": 1}},
+      {"id": "saw", "label": "Sawmill", "tags": ["building", "wood"], "copies": 4, "data": {"cost": 2},
+        "changes": {"price": {"amount": -1, "if": [{"type": "card", "tag": "wood"}]}}},
+      {"id": "house", "label": "House", "tags": ["building", "wood"], "copies": 6, "data": {"cost": 3, "beauty": 2}},
+      {"id": "market", "label": "Market", "tags": ["building"], "copies": 3, "data": {"cost": 4, "beauty": 1},
+        "effects": [{"when": "signal", "signal": "built", "do": [{"action": "add", "counter": "coins", "amount": 1}]}]},
+      {"id": "toll", "label": "Toll house", "tags": ["building"], "copies": 2, "data": {"cost": 3, "beauty": 1},
+        "effects": [{"when": "signal", "signal": "built", "who": "all_others", "do": [{"action": "add", "counter": "coins", "amount": 1}]}]}
+    ]
+  },
+  "counters": {"coins": {"label": "Coins", "min": 0, "start": 3}},
+  "formulas": {"price": {"data": "cost", "min": 1}},
+  "flow": {
+    "rounds": 6,
+    "turn": [
+      {"action": "deal", "from": "depot", "to": {"groups": ["lot"]}, "log": ""},
+      {"action": "add", "counter": "coins", "amount": 2},
+      {"action": "play", "place": {"groups": ["lot"]}, "to": "street", "text": "What do you build?", "note": "Costs {formula:price}",
+        "log": "builds the card {label}", "skip": "I don't build",
+        "if": [{"type": "compare", "value": {"counter": "coins"}, "min": {"formula": "price"}}],
+        "do": [
+          {"action": "add", "counter": "coins", "amount": {"formula": "price", "times": -1}},
+          {"action": "signal", "signal": "built"}
+        ]},
+      {"action": "move_cards", "from": "sky", "to": "sky_used", "count": 1}
+    ]
+  },
+  "scoring": [{"type": "value", "value": {"stack": "street", "data": "beauty"}, "label": "Beauty of the street"}]
+}
+```
+
+In the example a building costs `price`: its `cost`, at least 1. The **Sawmill** takes 1 off the price of wood cards for
+whoever owns it, the **Rain** raises it by 1 for everyone while it is the front card of the **Sky**. Whoever has a
+**Market** gets a coin when they build, whoever has a **Toll house** when someone else builds.
+
+- `active` of a place: with `true` all the cards in it count, with `"front"` only the front one. A place each player has
+  concerns its owner, a `shared` place concerns everyone. As soon as the card leaves it stops counting.
+- `changes` of a card: `{"<formula>": …}`. The formula is in `formulas` (page **When a box can be marked**, **Values
+  and counters**); the quantity is a number, a value, `{"amount": …, "if": […]}` if it only counts under some conditions, or a
+  list of these. In `if` the card `"here"` is the one whose price is asked, not the one that changes it.
+- `effects` of a card: written like the effects of the game (page **Effects, actions and powers**), with `when`, `if` and
+  `do`: a counter that changes, a marked box, a round that begins, a signal.
+- The action `signal` tells every card and every effect that something the game gives a name to has happened
+  (`"signal": "built"`); effects with `"when": "signal"` and the same name hear it. Put it at the point of the turn where it
+  happens: in the `do` of `play` the effects also know which card was played (`{"type": "card", "place": "here", …}`).
+- `who`, in an effect or in an entry of `changes`, says whose: without it, the card owner's; with `"all_others"` the other
+  players' (here the **Toll house**); with `"all"` everyone's. The actions are always done by the card's owner, on their own
+  sheet; `{"asker": true}` is the seat of whoever set the effect off. In a game played all together `who` can't be used in
+  effects.
+- `"this"` is the card carrying the effect: for example `{"action": "move_cards", "card": "this", "from": "this", "to":
+  "discard"}` discards it once it has done its job, and `{"data": "power", "card": "this"}` reads one of its numbers. It also
+  works in the actions a card carries in `do`.
+- Effects happen on their own and at once, so they can't offer a choice. For a reaction with a choice, look at the cards one
+  by one at the point of the turn where it matters: `{"action": "each", "cards": "street", "do": [{"action": "run", "card":
+  "here", "part": "after_building"}]}`; to let the others answer, do the same inside an `ask`.
+- Each face of a card can have its own `effects` and `changes`, which replace the card's.
 
 ### Tiles with lines
 
@@ -2610,6 +2974,7 @@ These conditions look at numbers: the counters (page **Effects, actions and powe
   `"min": {"counter": "goal"}`), or is one of the numbers in `in`. It is a shortcut for `compare` with
   `"value": {"counter": …}`: the two forms work the same.
 - `compare`: the value `value` is between `min` and `max` (numbers or values), or is one of the numbers in `in` (numbers or values).
+- `payable`: the player can pay the cost `cost`, a name in `costs` (page **The round**, **Paying a cost**).
 - `marked`: at least `min` boxes of the group `group` (or of the boxes `zones`) are marked (with `max`: at most).
 - `any`: at least one of the conditions in `of` holds; `all`: all of them hold (useful inside `any` and `not`); `not`:
   none of them holds. Inside `of` go the conditions that
@@ -2622,10 +2987,12 @@ A **value** is a number worked out during the game. It is written as a number or
 - `marked`: how many boxes of the group are marked;
 - `available`: the resources at hand in a row (boxes marked and not crossed out, as for `cost`);
 - `round` with `true`: the round number;
-- `players` with `true`: how many are playing;
+- `players` with `true`: how many are playing (with `"in"` only those not out of the game; page **The round**, **A player out of the game**);
 - `seat` with `true`: the player's seat at the table, from 0 (e.g. the second and third start with something extra);
 - `option` with the `id` of a game option: the value chosen in the setup (e.g. `{"option": "level"}`; page **The game
   file and the sheet**, **Game options**);
+- `formula` with the name of a formula (below): a sum written only once;
+- `rank` with another value: the place in the standings, or the prize of that place (below, **Place in the standings and prizes**);
 - `score` with `true`: the sheet's points right now (for conditions and the end, not in score entries);
 - `random` with two numbers or values: a random number between the two, included (e.g. `{"random": [1, 3]}` instead of
   a table that is only there to roll). It goes in the actions of the course of the game, not in the conditions of
@@ -2645,6 +3012,51 @@ smaller of two counters is `{"counter": "coins", "max": {"counter": "room"}}`.
 ```
 
 In the example `gap` becomes the difference between `left` and `right`, without sign, but at least 1 and at most 6.
+
+A sum needed in several places (a price, a limit, a strength) is written once in `formulas`, an entry of the rules, with a
+name, and is read with `{"formula": "<name>"}` wherever a value goes, or with `{formula:<name>}` in texts:
+
+```json
+{"formulas": {
+  "price": {"counter": "level", "times": 2, "min": 1, "changes": [{"amount": -1, "if": [{"type": "marked", "group": "star", "min": 3}]}]},
+  "hand_limit": 5
+}}
+```
+
+In the example `price` is twice the level, one less with three marked stars, never below 1; `hand_limit` is 5. `changes` is a
+list of additions, each with `amount` (a number or a value) and, if needed, `if`; `min` and `max` apply at the end, after the
+additions. Cards in play can add something to the same formula (page **The round**, **Cards that count while they are in
+play**): so it is worth writing as a formula even a fixed number that a card changes. A formula is worked out where it is
+read, with the box or the card of that moment, and can read another one, never itself.
+
+### Place in the standings and prizes
+
+`rank` puts the players in order by a value, read on each player's sheet: whoever is ahead takes a prize, the highest bidder starts, whoever has
+the fewest points plays first. It is worth the place: 1 for whoever has the most, then 2, 3… With the course of the game (`flow`) it can be used
+at any time, not only at the end. Optional:
+
+- `least`: how much it takes at least to be in the standings (whoever has less is worth 0 and takes no prizes), e.g. `1` = whoever has 0 is out;
+- `low` with `true`: the first is whoever has the **least**;
+- `then`: a list of values that count when tied, one after the other (whoever has more is ahead; with `"times": -1` whoever has less);
+- `prizes`: a list of numbers or values, the prize of the first place, of the second… The value is no longer the place but the prize (0 for
+  the places without one);
+- `ties`, whoever is tied in everything: `"share"` (the default) has the same place and the places after are skipped (1, 1, 3); `"last"` has the
+  last of the places taken (2, 2, 3: with two tied for first nobody takes the first prize); `"split"`, only with `prizes`, shares the prizes of
+  those places, rounded down;
+- `place` (instead of `prizes` and `ties`): it is worth the **seat at the table**, from 0, of whoever is in that position, −1 if there is nobody;
+  when tied in everything whoever sits first is ahead. It is useful where a player goes: in `player`, in `next`, in a counter.
+
+```json
+[
+  {"action": "each", "zones": {"groups": ["region"]}, "do": [
+    {"action": "add", "counter": "coins", "player": "all", "amount": {"rank": {"counter": "crew", "zone": "here"}, "least": 1, "ties": "split", "prizes": [6, 3]}}]},
+  {"action": "add", "counter": "coins", "player": {"rank": {"counter": "power"}, "low": true, "then": [{"seat": true}], "place": 1}, "amount": 2}
+]
+```
+
+In the example, for every region, whoever has the most crews there (at least one) takes 6 coins and the second 3, shared when tied; then 2 coins
+to whoever has the least power, when tied to whoever sits later in the turn order. With `"player": "all"` all the prizes are worked out before
+giving them.
 
 In the course of the game (`flow`, page **The round**) a value can also read the dice rolled in the turn (before the
 roll the dice are worth 0):
@@ -2744,6 +3156,8 @@ The events:
 - `zone_touched`: in the course of the game (`flow`) a player taps a box with the `touch` action, even when the tap
   doesn't mark it (with `zone` or `group` like `zone_marked`): this way each box does its own thing, even when tapped
   more than once.
+- `signal`: in the course of the game (`flow`) a `signal` action gave the signal with the same name (entry `signal`). It is for
+  things the game has its own name for, such as **you built** or **you won a fight**.
 
 Any effect can have `if`: conditions that don't look at a box (counters, values, marked boxes, `any`, `all`, `not`…);
 if they don't hold the effect does nothing. Example: `{"when": "zone_marked", "zone": "gem_3", "if": [{"type":
@@ -2763,6 +3177,9 @@ The actions (`action`):
 - `extra_move`: `amount` extra moves in this round.
 - `close`: at the end of the round closes the group `group` for everyone: afterwards nobody marks it any more.
 - `add`, `set`: change a counter (below, **Counters**).
+- `signal`: gives the signal `signal`, a name chosen by the creator (e.g. `{"action": "signal", "signal": "harvest"}`): the
+  effects waiting for it go off, both the game's and those of the cards in play (page **The round**, **Cards that count while
+  they are in play**).
 - `bonus`: a free mark to choose among the boxes of the groups `targets`. It uses no moves and no dice and is used at
   once, before confirming. `label` is its name (e.g. **Star**); `ignore` lists the conditions that don't count (e.g.
   `["dice"]`); with `symbol` the box takes that symbol; with `after_moves`: `true` it is chosen after making the
@@ -2821,8 +3238,8 @@ pencil.
   every turn or round (values that last one turn), without firing `counter_changed`.
 
 Counters change with two effect actions: `add` adds `amount` to the counter `counter` (a negative number takes away),
-`set` sets it to `amount`. With `player` (`next` or `previous`, only with `flow`) it changes the counter of the following
-or the previous player; with `"player": "all"` it changes it for every player, and `amount` is worked out on each
+`set` sets it to `amount`. With `player` (only with `flow`) it changes another player's counter (page **The round: dice, cards and the end of the
+game**, **Another player**); with `"player": "all"` it changes it for every player, and `amount` is worked out on each
 player's own sheet (e.g. `{"action": "add", "counter": "coins", "player": "all", "amount": {"marked": "star"}}`: each
 player gets a coin for every star they have marked). `amount` is a number or a value (page **When a box can be marked**, **Values and counters**). When a counter
 changes, the event `counter_changed` fires, with `counter`; with `at_least` and `at_most` only when the value gets
@@ -2886,6 +3303,44 @@ differs from the starting one (e.g. one point for every drawn box).
 
 In the example the boxes around the piece `scout` take, clockwise, the values of the list starting from the one of the
 die `map`; the tapped box goes up by 1.
+
+### Counters that follow a component
+
+The damage of a creature, the load of a truck, the charges of a tool: the number belongs to the component, not to the box, and
+goes where it goes. It is a counter with `"scope": "zone"` plus `with`:
+
+- `"with": "cards"`: every card has its own value. The spot means the front card; with `"here"` and `"this"`, where one precise
+  card is meant (in the `do` of `each` with `cards`, in the `if` that picks a card, in the effects of a card), it means
+  that one, even in the middle of the others. The value stays when the card is turned and goes with it to another player. `places` (optional) is
+  the list of the places where the value lasts: when the card is elsewhere it goes back to `start`, so discards need no manual reset;
+- `"with": ["<kind>", …]`: every piece of those kinds (`tokens`) has its own. The spot means the first of those pieces in the
+  box; `{"token": "<kind>"}` finds it wherever it is. A removed piece loses its value, a new one begins from `start`.
+
+```json
+{
+  "counters": {
+    "wear": {"label": "Usura", "scope": "zone", "with": "cards", "places": ["bench"], "min": 0,
+      "show": {"look": "text", "color": "#a02010", "area": [0.62, 0.7, 0.34, 0.26]}},
+    "load": {"label": "Carico", "scope": "zone", "with": ["cart"], "min": 0, "max": 4, "show": {"look": "text", "when": "always"}}
+  }
+}
+```
+
+They are read and changed like every counter per box (`add`, `set`, `counter`, `total`, `written`…). Where no component carries it
+the value is the starting one and doesn't change. `show` is the one of the counters per box, plus `"when": "always"` to see the starting
+value too. On cards it shows in the `area` part of those face up on the table; on pieces it is a tag with the number or the entry of
+`texts` (`look` is `text`, without `area`). They don't go with `start_zones`, `shared` (in common places the value of the cards already belongs to
+everyone; for pieces their own `shared` says so) and with the action `fall`.
+
+```json
+[
+  {"action": "add", "counter": "load", "zone": {"token": "cart"}, "amount": 1},
+  {"action": "each", "cards": {"groups": ["bench"]}, "if": [{"type": "compare", "value": {"counter": "wear"}, "min": {"data": "strength"}}],
+    "do": [{"action": "move_cards", "card": "here", "from": "here", "to": "scrap"}]}
+]
+```
+
+In the example the cart takes 1 load, wherever it is; then every card of the bench with as much wear as its strength goes to the scrap.
 
 ### Spots and selections of boxes
 
@@ -2977,6 +3432,10 @@ on large maps.
 - `climb` (only with steps), e.g. `{"counter": "level", "up": 1, "down": 2}`: a step climbs at most `up` and goes down at
   most `down` in the values of that per-box counter, for example the heights of tiles (page **The round**, **Tiles to
   move**). `up` and `down` can be computed values, on the box the step starts from.
+- `cost` (only with steps): how much it costs to enter each box, instead of 1. Usually it is a datum of the box
+  (`{"data": "terrain"}`: 1 for a meadow, 2 for a wood) or a counter per box; 0 is a free step. With `across` a step between two
+  specific boxes, both ways, costs more: a river, a mountain pass, a toll. The counter gets the cost of the
+  cheapest way.
 - `"what": "sight"`: 1 in the boxes seen from the starting ones, which are left out. A box is seen if at least one straight
   line from one of its corners to a corner of the other crosses no wall (`walls`, page **The game file and the sheet**);
   marked boxes and pieces don't block the view. With `block` (conditions) the boxes where they hold block the view too, like
@@ -2986,6 +3445,16 @@ on large maps.
 In the example the piece `scout` avoids the puddles: a tap with the condition `{"type": "counter", "counter": "walk",
 "min": 1, "max": 4}` takes it four steps away at most, and with `seen` at least 1 only where it can see; `clear` is 1
 only where no hedge stands in between.
+
+When the terrain matters, the counter says how many movement points are needed:
+
+```json
+{"action": "measure", "counter": "walk", "from": {"token": "scout"}, "cost": {"data": "terrain"}, "across": [{"between": ["field_4", "field_9"], "cost": 2}]}
+```
+
+The tap that moves the piece asks for `{"type": "counter", "counter": "walk", "min": 1, "max": {"counter": "energy"}}`, and its `do`
+takes that cost away before moving it: `{"action": "add", "counter": "energy", "amount": {"counter": "walk", "zone": "touched",
+"times": -1}}`.
 
 **Shots on a grid.** With `"what": "aim"` the measure says, for every box of a grid, how much it costs to hit it from a
 starting box and send it to an exit on the edge, like a marble pushed towards a hole. It helps in games where a shot is
@@ -3215,6 +3684,9 @@ fruit, wood and stone.
 - `majority`: `points` to whoever has the highest value `value` of all (and more than 0); on a tie the points are
   split (rounded down), with `"split": false` each one takes them whole, with `"ties": false` nobody takes them. Alone:
   `points` if the value reaches `alone` (1 by default).
+
+With a prize for the second and third too, or given during the game, there is the value `rank` (page **When a box can be marked**, **Place
+in the standings and prizes**): `{"type": "value", "value": {"rank": {"marked": "star"}, "least": 1, "prizes": [10, 6, 3]}}`.
 
 ```json
 [
