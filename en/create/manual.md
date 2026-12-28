@@ -419,7 +419,7 @@ face-down cards must keep secret. A bubble of **Learn to play** points at them w
 ## Goals in view
 
 In `rules`, `goals` lists what players can aim for: how to win, the rewards, the optional achievements. A drop-down
-next to the sheet always keeps one in sight and says how far you are. Tapping it opens the list of all of them, where you choose which one to
+next to the sheet (or a small button in the panel, if the sheet fills the screen) always keeps one in sight and says how far you are. Tapping it opens the list of all of them, where you choose which one to
 follow. They appear again at the end of the game, so a player who loses understands what was missing. Each goal has:
 
 - `label`: the name.

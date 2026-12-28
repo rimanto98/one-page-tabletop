@@ -424,7 +424,7 @@ carte coperte devono tenere segreto. Un fumetto di **Impara a giocare** le indic
 ## Obiettivi in vista
 
 In `rules`, `goals` elenca ciò a cui si può puntare: come si vince, i premi, i traguardi facoltativi. Una
-tendina accanto al foglio ne tiene uno sempre in vista e dice a che punto si è. Toccandola si apre l'elenco di tutti e si sceglie quale seguire. Si
+tendina accanto al foglio (o un pulsante piccolo nel pannello, se il foglio riempie lo schermo) ne tiene uno sempre in vista e dice a che punto si è. Toccandola si apre l'elenco di tutti e si sceglie quale seguire. Si
 rivedono a fine partita, così chi perde capisce che cosa gli è mancato. Ogni obiettivo ha:
 
 - `label`: il nome.

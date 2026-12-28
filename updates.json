@@ -1,28 +1,37 @@
 {
-	"version": "2026.12.28-2019",
+	"version": "2026.12.28-2042",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2019/One-Page-Tabletop.exe",
-			"bytes": 117235728,
-			"sha256": "410a00d552f7c6a741ad37c28821cf8652357b863022c4cbf6f00be52f708669"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2042/One-Page-Tabletop.exe",
+			"bytes": 117238224,
+			"sha256": "817c1baac2dbf0a6b10168507657cbf690593769b67cc85ca595771f164f215b"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2019/One-Page-Tabletop.apk",
-			"bytes": 33710865,
-			"sha256": "dd792d36c48c8ff82c675fc2d26cde38ed69a96cbccae30e29c34b3a315c46dd"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2042/One-Page-Tabletop.apk",
+			"bytes": 33727249,
+			"sha256": "5c048c8d72e21d55c94880347db25b7fdd1d7f43202c47f13dbd5154b05be135"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2019/One-Page-Tabletop-Creator.exe",
-			"bytes": 116394288,
-			"sha256": "b0935f76b7d626b6794d503c10feb2663bade95abf9adfe5a77b03d4eab1bc5d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2042/One-Page-Tabletop-Creator.exe",
+			"bytes": 116396912,
+			"sha256": "bd3f9af2190454f4185eb099276de1b0ab33410078c1b53e12dbd18597060cf7"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2019/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30854600,
-			"sha256": "1508573ad97e11124c6c32a327a7e5248b2f5afbd86722a1ee6f08bf1f308a2b"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2042/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30856940,
+			"sha256": "1cc470b31ef92ed32854b0abe872c98462f90cfbee548ddc5ccb072b34ac83ec"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-2042",
+			"it": [
+				"L'obiettivo che segui resta sempre in vista senza rimpicciolire il foglio: dove non c'è spazio diventa un piccolo bersaglio accanto a **Info**."
+			],
+			"en": [
+				"The goal you follow always stays in sight without shrinking the sheet: where there is no room it becomes a small target next to **Info**."
+			]
+		},
 		{
 			"version": "2026.12.28-2019",
 			"it": [
@@ -140,15 +149,6 @@
 			],
 			"en": [
 				"**Update all games**: in **Settings**, **Updates**, one button for every game with a new version. It appears when there is at least one."
-			]
-		},
-		{
-			"version": "2026.12.28-1751",
-			"it": [
-				"L'avvio animato dura solo quanto serve: appena i tuoi giochi sono pronti si entra."
-			],
-			"en": [
-				"The startup animation lasts only as long as needed: you're in as soon as your games are ready."
 			]
 		}
 	]
