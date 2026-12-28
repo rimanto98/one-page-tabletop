@@ -1632,6 +1632,19 @@ tiles only on a table with `at` (**Tiles with lines**).
   its boxes, or to link the first place of a row to the middle of another one. E.g.
   `"links": [["field_1", "field_2"], ["field_2", "field_5"]]`. A group with one of its places in the list is no longer in
   a row: only the written links count; the other groups stay in a row.
+- `blocks` (in `table`, optional): the table split into pieces that the app can move. On an upright phone it puts them one below the
+  other, on a wide screen side by side, so cards and texts look bigger. Without it, the table always stays as `at` says. From 1 to 8
+  blocks, in the order they are read: the app never changes it. Each place is in one block only (`hidden` ones aren't needed). A
+  block has:
+  - `places` (a list of places) or `groups` (a list of groups), also together. Nothing moves inside the block: a map with places on
+    top stays whole. With tiles, the group `table` is their table;
+  - or `blocks`: other blocks, which always stay close to each other;
+  - `wrap`: `true` = a row of equal places, which can continue on a new line;
+  - `grow` (from 1 to 3, 1 by default): how many times the block can get bigger where there is spare room. Useful for small cards.
+  E.g. the map, then the offer with its deck, then the hand:
+  `"blocks": [{"places": ["map"], "groups": ["spot"]}, {"blocks": [{"groups": ["offer"]}, {"places": ["stock"]}]}, {"groups": ["hand"], "wrap": true, "grow": 2}]`.
+  Put in the same block what is looked at together: a deck with its discards, an enemy with its health. The app changes the layout
+  only if things get much bigger.
 - `cards` of a place: the cards there at the start, from the top one: a list of `id`s, or `{"tag": "job"}` for all the
   ones with that label. `shuffle`: `true` = shuffled.
 - How a place looks: `down`: `true` = face down (you see the back and how many there are); `fan`: how many cards show

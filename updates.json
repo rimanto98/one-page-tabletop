@@ -1,40 +1,53 @@
 {
-	"version": "2026.12.28-2345",
+	"version": "2026.12.29-0029",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2345/One-Page-Tabletop.exe",
-			"bytes": 117262984,
-			"sha256": "c43254ef70e9374489d12e21a6f1049f60e0000c9814b6b1a100bf6ad117f7b9"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0029/One-Page-Tabletop.exe",
+			"bytes": 117275704,
+			"sha256": "9939f20612133177ff11e8f83c17f1e2ab531105a70cc141f25209a9428d7f7e"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2345/One-Page-Tabletop.apk",
-			"bytes": 33749155,
-			"sha256": "881ab36933122dcb3d332f454072390a5c500a95c17e292f427c176948eec150"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0029/One-Page-Tabletop.apk",
+			"bytes": 33765710,
+			"sha256": "4cbcdcd0eaaeb15decb9c4801d2ebef67181bba887205009d5c20b95a5d2a4a1"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2345/One-Page-Tabletop-Creator.exe",
-			"bytes": 116423280,
-			"sha256": "bfb2b6a0a2c2db55c16be5d5e3ce49335d94312827007e3bf48c8d003a768885"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0029/One-Page-Tabletop-Creator.exe",
+			"bytes": 116438608,
+			"sha256": "37419aea3df93076d7658e92fb85dfbfa922364e95fd9381c3c303f487892d53"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2345/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30878115,
-			"sha256": "704383f07a6411f3d7570ef0848969faf6574b022681a431848360ba0247ae2a"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0029/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30892455,
+			"sha256": "3dd3cd72a34970480c798dce18f9bc1dfc971ac052968fe8ae4abcbe2c1be354"
 		},
 		"pack_windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2345/One-Page-Tabletop-Windows.pck",
-			"bytes": 8064120,
-			"sha256": "54d8d21a11267ed8f8b657c35ff25c4da270c5e391d6f4cce010c07d4fc88fa1",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0029/One-Page-Tabletop-Windows.pck",
+			"bytes": 8076844,
+			"sha256": "24f7a5ce52c5ce350d816a97e74a956551c8418f07ac9efd5f2d62b007f15ea9",
 			"shell": "d1e966d3f4e810e6b50f0ea3d7a87fc8"
 		},
 		"pack_android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2345/One-Page-Tabletop-Android.pck",
-			"bytes": 4008204,
-			"sha256": "40a042ad00496db812ba6bedc1ed733477d37f4c0db6094a8eea1189571c25d1",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0029/One-Page-Tabletop-Android.pck",
+			"bytes": 4020928,
+			"sha256": "2ad804892ac80045b45471474a23ea7dc43c5f656d90671cd1543c2442534ed2",
 			"shell": "4c33e34ee2f58ced058f543eee5530ef"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.29-0029",
+			"it": [
+				"I tavoli di carte si adattano allo schermo: in verticale e in orizzontale le carte si vedono più grandi. I primi giochi arrivano con **Aggiorna**.",
+				"I fumetti di **Impara a giocare** non coprono più ciò che spiegano sugli schermi bassi.",
+				"Le linguette di obiettivi e aiuto partono dove coprono meno il foglio. Si possono sempre trascinare lungo il bordo."
+			],
+			"en": [
+				"Card tables adapt to the screen: cards look bigger both upright and sideways. The first games come with **Update**.",
+				"The **Learn to play** bubbles no longer cover what they explain on short screens.",
+				"The goals and help tabs start where they cover the sheet least. You can still drag them along the edge."
+			]
+		},
 		{
 			"version": "2026.12.28-2345",
 			"it": [
@@ -162,17 +175,6 @@
 				"Numbers written on the sheet are easy to read: 1, 6 and 9 no longer look broken.",
 				"**Update** keeps you on the screen where you are: a box in the middle shows how far the download has got.",
 				"**Cancel** during the download answers at once, even if the connection has stalled."
-			]
-		},
-		{
-			"version": "2026.12.28-1838",
-			"it": [
-				"Quando scegli più cose da un elenco, **Da fare** dice sempre quali hai scelto.",
-				"Scorrendo un elenco col dito, anche di lato, non si preme più un pulsante per sbaglio."
-			],
-			"en": [
-				"When you choose several things from a list, **To do** always says which ones you chose.",
-				"Scrolling a list with your finger, even sideways, no longer presses a button by mistake."
 			]
 		}
 	]

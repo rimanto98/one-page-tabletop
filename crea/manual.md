@@ -1634,6 +1634,19 @@ Con le tessere stanno insieme solo su un tavolo con `at` (**Tessere con le linee
   una mappa disegnata su una carta, con un posto sopra ogni sua casella, o per collegare il primo posto di una fila a
   metà di un'altra. Es. `"links": [["field_1", "field_2"], ["field_2", "field_5"]]`. Un gruppo con un suo posto
   nell'elenco non è più in fila: valgono solo i collegamenti scritti; gli altri gruppi restano in fila.
+- `blocks` (in `table`, facoltativo): il tavolo diviso in pezzi che l'app può spostare. Sul telefono in verticale li mette uno sotto
+  l'altro, su uno schermo largo uno accanto all'altro, così carte e scritte si vedono più grandi. Senza, il tavolo resta sempre come lo
+  dice `at`. Da 1 a 8 blocchi, nell'ordine in cui si leggono: l'app non lo cambia mai. Ogni posto sta in un solo blocco (quelli
+  `hidden` non servono). Un blocco ha:
+  - `places` (elenco di posti) o `groups` (elenco di gruppi), anche insieme. Dentro il blocco niente si sposta: una mappa con i posti
+    sopra resta intera. Con le tessere, il gruppo `table` è il loro tavolo;
+  - oppure `blocks`: altri blocchi, che restano sempre vicini tra loro;
+  - `wrap`: `true` = una fila di posti uguali, che può andare a capo;
+  - `grow` (da 1 a 3, di base 1): quante volte il blocco può ingrandirsi dove avanza spazio. Serve per le carte piccole.
+  Es. la mappa, poi l'offerta con il suo mazzo, poi la mano:
+  `"blocks": [{"places": ["map"], "groups": ["spot"]}, {"blocks": [{"groups": ["offer"]}, {"places": ["stock"]}]}, {"groups": ["hand"], "wrap": true, "grow": 2}]`.
+  Metti nello stesso blocco ciò che si guarda insieme: un mazzo con i suoi scarti, un nemico con la sua vita. L'app cambia la
+  disposizione solo se le cose diventano molto più grandi.
 - `cards` di un posto: le carte che ci stanno all'inizio, dalla prima in alto: un elenco di `id`, o `{"tag": "job"}`
   per tutte quelle con quell'etichetta. `shuffle`: `true` = mescolate.
 - L'aspetto di un posto: `down`: `true` = carte coperte (si vede il dorso e quante sono); `fan`: di quante carte si vede
