@@ -1,28 +1,37 @@
 {
-	"version": "2026.12.28-1758",
+	"version": "2026.12.28-1804",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1758/One-Page-Tabletop.exe",
-			"bytes": 117175304,
-			"sha256": "017d4a09fc00c6786d055e4ae12454f3cfcb70a4aec21ecd977dfc4862b1992e"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1804/One-Page-Tabletop.exe",
+			"bytes": 117176568,
+			"sha256": "71f22024620e172c41477cc17b0e340e26df7a4040e9882dbc2b244c0c150f07"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1758/One-Page-Tabletop.apk",
-			"bytes": 33656254,
-			"sha256": "465f488ad8b8b89ae7f701a019a821ec32f0244c5426cddab2f03fe41a47b185"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1804/One-Page-Tabletop.apk",
+			"bytes": 33656419,
+			"sha256": "c532efcb04d7b3b02afd3c04f66d326dea89cdb2482deca1fd94edb18c2b3d19"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1758/One-Page-Tabletop-Creator.exe",
-			"bytes": 116325032,
-			"sha256": "651d9a72e5589918c1e02af9b8ffc0ce42f36abcf95ed3c865edb8c90b35c6c3"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1804/One-Page-Tabletop-Creator.exe",
+			"bytes": 116326296,
+			"sha256": "be045abe2318d921f0f7ff620b601fab76b3e446a00b3303cca7797e8435cdba"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1758/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30794540,
-			"sha256": "9f4b5b9ed986dd8a5ffb1fcb9addcf0f2b3971d1a3a3cce1772fe631fe65d44c"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1804/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30795233,
+			"sha256": "ca8c5b7295d0a8eb350394da8ea5fb798c8cc18cfa3601d146d19be69f44b214"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-1804",
+			"it": [
+				"In partita, **Spiegazioni** mostra solo i titoli: toccane uno per leggerlo, toccalo ancora per chiuderlo."
+			],
+			"en": [
+				"During a game, **Explanations** shows only the titles: tap one to read it, tap it again to close it."
+			]
+		},
 		{
 			"version": "2026.12.28-1758",
 			"it": [
@@ -180,15 +189,6 @@
 			],
 			"en": [
 				"**Recently played** shows only the games where you started a match, not those whose page you just opened."
-			]
-		},
-		{
-			"version": "2026.12.25-1417",
-			"it": [
-				"Sul telefono il gesto per tornare alla schermata Home non apre più giochi e non tocca pulsanti."
-			],
-			"en": [
-				"On the phone the gesture to go back to the Home screen no longer opens games or presses buttons."
 			]
 		}
 	]
