@@ -813,6 +813,10 @@ marked.
   play** (a `choose` step with `choice`); by default it's the button's number, from `1`.
 - `again`: `true` = after a choice the buttons come back, until a button with `done`: `true` is chosen (a market: buy
   several times, then **Leave**). Without it, one choice and the game goes on.
+- `chosen` in a button: the conditions that turn it green, because that entry is already chosen. Use it when several things
+  are chosen together and players may change their mind. E.g. with a counter that is 1 when the entry is chosen:
+  `"chosen": [{"type": "counter", "counter": "cloak", "min": 1}]`. In `do` an `if` with the same condition sets the counter
+  back to 0 if it is there, otherwise to 1. You also need `again` and a `done` button to go on.
 - `hide`: `true` = buttons that are off aren't shown (a long menu where only a few entries matter). Without it, they stay
   in view, off.
 - If no button is on, the choice is skipped. The history keeps the chosen button.

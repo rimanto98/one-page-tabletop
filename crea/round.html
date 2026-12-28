@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261228T161841">
+<link rel="stylesheet" href="../site.css?v=20261228T164135">
 <link rel="alternate" hreflang="en" href="../en/create/round.html">
 </head>
 <body data-copy="Copia" data-copy-message="Copia il messaggio" data-copied="Copiato">
@@ -169,7 +169,7 @@
     {&quot;label&quot;: &quot;Esci&quot;, &quot;id&quot;: &quot;out&quot;, &quot;done&quot;: true}
   ]
 }</code></pre>
-<ul><li><code>options</code>: i pulsanti. <code>label</code> è la scritta, <code>if</code> (facoltativo) le condizioni: se non valgono il pulsante è spento. <code>note</code> (facoltativo) è la spiegazione, che si legge più piccola sotto la scritta: quanto costa, che cosa dà. <code>do</code> sono le azioni del pulsante (anche <code>stop</code>, per uscire da una ripetizione). <code>id</code> (facoltativo) è il nome della scelta per <b><a href="tutorial.html">Impara a giocare</a></b> (passo <code>choose</code> con <code>choice</code>); di base è il numero del pulsante, da <code>1</code>.</li><li><code>again</code>: <code>true</code> = dopo una scelta si torna ai pulsanti, finché si sceglie un pulsante con <code>done</code>: <code>true</code> (un mercato: si compra più volte, poi <b>Esci</b>). Senza, si sceglie una volta e si va avanti.</li><li><code>hide</code>: <code>true</code> = i pulsanti spenti non si vedono (un menu lungo di cui servono poche voci). Senza, restano in vista spenti.</li><li>Se nessun pulsante è acceso la scelta si salta. Nella cronologia resta il pulsante scelto.</li></ul>
+<ul><li><code>options</code>: i pulsanti. <code>label</code> è la scritta, <code>if</code> (facoltativo) le condizioni: se non valgono il pulsante è spento. <code>note</code> (facoltativo) è la spiegazione, che si legge più piccola sotto la scritta: quanto costa, che cosa dà. <code>do</code> sono le azioni del pulsante (anche <code>stop</code>, per uscire da una ripetizione). <code>id</code> (facoltativo) è il nome della scelta per <b><a href="tutorial.html">Impara a giocare</a></b> (passo <code>choose</code> con <code>choice</code>); di base è il numero del pulsante, da <code>1</code>.</li><li><code>again</code>: <code>true</code> = dopo una scelta si torna ai pulsanti, finché si sceglie un pulsante con <code>done</code>: <code>true</code> (un mercato: si compra più volte, poi <b>Esci</b>). Senza, si sceglie una volta e si va avanti.</li><li><code>chosen</code> in un pulsante: le condizioni che lo fanno diventare verde, perché quella voce è già scelta. Serve quando si scelgono più cose insieme e si può cambiare idea. Es. con un contatore che vale 1 se la voce è scelta: <code>&quot;chosen&quot;: [{&quot;type&quot;: &quot;counter&quot;, &quot;counter&quot;: &quot;cloak&quot;, &quot;min&quot;: 1}]</code>. Nel <code>do</code> un <code>if</code> con la stessa condizione riporta il contatore a 0 se c'è già e se no lo mette a 1. Servono anche <code>again</code> e un pulsante <code>done</code> per andare avanti.</li><li><code>hide</code>: <code>true</code> = i pulsanti spenti non si vedono (un menu lungo di cui servono poche voci). Senza, restano in vista spenti.</li><li>Se nessun pulsante è acceso la scelta si salta. Nella cronologia resta il pulsante scelto.</li></ul>
 <p><b>Scritte brevi.</b> La scritta di un pulsante è di 2–4 parole (al massimo 32 lettere): <b>Una stella</b>, e il prezzo nella <code>note</code>. Il <code>text</code> dice prima di tutto che cosa fare (<b>Tocca una casella.</b>), poi se serve lo stato (<b>Hai 3 monete.</b>), in meno di 120 lettere: di più su un telefono non ci sta. <b>Controlla</b> avvisa di quelle troppo lunghe.</p>
 <p>Nei testi (<code>text</code>, <code>log</code>, <code>label</code>, <code>note</code>) <code>{counter:coins}</code> diventa il valore del contatore <code>coins</code> e <code>{dice:white}</code> i dadi del gruppo <code>white</code> usciti nel turno; <code>{zone:touched}</code> il nome per chi gioca della casella appena toccata (<b>Fila, casella 3</b>, con il <code>label</code> del gruppo; senza, l'id), anche nel <code>log</code> di un <code>touch</code> e nelle sue azioni, <code>{zone:a1}</code> quello della casella <code>a1</code> e <code>{zone:here}</code> quello del posto <code>&quot;here&quot;</code> (con <code>run</code> e <code>at</code>, o in <code>each</code>). Un mercato, uno scambio o una ricetta sono scelte: <code>if</code> dice se si può pagare, <code>do</code> paga e dà.</p>
 <h3 id="caselle-da-toccare">Caselle da toccare</h3>
@@ -1253,7 +1253,7 @@
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licenze</a></footer>
 </main>
-<script src="../site.js?v=20261228T161841"></script>
+<script src="../site.js?v=20261228T164135"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

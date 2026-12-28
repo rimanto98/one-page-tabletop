@@ -1,28 +1,47 @@
 {
-	"version": "2026.12.28-1716",
+	"version": "2026.12.28-1739",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1716/One-Page-Tabletop.exe",
-			"bytes": 117157872,
-			"sha256": "65f3d6fbbf894679cb513b928d7136f4f17fd252f586a6802bff702526effb9a"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1739/One-Page-Tabletop.exe",
+			"bytes": 117167616,
+			"sha256": "826a9a8de7668736693e332d9feea809b1ecf5db675d0247fced9ab777941faf"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1716/One-Page-Tabletop.apk",
-			"bytes": 33639357,
-			"sha256": "4981c7ceff58d8c0027c8f88d5deda92aad499be1d3bd2087f0c988c5e04f102"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1739/One-Page-Tabletop.apk",
+			"bytes": 33655908,
+			"sha256": "7b1583d67ed59c4e12dc361ef15e7f0e7eb9dbe7c70565d06a8ff644d54255d2"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1716/One-Page-Tabletop-Creator.exe",
-			"bytes": 116306624,
-			"sha256": "188b5c38ee0ca32f95be660cc9f8548141a5d3b43a6c64f97eda32d0c42c1f45"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1739/One-Page-Tabletop-Creator.exe",
+			"bytes": 116317328,
+			"sha256": "317dd1e493a0249c67f50ff985d6736e1fb8b7117385a680bc5fc1319681f0e7"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1716/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30778304,
-			"sha256": "25da897d06315549396e319a50e497eed36b5d59b18c317514263292c8e7d25f"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1739/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30787932,
+			"sha256": "cd4929a32a55f78bec415be20108768662be1df8b1a46ec09604c02700382e33"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-1739",
+			"it": [
+				"All'avvio l'icona si anima: il dado rotola e segna una casella mentre l'app legge i tuoi giochi (Windows e Android).",
+				"In partita le risorse accanto al round sono staccate e si leggono una per una.",
+				"**Annulla** resta in vista anche a metà turno, tra una scelta e l'altra.",
+				"L'elenco delle scelte scorre col dito e resta dov'era dopo un tocco.",
+				"Nella pagina del gioco il nome ha tutta la larghezza. Regolamento e migliori punteggi sono due pulsanti sulla riga dei giocatori.",
+				"Chi crea può fare scelte che si mettono e si tolgono toccandole."
+			],
+			"en": [
+				"The icon now comes alive at startup: the die rolls and marks a box while the app reads your games (Windows and Android).",
+				"During a game the resources next to the round are spaced out, so you can read them one by one.",
+				"**Undo** stays in sight in the middle of a turn too, between one choice and the next.",
+				"The list of choices scrolls with your finger and stays where it was after a tap.",
+				"On the game page the name has the full width. Rulebook and best scores are two buttons on the players row.",
+				"Creators can make choices that are switched on and off with a tap."
+			]
+		},
 		{
 			"version": "2026.12.28-1716",
 			"it": [
@@ -172,15 +191,6 @@
 			],
 			"en": [
 				"On the phone the waiting text while you import games wraps and stays inside the screen."
-			]
-		},
-		{
-			"version": "2026.12.25-0419",
-			"it": [
-				"Il manuale spiega meglio come scrivere **Impara a giocare**: lo scopo e il turno nei primi fumetti, ogni parola del gioco spiegata la prima volta, i punti con un esempio."
-			],
-			"en": [
-				"The manual explains better how to write **Learn to play**: the goal and the turn in the first bubbles, every game word explained the first time, points with an example."
 			]
 		}
 	]

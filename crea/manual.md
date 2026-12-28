@@ -816,6 +816,10 @@ si segna una stella.
   scelta per **Impara a giocare** (passo `choose` con `choice`); di base è il numero del pulsante, da `1`.
 - `again`: `true` = dopo una scelta si torna ai pulsanti, finché si sceglie un pulsante con `done`: `true` (un mercato:
   si compra più volte, poi **Esci**). Senza, si sceglie una volta e si va avanti.
+- `chosen` in un pulsante: le condizioni che lo fanno diventare verde, perché quella voce è già scelta. Serve quando si
+  scelgono più cose insieme e si può cambiare idea. Es. con un contatore che vale 1 se la voce è scelta:
+  `"chosen": [{"type": "counter", "counter": "cloak", "min": 1}]`. Nel `do` un `if` con la stessa condizione riporta il
+  contatore a 0 se c'è già e se no lo mette a 1. Servono anche `again` e un pulsante `done` per andare avanti.
 - `hide`: `true` = i pulsanti spenti non si vedono (un menu lungo di cui servono poche voci). Senza, restano in vista
   spenti.
 - Se nessun pulsante è acceso la scelta si salta. Nella cronologia resta il pulsante scelto.
