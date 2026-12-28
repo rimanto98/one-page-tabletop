@@ -1,28 +1,55 @@
 {
-	"version": "2026.12.28-2151",
+	"version": "2026.12.28-2259",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2151/One-Page-Tabletop.exe",
-			"bytes": 117255320,
-			"sha256": "8ae25436e535a57540958c5bb431a02a3832e7e125a961977468f71a009d492b"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2259/One-Page-Tabletop.exe",
+			"bytes": 117260016,
+			"sha256": "d6a2b7fc1b594e9922b6a2e429b68767779c2dced5180ab2c32a192e63e8a692"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2151/One-Page-Tabletop.apk",
-			"bytes": 33732003,
-			"sha256": "cafd01b4c573aae2c8207352672a04e73806e6f55e56ddb4e5af1894728291a5"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2259/One-Page-Tabletop.apk",
+			"bytes": 33748996,
+			"sha256": "2f161a421ffc6dfad1f7f31f02dd37e23b37f37b02d1e978ca8b6d6084f103b5"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2151/One-Page-Tabletop-Creator.exe",
-			"bytes": 116414824,
-			"sha256": "ba18542aec94e211b31d2f2526329f04356ad12ab8e8a308e585f6b697a9f1af"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2259/One-Page-Tabletop-Creator.exe",
+			"bytes": 116419448,
+			"sha256": "7b8120d7c1a13e056558c588f00cbae1ea57d9312da8fc057de327a33bc1b8aa"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2151/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30873221,
-			"sha256": "7594f761568e7ff18e90f9e92bf0e0535ed3ab5c89ffac08c210573e662e7b72"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2259/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30875832,
+			"sha256": "047e531ce6626155596e6e180f3d30a1ea8a234fdb3b6bf3eec843555feb05c0"
+		},
+		"pack_windows": {
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2259/One-Page-Tabletop-Windows.pck",
+			"bytes": 8061152,
+			"sha256": "b0f03fd3014fa910fb6c2504c71d0716fa3ec7bfeb9464a30b1e28b713a7586f",
+			"shell": "d1e966d3f4e810e6b50f0ea3d7a87fc8"
+		},
+		"pack_android": {
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-2259/One-Page-Tabletop-Android.pck",
+			"bytes": 4005236,
+			"sha256": "b44c8cacdd4a94c1418460b08119604f75ea00298ff708ff3d43aae08dc73855",
+			"shell": "4c33e34ee2f58ced058f543eee5530ef"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-2259",
+			"it": [
+				"Gli aggiornamenti diventano leggeri: dalla prossima versione l'app scarica di solito pochi MB e si riapre da sola, senza reinstallarsi. Questa si installa ancora per intero.",
+				"Negli obiettivi **Riduci** lascia solo quello che segui, in una riga sopra il foglio: trascinala dove vuoi, toccala per riaprire l'elenco. Non c'è più la puntina, e il foglio non si stringe mai.",
+				"L'obiettivo che segui ora è verde nell'elenco.",
+				"In **Aggiornamenti** c'è **Controlla gli aggiornamenti**."
+			],
+			"en": [
+				"Updates become lighter: from the next version on, the app usually downloads a few MB and opens again by itself, with no reinstalling. This one still installs in full.",
+				"In the goals, **Minimize** leaves only the one you follow, in one line above the sheet: drag it anywhere, tap it to open the list again. The pin is gone, and the sheet never shrinks.",
+				"The goal you follow is now green in the list.",
+				"**Updates** now has **Check for updates**."
+			]
+		},
 		{
 			"version": "2026.12.28-2151",
 			"it": [
@@ -140,15 +167,6 @@
 			],
 			"en": [
 				"On a game's page the rulebook and best scores are two simple icons next to the number of players."
-			]
-		},
-		{
-			"version": "2026.12.28-1825",
-			"it": [
-				"Nelle mappe a esagoni **Cosa è successo** conta righe e colonne come si contano guardando il foglio."
-			],
-			"en": [
-				"On hex maps **What happened** counts rows and columns the way you count them on the sheet."
 			]
 		}
 	]
