@@ -416,6 +416,34 @@ Rule: if players need to know how much of something they have to decide a move, 
 if it is needed almost every turn. Everyone can look at the others' resources: a `hidden` counter can't be listed, nor can what
 face-down cards must keep secret. A bubble of **Learn to play** points at them with `"at": "resources"`.
 
+## Goals in view
+
+In `rules`, `goals` lists what players can aim for: how to win, the rewards, the optional achievements. The game shows them in
+the **Points** box, in the game menu under **Goals** and on the end screen. For each one it says how much you have, how much you need and
+whether you can still get it, so a player who loses understands what was missing. Each goal has:
+
+- `label`: the name.
+- `steps`: from 1 to 6 things you need, all together. Each has `label` (the name), `value` (how much you have now, a value) and
+  `at_least` (you need at least that many at the end) or `at_most` (at most that many).
+- `reach` in a step (optional): the best that value can still get to by the end. If it isn't enough, the game writes
+  **No longer possible in this game**. Without `reach` the goal stays possible until the end.
+- `halves` in a step (optional): with `true` the value counts halves, and 25 reads 12.5.
+- `main` (optional): with `true` it always stays at the top. It is for the goal that wins the game.
+- `note` (optional): a short sentence, for example the reward.
+- `if` (optional): conditions without a space. The goal shows only when they hold, for example at a certain difficulty.
+- `earned` (optional): conditions that say it was already earned in an earlier game.
+
+```json
+{"counters": {"coins": {"label": "Coins"}, "broken": {"label": "Broken vases"}, "days": {"label": "Days left", "start": 7}}, "goals": [{"label": "Full market", "main": true, "note": "This wins the game.", "steps": [{"label": "Coins", "value": {"counter": "coins"}, "at_least": 20, "reach": {"counter": "days", "times": 5, "plus": {"counter": "coins"}}}]}, {"label": "Light hands", "steps": [{"label": "Broken vases", "value": {"counter": "broken"}, "at_most": 1, "reach": {"counter": "broken"}}]}]}
+```
+
+In the example you earn at most 5 coins a day, so `reach` adds the coins and 5 for each day left. Broken vases can't be repaired, so the
+best you can get to is the current number.
+
+Rule: `reach` must never be too pessimistic. If the exact count is hard, use a number more generous than the truth: it is worse to say a
+goal is lost when it isn't. Goals don't change the rules: rewards and the end of the game are written where they usually are. As with
+resources, a `hidden` counter can't be listed.
+
 
 # The round: dice, cards and the end of the game
 

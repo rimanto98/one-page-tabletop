@@ -422,6 +422,34 @@ Regola: se per decidere una mossa serve sapere quanto si ha di qualcosa, quella 
 quasi a ogni turno. Tutti possono guardare le risorse degli altri: un contatore `hidden` non si può mettere, e nemmeno ciò che le
 carte coperte devono tenere segreto. Un fumetto di **Impara a giocare** le indica con `"at": "resources"`.
 
+## Obiettivi in vista
+
+In `rules`, `goals` elenca ciò a cui si può puntare: come si vince, i premi, i traguardi facoltativi. Il gioco li mostra nel
+riquadro **Punti**, nel menu della partita alla voce **Obiettivi** e nella schermata di fine partita. Per ognuno dice quanto si ha,
+quanto serve e se si può ancora ottenere, così chi perde capisce che cosa gli è mancato. Ogni obiettivo ha:
+
+- `label`: il nome.
+- `steps`: da 1 a 6 cose che servono, tutte insieme. Ognuna ha `label` (il nome), `value` (quanto se ne ha adesso, un valore) e
+  `at_least` (alla fine ne servono almeno tante) oppure `at_most` (al massimo tante).
+- `reach` in un passo (facoltativo): il meglio a cui quel valore può ancora arrivare da qui alla fine. Se non basta, il gioco scrive
+  **Non più possibile in questa partita**. Senza `reach` l'obiettivo resta possibile fino alla fine.
+- `halves` in un passo (facoltativo): con `true` il valore conta delle metà, e 25 si legge 12,5.
+- `main` (facoltativo): con `true` sta sempre in cima. È per l'obiettivo che fa vincere.
+- `note` (facoltativo): una frase breve, per esempio il premio.
+- `if` (facoltativo): condizioni senza casella. L'obiettivo si vede solo quando valgono, per esempio a un certo livello di difficoltà.
+- `earned` (facoltativo): condizioni che dicono che è già stato guadagnato in una partita precedente.
+
+```json
+{"counters": {"coins": {"label": "Monete"}, "broken": {"label": "Vasi rotti"}, "days": {"label": "Giorni rimasti", "start": 7}}, "goals": [{"label": "Mercato pieno", "main": true, "note": "Così si vince.", "steps": [{"label": "Monete", "value": {"counter": "coins"}, "at_least": 20, "reach": {"counter": "days", "times": 5, "plus": {"counter": "coins"}}}]}, {"label": "Mani leggere", "steps": [{"label": "Vasi rotti", "value": {"counter": "broken"}, "at_most": 1, "reach": {"counter": "broken"}}]}]}
+```
+
+Nell'esempio si guadagnano al massimo 5 monete al giorno, quindi `reach` somma le monete e 5 per ogni giorno rimasto. I vasi rotti non si
+riparano, quindi il meglio a cui si può arrivare è il numero di adesso.
+
+Regola: `reach` non deve mai essere troppo pessimista. Se il conto esatto è difficile, usa un numero più generoso del vero: è peggio
+dire che un obiettivo è perso quando non lo è. Gli obiettivi non cambiano le regole: premi e fine della partita si scrivono dove si
+scrivono di solito. Come per le risorse, un contatore `hidden` non si può mettere.
+
 
 # Il round: dadi, carte e fine della partita
 

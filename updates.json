@@ -1,28 +1,41 @@
 {
-	"version": "2026.12.28-1859",
+	"version": "2026.12.28-1923",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1859/One-Page-Tabletop.exe",
-			"bytes": 117216824,
-			"sha256": "99a45ab7c81f8d87b313647d18b2aa3ff788ce03dbb3678f9559b284b416e09f"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1923/One-Page-Tabletop.exe",
+			"bytes": 117229000,
+			"sha256": "54d3921c4ff4a56472ffc9028ff2cca0e0347d521e5e112d636d18b001501081"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1859/One-Page-Tabletop.apk",
-			"bytes": 33693837,
-			"sha256": "dcb1fcd6db828d9efb022dbec137f580909f282f1f8a007788e6a1359adfdff5"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1923/One-Page-Tabletop.apk",
+			"bytes": 33710708,
+			"sha256": "5cea1580477c56194eb86d4909f4e7d1b1a161d2229ef5660d7503b376dcd30a"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1859/One-Page-Tabletop-Creator.exe",
-			"bytes": 116369848,
-			"sha256": "ce05049c63135d3b086e76a3a74f5d865728a87a18584d0ed25be08c343f23c5"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1923/One-Page-Tabletop-Creator.exe",
+			"bytes": 116387432,
+			"sha256": "dc189de1d5d5e3f3c95dad4adaeb8c9df84448a2e3d0e63b70268bb17d483c9c"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1859/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30835297,
-			"sha256": "fb3d48f54161d716a851831e8b50fcd664df4f1dc32b597702965abd42d6189b"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.28-1923/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30847583,
+			"sha256": "306c298312d739019606dbf9f35351851f1a20e39d54f8003a0f95b47f2984d6"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.28-1923",
+			"it": [
+				"Nuovo elenco degli **Obiettivi** nel menu della partita, in **Punti** e a fine partita: a che punto sei, che cosa ti manca e se ce la puoi ancora fare.",
+				"I giochi con premi da guadagnare possono dire come ottenerli. Se un gioco ha una versione nuova, aggiornalo per avere gli **Obiettivi**.",
+				"Chi crea un gioco può elencare gli obiettivi con la voce **goals**, spiegata nel manuale."
+			],
+			"en": [
+				"New list of **Goals** in the game menu, in **Points** and at the end of the game: how far you are, what is missing and whether you can still make it.",
+				"Games with rewards to earn can say how to get them. If a game has a new version, update it to get the **Goals**.",
+				"Game creators can list the goals with **goals**, explained in the manual."
+			]
+		},
 		{
 			"version": "2026.12.28-1859",
 			"it": [
@@ -160,25 +173,6 @@
 				"Dice numbers use the same font as the menus.",
 				"The yellow border of what you can tap is thinner and no longer covers the text.",
 				"Opening a window plays one sound, not two at once."
-			]
-		},
-		{
-			"version": "2026.12.26-1445",
-			"it": [
-				"I giochi spiegano una carta o un caso raro la prima volta che succede. Le spiegazioni si rileggono dal menu, alla voce **Spiegazioni**.",
-				"Le risorse che servono restano sempre in vista nel pannello della partita. Le altre sono in **Punti**.",
-				"Nella libreria ricerca, filtri e pulsanti occupano tre righe. Uscendo da un gioco torni dove eri nell'elenco.",
-				"Le carte e le tessere da posare si scelgono toccandole. Mentre le posi si vede che cosa sta sopra e le giri nel verso che vuoi.",
-				"Tante scelte non lasciano più poco spazio al foglio. **Indietro** nel tutorial non cambia più lo zoom.",
-				"Nel programma per creare puoi scrivere le spiegazioni e le risorse in vista: il manuale dice come."
-			],
-			"en": [
-				"Games explain a card or a rare case the first time it happens. You can read the explanations again from the menu, under **Explanations**.",
-				"The resources you need are always in sight in the game panel. The others are in **Points**.",
-				"In the library, search, filters and buttons take three rows. When you leave a game you go back to where you were in the list.",
-				"Cards and tiles to place are chosen by tapping them. While placing you see what is on top and you turn them the way you want.",
-				"Many choices no longer leave little room for the sheet. **Back** in the tutorial no longer changes the zoom.",
-				"In the creator program you can write explanations and resources in sight: the manual says how."
 			]
 		}
 	]
