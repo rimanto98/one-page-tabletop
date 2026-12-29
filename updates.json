@@ -1,40 +1,57 @@
 {
-	"version": "2026.12.29-0029",
+	"version": "2026.12.29-0231",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0029/One-Page-Tabletop.exe",
-			"bytes": 117275704,
-			"sha256": "9939f20612133177ff11e8f83c17f1e2ab531105a70cc141f25209a9428d7f7e"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0231/One-Page-Tabletop.exe",
+			"bytes": 117295008,
+			"sha256": "34d601e7822750b7da435b709fc4195fa6fcb4bc611b11b3d5036ba53b5aceaa"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0029/One-Page-Tabletop.apk",
-			"bytes": 33765710,
-			"sha256": "4cbcdcd0eaaeb15decb9c4801d2ebef67181bba887205009d5c20b95a5d2a4a1"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0231/One-Page-Tabletop.apk",
+			"bytes": 33786673,
+			"sha256": "687b86313487ddc5e83f505f2279bdf07e73ce80a303fa6d7aee0bc901e5864c"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0029/One-Page-Tabletop-Creator.exe",
-			"bytes": 116438608,
-			"sha256": "37419aea3df93076d7658e92fb85dfbfa922364e95fd9381c3c303f487892d53"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0231/One-Page-Tabletop-Creator.exe",
+			"bytes": 116458600,
+			"sha256": "1b170239ee781cbb9b5d9a86b605bb74ba50f12db37fa377258e7f77e7738ae7"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0029/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30892455,
-			"sha256": "3dd3cd72a34970480c798dce18f9bc1dfc971ac052968fe8ae4abcbe2c1be354"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0231/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30910953,
+			"sha256": "5ac61c392a56a4344a919b33b50bc436620bae943612ecd6712ec77bd465b0b2"
 		},
 		"pack_windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0029/One-Page-Tabletop-Windows.pck",
-			"bytes": 8076844,
-			"sha256": "24f7a5ce52c5ce350d816a97e74a956551c8418f07ac9efd5f2d62b007f15ea9",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0231/One-Page-Tabletop-Windows.pck",
+			"bytes": 8096144,
+			"sha256": "fd4aa7a1622b6e8bbf6b524dfded4ca40be7bd03701f7d87748ea94e26982b80",
 			"shell": "d1e966d3f4e810e6b50f0ea3d7a87fc8"
 		},
 		"pack_android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0029/One-Page-Tabletop-Android.pck",
-			"bytes": 4020928,
-			"sha256": "2ad804892ac80045b45471474a23ea7dc43c5f656d90671cd1543c2442534ed2",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0231/One-Page-Tabletop-Android.pck",
+			"bytes": 4040228,
+			"sha256": "ec5256ea42219209267f31537543f8eee9eeb3d4b99f5d274bc0df107de28f3f",
 			"shell": "4c33e34ee2f58ced058f543eee5530ef"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.29-0231",
+			"it": [
+				"I tavoli di carte e di tessere arrivano ai bordi, senza più strisce di legno attorno, e sui tavoli di carte tutto cresce dove c'era spazio vuoto, sempre nello stesso ordine.",
+				"Il pannello sotto il foglio non si alza e non si abbassa più a ogni mossa: il foglio resta fermo per tutta la partita. **Annulla** sta accanto alla riga che dice che cosa fare.",
+				"La riga che dice che cosa fare non comincia più con **Da fare**. I pulsanti delle scelte sono più compatti e si dispongono da soli per starci: si scorre solo negli elenchi lunghi.",
+				"Col telefono in orizzontale round e risorse stanno su una riga sola, e i pulsanti hanno più posto.",
+				"L'aiuto ingrandito si apre largo e si scorre. La **X** non finisce più sotto la tacca o la barra di stato."
+			],
+			"en": [
+				"Card and tile tables reach the edges, with no more strips of wood around them, and on card tables everything grows where there was empty space, always in the same order.",
+				"The panel under the sheet no longer goes up and down at every move: the sheet stays still for the whole game. **Undo** sits next to the line that says what to do.",
+				"The line that says what to do no longer starts with **To do**. Choice buttons are more compact and arrange themselves to fit: only long lists scroll.",
+				"With the phone sideways, round and resources share a single row, so the buttons have more room.",
+				"Enlarged help opens wide and scrolls. The **X** no longer ends up under the notch or the status bar."
+			]
+		},
 		{
 			"version": "2026.12.29-0029",
 			"it": [
@@ -162,19 +179,6 @@
 				"New list of **Goals** in the game menu, in **Points** and at the end of the game: how far you are, what is missing and whether you can still make it.",
 				"Games with rewards to earn can say how to get them. If a game has a new version, update it to get the **Goals**.",
 				"Game creators can list the goals with **goals**, explained in the manual."
-			]
-		},
-		{
-			"version": "2026.12.28-1859",
-			"it": [
-				"I numeri scritti sul foglio si leggono bene: 1, 6 e 9 non sono più spezzati.",
-				"**Aggiorna** resta nella schermata dove sei: un riquadro al centro dice a che punto è lo scaricamento.",
-				"**Annulla** durante lo scaricamento risponde subito, anche se la connessione si è fermata."
-			],
-			"en": [
-				"Numbers written on the sheet are easy to read: 1, 6 and 9 no longer look broken.",
-				"**Update** keeps you on the screen where you are: a box in the middle shows how far the download has got.",
-				"**Cancel** during the download answers at once, even if the connection has stalled."
 			]
 		}
 	]

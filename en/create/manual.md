@@ -309,7 +309,7 @@ fences between two dots).
 In `groups` each group can have:
 
 - `mark`: the mark of its boxes;
-- `label`: the name players see, used in sentences (**To do**, **What happened**) instead of the `id`, which players
+- `label`: the name players see, used in sentences (the one that says what to do, **What happened**) instead of the `id`, which players
   don't know: give one to every group (**Check** warns when it is missing). The history also says which box: in a row
   (**Row, box 3**) or, if the group is a large grid, the row and column (**Map, row 2, column 5**);
 - `printed`: `true` if its boxes are already filled on the printed sheet (a drawn shape, boxes already blacked out):
@@ -1208,7 +1208,7 @@ names in texts and the victory of a team.
 ```
 
 - `{"action": "wait"}` (only all together): whoever gets there waits; when everybody has got there (or has finished the
-  actions) everybody goes on together, in the order of the seats at the table. `text` is the **To do** line while waiting
+  actions) everybody goes on together, in the order of the seats at the table. `text` is the line that says what to do while waiting
   (by default **Wait for the others.**). What was done before the wait can no longer be undone once everybody goes on.
   Going on one after the other, those who come later already see the shared counters changed by those before them: if
   a counter says who does something (the leader), write the new leader in another counter and copy it after the next
@@ -1639,8 +1639,11 @@ tiles only on a table with `at` (**Tiles with lines**).
   - `places` (a list of places) or `groups` (a list of groups), also together. Nothing moves inside the block: a map with places on
     top stays whole. With tiles, the group `table` is their table;
   - or `blocks`: other blocks, which always stay close to each other;
-  - `wrap`: `true` = a row of equal places, which can continue on a new line;
-  - `grow` (from 1 to 3, 1 by default): how many times the block can get bigger where there is spare room. Useful for small cards.
+  - `wrap`: `true` = a row of equal places, which can continue on a new line. Use it for every such row, even with three or four places:
+    the app lays it out in a row or in a column, where there is room;
+  - `grow` (from 1 to 3): how many times the block can get bigger where there is spare room, before the others. Useful for small
+    cards. Without it, it grows a little where there is still room. A place that is almost always empty is best kept small, in a row
+    with others: its space stays free.
   E.g. the map, then the offer with its deck, then the hand:
   `"blocks": [{"places": ["map"], "groups": ["spot"]}, {"blocks": [{"groups": ["offer"]}, {"places": ["stock"]}]}, {"groups": ["hand"], "wrap": true, "grow": 2}]`.
   Put in the same block what is looked at together: a deck with its discards, an enemy with its health. The app changes the layout
@@ -2695,7 +2698,7 @@ of markers.
 ```
 
 - More entries of the pieces in `parts` (written as `{"spots": [...], "tags": [...]}`):
-  - `label`: the name of the piece for players (in the **To do** line and in the history); without it, the first label of `tags`.
+  - `label`: the name of the piece for players (in the line that says what to do and in the history); without it, the first label of `tags`.
   - `at`: `[x, y]`, where the marker sits on the upright tile, from 0 to 1 (`[0.5, 0.5]` = in the middle); without it,
     near the side points of the piece. The marker turns with the tile.
   - `around`: `true` for a piece with an empty `spots`, which sits in the middle of the tile and does not continue onto
@@ -3162,7 +3165,7 @@ neither of the first two `bonus_star` boxes is marked; a double is needed, or at
 
 ## Why a tap does nothing
 
-If a player taps a box that cannot be marked, the **To do** line says why, in the words of the missing condition. The
+If a player taps a box that cannot be marked, the line that says what to do says why, in the words of the missing condition. The
 group names in those sentences are the groups' `label`: they are worth writing.
 
 

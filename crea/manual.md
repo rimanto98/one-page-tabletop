@@ -313,7 +313,7 @@ spunta), `line` (un tratto, per le recinzioni tra due punti).
 Nei `groups` ogni gruppo può avere:
 
 - `mark`: il segno delle sue caselle;
-- `label`: il nome per i giocatori, usato nelle frasi (**Da fare**, **Cosa è successo**) al posto dell'`id`, che chi gioca
+- `label`: il nome per i giocatori, usato nelle frasi (quella che dice che cosa fare, **Cosa è successo**) al posto dell'`id`, che chi gioca
   non conosce: dàllo a ogni gruppo (**Controlla** avvisa se manca). La cronologia dice anche quale casella: in una fila
   (**Fila, casella 3**) o, se il gruppo è una griglia grande, la riga e la colonna (**Mappa, riga 2, colonna 5**);
 - `printed`: `true` se le sue caselle sono già piene sul foglio stampato (una forma disegnata, caselle già annerite):
@@ -1211,7 +1211,7 @@ testi e la vittoria di una squadra.
 ```
 
 - `{"action": "wait"}` (solo tutti insieme): chi ci arriva aspetta; quando ci sono arrivati tutti (o hanno finito le
-  azioni) tutti vanno avanti insieme, nell'ordine dei posti al tavolo. `text` è la riga **Da fare** mentre si aspetta (di
+  azioni) tutti vanno avanti insieme, nell'ordine dei posti al tavolo. `text` è la riga che dice che cosa fare mentre si aspetta (di
   base **Aspetta gli altri.**). Ciò che si è fatto prima dell'attesa non si annulla più quando si va avanti.
   Andando avanti uno dopo l'altro, chi viene dopo vede già i contatori comuni cambiati da chi lo precede: se un
   contatore dice chi fa una cosa (il capo), il capo nuovo si scrive in un altro contatore e lo si copia dopo l'attesa
@@ -1641,8 +1641,10 @@ Con le tessere stanno insieme solo su un tavolo con `at` (**Tessere con le linee
   - `places` (elenco di posti) o `groups` (elenco di gruppi), anche insieme. Dentro il blocco niente si sposta: una mappa con i posti
     sopra resta intera. Con le tessere, il gruppo `table` è il loro tavolo;
   - oppure `blocks`: altri blocchi, che restano sempre vicini tra loro;
-  - `wrap`: `true` = una fila di posti uguali, che può andare a capo;
-  - `grow` (da 1 a 3, di base 1): quante volte il blocco può ingrandirsi dove avanza spazio. Serve per le carte piccole.
+  - `wrap`: `true` = una fila di posti uguali, che può andare a capo. Mettilo a ogni fila così, anche di tre o quattro posti: l'app la
+    dispone in riga o in colonna, dove c'è spazio;
+  - `grow` (da 1 a 3): quante volte il blocco può ingrandirsi dove avanza spazio, prima degli altri. Serve per le carte piccole. Senza,
+    cresce un poco dove resta ancora posto. Un posto quasi sempre vuoto conviene piccolo, in fila con altri: il suo spazio resta libero.
   Es. la mappa, poi l'offerta con il suo mazzo, poi la mano:
   `"blocks": [{"places": ["map"], "groups": ["spot"]}, {"blocks": [{"groups": ["offer"]}, {"places": ["stock"]}]}, {"groups": ["hand"], "wrap": true, "grow": 2}]`.
   Metti nello stesso blocco ciò che si guarda insieme: un mazzo con i suoi scarti, un nemico con la sua vita. L'app cambia la
@@ -2699,7 +2701,7 @@ segnalini tornano nella scorta. Servono le **Tessere** (più su) e un contatore 
 ```
 
 - Voci in più dei pezzi di `parts` (scritti come `{"spots": [...], "tags": [...]}`):
-  - `label`: il nome del pezzo per chi gioca (nella riga **Da fare** e nella cronologia); senza, la prima etichetta di `tags`.
+  - `label`: il nome del pezzo per chi gioca (nella riga che dice che cosa fare e nella cronologia); senza, la prima etichetta di `tags`.
   - `at`: `[x, y]`, dove sta il segnalino nella tessera dritta, da 0 a 1 (`[0.5, 0.5]` = in mezzo); senza, vicino ai
     punti dei lati del pezzo. Il segnalino gira con la tessera.
   - `around`: `true` per un pezzo con `spots` vuoto, che sta in mezzo alla tessera e non continua sulle vicine: è una
@@ -3165,7 +3167,7 @@ nessuna delle prime due caselle `bonus_star` è segnata; serve un doppio oppure 
 
 ## Il motivo dei tocchi a vuoto
 
-Se chi gioca tocca una casella che non si può segnare, la riga **Da fare** dice il perché, con le parole della
+Se chi gioca tocca una casella che non si può segnare, la riga che dice che cosa fare dice il perché, con le parole della
 condizione che manca. I nomi dei gruppi nelle frasi sono i `label` dei gruppi: vale la pena scriverli.
 
 
