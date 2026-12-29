@@ -1,40 +1,51 @@
 {
-	"version": "2026.12.29-0946",
+	"version": "2026.12.29-1003",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0946/One-Page-Tabletop.exe",
-			"bytes": 117334024,
-			"sha256": "3a157657a4f21717773a5d119f3263ecf4c14f9e960f30f7f1bfeeada8eb30e6"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-1003/One-Page-Tabletop.exe",
+			"bytes": 117334984,
+			"sha256": "b51c3efaccb1d2030e6fc621b67f61568ac6705a1c95136ab85796bfb8489d98"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0946/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-1003/One-Page-Tabletop.apk",
 			"bytes": 33825179,
-			"sha256": "ab11c529d22ca9d5262c72a6d8cb0e2aedc56ba0dc11b2b6de534c2106fd3292"
+			"sha256": "8e8977c16ab8f58f75113ad6e7d8eb80a6f04b629eaa4693368faa05c9e4c87c"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0946/One-Page-Tabletop-Creator.exe",
-			"bytes": 116499648,
-			"sha256": "2bcee830a652a199f962fab2480ecd26db5e3f1b6289e740cd577b04cddd73b8"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-1003/One-Page-Tabletop-Creator.exe",
+			"bytes": 116500608,
+			"sha256": "5a0a4992603ce1ecccc271dfbff55238c85c9c286007588ed49073bfb6369836"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0946/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30946526,
-			"sha256": "3b959a69cd87d9fd23855a8480426c04af0ce2451435b903b74b737a1c192b02"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-1003/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30947249,
+			"sha256": "fcd4b0dd89221e99923655b750040e5d7e651156dd74f729770a124e87d58ddf"
 		},
 		"pack_windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0946/One-Page-Tabletop-Windows.pck",
-			"bytes": 8135160,
-			"sha256": "aff0b152824feaa93ba07791990a7a915dd4933aff2671f9b63edca7850f0716",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-1003/One-Page-Tabletop-Windows.pck",
+			"bytes": 8136120,
+			"sha256": "2cff0bcbb6d041a3041e631cfe335fb73697e2b0e6d1c61d1364ccfeb8895010",
 			"shell": "d1e966d3f4e810e6b50f0ea3d7a87fc8"
 		},
 		"pack_android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0946/One-Page-Tabletop-Android.pck",
-			"bytes": 4079244,
-			"sha256": "69cf9e90a1ae6d1a039763460de9a11e8b1b02e581752e7183e512d5234660af",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-1003/One-Page-Tabletop-Android.pck",
+			"bytes": 4080204,
+			"sha256": "233061861669a05042d0ef0e38b8afb73bbae49e5edf4a9efcef07f43829b1e2",
 			"shell": "4c33e34ee2f58ced058f543eee5530ef"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.29-1003",
+			"it": [
+				"Entrando in un gioco e tornando alla libreria, la pagina che gira scopre la schermata nuova già disegnata.",
+				"La finestra **Spiegazioni** ha la X per chiuderla."
+			],
+			"en": [
+				"When you enter a game or go back to the library, the turning page uncovers the new screen already drawn.",
+				"The **Explanations** window has an X to close it."
+			]
+		},
 		{
 			"version": "2026.12.29-0946",
 			"it": [
@@ -190,15 +201,6 @@
 			"en": [
 				"The panel keeps at most three items in sight, resources and points: tap one and the sheet shows you where it is. **Info** lists them all.",
 				"When a resource changes, its number lights up for a moment."
-			]
-		},
-		{
-			"version": "2026.12.28-2042",
-			"it": [
-				"L'obiettivo che segui resta sempre in vista senza rimpicciolire il foglio: dove non c'è spazio diventa un piccolo bersaglio accanto a **Info**."
-			],
-			"en": [
-				"The goal you follow always stays in sight without shrinking the sheet: where there is no room it becomes a small target next to **Info**."
 			]
 		}
 	]
