@@ -633,8 +633,11 @@ di un tipo; oppure passaggi da un lato all'altro (`ns`, `ew`, `ne`, `es`, `sw`, 
 Con `flow` il gioco non usa il round normale: ogni turno fa, una dopo l'altra, le azioni scritte qui. `playable`,
 `effects`, `counters` e `scoring` valgono come sempre. Le azioni si fanno da sole, tranne i tiri dei dadi (sotto, **I
 dadi**), le scelte (**Scelte**) e i tocchi (**Caselle da toccare**), che aspettano chi gioca; il turno si chiude con
-**Confermo** quando le azioni sono finite. Prima di confermare, **↶ Annulla** toglie l'ultimo tocco o l'ultima scelta;
-ciò che fa vedere qualcosa deciso dal caso (un tiro, una tabella, una carta pescata) non si annulla, e nemmeno ciò che
+**Confermo** quando le azioni sono finite. Prima di confermare, **↶ Annulla** toglie l'ultima mossa. Scegliere
+soltanto (una carta, un dado o una voce toccati, senza che sul tavolo cambi niente) non è una mossa: chi gioca cambia la scelta toccando
+un'altra carta, un altro dado o un'altra casella, e toccando di nuovo la stessa la lascia. Il motore lo capisce da solo; un contatore che
+ricorda solo che cosa è scelto (per disegnare un bordo) va segnato con `choice` (pagina **Effetti, azioni e poteri**, **Contatori**).
+Ciò che fa vedere qualcosa deciso dal caso (un tiro, una tabella, una carta pescata) non si annulla, e nemmeno ciò che
 c'era prima. Mescolare un mazzo coperto non fa vedere niente, quindi si annulla. Gli esempi usano dei contatori, numeri che ogni giocatore ha (come le monete, `coins`): sono spiegati nella
 pagina **Effetti, azioni e poteri**, sezione **Contatori**.
 
@@ -848,10 +851,10 @@ si segna una stella.
   scelta per **Impara a giocare** (passo `choose` con `choice`); di base è il numero del pulsante, da `1`.
 - `again`: `true` = dopo una scelta si torna ai pulsanti, finché si sceglie un pulsante con `done`: `true` (un mercato:
   si compra più volte, poi **Esci**). Senza, si sceglie una volta e si va avanti.
-- `back`: `true` in un pulsante che torna soltanto indietro (si è scelta una carta e se ne vuole un'altra): lo fa già
-  **Annulla**, quindi il pulsante si vede solo quando **Annulla** non c'è o quando è l'unico acceso (allora toccarlo
-  annulla l'ultima mossa). Es.
-  `{"label": "Scegli un'altra carta", "id": "back", "back": true}`. Senza, chi gioca vede due modi di fare la stessa cosa.
+- `back`: `true` in un pulsante che torna soltanto indietro (si è scelta una carta e se ne vuole un'altra). Scegliere non è una mossa
+  (sopra, **Il corso della partita**), e una carta, un dado o una casella si cambiano toccandone altri: il pulsante si vede solo se la
+  scelta era un altro pulsante, o se è l'unico acceso. Se serve e non l'hai scritto, l'app mette **Torna indietro**. Es.
+  `{"label": "Scegli un'altra carta", "id": "back", "back": true}`.
 - `chosen` in un pulsante: le condizioni che lo fanno diventare verde, perché quella voce è già scelta. Serve quando si
   scelgono più cose insieme e si può cambiare idea. Es. con un contatore che vale 1 se la voce è scelta:
   `"chosen": [{"type": "counter", "counter": "cloak", "min": 1}]`. Nel `do` un `if` con la stessa condizione riporta il
@@ -3295,6 +3298,8 @@ segnerebbe a matita.
   o di ogni round (valori che durano un turno), senza far scattare `counter_changed`.
 - `keep` (facoltativo, solo con `"scope": "shared"` e senza `reset`): `true` = il gioco ricorda il valore da una partita
   all'altra. È spiegato sotto, in **Ricordare da una partita all'altra**.
+- `choice` (facoltativo): `true` = il contatore ricorda soltanto che cosa ha scelto chi gioca (per esempio quale carta ha il bordo
+  colorato). Cambiarlo non è una mossa: **Annulla** non lo guarda e la scelta si cambia dal tavolo. Mai per un valore che conta nel gioco.
 
 I contatori cambiano con due azioni degli effetti: `add` aggiunge `amount` al contatore `counter` (un numero negativo
 toglie), `set` lo porta ad `amount`. Con `player` (solo con `flow`) cambia il contatore di un altro giocatore (pagina **Il round: dadi, carte e fine della partita**, **Un altro

@@ -625,7 +625,10 @@ centre.
 With `flow` the game doesn't use the normal round: each turn does, one after the other, the actions written here.
 `playable`, `effects`, `counters` and `scoring` work as always. Actions run by themselves, except dice rolls (below,
 **Dice**), choices (**Choices**) and taps (**Boxes to tap**), which wait for the player; the turn ends with **Confirm**
-when the actions are over. Before confirming, **↶ Undo** takes back the last tap or choice; anything that shows
+when the actions are over. Before confirming, **↶ Undo** takes back the last move. Only picking something
+(a card, a die or an entry tapped, with nothing changing on the table) is not a move: the player changes the pick by tapping another card,
+die or box, and drops it by tapping the same one again. The engine works this out by itself; a counter that only remembers what is picked
+(to draw a border) must be marked with `choice` (page **Effects, actions and powers**, **Counters**). Anything that shows
 something decided by chance (a roll, a table, a drawn card) can't be undone, and neither can what came before it.
 Shuffling a face-down deck shows nothing, so it can be undone. The
 examples use counters, numbers each player has (like the coins, `coins`): they are explained on the page **Effects,
@@ -843,10 +846,10 @@ marked.
   play** (a `choose` step with `choice`); by default it's the button's number, from `1`.
 - `again`: `true` = after a choice the buttons come back, until a button with `done`: `true` is chosen (a market: buy
   several times, then **Leave**). Without it, one choice and the game goes on.
-- `back`: `true` in a button that only goes back (a card was picked and the player wants another one): **Undo** already
-  does it, so the button shows only when there is no **Undo** or when it's the only one that is on (then tapping it
-  undoes the last move). E.g.
-  `{"label": "Pick another card", "id": "back", "back": true}`. Without it, players see two ways to do the same thing.
+- `back`: `true` in a button that only goes back (a card was picked and the player wants another one). Picking isn't a move (above,
+  **The course of the game**), and a card, a die or a box is changed by tapping another one: the button shows only if the pick was
+  itself a button, or when it's the only one that is on. If it's needed and you haven't written it, the app adds **Go back**. E.g.
+  `{"label": "Pick another card", "id": "back", "back": true}`.
 - `chosen` in a button: the conditions that turn it green, because that entry is already chosen. Use it when several things
   are chosen together and players may change their mind. E.g. with a counter that is 1 when the entry is chosen:
   `"chosen": [{"type": "counter", "counter": "cloak", "min": 1}]`. In `do` an `if` with the same condition sets the counter
@@ -3293,6 +3296,8 @@ pencil.
   every turn or round (values that last one turn), without firing `counter_changed`.
 - `keep` (optional, only with `"scope": "shared"` and without `reset`): `true` = the game remembers the value from one game
   to the next. It is explained below, in **Remembering from one game to the next**.
+- `choice` (optional): `true` = the counter only remembers what the player has picked (for example which card has the coloured border).
+  Changing it is not a move: **Undo** ignores it and the pick is changed on the table. Never for a value that matters in the game.
 
 Counters change with two effect actions: `add` adds `amount` to the counter `counter` (a negative number takes away),
 `set` sets it to `amount`. With `player` (only with `flow`) it changes another player's counter (page **The round: dice, cards and the end of the

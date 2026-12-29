@@ -1,40 +1,57 @@
 {
-	"version": "2026.12.29-0415",
+	"version": "2026.12.29-0928",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0415/One-Page-Tabletop.exe",
-			"bytes": 117321408,
-			"sha256": "13af2a9af0a1b725719f6ef42d5d67ff29c637ffae0a3e74ea1475c05ad2d710"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0928/One-Page-Tabletop.exe",
+			"bytes": 117331992,
+			"sha256": "0cffd509f0bc3348c596b8a716dc74078b507059f24f91406f237a87a7dd9782"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0415/One-Page-Tabletop.apk",
-			"bytes": 33808453,
-			"sha256": "194d3465223e840b1b46f457e963fcf1fa8c7bba4106e817bf6d517db630c3e2"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0928/One-Page-Tabletop.apk",
+			"bytes": 33825179,
+			"sha256": "751af5db7d132ca17912ed038f601b889a8411bd012ffa7c11b7a46f465dce06"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0415/One-Page-Tabletop-Creator.exe",
-			"bytes": 116484968,
-			"sha256": "3ca1a6ea0151bc80deb04308f492ab9b626d5397571ef24075be1060e1693eb0"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0928/One-Page-Tabletop-Creator.exe",
+			"bytes": 116497008,
+			"sha256": "70e3c59d43fd5aad9232126fc2bbf8449712e08b75ba76a90c5f31b992c99aed"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0415/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30934039,
-			"sha256": "8ce258990032a03d68410baa9330f3b5983e8632f460807154956fea1df9db8d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0928/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30944993,
+			"sha256": "28689edb1b6d4722507437ba50a269e22916888e4b72b39961767837562f74e3"
 		},
 		"pack_windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0415/One-Page-Tabletop-Windows.pck",
-			"bytes": 8122544,
-			"sha256": "0802beebcda4eef0fd1264ead9af2b547692525e28f05cef529f594ed71ffb90",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0928/One-Page-Tabletop-Windows.pck",
+			"bytes": 8133128,
+			"sha256": "ad0301788a94702aebe93abfb96db06b039cf87fbfe06f093eaff71d257a632d",
 			"shell": "d1e966d3f4e810e6b50f0ea3d7a87fc8"
 		},
 		"pack_android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0415/One-Page-Tabletop-Android.pck",
-			"bytes": 4066628,
-			"sha256": "34ad152087f9b1b41043bab243010827a26a610557468c1c8dd5d4c633efe838",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0928/One-Page-Tabletop-Android.pck",
+			"bytes": 4077212,
+			"sha256": "65090daf6b4704a3797bbb84c2e2f6576a5d17249da9045bcbf66d33ef719f86",
 			"shell": "4c33e34ee2f58ced058f543eee5530ef"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.29-0928",
+			"it": [
+				"**Annulla** ora toglie solo le mosse vere. Se hai soltanto scelto una carta, un dado o una casella, tocca direttamente un'altra per cambiarla, o la stessa per lasciarla.",
+				"Nella libreria le righe dei giochi sono allineate e a tutta larghezza, con più spazio per il nome. I titoli delle sezioni non finiscono più sopra un gioco.",
+				"Entrando e uscendo da un gioco si aspetta di meno.",
+				"Nel pannello ogni valore sta accanto al suo nome, lontano dai pulsanti.",
+				"Quando un round ha più azioni, la riga che dice che cosa fare spiega quali servono, quali puoi saltare e che cosa viene dopo."
+			],
+			"en": [
+				"**Undo** now only takes back real moves. If you have just picked a card, a die or a box, tap another one to change it, or the same one to drop it.",
+				"In the library the game rows are aligned and use the full width, with more room for the name. Section titles no longer end up on top of a game.",
+				"Entering and leaving a game takes less time.",
+				"In the panel every value sits next to its name, away from the buttons.",
+				"When a round has several actions, the line that tells you what to do says which ones are needed, which you can skip and what comes next."
+			]
+		},
 		{
 			"version": "2026.12.29-0415",
 			"it": [
@@ -184,17 +201,6 @@
 			"en": [
 				"The goal you follow is a drop-down next to the sheet, where there is free space: the panel stays shorter.",
 				"Points sit next to your resources. **Info** opens the details, entry by entry."
-			]
-		},
-		{
-			"version": "2026.12.28-2000",
-			"it": [
-				"Un obiettivo resta sempre in vista durante la partita e dice a che punto sei. Toccalo per vederli tutti e scegliere quale seguire.",
-				"Il riquadro **Punti** ora si chiama **Info**: ci trovi le risorse e i punti voce per voce."
-			],
-			"en": [
-				"One goal always stays in sight during the game and says how far you are. Tap it to see them all and choose which one to follow.",
-				"The **Points** box is now called **Info**: it holds your resources and your points, entry by entry."
 			]
 		}
 	]
