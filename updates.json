@@ -1,40 +1,61 @@
 {
-	"version": "2026.12.29-0231",
+	"version": "2026.12.29-0324",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0231/One-Page-Tabletop.exe",
-			"bytes": 117295008,
-			"sha256": "34d601e7822750b7da435b709fc4195fa6fcb4bc611b11b3d5036ba53b5aceaa"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0324/One-Page-Tabletop.exe",
+			"bytes": 117309008,
+			"sha256": "1097be37d921790ae1f8821217673026b1da5c42ce63c1ab7da116bf6cb4138d"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0231/One-Page-Tabletop.apk",
-			"bytes": 33786673,
-			"sha256": "687b86313487ddc5e83f505f2279bdf07e73ce80a303fa6d7aee0bc901e5864c"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0324/One-Page-Tabletop.apk",
+			"bytes": 33787645,
+			"sha256": "399b9613466d74615d2ff4ffbfc9e005751dafd456f750ded7e8a3ccccce98e8"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0231/One-Page-Tabletop-Creator.exe",
-			"bytes": 116458600,
-			"sha256": "1b170239ee781cbb9b5d9a86b605bb74ba50f12db37fa377258e7f77e7738ae7"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0324/One-Page-Tabletop-Creator.exe",
+			"bytes": 116472552,
+			"sha256": "967faf4afa0701e83eda5c058db1c39567e13925b8fbb1c80b53f2a33e51df9f"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0231/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30910953,
-			"sha256": "5ac61c392a56a4344a919b33b50bc436620bae943612ecd6712ec77bd465b0b2"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0324/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30922918,
+			"sha256": "2a8f3a2438bbac92a2408105020aeb6db59b593392f037e7afa73ecfe549d6c6"
 		},
 		"pack_windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0231/One-Page-Tabletop-Windows.pck",
-			"bytes": 8096144,
-			"sha256": "fd4aa7a1622b6e8bbf6b524dfded4ca40be7bd03701f7d87748ea94e26982b80",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0324/One-Page-Tabletop-Windows.pck",
+			"bytes": 8110148,
+			"sha256": "4f9452a15c43b0d146757e794da710f3ed1ab7498045ce2961fbd80bd5ae090c",
 			"shell": "d1e966d3f4e810e6b50f0ea3d7a87fc8"
 		},
 		"pack_android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0231/One-Page-Tabletop-Android.pck",
-			"bytes": 4040228,
-			"sha256": "ec5256ea42219209267f31537543f8eee9eeb3d4b99f5d274bc0df107de28f3f",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0324/One-Page-Tabletop-Android.pck",
+			"bytes": 4054232,
+			"sha256": "215afc544925b2a32ba855d483881206621cb8593f177ce604b9d932569ca42c",
 			"shell": "4c33e34ee2f58ced058f543eee5530ef"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.29-0324",
+			"it": [
+				"L'app si apre più in fretta e si passa subito da una schermata all'altra, anche con tanti giochi.",
+				"I pulsanti delle scelte si vedono interi su ogni schermo, anche sui pieghevoli. La parte in alto del pannello occupa meno spazio.",
+				"In **Impara a giocare** ogni fumetto ha **Esci**.",
+				"L'aiuto si ingrandisce con due dita, nel cassetto e a tutto schermo. Un pulsante apre da lì il regolamento.",
+				"Scorrendo una pagina gli slider del volume non cambiano più: si muovono solo trascinandoli di lato.",
+				"Dopo aver scorso, la pagina si ferma prima e il tocco apre subito. Un tocco mentre la pagina si muove la ferma e non apre niente per sbaglio.",
+				"Nelle pagine lunghe una freccia riporta in cima. Nella pagina di un gioco la freccia per tornare indietro sta accanto al nome."
+			],
+			"en": [
+				"The app opens faster and switches screens right away, even with many games.",
+				"Choice buttons are fully visible on every screen, foldables included. The top of the panel takes less space.",
+				"In **Learn to play** every bubble has **Quit**.",
+				"The player aid zooms with two fingers, both in its drawer and full screen. A button there opens the rulebook.",
+				"Scrolling a page no longer changes the volume sliders: they only move when you drag them sideways.",
+				"After scrolling, the page settles sooner and your tap opens things right away. A tap while the page is moving stops it and never opens anything by mistake.",
+				"On long pages an arrow takes you back to the top. On a game's page the back arrow sits next to its name."
+			]
+		},
 		{
 			"version": "2026.12.29-0231",
 			"it": [
@@ -166,19 +187,6 @@
 			],
 			"en": [
 				"**Goals** are clear at a glance: the ones you can still get are lit, the others are dimmed."
-			]
-		},
-		{
-			"version": "2026.12.28-1923",
-			"it": [
-				"Nuovo elenco degli **Obiettivi** nel menu della partita, in **Punti** e a fine partita: a che punto sei, che cosa ti manca e se ce la puoi ancora fare.",
-				"I giochi con premi da guadagnare possono dire come ottenerli. Se un gioco ha una versione nuova, aggiornalo per avere gli **Obiettivi**.",
-				"Chi crea un gioco può elencare gli obiettivi con la voce **goals**, spiegata nel manuale."
-			],
-			"en": [
-				"New list of **Goals** in the game menu, in **Points** and at the end of the game: how far you are, what is missing and whether you can still make it.",
-				"Games with rewards to earn can say how to get them. If a game has a new version, update it to get the **Goals**.",
-				"Game creators can list the goals with **goals**, explained in the manual."
 			]
 		}
 	]
