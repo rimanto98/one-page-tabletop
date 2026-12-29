@@ -1,40 +1,57 @@
 {
-	"version": "2026.12.29-0324",
+	"version": "2026.12.29-0415",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0324/One-Page-Tabletop.exe",
-			"bytes": 117309008,
-			"sha256": "1097be37d921790ae1f8821217673026b1da5c42ce63c1ab7da116bf6cb4138d"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0415/One-Page-Tabletop.exe",
+			"bytes": 117321408,
+			"sha256": "13af2a9af0a1b725719f6ef42d5d67ff29c637ffae0a3e74ea1475c05ad2d710"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0324/One-Page-Tabletop.apk",
-			"bytes": 33787645,
-			"sha256": "399b9613466d74615d2ff4ffbfc9e005751dafd456f750ded7e8a3ccccce98e8"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0415/One-Page-Tabletop.apk",
+			"bytes": 33808453,
+			"sha256": "194d3465223e840b1b46f457e963fcf1fa8c7bba4106e817bf6d517db630c3e2"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0324/One-Page-Tabletop-Creator.exe",
-			"bytes": 116472552,
-			"sha256": "967faf4afa0701e83eda5c058db1c39567e13925b8fbb1c80b53f2a33e51df9f"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0415/One-Page-Tabletop-Creator.exe",
+			"bytes": 116484968,
+			"sha256": "3ca1a6ea0151bc80deb04308f492ab9b626d5397571ef24075be1060e1693eb0"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0324/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30922918,
-			"sha256": "2a8f3a2438bbac92a2408105020aeb6db59b593392f037e7afa73ecfe549d6c6"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0415/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30934039,
+			"sha256": "8ce258990032a03d68410baa9330f3b5983e8632f460807154956fea1df9db8d"
 		},
 		"pack_windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0324/One-Page-Tabletop-Windows.pck",
-			"bytes": 8110148,
-			"sha256": "4f9452a15c43b0d146757e794da710f3ed1ab7498045ce2961fbd80bd5ae090c",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0415/One-Page-Tabletop-Windows.pck",
+			"bytes": 8122544,
+			"sha256": "0802beebcda4eef0fd1264ead9af2b547692525e28f05cef529f594ed71ffb90",
 			"shell": "d1e966d3f4e810e6b50f0ea3d7a87fc8"
 		},
 		"pack_android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0324/One-Page-Tabletop-Android.pck",
-			"bytes": 4054232,
-			"sha256": "215afc544925b2a32ba855d483881206621cb8593f177ce604b9d932569ca42c",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0415/One-Page-Tabletop-Android.pck",
+			"bytes": 4066628,
+			"sha256": "34ad152087f9b1b41043bab243010827a26a610557468c1c8dd5d4c633efe838",
 			"shell": "4c33e34ee2f58ced058f543eee5530ef"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.29-0415",
+			"it": [
+				"Il foglio prende tutto lo spazio che può, fino ai bordi dello schermo. Il pannello si stringe quando gli toglie spazio e durante la partita resta fermo.",
+				"Dove il pannello restava vuoto ora leggi i punti voce per voce. **Info** compare solo quando ha qualcosa in più da dire.",
+				"La libreria si apre e scorre più veloce anche con tanti giochi, e toccando un gioco l'animazione parte subito.",
+				"Lo scorrimento è più fluido in tutta l'app.",
+				"La freccia che riporta in cima e il segno che dice che sotto c'è altro ora sono diversi."
+			],
+			"en": [
+				"The sheet takes all the space it can, right up to the edges of the screen. The panel shrinks when it would take space away from it, and stays still during the game.",
+				"Where the panel used to be empty you now read your points, entry by entry. **Info** only appears when it has something more to say.",
+				"The library opens and scrolls faster even with many games, and the animation starts as soon as you tap a game.",
+				"Scrolling is smoother throughout the app.",
+				"The arrow that takes you back to the top and the sign that there is more below now look different."
+			]
+		},
 		{
 			"version": "2026.12.29-0324",
 			"it": [
@@ -178,15 +195,6 @@
 			"en": [
 				"One goal always stays in sight during the game and says how far you are. Tap it to see them all and choose which one to follow.",
 				"The **Points** box is now called **Info**: it holds your resources and your points, entry by entry."
-			]
-		},
-		{
-			"version": "2026.12.28-1936",
-			"it": [
-				"Gli **Obiettivi** si leggono a colpo d'occhio: accesi quelli che puoi ancora ottenere, spenti gli altri."
-			],
-			"en": [
-				"**Goals** are clear at a glance: the ones you can still get are lit, the others are dimmed."
 			]
 		}
 	]

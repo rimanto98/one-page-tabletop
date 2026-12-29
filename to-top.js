@@ -7,7 +7,7 @@
 	const text = document.documentElement.lang === 'en' ? 'Back to top' : 'Torna in cima';
 	button.title = text;
 	button.setAttribute('aria-label', text);
-	button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 14.5L12 9l5.5 5.5"/></svg>';
+	button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12M12 19.5V9.5M7 14l5-5 5 5"/></svg>';
 	button.addEventListener('click', () => {
 		const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		window.scrollTo({top: 0, behavior: calm ? 'auto' : 'smooth'});
