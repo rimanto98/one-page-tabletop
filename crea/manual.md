@@ -3644,7 +3644,7 @@ Con le azioni si segnano a mano solo le caselle dei loro gruppi (le altre con ef
 {
   "actions": [
     {"name": "collect", "label": "Raccogli", "groups": ["fruit", "wood"], "per_round": 1, "mandatory": false},
-    {"name": "build", "label": "Costruisci", "groups": ["house"], "per_round": 1, "mandatory": true}
+    {"name": "build", "label": "Costruisci", "groups": ["house"], "per_round": 1, "mandatory": true, "after": "collect"}
   ]
 }
 ```
@@ -3653,6 +3653,8 @@ Con le azioni si segnano a mano solo le caselle dei loro gruppi (le altre con ef
 - `groups`: i gruppi dell'azione (un gruppo sta in una sola azione).
 - `per_round`: quante mosse di questa azione in un round.
 - `mandatory`: `true` = a fine round bisogna averla fatta, se c'era una casella possibile.
+- `after` (facoltativo): il nome di un'azione scritta prima nell'elenco, che va fatta per prima. Finché quella ha una
+  casella possibile questa aspetta. Senza `after` le azioni si fanno nell'ordine che si vuole.
 
 Nel round, `on_double` dice quali azioni col doppio ignorano i dadi (`free`) o non si fanno (`skip`).
 

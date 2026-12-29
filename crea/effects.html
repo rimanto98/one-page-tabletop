@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../site.css?v=20261229T083133">
+<link rel="stylesheet" href="../site.css?v=20261229T084923">
 <link rel="alternate" hreflang="en" href="../en/create/effects.html">
 </head>
 <body data-copy="Copia" data-copy-message="Copia il messaggio" data-copied="Copiato">
@@ -155,10 +155,10 @@
 <pre><code class="language-json">{
   &quot;actions&quot;: [
     {&quot;name&quot;: &quot;collect&quot;, &quot;label&quot;: &quot;Raccogli&quot;, &quot;groups&quot;: [&quot;fruit&quot;, &quot;wood&quot;], &quot;per_round&quot;: 1, &quot;mandatory&quot;: false},
-    {&quot;name&quot;: &quot;build&quot;, &quot;label&quot;: &quot;Costruisci&quot;, &quot;groups&quot;: [&quot;house&quot;], &quot;per_round&quot;: 1, &quot;mandatory&quot;: true}
+    {&quot;name&quot;: &quot;build&quot;, &quot;label&quot;: &quot;Costruisci&quot;, &quot;groups&quot;: [&quot;house&quot;], &quot;per_round&quot;: 1, &quot;mandatory&quot;: true, &quot;after&quot;: &quot;collect&quot;}
   ]
 }</code></pre>
-<ul><li><code>name</code>: il nome nel file (unico); <code>label</code>: il nome per chi gioca.</li><li><code>groups</code>: i gruppi dell'azione (un gruppo sta in una sola azione).</li><li><code>per_round</code>: quante mosse di questa azione in un round.</li><li><code>mandatory</code>: <code>true</code> = a fine round bisogna averla fatta, se c'era una casella possibile.</li></ul>
+<ul><li><code>name</code>: il nome nel file (unico); <code>label</code>: il nome per chi gioca.</li><li><code>groups</code>: i gruppi dell'azione (un gruppo sta in una sola azione).</li><li><code>per_round</code>: quante mosse di questa azione in un round.</li><li><code>mandatory</code>: <code>true</code> = a fine round bisogna averla fatta, se c'era una casella possibile.</li><li><code>after</code> (facoltativo): il nome di un'azione scritta prima nell'elenco, che va fatta per prima. Finché quella ha una casella possibile questa aspetta. Senza <code>after</code> le azioni si fanno nell'ordine che si vuole.</li></ul>
 <p>Nel round, <code>on_double</code> dice quali azioni col doppio ignorano i dadi (<code>free</code>) o non si fanno (<code>skip</code>).</p>
 <h2 id="poteri">Poteri</h2>
 <p>Un potere è un segno da spendere: ogni casella segnata e non ancora spesa del gruppo <code>group</code> è un potere a disposizione. Usarlo vale una mossa (se non è <code>free</code>): si segna una casella dei gruppi <code>targets</code> senza guardare le condizioni elencate in <code>ignore</code>. La casella del potere resta segnata e viene barrata (spesa).</p>
@@ -180,9 +180,9 @@
 	</div>
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../licenze.txt">Licenze</a></footer>
-<script src="../to-top.js?v=20261229T083133"></script>
+<script src="../to-top.js?v=20261229T084923"></script>
 </main>
-<script src="../site.js?v=20261229T083133"></script>
+<script src="../site.js?v=20261229T084923"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

@@ -3639,7 +3639,7 @@ only the boxes of their groups are marked by hand (the others by effects, free m
 {
   "actions": [
     {"name": "collect", "label": "Collect", "groups": ["fruit", "wood"], "per_round": 1, "mandatory": false},
-    {"name": "build", "label": "Build", "groups": ["house"], "per_round": 1, "mandatory": true}
+    {"name": "build", "label": "Build", "groups": ["house"], "per_round": 1, "mandatory": true, "after": "collect"}
   ]
 }
 ```
@@ -3648,6 +3648,8 @@ only the boxes of their groups are marked by hand (the others by effects, free m
 - `groups`: the action's groups (a group belongs to one action only).
 - `per_round`: how many moves of this action in a round.
 - `mandatory`: `true` = by the end of the round it must have been done, if there was a possible box.
+- `after` (optional): the name of an action written earlier in the list, which must be done first. As long as that one
+  has a possible box, this one waits. Without `after` the actions are done in any order.
 
 In the round, `on_double` says which actions ignore the dice on a double (`free`) or are not done (`skip`).
 

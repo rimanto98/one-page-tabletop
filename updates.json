@@ -1,40 +1,49 @@
 {
-	"version": "2026.12.29-0928",
+	"version": "2026.12.29-0946",
 	"files": {
 		"windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0928/One-Page-Tabletop.exe",
-			"bytes": 117331992,
-			"sha256": "0cffd509f0bc3348c596b8a716dc74078b507059f24f91406f237a87a7dd9782"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0946/One-Page-Tabletop.exe",
+			"bytes": 117334024,
+			"sha256": "3a157657a4f21717773a5d119f3263ecf4c14f9e960f30f7f1bfeeada8eb30e6"
 		},
 		"android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0928/One-Page-Tabletop.apk",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0946/One-Page-Tabletop.apk",
 			"bytes": 33825179,
-			"sha256": "751af5db7d132ca17912ed038f601b889a8411bd012ffa7c11b7a46f465dce06"
+			"sha256": "ab11c529d22ca9d5262c72a6d8cb0e2aedc56ba0dc11b2b6de534c2106fd3292"
 		},
 		"creator": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0928/One-Page-Tabletop-Creator.exe",
-			"bytes": 116497008,
-			"sha256": "70e3c59d43fd5aad9232126fc2bbf8449712e08b75ba76a90c5f31b992c99aed"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0946/One-Page-Tabletop-Creator.exe",
+			"bytes": 116499648,
+			"sha256": "2bcee830a652a199f962fab2480ecd26db5e3f1b6289e740cd577b04cddd73b8"
 		},
 		"kit": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0928/One-Page-Tabletop-AI-Kit.zip",
-			"bytes": 30944993,
-			"sha256": "28689edb1b6d4722507437ba50a269e22916888e4b72b39961767837562f74e3"
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0946/One-Page-Tabletop-AI-Kit.zip",
+			"bytes": 30946526,
+			"sha256": "3b959a69cd87d9fd23855a8480426c04af0ce2451435b903b74b737a1c192b02"
 		},
 		"pack_windows": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0928/One-Page-Tabletop-Windows.pck",
-			"bytes": 8133128,
-			"sha256": "ad0301788a94702aebe93abfb96db06b039cf87fbfe06f093eaff71d257a632d",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0946/One-Page-Tabletop-Windows.pck",
+			"bytes": 8135160,
+			"sha256": "aff0b152824feaa93ba07791990a7a915dd4933aff2671f9b63edca7850f0716",
 			"shell": "d1e966d3f4e810e6b50f0ea3d7a87fc8"
 		},
 		"pack_android": {
-			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0928/One-Page-Tabletop-Android.pck",
-			"bytes": 4077212,
-			"sha256": "65090daf6b4704a3797bbb84c2e2f6576a5d17249da9045bcbf66d33ef719f86",
+			"url": "https://github.com/rimanto98/one-page-tabletop/releases/download/v2026.12.29-0946/One-Page-Tabletop-Android.pck",
+			"bytes": 4079244,
+			"sha256": "69cf9e90a1ae6d1a039763460de9a11e8b1b02e581752e7183e512d5234660af",
 			"shell": "4c33e34ee2f58ced058f543eee5530ef"
 		}
 	},
 	"news": [
+		{
+			"version": "2026.12.29-0946",
+			"it": [
+				"Quando le azioni di un round vanno fatte in ordine, la riga che dice che cosa fare lo spiega: prima una, poi l'altra."
+			],
+			"en": [
+				"When the actions of a round must be done in order, the line that tells you what to do says so: first one, then the other."
+			]
+		},
 		{
 			"version": "2026.12.29-0928",
 			"it": [
@@ -190,17 +199,6 @@
 			],
 			"en": [
 				"The goal you follow always stays in sight without shrinking the sheet: where there is no room it becomes a small target next to **Info**."
-			]
-		},
-		{
-			"version": "2026.12.28-2019",
-			"it": [
-				"L'obiettivo da seguire è una tendina accanto al foglio, dove c'è spazio libero: il pannello resta più corto.",
-				"I punti stanno accanto alle risorse. **Info** apre il dettaglio voce per voce."
-			],
-			"en": [
-				"The goal you follow is a drop-down next to the sheet, where there is free space: the panel stays shorter.",
-				"Points sit next to your resources. **Info** opens the details, entry by entry."
 			]
 		}
 	]

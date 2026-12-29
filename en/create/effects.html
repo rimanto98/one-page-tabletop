@@ -9,7 +9,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../img/icon-192.png">
 <link rel="apple-touch-icon" href="../../img/icon-180.png">
-<link rel="stylesheet" href="../../site.css?v=20261229T083133">
+<link rel="stylesheet" href="../../site.css?v=20261229T084923">
 <link rel="alternate" hreflang="it" href="../../crea/effects.html">
 </head>
 <body data-copy="Copy" data-copy-message="Copy the message" data-copied="Copied">
@@ -155,10 +155,10 @@
 <pre><code class="language-json">{
   &quot;actions&quot;: [
     {&quot;name&quot;: &quot;collect&quot;, &quot;label&quot;: &quot;Collect&quot;, &quot;groups&quot;: [&quot;fruit&quot;, &quot;wood&quot;], &quot;per_round&quot;: 1, &quot;mandatory&quot;: false},
-    {&quot;name&quot;: &quot;build&quot;, &quot;label&quot;: &quot;Build&quot;, &quot;groups&quot;: [&quot;house&quot;], &quot;per_round&quot;: 1, &quot;mandatory&quot;: true}
+    {&quot;name&quot;: &quot;build&quot;, &quot;label&quot;: &quot;Build&quot;, &quot;groups&quot;: [&quot;house&quot;], &quot;per_round&quot;: 1, &quot;mandatory&quot;: true, &quot;after&quot;: &quot;collect&quot;}
   ]
 }</code></pre>
-<ul><li><code>name</code>: the name in the file (unique); <code>label</code>: the name players see.</li><li><code>groups</code>: the action's groups (a group belongs to one action only).</li><li><code>per_round</code>: how many moves of this action in a round.</li><li><code>mandatory</code>: <code>true</code> = by the end of the round it must have been done, if there was a possible box.</li></ul>
+<ul><li><code>name</code>: the name in the file (unique); <code>label</code>: the name players see.</li><li><code>groups</code>: the action's groups (a group belongs to one action only).</li><li><code>per_round</code>: how many moves of this action in a round.</li><li><code>mandatory</code>: <code>true</code> = by the end of the round it must have been done, if there was a possible box.</li><li><code>after</code> (optional): the name of an action written earlier in the list, which must be done first. As long as that one has a possible box, this one waits. Without <code>after</code> the actions are done in any order.</li></ul>
 <p>In the round, <code>on_double</code> says which actions ignore the dice on a double (<code>free</code>) or are not done (<code>skip</code>).</p>
 <h2 id="powers">Powers</h2>
 <p>A power is a mark to spend: each marked and not yet spent box of the group <code>group</code> is an available power. Using it costs a move (unless it is <code>free</code>): you mark a box of the groups <code>targets</code> without looking at the conditions listed in <code>ignore</code>. The power's box stays marked and gets crossed out (spent).</p>
@@ -180,9 +180,9 @@
 	</div>
 
 	<footer class="footer">One Page Tabletop · 2026 · <a href="../../licenze.txt">Licences</a></footer>
-<script src="../../to-top.js?v=20261229T083133"></script>
+<script src="../../to-top.js?v=20261229T084923"></script>
 </main>
-<script src="../../site.js?v=20261229T083133"></script>
+<script src="../../site.js?v=20261229T084923"></script>
 <script data-goatcounter="https://rimanto.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
